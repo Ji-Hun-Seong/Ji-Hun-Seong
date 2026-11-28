@@ -244,6 +244,9 @@
 - [x] 일평균 수출·조업일수 (working-day-adjusted-exports)
 - [x] 무역수지(통관기준)와 상품수지 (customs-trade-balance)
 - [x] 교역조건 (terms-of-trade)
+- [x] 연방공개시장위원회(FOMC) (fomc)
+- [x] 점도표 (dot-plot)
+- [x] 연방기금금리 선물 (fed-funds-futures)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)

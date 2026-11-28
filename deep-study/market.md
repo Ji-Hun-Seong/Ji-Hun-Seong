@@ -75,7 +75,8 @@
 - [x] 금리와 주식 밸류에이션 (20261128-interest-rates-equity-valuation)
 - [x] 환율과 외국인 수급 (20261128-fx-foreign-investor-flows)
 - [x] 수출입 통계로 한국 이익 읽기 (20261129-export-statistics-korea-earnings)
-- [ ] 연준 정책과 시장 반응
+- [x] 연준 정책과 시장 반응 ①: FOMC 일정·점도표·금리선물로 기대와 놀람 재기 (20261129-fed-policy-market-reaction-fomc-expectations)
+- [ ] 연준 정책과 시장 반응 ②: 대차대조표(QT·지급준비금·IORB)와 유동성, 연준 발언·의사록 이벤트와 한국 시장
 - [ ] 신용 스프레드와 위험선호
 - [ ] 경기선행지표와 업종 순환
 
