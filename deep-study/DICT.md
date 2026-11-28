@@ -247,6 +247,9 @@
 - [x] 연방공개시장위원회(FOMC) (fomc)
 - [x] 점도표 (dot-plot)
 - [x] 연방기금금리 선물 (fed-funds-futures)
+- [x] 양적긴축(QT) (quantitative-tightening)
+- [x] 지급준비금 이자율(IORB) (interest-on-reserve-balances)
+- [x] 재무부 일반계정(TGA) (treasury-general-account)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)

@@ -1,0 +1,318 @@
+{
+ "id": "quantitative-tightening",
+ "k": "양적긴축(QT)",
+ "en": "Quantitative tightening",
+ "area": "거시·금리",
+ "al": [
+  "양적긴축",
+  "QT",
+  "대차대조표 축소",
+  "연준 대차대조표 축소"
+ ],
+ "al2": [
+  "런오프",
+  "balance sheet runoff"
+ ],
+ "one": "중앙은행이 보유한 국채·MBS의 만기 원금을 재투자하지 않고 소멸시켜 대차대조표를 줄이는 것. 연준은 매달 상한을 두고 그 이하만 줄이며, 팔아 치우는 방식이 아니다.",
+ "sec": [
+  {
+   "h": "한눈에 보기",
+   "b": [
+    {
+     "hero": {
+      "kicker": "실제 사례 · 연준 2022~2025",
+      "title": "3년 반 동안 보유 증권 2.2조 달러 축소",
+      "sub": "2022년 6월 1일 시작, 두 번 감속, 2025년 12월 1일 종료",
+      "stats": [
+       [
+        "국채 축소",
+        "약 1.6조"
+       ],
+       [
+        "MBS 축소",
+        "약 0.6조"
+       ],
+       [
+        "GDP 대비",
+        "33%→20%"
+       ]
+      ]
+     }
+    },
+    {
+     "tl": [
+      {
+       "i": "cal",
+       "d": "22.6",
+       "t": "시작",
+       "x": "월 국채 300억·MBS 175억 상한, 3개월 뒤 600억·350억"
+      },
+      {
+       "i": "down",
+       "d": "24.6",
+       "t": "1차 감속",
+       "x": "국채 상한 600억→250억, MBS 350억 유지"
+      },
+      {
+       "i": "down",
+       "d": "25.4",
+       "t": "2차 감속",
+       "x": "국채 상한 250억→50억"
+      },
+      {
+       "i": "flag",
+       "d": "25.12",
+       "t": "종료",
+       "x": "12월 1일부터 국채는 전액 차환, MBS 원금은 단기 국채로 재투자"
+      }
+     ]
+    },
+    {
+     "chain": {
+      "title": "QT가 지급준비금을 줄이는 길",
+      "nodes": [
+       {
+        "a": "bond",
+        "t": "국채 만기",
+        "x": "연준 보유 국채가 만기",
+        "go": "재투자 안 함"
+       },
+       {
+        "a": "gov",
+        "t": "재무부",
+        "x": "새 국채를 시장에 팔아 상환 자금 마련",
+        "go": "투자자가 돈을 냄"
+       },
+       {
+        "a": "bank",
+        "t": "은행",
+        "x": "투자자 계좌의 돈이 빠져 지급준비금 감소"
+       }
+      ]
+     }
+    },
+    {
+     "callout": "QT는 '파는' 것이 아니라 '만기에 다시 사지 않는' 것이다. 그래서 속도가 상한과 만기 구조로 정해진다."
+    }
+   ]
+  },
+  {
+   "h": "한마디로",
+   "b": [
+    {
+     "p": "양적완화(대규모 자산매입)의 반대 과정이다. 연준이 보유 증권의 만기 원금을 받고도 다시 사지 않으면, 재무부는 그 돈을 마련하려 시장에 국채를 더 팔고, 그 국채를 산 투자자의 은행 지급준비금이 줄어든다. 결과적으로 연준 자산(증권)과 부채(지급준비금 또는 역레포)가 함께 준다."
+    }
+   ]
+  },
+  {
+   "h": "왜 하나 — 원리",
+   "b": [
+    {
+     "p": "위기 때 장기 국채와 MBS를 사들여 장기 금리를 누르면(뉴욕연은 2010년 보고서는 그 효과가 주로 위험 프리미엄 하락에서 왔다고 봤다) 대차대조표가 커진다. 경기가 정상으로 돌아오면 금리 정책의 여지를 되찾고 시장 기능을 민간에 돌려주기 위해 크기를 줄인다. 다만 연준은 지급준비금을 '충분한(ample)' 수준으로 유지하는 체계를 쓰기 때문에, 끝없이 줄이지 않고 충분 수준보다 약간 위에서 멈추겠다고 2022년 계획에 미리 밝혔다."
+    },
+    {
+     "p": "상한을 두는 이유는 속도를 예측 가능하게 만들기 위해서다. 국채 만기 원금이 상한보다 많으면 넘는 부분은 재투자하고, 적으면 단기 국채(T-bill)까지 상한 계산에 넣는다. MBS는 주택담보대출 상환 속도에 따라 원금이 들어오므로, 금리가 높아 상환이 느리면 실제 축소가 상한에 못 미친다."
+    }
+   ]
+  },
+  {
+   "h": "절차 — 시작에서 종료까지",
+   "b": [
+    {
+     "f": {
+      "steps": [
+       "원칙 발표(2022.1.26): 금리가 주 수단, 인상 시작 뒤 축소, 장기적으로 국채 위주 보유",
+       "계획 발표(2022.5.4): 시작일·상한·단계적 상향",
+       "축소 진행: 매달 상한 이하 만기 원금 소멸",
+       "감속: 지급준비금이 충분 수준에 가까워지면 상한을 낮춤(2024.6, 2025.4)",
+       "종료: 축소 중단(2025.12.1), MBS 원금은 단기 국채로 재투자",
+       "관리 단계: 지급준비금 관리 매입(RMP)으로 충분 수준 유지(2025.12.12~)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "h": "계산식",
+   "b": [
+    {
+     "calc": [
+      "월 국채 축소 = min(국채 만기 원금, 국채 상한)",
+      "월 MBS 축소 = min(MBS 원금 상환액, MBS 상한)",
+      "월 총 축소 = 국채 축소 + MBS 축소",
+      "지급준비금 영향 ≈ −총 축소 (같은 기간 역레포·TGA 변화가 없다는 가정)"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "숫자 예시 — 끝까지 계산",
+   "b": [
+    {
+     "calc": [
+      "2022년 9월 이후 상한: 600억 + 350억 = 월 최대 950억 달러",
+      "1년 최대(가정: 상한 꽉 채움) = 950억 × 12 = 1조 1,400억 달러",
+      "2025년 4월 이후 상한: 50억 + 350억 = 월 최대 400억",
+      "MBS 실제 상환이 월 155억이라면(가정) 실제 축소 = 50 + 155 = 205억 달러/월"
+     ]
+    },
+    {
+     "p": "마지막 줄의 155억은 2025년 11월~2026년 11월 H.4.1 MBS 감소 1,864억 달러를 12로 나눈 값에서 가져온 가정이다(이 기간은 QT 종료 뒤라 감소분이 단기 국채로 재투자됐다). 상한이 350억이어도 실제 감소가 절반도 안 될 수 있다는 점을 보여 준다."
+    },
+    {
+     "kv": [
+      [
+       "2022.6~2025.11 보유 증권 축소",
+       "2.2조 달러 이상"
+      ],
+      [
+       "GDP 대비 보유 증권",
+       "33% → 20%"
+      ],
+      [
+       "2019년 QT 종료",
+       "8월(예정보다 2개월 앞당김)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "주가·투자자 영향",
+   "b": [
+    {
+     "p": "직관과 달리 QT 기간이 곧 약세장은 아니었다. 저장소 데이터로 2022년 6월~2025년 11월 S&P 500은 연환산 15.8%, 같은 기간 코스피는 11.8% 올랐다. 2017년 10월~2019년 7월 QT1 동안 S&P 500은 연 9.4%, 코스피는 연 −9.7%로 두 시장이 엇갈렸다. 국면이 몇 개뿐이고 금리 인상·인하가 겹쳐 대차대조표 효과만 떼어 낼 수 없다."
+    },
+    {
+     "p": "QT가 시장을 크게 흔든 순간은 지급준비금이 '충분'의 경계에 닿았을 때였다. 2019년 9월 16~17일 법인세 납부와 국채 결제가 겹쳐 지급준비금이 이틀 새 약 1,200억 달러 줄자 SOFR이 2.43%에서 5% 이상으로 뛰었다(연준 FEDS 노트)."
+    },
+    {
+     "pc": {
+      "badT": "경계에 가까울 때",
+      "bad": [
+       "레포 금리 급등",
+       "EFFR이 IORB 위로",
+       "단기 자금 조달 비용 상승"
+      ],
+      "goodT": "지급준비금이 넉넉할 때",
+      "good": [
+       "시장 금리 안정",
+       "축소가 배경 변수에 머묾",
+       "주가는 이익·금리 기대가 좌우"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "h": "헷갈리는 말 비교",
+   "b": [
+    {
+     "branch": [
+      {
+       "t": "양적긴축(QT)",
+       "i": "down",
+       "tone": "bad",
+       "x": "만기 원금 재투자 중단",
+       "r": "보유 증권·지급준비금 감소"
+      },
+      {
+       "t": "양적완화(QE·LSAP)",
+       "i": "up",
+       "tone": "acc",
+       "x": "장기 국채·MBS 대규모 매입",
+       "r": "장기 금리·위험 프리미엄 하락 목적"
+      },
+      {
+       "t": "지급준비금 관리 매입(RMP)",
+       "i": "swap",
+       "tone": "blue",
+       "x": "단기 국채 매입",
+       "r": "충분한 지급준비금 유지, 부양 목적 아님"
+      },
+      {
+       "t": "재투자",
+       "i": "check",
+       "tone": "gold",
+       "x": "만기 원금으로 다시 매입",
+       "r": "크기 유지(구성은 바뀔 수 있음)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "실수·체크리스트",
+   "b": [
+    {
+     "ul": [
+      "상한을 실제 축소액으로 착각하지 않는다 — MBS는 상환 속도에 달렸다",
+      "QT 종료를 '양적완화 재개'로 읽지 않는다 — 종료 뒤 MBS 원금은 단기 국채로 옮겨 갈 뿐이다",
+      "지급준비금 변화는 TGA·역레포와 함께 본다 — 증권이 줄어도 역레포가 같이 줄면 준비금은 덜 준다",
+      "감속·종료는 2022년 계획에 순서가 공표돼 있었다 — 결정 자체보다 시점이 놀람인지 본다",
+      "경계 신호(EFFR−IORB, 레포 금리, 상설레포 이용)를 함께 확인한다"
+     ]
+    }
+   ]
+  }
+ ],
+ "rel": [
+  "연방공개시장위원회(FOMC)",
+  "기간 프리미엄",
+  "지급준비금 이자율(IORB)",
+  "재무부 일반계정(TGA)"
+ ],
+ "src": [
+  {
+   "t": "Plans for Reducing the Size of the Federal Reserve's Balance Sheet (2022.5.4)",
+   "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220504b.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "FOMC statement, May 1, 2024",
+   "u": "https://federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "FOMC statement, March 19, 2025",
+   "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Implementation Note issued October 29, 2025",
+   "u": "https://federalreserve.gov/newsevents/pressreleases/monetary20251029a1.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "FOMC Communications Related to Policy Normalization",
+   "u": "https://federalreserve.gov/monetarypolicy/policy-normalization.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Timelines of Policy Actions and Communications: Balance Sheet Policies",
+   "u": "https://www.federalreserve.gov/monetarypolicy/timeline-balance-sheet-policies.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "FOMC statement, July 31, 2019",
+   "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "What Happened in Money Markets in September 2019? (FEDS Notes)",
+   "u": "https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Factors Affecting Reserve Balances (H.4.1), November 12, 2026",
+   "u": "https://www.federalreserve.gov/releases/h41/20261112/",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Large-Scale Asset Purchases by the Federal Reserve: Did They Work? (Staff Report 441)",
+   "u": "https://www.newyorkfed.org/research/staff_reports/sr441.pdf",
+   "o": "Federal Reserve Bank of New York"
+  }
+ ],
+ "upd": "2026-11-29"
+}

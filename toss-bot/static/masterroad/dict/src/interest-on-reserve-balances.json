@@ -1,0 +1,304 @@
+{
+ "id": "interest-on-reserve-balances",
+ "k": "지급준비금 이자율(IORB)",
+ "en": "Interest on reserve balances",
+ "area": "거시·금리",
+ "al": [
+  "IORB",
+  "지급준비금 이자",
+  "준비금 이자율",
+  "지급준비금"
+ ],
+ "al2": [
+  "IOR",
+  "reserve balances"
+ ],
+ "one": "은행이 연준 계좌에 맡겨 둔 지급준비금에 연준이 주는 금리. 은행이 이보다 크게 낮은 금리로 돈을 빌려주지 않으므로, 지급준비금이 충분한 체계에서 단기 시장 금리의 바닥 역할을 한다.",
+ "sec": [
+  {
+   "h": "한눈에 보기",
+   "b": [
+    {
+     "hero": {
+      "kicker": "실제 사례 · 2026년 10월 28일 이행 노트",
+      "title": "IORB 3.90%, 목표 범위 3.75~4.00%",
+      "sub": "EFFR은 IORB보다 2bp 낮은 약 3.88%(10월 의사록)",
+      "stats": [
+       [
+        "IORB",
+        "3.90%"
+       ],
+       [
+        "역레포",
+        "3.75%"
+       ],
+       [
+        "상설레포",
+        "4.00%"
+       ]
+      ]
+     }
+    },
+    {
+     "kv": [
+      [
+       "목표 범위",
+       "3.75~4.00%"
+      ],
+      [
+       "IORB",
+       "3.90%"
+      ],
+      [
+       "ON RRP",
+       "3.75% (기관당 하루 1,600억 달러)"
+      ],
+      [
+       "상설레포(SRF)",
+       "4.00%"
+      ],
+      [
+       "1차 신용",
+       "4.00%"
+      ],
+      [
+       "지급준비금(2026.11.11)",
+       "2조 9,606억 달러"
+      ]
+     ]
+    },
+    {
+     "ex": {
+      "title": "IORB는 왜 바닥이 될까?",
+      "l": {
+       "a": "bank",
+       "t": "은행"
+      },
+      "r": {
+       "a": "gov",
+       "t": "연준"
+      },
+      "top": {
+       "t": "지급준비금 예치",
+       "a": "money"
+      },
+      "bot": {
+       "t": "IORB 3.90% 이자",
+       "a": "coin"
+      },
+      "note": "연준에서 3.90%를 무위험으로 받을 수 있는 은행은 그보다 크게 낮은 금리로 남에게 빌려줄 이유가 없다."
+     }
+    },
+    {
+     "callout": "자금시장 긴장의 가장 간단한 온도계: EFFR − IORB. 음수면 넉넉, 0 이상으로 오르면 경계 접근."
+    }
+   ]
+  },
+  {
+   "h": "한마디로",
+   "b": [
+    {
+     "p": "지급준비금은 은행이 연준에 가진 예금이다. 고객 송금 결제, 규제상 유동성 보유에 쓰인다. 연준은 이 잔고 전체에 IORB를 준다. FOMC가 금리 목표 범위를 바꾸면 연준 이사회가 IORB를 함께 바꾸고, 그 결정은 FOMC 성명과 같이 나오는 '이행 노트'에 적힌다."
+    }
+   ]
+  },
+  {
+   "h": "원리 — 차익거래로 만드는 울타리",
+   "b": [
+    {
+     "p": "은행은 IORB를 받으므로 연방기금시장에서 IORB보다 크게 낮은 금리로 빌려줄 이유가 없다. 연준 계좌가 없는 머니마켓펀드 등은 IORB를 받을 수 없어 IORB보다 낮은 금리로 은행에 빌려주기도 하는데, 이들에게는 역레포(ON RRP) 금리가 바닥이 된다. 위쪽에는 국채를 담보로 연준에서 빌릴 수 있는 상설레포(SRF) 금리가 천장이 된다. 2026년 10월 기준 바닥 3.75%(ON RRP), 중간 3.90%(IORB), 천장 4.00%(SRF)다."
+    },
+    {
+     "p": "이 울타리가 제대로 작동하려면 지급준비금이 '충분'해야 한다. 지급준비금이 부족해지면 은행끼리 준비금을 구하려 경쟁하면서 시장 금리가 IORB 위로 오른다. 연준 이사회의 로페스-살리도·비싱-요르겐센은 EFFR−IORB 차이를 지급준비금과 예금에 함께 묶은 수요곡선을 추정했고, 예금이 커질수록 필요한 지급준비금도 커진다고 봤다."
+    }
+   ]
+  },
+  {
+   "h": "절차 — 결정과 확인",
+   "b": [
+    {
+     "tl": [
+      {
+       "i": "cal",
+       "d": "D",
+       "t": "FOMC 성명",
+       "x": "목표 범위 결정, '충분한 지급준비금 유지' 문구"
+      },
+      {
+       "i": "doc",
+       "d": "D",
+       "t": "이행 노트",
+       "x": "IORB·ON RRP·SRF·1차 신용 금리와 재투자 규칙"
+      },
+      {
+       "i": "clock",
+       "d": "D+1",
+       "t": "적용",
+       "x": "새 IORB는 보통 다음 날부터"
+      },
+      {
+       "i": "calc",
+       "d": "매주 목",
+       "t": "H.4.1",
+       "x": "지급준비금 잔고 확인"
+      },
+      {
+       "i": "doc",
+       "d": "D+21",
+       "t": "의사록",
+       "x": "EFFR−IORB 등 자금시장 평가"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "계산식",
+   "b": [
+    {
+     "calc": [
+      "EFFR − IORB 스프레드 = 실효 연방기금금리 − IORB",
+      "울타리 폭 = SRF 금리 − ON RRP 금리",
+      "지급준비금 = 공급 요인(보유 증권·대출 등) − 지급준비금 외 흡수 요인(화폐·역레포·TGA 등)",
+      "은행의 IORB 수익(연, 가정) = 지급준비금 × IORB"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "숫자 예시 — 끝까지 계산",
+   "b": [
+    {
+     "calc": [
+      "2026.10: EFFR = 3.90 − 0.02 = 3.88% → 스프레드 −2bp (넉넉)",
+      "울타리 폭 = 4.00 − 3.75 = 0.25%p, IORB는 바닥에서 0.15%p 위",
+      "2019.9.17: EFFR 2.30%, 목표 상단 2.25%를 5bp 초과 (경계 사건)",
+      "연준이 지급준비금 전체에 지급하는 이자(가정, 연간): 2조 9,606억 × 3.90% ≈ 1,155억 달러"
+     ]
+    },
+    {
+     "p": "마지막 줄은 잔고와 금리가 1년 내내 그대로라는 가정의 계산이다. 이 이자가 연준 손익에 큰 비용이라는 점은 지급준비금 체계를 두고 논쟁이 생기는 이유 가운데 하나지만, 이 항목에서는 손익 수치를 원문으로 확인하지 않았다."
+    }
+   ]
+  },
+  {
+   "h": "주가·투자자 영향",
+   "b": [
+    {
+     "p": "IORB 자체는 목표 범위와 함께 움직이므로 주가에 주는 정보는 대부분 금리 결정에 이미 들어 있다. 투자자에게 쓸모 있는 것은 EFFR이나 레포 금리가 IORB와 얼마나 떨어져 있느냐다. 2025년 12월 의사록은 레포 금리가 높고 변동이 컸으며 EFFR−IORB가 2017~19년 QT 때보다 빠르게 올랐다고 기록했고, 위원회는 같은 회의에서 지급준비금 관리 매입을 시작했다. 2026년 10월에는 EFFR이 IORB보다 2bp 낮았고 매입은 0이었다."
+    },
+    {
+     "pc": {
+      "badT": "스프레드가 0 위로",
+      "bad": [
+       "지급준비금 부족 신호",
+       "레포 금리 급등 위험",
+       "달러 단기 조달 비용 상승"
+      ],
+      "goodT": "스프레드가 음수",
+      "good": [
+       "금리 통제 안정",
+       "대차대조표가 배경 변수",
+       "QT 재개 여지 논의 가능"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "h": "헷갈리는 말 비교",
+   "b": [
+    {
+     "branch": [
+      {
+       "t": "IORB",
+       "i": "bank",
+       "tone": "acc",
+       "x": "은행 지급준비금에 주는 금리",
+       "r": "은행의 바닥"
+      },
+      {
+       "t": "ON RRP 금리",
+       "i": "swap",
+       "tone": "blue",
+       "x": "비은행이 연준에 맡길 때 받는 금리",
+       "r": "비은행의 바닥(목표 하단)"
+      },
+      {
+       "t": "상설레포(SRF) 금리",
+       "i": "key",
+       "tone": "gold",
+       "x": "국채 담보로 연준에서 빌리는 금리",
+       "r": "천장(목표 상단)"
+      },
+      {
+       "t": "EFFR",
+       "i": "pct",
+       "tone": "bad",
+       "x": "실제 연방기금 거래에서 나온 금리",
+       "r": "결과로 나오는 시장 금리"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "실수·체크리스트",
+   "b": [
+    {
+     "ul": [
+      "IORB를 시장 금리로 착각하지 않는다 — IORB는 연준이 정하고 EFFR은 시장에서 나온다",
+      "EFFR이 IORB보다 낮은 것은 정상(넉넉)이다 — 오르는 방향과 속도를 본다",
+      "이행 노트를 성명과 함께 읽는다 — IORB·역레포·상설레포 금리가 거기에만 있다",
+      "분기 말·세금일의 하루 튐과 며칠 지속을 구분한다",
+      "지급준비금 '충분함'은 고정 금액이 아니다 — 예금과 규제에 따라 움직인다"
+     ]
+    }
+   ]
+  }
+ ],
+ "rel": [
+  "양적긴축(QT)",
+  "재무부 일반계정(TGA)",
+  "연방공개시장위원회(FOMC)",
+  "연방기금금리 선물"
+ ],
+ "src": [
+  {
+   "t": "Implementation Note issued October 28, 2026",
+   "u": "https://federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Minutes of the FOMC, October 27-28, 2026 (PDF)",
+   "u": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261028.pdf",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Minutes of the FOMC, December 9-10, 2025",
+   "u": "https://federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Factors Affecting Reserve Balances (H.4.1), November 12, 2026",
+   "u": "https://www.federalreserve.gov/releases/h41/20261112/",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "What Happened in Money Markets in September 2019? (FEDS Notes)",
+   "u": "https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html",
+   "o": "Federal Reserve Board"
+  },
+  {
+   "t": "Reserve Demand, Interest Rate Control, and Quantitative Tightening (Lopez-Salido·Vissing-Jorgensen)",
+   "u": "https://ecb.europa.eu/press/conferences/shared/pdf/20231109_money_markets/Vissing-Jorgensen_paper.fi.pdf",
+   "o": "ECB 콘퍼런스 게재본"
+  },
+  {
+   "t": "Implementation Note issued October 29, 2025",
+   "u": "https://federalreserve.gov/newsevents/pressreleases/monetary20251029a1.htm",
+   "o": "Federal Reserve Board"
+  }
+ ],
+ "upd": "2026-11-29"
+}
