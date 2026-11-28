@@ -396,7 +396,7 @@
 - [x] 수탁회사·일반사무관리회사
 - [x] 개방형·폐쇄형·환매금지형
 - [x] 단위형·추가형 (unit-additional-fund)
-- [ ] 공모펀드·사모펀드
+- [x] 공모펀드·사모펀드 (public-private-fund)
 - [ ] ETF와 PDF
 - [ ] TDF
 - [ ] MMF와 장부가 평가
@@ -443,7 +443,7 @@
 - [x] 추가 클로징 이퀄라이제이션 (subsequent-close-equalization)
 - [x] 출자 불이행 LP(디폴트 LP) (defaulting-lp)
 - [x] 재출자 가능 분배(리콜) (recallable-distribution)
-- [ ] 클로백
+- [x] 클로백 (clawback)
 - [x] NPL (npl)
 - [x] 신탁 공매 (trust-public-sale)
 - [ ] 선박·항공기 잔존가치
