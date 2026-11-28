@@ -241,6 +241,9 @@
 - [x] 스와프포인트 (swap-point)
 - [x] 차액결제선물환(NDF) (non-deliverable-forward)
 - [x] 세계국채지수(WGBI) (wgbi)
+- [x] 일평균 수출·조업일수 (working-day-adjusted-exports)
+- [x] 무역수지(통관기준)와 상품수지 (customs-trade-balance)
+- [x] 교역조건 (terms-of-trade)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)
