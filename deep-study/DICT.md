@@ -438,6 +438,8 @@
 - [ ] 블라인드 펀드
 - [x] 세컨더리 (lp-secondary)
 - [x] 추가 클로징 이퀄라이제이션 (subsequent-close-equalization)
+- [x] 출자 불이행 LP(디폴트 LP) (defaulting-lp)
+- [x] 재출자 가능 분배(리콜) (recallable-distribution)
 - [ ] 클로백
 - [x] NPL (npl)
 - [x] 신탁 공매 (trust-public-sale)
