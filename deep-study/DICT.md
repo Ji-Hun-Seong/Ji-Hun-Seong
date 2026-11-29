@@ -467,9 +467,11 @@
 - [x] 상환전환우선주(RCPS) 펀드 처리 (rcps-fund)
 - [x] 지연 NAV (lagged-nav)
 - [x] 자본계정 명세서 (capital-account-statement)
+- [x] 수준3 변동표 (level3-reconciliation)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
+- [x] 기업회계기준서 제5003호(집합투자기구) (fund-accounting-5003)
 - [ ] 분배 가능 이익과 유보
 - [ ] 비과세 손익 범위
 - [ ] 배당소득 원천징수(펀드 환매·분배)
