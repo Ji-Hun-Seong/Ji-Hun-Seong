@@ -463,6 +463,8 @@
 - [x] 비유동성 할인·지배력 할증 (illiquidity-control-adjustment)
 - [x] 지분 배분 모형(OPM·PWERM) (equity-allocation-opm-pwerm)
 - [x] 상환전환우선주(RCPS) 펀드 처리 (rcps-fund)
+- [x] 지연 NAV (lagged-nav)
+- [x] 자본계정 명세서 (capital-account-statement)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
