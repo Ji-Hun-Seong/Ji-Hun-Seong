@@ -447,6 +447,8 @@
 - [x] 출자 불이행 LP(디폴트 LP) (defaulting-lp)
 - [x] 재출자 가능 분배(리콜) (recallable-distribution)
 - [x] 클로백 (clawback)
+- [x] 딜별 워터폴(아메리칸 워터폴) (deal-by-deal-waterfall)
+- [x] 세금 분배 (tax-distribution)
 - [x] NPL (npl)
 - [x] 신탁 공매 (trust-public-sale)
 - [ ] 선박·항공기 잔존가치
