@@ -287,7 +287,9 @@
 - [x] 이동평균선 (moving-average)
 - [x] 골든크로스·데드크로스 (golden-cross)
 - [x] 최대낙폭(MDD) (maximum-drawdown)
-- [ ] RSI
+- [x] RSI(상대강도지수) (rsi)
+- [x] 단기 반전 효과 (short-term-reversal)
+- [x] 다이버전스 (divergence)
 - [ ] MACD
 - [x] 볼린저밴드 (bollinger-bands)
 - [x] 볼린저 밴드폭·스퀴즈 (bollinger-squeeze)
