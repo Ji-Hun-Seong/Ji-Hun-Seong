@@ -454,7 +454,8 @@
 - [x] 세금 분배 (tax-distribution)
 - [x] NPL (npl)
 - [x] 신탁 공매 (trust-public-sale)
-- [ ] 선박·항공기 잔존가치
+- [x] 선박·항공기 잔존가치 (residual-value-ship-aircraft)
+- [x] 평가 롤포워드 (valuation-roll-forward)
 - [x] 비유동성 할인·지배력 할증 (illiquidity-control-adjustment)
 - [x] 지분 배분 모형(OPM·PWERM) (equity-allocation-opm-pwerm)
 - [x] 상환전환우선주(RCPS) 펀드 처리 (rcps-fund)
