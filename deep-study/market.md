@@ -77,7 +77,8 @@
 - [x] 수출입 통계로 한국 이익 읽기 (20261129-export-statistics-korea-earnings)
 - [x] 연준 정책과 시장 반응 ①: FOMC 일정·점도표·금리선물로 기대와 놀람 재기 (20261129-fed-policy-market-reaction-fomc-expectations)
 - [x] 연준 정책과 시장 반응 ②: 대차대조표(QT·지급준비금·IORB)와 유동성, 연준 발언·의사록 이벤트와 한국 시장 (20261129-fed-balance-sheet-reserves-iorb-minutes)
-- [ ] 신용 스프레드와 위험선호
+- [x] 신용 스프레드와 위험선호 ①: 스프레드의 분해·구조 모형·연준 EBP·2022년 한국 신용 경색·VIX 검증 (20261129-credit-spreads-risk-appetite)
+- [ ] 신용 스프레드와 위험선호 ②: EBP·하이일드 OAS·한국 등급별 스프레드 장기 계열로 이후 주가 수익률 직접 검증, 2008·2020 신용 사건과 VIX의 선후 관계
 - [ ] 경기선행지표와 업종 순환
 
 ## 기술적 분석 검증

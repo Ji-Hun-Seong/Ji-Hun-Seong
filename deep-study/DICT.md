@@ -250,6 +250,9 @@
 - [x] 양적긴축(QT) (quantitative-tightening)
 - [x] 지급준비금 이자율(IORB) (interest-on-reserve-balances)
 - [x] 재무부 일반계정(TGA) (treasury-general-account)
+- [x] 신용스프레드 (credit-spread)
+- [x] 초과채권프리미엄(EBP) (excess-bond-premium)
+- [x] 옵션조정스프레드(OAS) (option-adjusted-spread)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)
