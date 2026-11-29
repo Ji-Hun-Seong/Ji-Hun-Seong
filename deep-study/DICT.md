@@ -289,7 +289,9 @@
 - [x] 최대낙폭(MDD) (maximum-drawdown)
 - [ ] RSI
 - [ ] MACD
-- [ ] 볼린저밴드
+- [x] 볼린저밴드 (bollinger-bands)
+- [x] 볼린저 밴드폭·스퀴즈 (bollinger-squeeze)
+- [x] 변동성 군집 (volatility-clustering)
 - [ ] 거래량
 - [ ] 지지선·저항선
 - [ ] 갭
