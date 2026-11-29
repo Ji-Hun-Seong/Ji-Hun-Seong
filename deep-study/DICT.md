@@ -253,6 +253,9 @@
 - [x] 신용스프레드 (credit-spread)
 - [x] 초과채권프리미엄(EBP) (excess-bond-premium)
 - [x] 옵션조정스프레드(OAS) (option-adjusted-spread)
+- [x] 선행종합지수 순환변동치 (composite-leading-index)
+- [x] 장단기 금리차 (yield-curve-spread)
+- [x] 구매관리자지수(PMI) (purchasing-managers-index)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)
