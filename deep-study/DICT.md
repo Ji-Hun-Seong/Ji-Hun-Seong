@@ -448,8 +448,8 @@
 - [x] PF 사업성 평가 등급 (pf-feasibility-grade)
 - [x] PF 대주단 협약 (pf-lender-agreement)
 - [ ] 마스터리스·책임임차
-- [ ] WALE와 공실률
-- [ ] 인수금융
+- [x] WALE와 공실률 (wale-vacancy-rate)
+- [x] 인수금융 (acquisition-financing)
 - [x] 리츠 (reits)
 - [ ] 개발형 펀드의 건설중인자산
 - [x] 이자유보금 (interest-reserve)
