@@ -303,6 +303,9 @@
 - [x] 지지선·저항선 (support-resistance)
 - [x] 박스권 돌파 (breakout)
 - [x] 거짓 돌파 (false-breakout)
+- [x] 헤드앤숄더 (head-and-shoulders)
+- [x] 이중천정·이중바닥 (double-top-bottom)
+- [x] 데이터 스누핑 (data-snooping)
 - [ ] 갭
 - [ ] 캔들
 
