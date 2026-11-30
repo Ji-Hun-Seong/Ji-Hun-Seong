@@ -484,6 +484,8 @@
 - [x] 수준3 민감도 공시 (level3-sensitivity-disclosure)
 - [x] 리파이낸싱(대출 차환) (refinancing)
 - [x] 잔금일 일할 정산(프로레이션) (closing-proration)
+- [x] 렌트 개런티(임대료 보장) (rent-guarantee)
+- [x] 데이터센터 kW 임대료와 전력비 통과(PUE) (data-center-power-pass-through)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
