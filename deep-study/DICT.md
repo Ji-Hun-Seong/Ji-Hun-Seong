@@ -300,7 +300,9 @@
 - [x] 거래량 배수(상대거래량) (relative-volume)
 - [x] 고거래량 수익 프리미엄 (high-volume-return-premium)
 - [ ] OBV(누적 균형 거래량)
-- [ ] 지지선·저항선
+- [x] 지지선·저항선 (support-resistance)
+- [x] 박스권 돌파 (breakout)
+- [x] 거짓 돌파 (false-breakout)
 - [ ] 갭
 - [ ] 캔들
 

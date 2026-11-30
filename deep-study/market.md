@@ -88,7 +88,7 @@
 - [x] RSI 역추세의 조건별 성과 (20261130-rsi-mean-reversion-conditional-performance)
 - [x] MACD 신호의 지연 문제 (20261130-macd-signal-lag)
 - [x] 거래량 선행 급증 검증 (20261130-volume-surge-leading-test)
-- [ ] 박스 돌파와 거짓 돌파 통계
+- [x] 박스 돌파와 거짓 돌파 통계 (20261130-box-breakout-false-breakout-statistics)
 - [ ] 차트 패턴 연구 논문 정리
 - [ ] 다중 시간프레임 분석
 - [ ] 갭의 종류와 이후 수익률
