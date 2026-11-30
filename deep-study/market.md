@@ -86,7 +86,7 @@
 - [x] 이동평균 전략의 실제 성과 검증 (20261129-moving-average-strategy-performance)
 - [x] 볼린저밴드 스퀴즈 표본 검증 (20261130-bollinger-squeeze-sample-test)
 - [x] RSI 역추세의 조건별 성과 (20261130-rsi-mean-reversion-conditional-performance)
-- [ ] MACD 신호의 지연 문제
+- [x] MACD 신호의 지연 문제 (20261130-macd-signal-lag)
 - [ ] 거래량 선행 급증 검증
 - [ ] 박스 돌파와 거짓 돌파 통계
 - [ ] 차트 패턴 연구 논문 정리

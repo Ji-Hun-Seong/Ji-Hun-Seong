@@ -290,7 +290,9 @@
 - [x] RSI(상대강도지수) (rsi)
 - [x] 단기 반전 효과 (short-term-reversal)
 - [x] 다이버전스 (divergence)
-- [ ] MACD
+- [x] MACD (macd)
+- [x] 휩소 (whipsaw)
+- [x] 미래참조 편향 (look-ahead-bias)
 - [x] 볼린저밴드 (bollinger-bands)
 - [x] 볼린저 밴드폭·스퀴즈 (bollinger-squeeze)
 - [x] 변동성 군집 (volatility-clustering)
