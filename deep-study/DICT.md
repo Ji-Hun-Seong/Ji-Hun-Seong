@@ -418,7 +418,7 @@
 - [x] 개방형·폐쇄형·환매금지형
 - [x] 단위형·추가형 (unit-additional-fund)
 - [x] 공모펀드·사모펀드 (public-private-fund)
-- [ ] ETF와 PDF
+- [x] ETF와 PDF (etf-pdf)
 - [ ] TDF
 - [ ] MMF와 장부가 평가
 - [ ] 성과보수와 하이워터마크
@@ -452,7 +452,7 @@
 - [x] 감정평가 기준시점·반영일 (appraisal-base-date)
 - [x] PF 사업성 평가 등급 (pf-feasibility-grade)
 - [x] PF 대주단 협약 (pf-lender-agreement)
-- [ ] 마스터리스·책임임차
+- [x] 마스터리스·책임임차 (master-lease)
 - [x] WALE와 공실률 (wale-vacancy-rate)
 - [x] 인수금융 (acquisition-financing)
 - [x] 리츠 (reits)
