@@ -87,7 +87,7 @@
 - [x] 볼린저밴드 스퀴즈 표본 검증 (20261130-bollinger-squeeze-sample-test)
 - [x] RSI 역추세의 조건별 성과 (20261130-rsi-mean-reversion-conditional-performance)
 - [x] MACD 신호의 지연 문제 (20261130-macd-signal-lag)
-- [ ] 거래량 선행 급증 검증
+- [x] 거래량 선행 급증 검증 (20261130-volume-surge-leading-test)
 - [ ] 박스 돌파와 거짓 돌파 통계
 - [ ] 차트 패턴 연구 논문 정리
 - [ ] 다중 시간프레임 분석

@@ -296,7 +296,10 @@
 - [x] 볼린저밴드 (bollinger-bands)
 - [x] 볼린저 밴드폭·스퀴즈 (bollinger-squeeze)
 - [x] 변동성 군집 (volatility-clustering)
-- [ ] 거래량
+- [x] 거래량 (trading-volume)
+- [x] 거래량 배수(상대거래량) (relative-volume)
+- [x] 고거래량 수익 프리미엄 (high-volume-return-premium)
+- [ ] OBV(누적 균형 거래량)
 - [ ] 지지선·저항선
 - [ ] 갭
 - [ ] 캔들
