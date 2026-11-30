@@ -470,6 +470,8 @@
 - [x] 지연 NAV (lagged-nav)
 - [x] 자본계정 명세서 (capital-account-statement)
 - [x] 수준3 변동표 (level3-reconciliation)
+- [x] 보정(캘리브레이션) (fair-value-calibration)
+- [x] 수준3 민감도 공시 (level3-sensitivity-disclosure)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
