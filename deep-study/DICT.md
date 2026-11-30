@@ -306,6 +306,9 @@
 - [x] 헤드앤숄더 (head-and-shoulders)
 - [x] 이중천정·이중바닥 (double-top-bottom)
 - [x] 데이터 스누핑 (data-snooping)
+- [x] 다중 시간프레임 분석 (multi-timeframe-analysis)
+- [x] 시계열 모멘텀 (time-series-momentum)
+- [x] 주봉·월봉 (weekly-monthly-candles)
 - [ ] 갭
 - [ ] 캔들
 

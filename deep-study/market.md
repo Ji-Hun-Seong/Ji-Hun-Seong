@@ -90,7 +90,7 @@
 - [x] 거래량 선행 급증 검증 (20261130-volume-surge-leading-test)
 - [x] 박스 돌파와 거짓 돌파 통계 (20261130-box-breakout-false-breakout-statistics)
 - [x] 차트 패턴 연구 논문 정리 (20261201-chart-pattern-research-papers)
-- [ ] 다중 시간프레임 분석
+- [x] 다중 시간프레임 분석 (20261201-multi-timeframe-analysis)
 - [ ] 갭의 종류와 이후 수익률
 
 ## 전략과 팩터
