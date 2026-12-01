@@ -462,7 +462,8 @@
 - [x] WALE와 공실률 (wale-vacancy-rate)
 - [x] 인수금융 (acquisition-financing)
 - [x] 리츠 (reits)
-- [ ] 개발형 펀드의 건설중인자산
+- [x] 개발형 펀드의 건설중인자산 (construction-in-progress-fund)
+- [x] 차입원가 자본화 (borrowing-cost-capitalization)
 - [x] 이자유보금 (interest-reserve)
 - [x] 책임준공 (completion-guarantee)
 - [ ] 블라인드 펀드
