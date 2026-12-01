@@ -1,358 +1,53 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "for": "다음 거래일",
  "method": "v2-rules-news-2026-11-04",
- "n_scored": 802,
+ "n_scored": 207,
  "hot_themes": [
   "AI",
-  "반도체",
-  "로봇",
-  "보안",
-  "양자",
-  "광통신",
-  "건설",
   "데이터센터",
-  "바이오",
-  "전력",
-  "금융",
-  "HBM",
-  "남북",
-  "방산",
-  "조선",
-  "제약",
-  "식품",
-  "게임",
-  "원전",
+  "보안",
   "수소"
  ],
  "candidates": [
   {
-   "code": "097230",
-   "name": "HJ중공업",
-   "market": "KOSPI",
-   "score": 69,
-   "parts": {
-    "재료": 35,
-    "거래량": 0,
-    "차트": 5,
-    "종가": 10,
-    "유동성": 3,
-    "감점": 0,
-    "추격": -5,
-    "뉴스": 21
-   },
-   "why": [
-    "뉴스: 수주·계약·신기술·신제품",
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: AI·조선",
-    "오늘 공시: 공급계약",
-    "20일간 -6% 횡보(아직 덜 오름)",
-    "고가 근처 마감"
-   ],
-   "warn": [
-    "5일 +13%"
-   ],
-   "close": 11460.0,
-   "chg": 3.9,
-   "tv": 1771704540.0,
-   "vol_ratio": 0.66,
-   "close_pos": 0.86,
-   "pctb": 0.6438820591673806,
-   "bw_pctile": 0.5,
-   "rsi14": 53.017241379310335,
-   "from_high": -0.6609467455621302,
-   "ma_aligned": false,
-   "ret5": 0.13465346534653455,
-   "ret20": -0.06372549019607843,
-   "filings": [
-    {
-     "title": "[기재정정]단일판매ㆍ공급계약체결",
-     "rcept_no": "20261130801117"
-    },
-    {
-     "title": "투자판단관련주요경영사항",
-     "rcept_no": "20261130800674"
-    },
-    {
-     "title": "투자판단관련주요경영사항",
-     "rcept_no": "20261130800672"
-    },
-    {
-     "title": "[기재정정]단일판매ㆍ공급계약체결",
-     "rcept_no": "20261130800566"
-    }
-   ],
-   "themes": [
-    "AI",
-    "조선",
-    "건설"
-   ],
-   "news": [
-    {
-     "title": "HJ중공업, 3분기 누적 영업이익 1554억 원...전년 대비 8배 이상 증가 - 데일리시사닷컴",
-     "source": "데일리시사닷컴",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5zYVJBVjlSNGJHa3ZWQ0YyOHFrSWNuYjhLUUN3MDFQbS1OeDNyc1U5cWwyT0pzNkpPUEp5bkNFV3BrZWNvUkJzYm5ZckFpY2R4d19TQmR0emNOY285WU9FejJHSUVsT1BTQS1F?oc=5",
-     "date": "Mon, 30 Nov 2026 07:55:37 GMT"
-    },
-    {
-     "title": "HJ중공업, 원종동 가로주택정비사업 공급계약 체결 - 한국주택경제신문",
-     "source": "한국주택경제신문",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1IbDNfdUhIbXBDa0JJVGxpTV84NmR5OF9wU05YRjRfLUxTTFIyOU9wMElleGRON1lFMi1kREtMemhVMEx4amdmeURSS2w1MW42MXM0WDlWcnhRenZNYk5OZU5vRUQyVmVv?oc=5",
-     "date": "Mon, 30 Nov 2026 03:07:23 GMT"
-    },
-    {
-     "title": "HJ중공업, 해경 중형 공기부양정 1척 건조 계약 체결 - 데일리시사닷컴",
-     "source": "데일리시사닷컴",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13TGRhZDFhUHRVS2JmYTdiTDRBMmloYlk3ZHQ1djNib1NSTW9rTTU2VF9ZcGhZSGhFSGNoQ2ZjN1RPcUk3UUh3NnpTTGZYcXB5eWMxLU9NN2J5LXd6eDl4czM3cDllOGJiMHE4?oc=5",
-     "date": "Mon, 30 Nov 2026 07:58:05 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "059090",
-   "name": "미코",
-   "market": "KOSDAQ",
-   "score": 61,
-   "parts": {
-    "재료": 28,
-    "거래량": 0,
-    "차트": 0,
-    "종가": 10,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 13
-   },
-   "why": [
-    "이틀 새 기사 8건(관심 급증)",
-    "오늘 급등 테마 동반: 조선",
-    "오늘 공시: 공개매수·합병",
-    "고가 근처 마감"
-   ],
-   "warn": [],
-   "close": 17830.0,
-   "chg": 3.42,
-   "tv": 7029031750.0,
-   "vol_ratio": 1.0,
-   "close_pos": 0.82,
-   "pctb": 0.29028902476155377,
-   "bw_pctile": 0.8166666666666667,
-   "rsi14": 45.034246575342465,
-   "from_high": -0.39042735042735044,
-   "ma_aligned": false,
-   "ret5": -0.03412784398699886,
-   "ret20": -0.2347639484978541,
-   "filings": [
-    {
-     "title": "주식등의대량보유상황보고서(일반)",
-     "rcept_no": "20261130001629"
-    },
-    {
-     "title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결",
-     "rcept_no": "20261130900965"
-    }
-   ],
-   "themes": [
-    "조선"
-   ],
-   "news": [
-    {
-     "title": "성형 논란 ‘미코 眞’ 우지원 딸 우서윤, 결국 “치아 시술” 당당 고백 - 헤럴드경제",
-     "source": "헤럴드경제",
-     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1aMW1BVURQTDQ4UlpGVWlCbWMyX2ktWGVobVUyZE1Rcm15WDhrSHlTZjdYTk5Uc2c1dEJwZGEzLUM3SmtBZjlGUExWbmNHNnFzV09EMWln?oc=5",
-     "date": "Mon, 30 Nov 2026 01:07:09 GMT"
-    },
-    {
-     "title": "미코 眞 우서윤 \"치아 시술 뒤 웃을 때 자신감 생겨\" - 뉴데일리",
-     "source": "뉴데일리",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBOQjV2anM4T1d1QXFZMDlXSFg2OElsbVMtLWxjeGk1NzR0M1E2ZWRsTGcxb2laQXhjYm9uVnBOUlFhQWtPS29GRlpwODQyNHhhV29rUm1NcmRtN2VObXVQZmkwVkk5dms1WnNXcjdqa2xKd0x6dkFsWnpjRdIBgAFBVV95cUxPckNKcm1CMGhwWkxRaHVtUjhJUG96c3BIS1ZQX3lvWlZLSS1Cd3RqelZ6TS1oTDE5X0QtTU0wYVkxTUllSU04VTRsenRtX2pycUZTMGwyNE5odzJHSjFNVV9VX1FtY3hVYUFWWmFFUnBWelVyQlc3QVgtWUY0T1BHZg?oc=5",
-     "date": "Mon, 30 Nov 2026 04:14:00 GMT"
-    },
-    {
-     "title": "미코眞 성형 논란 처음 아니다...2012년 김유미→작년 정연우까지 '잔혹사' - 스포츠조선",
-     "source": "스포츠조선",
-     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPd2J5aWZqSXNmNlN2clNKOGNubzRUZFBrVlBsMWJ6bWVTX1ZEUW9iZXpXSHU2VDJwbkFTS1pWX09CSlVtR3dtbnJPZF9UcUhtdHM2aV9vTzJ4YkZKbmZfdlNMNEktMGZQemN1R2RGUlRnSDI5Mk9oWXRUS1hUS1VQRXY2Vkk?oc=5",
-     "date": "Mon, 30 Nov 2026 05:53:19 GMT"
-    }
-   ],
-   "n_news": 8
-  },
-  {
-   "code": "051600",
-   "name": "한전KPS",
-   "market": "KOSPI",
-   "score": 59,
-   "parts": {
-    "재료": 35,
-    "거래량": 0,
-    "차트": 0,
-    "종가": 5,
-    "유동성": 6,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 13
-   },
-   "why": [
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: AI·로봇",
-    "오늘 공시: 공급계약"
-   ],
-   "warn": [],
-   "close": 35050.0,
-   "chg": 1.3,
-   "tv": 4180343400.0,
-   "vol_ratio": 0.85,
-   "close_pos": 0.67,
-   "pctb": 0.38302323339359734,
-   "bw_pctile": 0.875,
-   "rsi14": 36.756756756756765,
-   "from_high": -0.4920289855072464,
-   "ma_aligned": false,
-   "ret5": 0.05731523378582204,
-   "ret20": -0.15947242206235013,
-   "filings": [
-    {
-     "title": "단일판매ㆍ공급계약체결",
-     "rcept_no": "20261130800560"
-    }
-   ],
-   "themes": [
-    "AI",
-    "로봇"
-   ],
-   "news": [
-    {
-     "title": "한전KPS, 국가품질경영대회 주요 부문 석권⋯30년 연속 대통령상 - 이투데이",
-     "source": "이투데이",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE45VUhtdXZNSTdiazhOVmNnUl9kZTFzQ1hJOFczTm9zSDhPeGM1Qk01U0xSbk8tTEpQcEpISGlBSFNpOVI2cDA0WTBjdkpMOTFBb054NQ?oc=5",
-     "date": "Mon, 30 Nov 2026 04:47:00 GMT"
-    },
-    {
-     "title": "한전KPS, 광양 발전소에 AI 정비로봇 실증 추진한다 - AI타임스",
-     "source": "AI타임스",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9nV1Z0dmRNLWFUcWRZbGRMalJrYlVYWk5vbTFDR0FjdzV4Y2lJVjh1dy04SnI0UHN6VWxLNWxQUzBtMlFfUjNjSFdaei1RYVZkTTlWaXpTTVUzTG5uREMxT1VTLURsM1JMVGc?oc=5",
-     "date": "Mon, 30 Nov 2026 07:58:37 GMT"
-    },
-    {
-     "title": "한전KPS, 국가품질경영대회서 ‘품질명가’ 입증 - 투데이에너지",
-     "source": "투데이에너지",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00MkJ6Q2tHUktEbEp6VXU1Q29MMW82WFRjcnBCV3pvRFNSNWRvbXBDajBVd3BpdWJ1LVBuN3N0NEpXaGdOM1ZnWjJSVWRHc3F6cGVMU1VucTRaLWRzNDdDcGF5SmphZ3kyTXhNYWtB?oc=5",
-     "date": "Mon, 30 Nov 2026 07:09:56 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "000640",
-   "name": "동아제약",
-   "market": "KOSPI",
-   "score": 59,
-   "parts": {
-    "재료": 35,
-    "거래량": 10,
-    "차트": 5,
-    "종가": 0,
-    "유동성": 6,
-    "감점": 0,
-    "추격": -10,
-    "뉴스": 13
-   },
-   "why": [
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 바이오·제약",
-    "오늘 공시: 공급계약",
-    "거래량 2.3배인데 주가는 +1.2%",
-    "20일간 +8% 횡보(아직 덜 오름)"
-   ],
-   "warn": [
-    "5일 연속 상승",
-    "볼린저 상단 돌파(%b 1.07)"
-   ],
-   "close": 94700.0,
-   "chg": 1.18,
-   "tv": 2776888100.0,
-   "vol_ratio": 2.29,
-   "close_pos": 0.39,
-   "pctb": 1.0748689616766556,
-   "bw_pctile": 0.38333333333333336,
-   "rsi14": 63.20346320346321,
-   "from_high": -0.22305085858212936,
-   "ma_aligned": false,
-   "ret5": 0.06884875846501126,
-   "ret20": 0.08476517754868262,
-   "filings": [
-    {
-     "title": "[기재정정]타법인주식및출자증권처분결정(자회사의 주요경영사항)",
-     "rcept_no": "20261130800816"
-    },
-    {
-     "title": "[기재정정]단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-     "rcept_no": "20261130800778"
-    }
-   ],
-   "themes": [
-    "바이오",
-    "제약"
-   ],
-   "news": [
-    {
-     "title": "동아제약, 녹색 경영으로 기후부 장관상 수상 - Chosunbiz",
-     "source": "Chosunbiz",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUWN0SmhPQ0JWNVhIM3dpRWhYSTh0VlB1MFlkZEwzcm9UbWdxcU5kMGFuOE9JMUtZUHBEQ3ZiRnZHZ0oydVBocnVuQ2hGWm1wZVYwb0ViZHB2UE9SX3JhWGJLSVpHOEhOcDFaNnZxSElJZ3VVQk1BS1BVaWVvU0YwM1NySDRCeGPSAZsBQVVfeXFMTmxvOTMteFI1UkRzaGFRamJyS2o0Tk1TMjZKalJnUi1yQXV6djdBODVuTGY1bnNRaWJndHZEZFBJRUNFUlVJV05PQVRNMjltNzQwSXFmU3J3ZFBzUktCczY5VDBiOF9BSHZ2QkZJNXpCclo3VTJqYkFwaFZycVRraTJiVzh2dXUtVTNsUThORW5ZY1BXOUN1WTg3TlE?oc=5",
-     "date": "Mon, 30 Nov 2026 05:35:00 GMT"
-    },
-    {
-     "title": "동아제약 듀오버스터 민트볼', 올리브영 어워즈 수상…누적 180만개 - 전자신문",
-     "source": "전자신문",
-     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9jOE1RUTV0aXpxcUVkR2pLaDVLLXNDSEJFaHlwQk1lZlNCWV9MNzctUzhJQ0VDUFNaWEZVS3N2MWx2WEZDdVlpU2xTcl9fUQ?oc=5",
-     "date": "Mon, 30 Nov 2026 03:21:55 GMT"
-    },
-    {
-     "title": "동아제약 '듀오버스터 민트볼', 2026 올리브영 어워즈 위너 선정 - 팜뉴스",
-     "source": "팜뉴스",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00NjFWTFpIZEJ3WjdoMFYwUzF1eGkyNFdFS2ZEZG9wSlgwbms3RXVCblZVVlJnaUdIUWVsUlI0MFJMOUdXeERHTWlESWpaR29xTVB1S01QWVBoTGQxUUIxdXF5Yl9rQ21CdmtUaw?oc=5",
-     "date": "Mon, 30 Nov 2026 01:33:47 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
    "code": "010170",
    "name": "대한광통신",
    "market": "KOSDAQ",
-   "score": 58,
+   "score": 49,
    "parts": {
     "재료": 0,
     "거래량": 0,
     "차트": 23,
     "종가": 0,
-    "유동성": 10,
+    "유동성": 6,
     "감점": 0,
-    "추격": 0,
+    "추격": -5,
     "뉴스": 25
    },
    "why": [
     "뉴스: 수주·계약·M&A·지배구조",
     "이틀 새 기사 11건(관심 급증)",
-    "오늘 급등 테마 동반: AI·반도체",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 12%)",
+    "오늘 급등 테마 동반: AI",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 13%)",
     "상단 밴드 근처(%b 0.81)",
-    "20일간 +4% 횡보(아직 덜 오름)"
+    "20일간 +8% 횡보(아직 덜 오름)"
    ],
-   "warn": [],
-   "close": 14450.0,
-   "chg": 2.63,
-   "tv": 42186211450.0,
-   "vol_ratio": 0.61,
-   "close_pos": 0.56,
-   "pctb": 0.8141123000321022,
-   "bw_pctile": 0.11666666666666667,
-   "rsi14": 67.32804232804233,
-   "from_high": -0.5412698412698413,
+   "warn": [
+    "4일 연속 상승"
+   ],
+   "close": 14560.0,
+   "chg": 0.76,
+   "tv": 4006518880.0,
+   "vol_ratio": 0.06,
+   "close_pos": 0.37,
+   "pctb": 0.8135115673922049,
+   "bw_pctile": 0.13333333333333333,
+   "rsi14": 61.224489795918366,
+   "from_high": -0.5377777777777778,
    "ma_aligned": false,
-   "ret5": 0.019760056457304165,
-   "ret20": 0.04332129963898912,
+   "ret5": 0.020322354590049052,
+   "ret20": 0.08494783904619974,
    "filings": [],
    "themes": [
     "AI",
@@ -372,177 +67,223 @@
     {
      "title": "대한광통신, 코스닥150 편입 예정…자회사 흡수합병도 추진 ETF 자금 유입 추정 - CBC뉴스",
      "source": "CBC뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4zUFdMdV9DZVVOM200V2d1NzJJSXd2ZW9qOW1jQ21Calk3R0h6MDU1ajY3TUVqVXB0OHRyVFZ2OEplYnNZUlVOTEhtbTE5WG5TRWVoNjJLMXFPT0kzMXU2VW9sOFdESDR4?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9SWXdXY0VZXzhKNEFWTnZ1TnVKM3VvZHN4VHNKWkp0Z0NOQi13Mk85a2NFd2J6QXFvUjNRdzFMVy1KX3NVWU5rX0E5T0xYNExHemVpSlV2SFVyZGVueXAxdUI4ekoxUnc?oc=5",
      "date": "Sun, 29 Nov 2026 07:24:00 GMT"
     },
     {
-     "title": "[재계 조명] 재계의 상속자들 30-대한광통신 설윤석 대표 “경영권 포기하고 떠났던 그는 어떻게 총괄경영에 나서게 됐나” - Queen 이코노미퀸",
-     "source": "Queen 이코노미퀸",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBhbTJHMG4tbGZhZ1NpODk2TmdvazBReGwwWlhaRVU4bmJ3cW9WOVk3XzBWd0EwaWZPSXloX3lNTXJOdXFycE9IVnlTcHhfcjBFZnE2bGt1SmNrUDFleFZuV0pHLUxhcENG?oc=5",
-     "date": "Sun, 29 Nov 2026 23:00:00 GMT"
+     "title": "특징주, 대한광통신-광통신(광케이블/광섬유 등) 테마 상승세에 4.35% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBuZk5zYUZrRTk0NVptNUpMUkdZSHpvamdFTzVyRTFTanh5QUJxQjA3TGRnWG43UzhQNU40Mk0zTm5CZ3dXdkpwelBtSGtfdlU5cUE?oc=5",
+     "date": "Mon, 30 Nov 2026 00:53:46 GMT"
     }
    ],
    "n_news": 11
   },
   {
-   "code": "293490",
-   "name": "카카오게임즈",
-   "market": "KOSDAQ",
-   "score": 58.0,
+   "code": "012450",
+   "name": "한화에어로스페이스",
+   "market": "KOSPI",
+   "score": 48,
    "parts": {
-    "재료": 28,
+    "재료": 0,
     "거래량": 0,
     "차트": 13,
-    "종가": 0,
+    "종가": 10,
     "유동성": 10,
     "감점": 0,
-    "추격": 0,
-    "뉴스": 7.0
+    "추격": -10,
+    "뉴스": 25
    },
    "why": [
-    "뉴스: M&A·지배구조·신기술·신제품",
+    "뉴스: 수주·계약·신기술·신제품",
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 제약·게임",
-    "오늘 공시: 공개매수·합병",
-    "상단 밴드 근처(%b 0.94)",
-    "정배열"
+    "오늘 급등 테마 동반: AI",
+    "상단 밴드 근처(%b 0.88)",
+    "20일간 -6% 횡보(아직 덜 오름)",
+    "고가 근처 마감"
    ],
    "warn": [
-    "악재 뉴스",
-    "뉴스에 이미 '급등·상한가' 기사"
+    "5일 +14%",
+    "6일 연속 상승"
    ],
-   "close": 13380.0,
-   "chg": -0.37,
-   "tv": 8124362760.0,
-   "vol_ratio": 1.08,
-   "close_pos": 0.4,
-   "pctb": 0.9437964999462922,
-   "bw_pctile": 0.425,
-   "rsi14": 73.08781869688386,
-   "from_high": -0.27440347071583515,
-   "ma_aligned": true,
-   "ret5": 0.056872037914691864,
-   "ret20": 0.14554794520547953,
+   "close": 700000.0,
+   "chg": 3.55,
+   "tv": 5991300000.0,
+   "vol_ratio": 0.05,
+   "close_pos": 0.9,
+   "pctb": 0.8780361886871453,
+   "bw_pctile": 0.20833333333333334,
+   "rsi14": 58.36734693877551,
+   "from_high": -0.5770392749244713,
+   "ma_aligned": false,
+   "ret5": 0.14379084967320255,
+   "ret20": -0.05787348586810226,
    "filings": [
     {
-     "title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결",
-     "rcept_no": "20261130901075"
-    },
-    {
-     "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-     "rcept_no": "20261130001663"
-    },
-    {
-     "title": "주식등의대량보유상황보고서(일반)",
-     "rcept_no": "20261130001661"
+     "title": "[기재정정]생산중단",
+     "rcept_no": "20261201800011"
     }
    ],
    "themes": [
-    "제약",
-    "게임"
+    "AI",
+    "방산"
    ],
    "news": [
     {
-     "title": "[개장 전 주요공시] 카카오게임즈, 미투온 인수 마무리 외 - 자본시장뉴스",
-     "source": "자본시장뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aOUxpYWFyWHBhTENOYW8zSEN5TlFZNmFuVkRIUldpRUFQazdNeTZIa3d0V1g0cmp0eDFsT19kTnhyMzVfTVVLVkQ5ZUZrdHhQQmpDMTgwOGJkYlF3MERhVVRmcWcxV1U?oc=5",
-     "date": "Sun, 29 Nov 2026 23:00:00 GMT"
+     "title": "[장중수급포착] 한화에어로스페이스, 기관 7일 연속 순매수행진... 주가 +2.11% - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wa28zRmRkUVItRExvNTF3QlRZQnVxRV9NWERqeEdzcGFCZXdYeDdoSndmZ2RBLXJtUk9Qb0xUb0c3b3daVTRHLTE2M1VOVmVCUXlMdVNqTm04bDBY?oc=5",
+     "date": "Mon, 30 Nov 2026 01:20:00 GMT"
     },
     {
-     "title": "카카오게임즈, 미투온 인수 완료…글로벌 시장 확장 본격화 - 한스경제",
-     "source": "한스경제",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBkajZ0WmhFZGlYbHhaWHBUekhTOFJ0ZEd0NXVOd3ZJaG9JalRzZlpaVWhmd0tLS0N2c1hfeGZOT3FXaW5GOFNwZkhvZHJ5S0prU1VTOC1felZTWnc5NUhMNHp5V1QtempnaFY00gFvQVVfeXFMT0htYmJRZEhYajlZeHVQMHkxYWFMeFZqOXY2cUVJS3M4V3dJbEtwQjMwT2NyUXVFR1Y1djNrckZhTndjQUZkOXptR0dWNnRfMVlpVE1FZTVSWXRoTGxwbkpfS1h6MklTbDd2bmhJOHJZ?oc=5",
-     "date": "Mon, 30 Nov 2026 00:04:05 GMT"
+     "title": "한화에어로스페이스, 1700억 원 K9 정밀신관 계약 체결…방산 수출 경쟁력 강화 기대 - 글로벌이코노믹",
+     "source": "글로벌이코노믹",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSE1RbnE1NTJLcGVzMTI5QmpfZzllSGwyRVFnVmtfQ09NLXFLalJySVo5TmpFSWdpUHdGS2s5dmZadnVNaTloRVJCRHJRNm50WUV2TzFKMWdsNkxGVzc2dFZJTUp4M1loWnpvbHIxZ3A0UThCMF95VTU2Q1hSemwtWi1rWTVBaTA5?oc=5",
+     "date": "Mon, 30 Nov 2026 18:25:16 GMT"
     },
     {
-     "title": "카카오게임즈 '오딘Q', 내년 1월 26일 출시 확정 - 시사신문",
-     "source": "시사신문",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0ZWpIR09YdEZEWE1EVjVTX3MzU016MDFiTlpLdWx3N1k2cW1Zd0lsUDJQMEZwdGdHUTg5Qm9YR3J5eWRqbEZnTF9KcWJZVUhRVWlxOXk2RndFODFCalk3UXh5OVVET1dPNXdrWg?oc=5",
-     "date": "Mon, 30 Nov 2026 07:08:25 GMT"
+     "title": "한화에어로스페이스 67만8000원…3분기 영업익 4520억원 - 잡포스트",
+     "source": "잡포스트",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1IejQ2T2YtZXV2ZUtrbVFlYVZKUVFhZGV4VUNyZFNUblBIRDRnX2FRMW81cVhhakUySS1BU01JUkRZT3kwRG15OE9JNVZVTTNTRG5odFpiVjZ0R29MeWpNbi1UOGFrT2hFYUVkZC130gFyQVVfeXFMUGVqaGdVV2ptRkdtb241TVFmNEdEYnNZckdpMDkxanJueXlOY2pRVkVfenI5ZzN5djJUYk9mSkhSUlhMMjZHSjFoT3NJdUxjLUlOSkx2bk8xNEFwUWxTN0t3dFQ0bHRJU1ZSc3QwOWhScDFB?oc=5",
+     "date": "Mon, 30 Nov 2026 05:43:09 GMT"
     }
    ],
    "n_news": 15
   },
   {
-   "code": "006120",
-   "name": "SK디스커버리",
+   "code": "003490",
+   "name": "대한항공",
    "market": "KOSPI",
-   "score": 56.5,
+   "score": 46,
    "parts": {
-    "재료": 35,
+    "재료": 0,
     "거래량": 0,
-    "차트": 5,
+    "차트": 22,
     "종가": 5,
     "유동성": 6,
     "감점": 0,
     "추격": 0,
-    "뉴스": 5.5
+    "뉴스": 13
    },
    "why": [
-    "뉴스: 수주·계약 (공시와 같은 재료)",
-    "이틀 새 기사 8건(관심 급증)",
-    "오늘 공시: 공급계약",
-    "20일간 +9% 횡보(아직 덜 오름)"
+    "뉴스: 정책·수혜",
+    "이틀 새 기사 15건(관심 급증)",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 14%)",
+    "52주 고점 근처",
+    "20일간 +10% 횡보(아직 덜 오름)"
    ],
-   "warn": [
-    "뉴스에 이미 '급등·상한가' 기사"
-   ],
-   "close": 67100.0,
-   "chg": 2.44,
-   "tv": 3518791100.0,
-   "vol_ratio": 1.08,
-   "close_pos": 0.79,
-   "pctb": 0.6582659260658806,
-   "bw_pctile": 0.3333333333333333,
-   "rsi14": 52.631578947368425,
-   "from_high": -0.08082191780821912,
+   "warn": [],
+   "close": 31850.0,
+   "chg": 2.41,
+   "tv": 4005456000.0,
+   "vol_ratio": 0.04,
+   "close_pos": 0.67,
+   "pctb": 0.7151555775058779,
+   "bw_pctile": 0.14166666666666666,
+   "rsi14": 51.851851851851855,
+   "from_high": -0.03338391502276172,
    "ma_aligned": false,
-   "ret5": 0.06507936507936507,
-   "ret20": 0.0910569105691057,
-   "filings": [
-    {
-     "title": "[기재정정]단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-     "rcept_no": "20261130801066"
-    },
-    {
-     "title": "투자판단관련주요경영사항(자회사의 주요경영사항)",
-     "rcept_no": "20261130801058"
-    }
+   "ret5": 0.03577235772357734,
+   "ret20": 0.09638554216867479,
+   "filings": [],
+   "themes": [
+    "반도체",
+    "방산",
+    "항공"
    ],
-   "themes": [],
    "news": [
     {
-     "title": "SK디스커버리 자회사 SK플라즈마, 튀르키예 혈액제제 공급·유통계약 체결 - CBC뉴스",
-     "source": "CBC뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WWGJMTE93cU9TUm8ybzdFaU5RLVkxQlFwMlRpS1JnRVRiMjZFNkxDUm5FeXo2SjYtUHRGN3pQZHFaLTZnU19kclg1TVJPVFBmMDB0bTdGay01OUJ1azh4WHhSRnRTVWdI?oc=5",
-     "date": "Mon, 30 Nov 2026 07:58:22 GMT"
+     "title": "대한항공 통합, 비용절감 넘어 추가수익 나온다 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8xRmRHNFgzQkJzb3FCRWJvTHNTZllWWDFCZEp3RTl0YlhDVVZVdTYtZWR0SGpwSnp4dFdROWZVWE5vdUZtZGk5Qk05Y1hXNlMwU0NZYm1WbHQ4UQ?oc=5",
+     "date": "Mon, 30 Nov 2026 10:32:17 GMT"
     },
     {
-     "title": "SK디스커버리, SK에코플랜트 주식 PRS 정산…4179억 유입 - 국민기자뉴스",
-     "source": "국민기자뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBNbjZsdzktUVdXSXJhTi1tQ2U3VGNQRkNfRFhPckN6MnphTmZWNklKWEpiSm1vaE12Sld4dzR1MTlVN19SZU1rX05TOEdpTnVKbDJlY0ZJanB4ZlJWVnhVQ2xJTndvNnfSAWdBVV95cUxQTW42bHc5LVFXV0lyYU4tbUNlN1RjUEZDX0RYT3JDejJ6YU5mVjZJSlhKYkptb2hNdkpXeHc0dTE5VTdfUmVNa19OUzhHaU51SmwyZWNGSWpweGZSVlZ4VUNsSU53bzZ3?oc=5",
-     "date": "Sun, 29 Nov 2026 16:04:16 GMT"
+     "title": "\"인건비만 1500억 더 든다\" 우려에도…올해 40% 뛴 대한항공[종목e슈] - 이데일리",
+     "source": "이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQekxqZ05SZEdTSXM1YlppYnZTRlYwSkxmVWVOWS1lS2wzVjkwQVo0dlFZTEhXejlMXzRwTVAyZEZIakFFeFM3ZWRkckF1czZwRXlxWWhfWmtwUDBOMTVkMEV4bzAzb0I0WGI5ek42QVFlWjJZMEZjMWhia0pfaDVnZQ?oc=5",
+     "date": "Mon, 30 Nov 2026 15:00:03 GMT"
     },
     {
-     "title": "SK디스커버리 자회사 에스케이플라즈마, 튀르키예 혈액제제 공급·유통계약 체결 - 데이터투자",
-     "source": "데이터투자",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBnLW5wWDBmSUx5MXhPTXh0UFNNc1ItNzRHcWxsUldndTd5UHpnWnNfWGk5bjZvdTZ1OVNhZm5vZXdZT0RZRWVhSDhuTmNvRWpSVENnTkdOT1pQQjJiY2lJUEp1S2NvMTFTRlRCRm5JMWYyRkk?oc=5",
-     "date": "Mon, 30 Nov 2026 10:01:52 GMT"
+     "title": "대한항공 시애틀~인천 노선, 일반석 짐 1개만 무료인 항공권도 있다 > 시애틀 뉴스/핫이슈 - SeattleN",
+     "source": "SeattleN",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9ESzZSX3d2NHZXUUVoblZpaF8weUVXbzVLYnNKc1lETm04OGVEYUJzbE85NnJjZmI2SmY5c2RBckpza0FHNGpRWVZn?oc=5",
+     "date": "Mon, 30 Nov 2026 17:04:54 GMT"
     }
    ],
-   "n_news": 8
+   "n_news": 15
+  },
+  {
+   "code": "012330",
+   "name": "현대모비스",
+   "market": "KOSPI",
+   "score": 46,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 15,
+    "종가": 0,
+    "유동성": 6,
+    "감점": 0,
+    "추격": 0,
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: 수주·계약·정책·수혜",
+    "이틀 새 기사 15건(관심 급증)",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 15%)",
+    "20일간 -1% 횡보(아직 덜 오름)"
+   ],
+   "warn": [],
+   "close": 349500.0,
+   "chg": -2.1,
+   "tv": 3079444500.0,
+   "vol_ratio": 0.04,
+   "close_pos": 0.15,
+   "pctb": 0.5604136907266323,
+   "bw_pctile": 0.15,
+   "rsi14": 48.37662337662338,
+   "from_high": -0.5748175182481752,
+   "ma_aligned": false,
+   "ret5": 0.014513788098693858,
+   "ret20": -0.009915014164305958,
+   "filings": [],
+   "themes": [
+    "로봇"
+   ],
+   "news": [
+    {
+     "title": "현대모비스, 허리띠 졸라매고 램프 매각 왜?…현금 유출 딜레마 [fn마켓워치] - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zbnd2UTRzWFhxU29ZcEVUalFCQWRmTHRuRXhuZlQwVUFhTkFQNklCUTU4TU9QUnFEN2pmZW1UTVJXSnhia29ZWWw3cHRMTTdEN1JRamdXTC1BUQ?oc=5",
+     "date": "Mon, 30 Nov 2026 05:49:17 GMT"
+    },
+    {
+     "title": "[리포트 브리핑]현대모비스, '견조한 실적, 보스턴다이내믹스 수혜주' 목표가 720,000원 - 미래에셋증권 - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5vR1EwRE9wemMzQW5VMzl0ZU1td3BoYzZxSmhvdExyTVlCMUNmWndNQzM1SktBZnNQN0x1OVhqMjJSUWVyZU5YcVlDX2VUTmdyMUNuNm4wTjhVQmZU?oc=5",
+     "date": "Sun, 29 Nov 2026 23:31:00 GMT"
+    },
+    {
+     "title": "현대모비스 주가, 매수청구가 밑돌아…최대 4조 원 부담 - 자본시장뉴스",
+     "source": "자본시장뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzWERQR0k4OENnVnJDVjA4QnA3OS1uekZCQjRnQ1JkSG44b1o3TGg0OTlkWWpLdXltOWptX2c0TGtDbWhLemZZY2tQT3lBZnBfSW5NandYa3lkdGNjYU5ORHZKdnFHNDQ?oc=5",
+     "date": "Sun, 29 Nov 2026 05:38:00 GMT"
+    }
+   ],
+   "n_news": 15
   },
   {
    "code": "055550",
    "name": "신한지주",
    "market": "KOSPI",
-   "score": 56,
+   "score": 42,
    "parts": {
     "재료": 0,
-    "거래량": 10,
+    "거래량": 0,
     "차트": 15,
     "종가": 0,
-    "유동성": 10,
+    "유동성": 6,
     "감점": 0,
     "추격": 0,
     "뉴스": 21
@@ -550,24 +291,23 @@
    "why": [
     "뉴스: 신기술·신제품",
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: AI·금융",
-    "거래량 2.5배인데 주가는 +1.7%",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 13%)",
-    "20일간 -2% 횡보(아직 덜 오름)"
+    "오늘 급등 테마 동반: AI",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 12%)",
+    "20일간 +0% 횡보(아직 덜 오름)"
    ],
    "warn": [],
-   "close": 85400.0,
-   "chg": 1.67,
-   "tv": 183779348200.0,
-   "vol_ratio": 2.51,
+   "close": 86300.0,
+   "chg": 0.94,
+   "tv": 4856791400.0,
+   "vol_ratio": 0.06,
    "close_pos": 0.38,
-   "pctb": 0.36089957513544535,
-   "bw_pctile": 0.13333333333333333,
-   "rsi14": 49.01960784313726,
-   "from_high": -0.2669527896995708,
+   "pctb": 0.47563857001029414,
+   "bw_pctile": 0.125,
+   "rsi14": 51.658767772511844,
+   "from_high": -0.2592274678111588,
    "ma_aligned": false,
-   "ret5": 0.03389830508474567,
-   "ret20": -0.02400000000000002,
+   "ret5": 0.009356725146198785,
+   "ret20": 0.00465657741559955,
    "filings": [],
    "themes": [
     "AI",
@@ -588,25 +328,25 @@
      "date": "Mon, 30 Nov 2026 06:02:00 GMT"
     },
     {
-     "title": "[게시판] 신한은행, 의료기기 구매 특화 기업대출 상품 출시 - 연합뉴스",
-     "source": "연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jWmJFdzRmQmlQNlZray1tb1BpLW1VWW1ES1k2cW5hd2Qwa3VlUXZXcEF5Vm5xU1BaQjV4MnRnMmE1d1NyckxRUTExYlBXMFZXOGxhN2k1SkJuSFnSAWBBVV95cUxQR090Ym56cFVCblNYakoxLW4wRUVxeUtzYmxuanJHLWRHWlRyVjFEdVl2enZHUzdYMUNGY1Y2dUVpVFI2cEVCWFRZckt4bHBDX090WDIxZS1QcDZTa25ZQXQ?oc=5",
-     "date": "Mon, 30 Nov 2026 02:38:10 GMT"
+     "title": "신한은행 \"SOL트래블 체크카드 고객에 최대 3만 포인트 쏜다\" - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9tZHJEUUIyQ3gwOW93cWhPdE8tczBpTENMNVlJdzVRdWZuRDFUZXlCSUtYOExialEtTjljVk5nUTBKUnVDUFVkUmZMX2o0YXUzODY2WmtyWTg2UlJG?oc=5",
+     "date": "Tue, 01 Dec 2026 00:02:00 GMT"
     }
    ],
    "n_news": 15
   },
   {
-   "code": "161390",
-   "name": "한국타이어앤테크놀로지",
+   "code": "090430",
+   "name": "아모레퍼시픽",
    "market": "KOSPI",
-   "score": 56,
+   "score": 39,
    "parts": {
     "재료": 0,
-    "거래량": 10,
-    "차트": 15,
-    "종가": 0,
-    "유동성": 10,
+    "거래량": 0,
+    "차트": 5,
+    "종가": 10,
+    "유동성": 3,
     "감점": 0,
     "추격": 0,
     "뉴스": 21
@@ -614,66 +354,1049 @@
    "why": [
     "뉴스: 신기술·신제품",
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 조선",
-    "거래량 2.0배인데 주가는 -1.5%",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 10%)",
-    "20일간 +3% 횡보(아직 덜 오름)"
+    "오늘 급등 테마 동반: AI",
+    "20일간 +7% 횡보(아직 덜 오름)",
+    "고가 근처 마감"
    ],
    "warn": [],
-   "close": 59400.0,
-   "chg": -1.49,
-   "tv": 35203588200.0,
-   "vol_ratio": 2.0,
-   "close_pos": 0.41,
-   "pctb": 0.23467001043324773,
-   "bw_pctile": 0.1,
-   "rsi14": 37.85714285714285,
-   "from_high": -0.24234693877551017,
+   "close": 138900.0,
+   "chg": 0.58,
+   "tv": 1855981800.0,
+   "vol_ratio": 0.07,
+   "close_pos": 0.94,
+   "pctb": 0.6669275358960154,
+   "bw_pctile": 0.675,
+   "rsi14": 61.283185840707965,
+   "from_high": -0.17810650887573964,
    "ma_aligned": false,
-   "ret5": 0.011925042589437718,
-   "ret20": 0.03125,
-   "filings": [
-    {
-     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-     "rcept_no": "20261130000960"
-    }
-   ],
+   "ret5": 0.002888086642599319,
+   "ret20": 0.06846153846153835,
+   "filings": [],
    "themes": [
-    "조선"
+    "AI"
    ],
    "news": [
     {
-     "title": "한국타이어, 사상 첫 'F1 입성' 도전…브리지스톤·피렐리 등과 경쟁 - 더구루",
-     "source": "더구루",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB0MXpkU3ZTb3M1dTdzdHdhLUpLbnpMdWNtYVc4TElqNG1jVVR3dGVSVGFEYTZEeEczM2lKam9wU3hYV0l6bFRycDRIdXZ1TUxhLW1TNXFwb0w1V0V1TmtwTXpmQQ?oc=5",
-     "date": "Mon, 30 Nov 2026 07:39:09 GMT"
+     "title": "아모레퍼시픽 헤라, '누드 립 밥' 리뉴얼 출시 - 아시아경제",
+     "source": "아시아경제",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE80UGhMYkhrYjYtUHpWOF9Zb2J5V2FkZkttUzZSMmxkSmtWRjBNUEI1VHExdXF3YzBXdktPYU0wZUpacGZSOGtUaU5ybEFoNVByaGhITjU1MGdKNmhtdFczeQ?oc=5",
+     "date": "Mon, 30 Nov 2026 00:55:50 GMT"
     },
     {
-     "title": "한국타이어, 해외법인에 1.38조 보증…본사 신용 투입 - 한스경제",
-     "source": "한스경제",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5jVGc3TWtXalVad2ZGVGtab09kV1Zhc2x3YmlockJvMDV1SFJFTGRJd0JUcDhTNWVtNFdVVkxpNVhEeHc2S3VtQU95U0VHNTVhdVl2cV9HRXBtZEZlaHluWUl4R2NQWV92SXRZ0gFvQVVfeXFMTzdkLWxlSDA3SF9tNDVNdnBnVUlfQ0VJbjlyMmJ1NkRELWwybF93eE1JX0pnbkhOTnRxRkZ5ZENwTExRc3hiWFdSWnV3N1g3UTBqeW9VSEpycy1rYlQ1cy1MeFJWYWIyQ0ZXcWYtUzYw?oc=5",
-     "date": "Mon, 30 Nov 2026 05:30:00 GMT"
+     "title": "아모레퍼시픽 \"녹차 성분으로 피부 장벽 지킨다\" - 연합뉴스",
+     "source": "연합뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IMC10c2plcU5tSFVyMDhYeHNlRVJTdWxHX09VSWtrcXZNZzVxcTdQMHdVeWh2Y2JxZ2tCcWhVN1VJQWluSmNzaDNiOHh5WVhCWE1qY2laU0JWTzZvOGZ3TdIBYEFVX3lxTE1IMC10c2plcU5tSFVyMDhYeHNlRVJTdWxHX09VSWtrcXZNZzVxcTdQMHdVeWh2Y2JxZ2tCcWhVN1VJQWluSmNzaDNiOHh5WVhCWE1qY2laU0JWTzZvOGZ3TQ?oc=5",
+     "date": "Mon, 30 Nov 2026 00:57:45 GMT"
     },
     {
-     "title": "한국타이어, '7900억원' 베팅 결실…유럽 첫 트럭·버스용 타이어 본격 양산 - 더구루",
-     "source": "더구루",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAxRlBwN3ZEU2daN19EUnlxeTJUQmNkSGVRRjlrVWtCYTJYVXBza2lqUGM0cFVyNDJhcUxZdks5VnE1WGdEUFIwTXA1SFJnNUVWblhhblhSZ3FTUGdIVFE?oc=5",
-     "date": "Mon, 30 Nov 2026 05:19:24 GMT"
+     "title": "아모레퍼시픽, 성장의 중심은 더마·헤어케어…'매수'-한화 - 이데일리",
+     "source": "이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQU9Wc0FCYnR0ckJNZFdmdkZWc3VDYk4wM1pDOHdwWGpQNnQtZEREb2wyckEzZzI3MlRUbExiMDhZeWpqSVZYd0x5LXc5d1V1QTNPQjh5eG1RTml0OE5qeFZXem1Mc2h4ME1STGpCWkxhajJSYkJoMlg3U2RHbjFCUA?oc=5",
+     "date": "Sun, 29 Nov 2026 23:20:50 GMT"
     }
    ],
    "n_news": 15
   },
   {
-   "code": "294870",
-   "name": "IPARK현대산업개발",
+   "code": "034730",
+   "name": "SK",
    "market": "KOSPI",
-   "score": 55,
+   "score": 37.0,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 10,
+    "유동성": 6,
+    "감점": 0,
+    "추격": -10,
+    "뉴스": 18.0
+   },
+   "why": [
+    "뉴스: M&A·지배구조",
+    "이틀 새 기사 15건(관심 급증)",
+    "오늘 급등 테마 동반: AI·데이터센터",
+    "상단 밴드 근처(%b 0.92)",
+    "20일간 +4% 횡보(아직 덜 오름)",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +15%",
+    "4일 연속 상승",
+    "뉴스에 이미 '급등·상한가' 기사"
+   ],
+   "close": 530000.0,
+   "chg": 1.34,
+   "tv": 3078240000.0,
+   "vol_ratio": 0.04,
+   "close_pos": 0.86,
+   "pctb": 0.9163246264170103,
+   "bw_pctile": 0.35833333333333334,
+   "rsi14": 55.65217391304348,
+   "from_high": -0.3997734994337486,
+   "ma_aligned": false,
+   "ret5": 0.1471861471861471,
+   "ret20": 0.03515625,
+   "filings": [],
+   "themes": [
+    "AI",
+    "조선",
+    "건설",
+    "데이터센터",
+    "전력"
+   ],
+   "news": [
+    {
+     "title": "SK, 에코플랜트 지분 인수 막바지…총 2.3조 투입 - 서울경제",
+     "source": "서울경제",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9PMkcxOVlZdmEwTlFCajlCQmNDR0dRWWhaOC1LcDA0RmRFSzZsaFNYV1R2TmJCMlFzWHprSnE2NVpqVG1SZ09sWktWMi1nb1dNakHSAVNBVV95cUxOWW82SHRwZFZZSW44anRxeGlBNmpXNWR2aWN1bVc0RW5uN3JULUZtMTZzOGJpTnNuQ2VMWjhuQ1ZXOUR3aEVkalBTUGs2QkhidFg5SQ?oc=5",
+     "date": "Mon, 30 Nov 2026 20:00:00 GMT"
+    },
+    {
+     "title": "SK에코플랜트 우선주 투자한 글랜우드·한투 엑시트…SK㈜, RCPS 4220억에 인수 - Chosunbiz",
+     "source": "Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMjBIWk8zOEhHWEpnNkphUG5rc0ZXS1RnbXJ6QzROYTZoR2RUMFh6OVZydEFxcFgwZ2NOVlVCd09nVmswdl9wZkRMbFVINm1QNmlpalA1bVdqWGZPQnhMZDVxT3JBTWNkR3R6ZE5wdXM5Mzc5SHR5elBLUnRQRThMM1M3WmJmQ2NG0gGcAUFVX3lxTE1mLUFFOTY0ZldZS2pIUEtYVU02S1ZYRzlPTEpkLVpHckdmV1ZzYm5JLVZyNjhqZjBrbG9DMm9YVDk5M1N4b3pSTlVnTkNWMkZyQUZHem5WamVoWnc3eHotN25HTHowMGNjQS1mVXYzR2d4V2RHWWdGU0h2ZXBBMkw1Q3E3cTF6UnNwWm9vUFh0dVpZeV9UbE9DQVdHMA?oc=5",
+     "date": "Mon, 30 Nov 2026 09:09:00 GMT"
+    },
+    {
+     "title": "SK하이닉스, 美 오하이오 D램 팹 연내 착공 추진 - 매일경제",
+     "source": "매일경제",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1PS1dWamo4YlplUS1FV2tsUEZOcmR5UXRtdlM0bHRERmt2Z1lDMjhJUFNia3pUNndVTjNHc2JyaDZNdlIxU1FDUy05bzJqdkpOQ1dXcW1B?oc=5",
+     "date": "Mon, 30 Nov 2026 08:01:00 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "329180",
+   "name": "HD현대중공업",
+   "market": "KOSPI",
+   "score": 36,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 0,
+    "종가": 10,
+    "유동성": 6,
+    "감점": 0,
+    "추격": -5,
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: 수주·계약",
+    "이틀 새 기사 15건(관심 급증)",
+    "오늘 급등 테마 동반: 수소",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "4일 연속 상승"
+   ],
+   "close": 260000.0,
+   "chg": 1.36,
+   "tv": 4390360000.0,
+   "vol_ratio": 0.07,
+   "close_pos": 0.9,
+   "pctb": 0.5437371471530198,
+   "bw_pctile": 0.20833333333333334,
+   "rsi14": 47.90419161676647,
+   "from_high": -0.6601307189542484,
+   "ma_aligned": false,
+   "ret5": 0.06995884773662553,
+   "ret20": -0.10034602076124566,
+   "filings": [
+    {
+     "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+     "rcept_no": "20261201000041"
+    },
+    {
+     "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+     "rcept_no": "20261130001798"
+    }
+   ],
+   "themes": [
+    "조선",
+    "수소",
+    "건설"
+   ],
+   "news": [
+    {
+     "title": "HD현대중공업·한화오션 과징금 절반 깎았는데도… 대법, 공정위에 또 제동 - Chosunbiz",
+     "source": "Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQcHRZa21Rb1hWdS00THJfTVRaa2lGZS1CcUsxcHB1dEJlZUU3bExnSUItdWI4RC03bm0xN0JTbDVCZGJaSmxDTlRfZ3RGMEJYSUtmaGhVcTZoSGhfR3ZaUWEtdmRIa2Y5MElSOElRRldvTmdhMmVlSjNzQTlxSFQ3VDlXZ9IBlwFBVV95cUxOVkZvZlFoZDRGdEpBWC0wM3VQcmp1aVdFMm9WOWlBbVpWWmEtT3ZuZVdHcWtQdEZaRTNucmlUZGR3Rk5KZDRQSEcwVEdWUEJnY0pJblVuRkpOWXVLUTFnVzBuTzdSSWl4bW43ZUo3aVl0eVktN3lMY2J6S0NPZjNQX3dnM2loY09rd0VCbVltX1hLZl9kbXMw?oc=5",
+     "date": "Mon, 30 Nov 2026 06:12:00 GMT"
+    },
+    {
+     "title": "HD현대중공업, 조선 상장기업 2026년 12월 브랜드평판 1위 - 에너지신문",
+     "source": "에너지신문",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5HRVJRdmZFZEt3bmQxRzloZXItQUpDc1dRMTdXUG1ZZ3A4MlJEblc3UG14SExIdnVWZTNFUzRrc0xsRDFHdDFhUDlsV2ticS1TSWhDR0MzMkxTWTlxenlERkZCTVF6UWFEN0UyNGV3bENsUQ?oc=5",
+     "date": "Mon, 30 Nov 2026 22:22:36 GMT"
+    },
+    {
+     "title": "HD현대중공업, 12월 조선 상장기업 브랜드평판 1위...삼성중공업·HD한국조선해양 순 - 빅데이터뉴스",
+     "source": "빅데이터뉴스",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBzalRjYURuTWlHeTZWZzBiUEF2ei1FaXByQXNPM2VQM2dKbV9TTXEtdWxrYmxsRUFDOUZmU2kxcWNDejFRYWNyODZfVTNjYjN3bVlFRTZpVkFRamFURjd6bFJKSnA4d3p4WHJjUmFOeXI3aTRndDVYQngwYUs?oc=5",
+     "date": "Mon, 30 Nov 2026 22:49:47 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "007660",
+   "name": "이수페타시스",
+   "market": "KOSPI",
+   "score": 36,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 5,
+    "종가": 0,
+    "유동성": 6,
+    "감점": 0,
+    "추격": 0,
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: 수주·계약·정책·수혜",
+    "이틀 새 기사 10건(관심 급증)",
+    "오늘 급등 테마 동반: AI·데이터센터",
+    "20일간 -8% 횡보(아직 덜 오름)"
+   ],
+   "warn": [],
+   "close": 75100.0,
+   "chg": -1.05,
+   "tv": 3211351100.0,
+   "vol_ratio": 0.04,
+   "close_pos": 0.35,
+   "pctb": 0.507459290861907,
+   "bw_pctile": 0.55,
+   "rsi14": 44.2090395480226,
+   "from_high": -0.5431873479318734,
+   "ma_aligned": false,
+   "ret5": 0.06827880512091045,
+   "ret20": -0.08302808302808307,
+   "filings": [],
+   "themes": [
+    "AI",
+    "반도체",
+    "데이터센터"
+   ],
+   "news": [
+    {
+     "title": "이수페타시스 7만5200원…3분기 영업이익 949억원 - 잡포스트",
+     "source": "잡포스트",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9QOXF4b2lBWkNWYTJfcHlNMTZzTkxzZS1QaXJvaEFVaTJYalVvMm92cHg5MDcySW1WXy03QWs0eUhRdnB0ZVhhMUt0V3QzSTBpNkRKS3ktYTdkYk1PbGtoaXhOMW90ZjZTNXFSYU1JT2gxQdIBckFVX3lxTE9QOXF4b2lBWkNWYTJfcHlNMTZzTkxzZS1QaXJvaEFVaTJYalVvMm92cHg5MDcySW1WXy03QWs0eUhRdnB0ZVhhMUt0V3QzSTBpNkRKS3ktYTdkYk1PbGtoaXhOMW90ZjZTNXFSYU1JT2gxQQ?oc=5",
+     "date": "Mon, 30 Nov 2026 05:16:33 GMT"
+    },
+    {
+     "title": "특징주, 이수페타시스-반도체 기판(FC-BGA/PCB/MLB 등) 테마 상승세에 1.87% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9QbUNWMmZYM2gyQWQ1SGZBQTVzQWZQRnhtY3ozN0stVU1nNi01OFJOTEh2SjV2VTU3STdxQ1pudWUwWm0ySWpnQkNOdVhtQm1Fdnc?oc=5",
+     "date": "Mon, 30 Nov 2026 00:53:16 GMT"
+    },
+    {
+     "title": "이수페타시스 장중 7만4600원…전일 대비 9% 상승 - 비건뉴스",
+     "source": "비건뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9XQkc0azQ3SXhpNTZ4NkFuWEVwV2FFVEo0UU1rWk9NTExHci0tdXhrbGdxbHpnNUFPTlVvQ0NkaXE2NzU3X1FsNjNzR0pJUy1tTXFFczY2UU9KX0xzaHZHN0tzSmFjZw?oc=5",
+     "date": "Mon, 30 Nov 2026 04:41:01 GMT"
+    }
+   ],
+   "n_news": 10
+  },
+  {
+   "code": "323410",
+   "name": "카카오뱅크",
+   "market": "KOSPI",
+   "score": 36,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 0,
+    "유동성": 3,
+    "감점": 0,
+    "추격": -5,
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: 실적",
+    "이틀 새 기사 15건(관심 급증)",
+    "오늘 급등 테마 동반: AI",
+    "상단 밴드 근처(%b 0.93)",
+    "정배열"
+   ],
+   "warn": [
+    "20일 +17%"
+   ],
+   "close": 22500.0,
+   "chg": -1.1,
+   "tv": 1358145000.0,
+   "vol_ratio": 0.08,
+   "close_pos": 0.7,
+   "pctb": 0.9314186254928598,
+   "bw_pctile": 0.7166666666666667,
+   "rsi14": 72.34042553191489,
+   "from_high": -0.23728813559322037,
+   "ma_aligned": true,
+   "ret5": 0.06382978723404253,
+   "ret20": 0.16640746500777603,
+   "filings": [],
+   "themes": [
+    "AI",
+    "게임",
+    "금융",
+    "스테이블코인"
+   ],
+   "news": [
+    {
+     "title": "[장중수급포착] 카카오뱅크, 기관 12일 연속 순매수행진... 주가 +2.00% - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjNzBGU01qTHl4akt2bVIzM0w5ZXFKQjA0QngyVnVRTzU1V0hDakszb3RWb0ptMjluVGxvaHByb3RhNWN5MU1TZkU0NlI4Unh5NjJNanRoaW00bU5n?oc=5",
+     "date": "Mon, 30 Nov 2026 01:18:00 GMT"
+    },
+    {
+     "title": "인뱅 3분기 누적 순익 6700억 넘어…카카오뱅크 독주 속 토스뱅크 약진 - 뉴스1",
+     "source": "뉴스1",
+     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE91YTJmc3BqeTBxM0VOWWRkZHgyY1VzT0F0eGJGY3Zad19LeXdJWVQ1SFNERkxwR01vbm1tTElVLWE2cWV6T3pYTi13LVh2SnUwUnBv?oc=5",
+     "date": "Mon, 30 Nov 2026 09:14:59 GMT"
+    },
+    {
+     "title": "[금융 소식] 카카오뱅크 중저신용 대출 17조, KB국민·우리은행 기부, IBK기업은행 AI 실험실 개소 外 - 데일리팝",
+     "source": "데일리팝",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1CbzhxV2dITU9hdDBVZ3ZNMkxUbzZfcWJfam9ranE1QzVBZVBldmhLeWpSTExJZjlXMFEyVmQ0YWdFVGhXV1E2TVFTV1BrOHF6WkE5QWRSVjB5aDRrQWJKVmVtUjJNeERV?oc=5",
+     "date": "Mon, 30 Nov 2026 03:20:00 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "161890",
+   "name": "한국콜마",
+   "market": "KOSPI",
+   "score": 36,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 8,
+    "종가": 10,
+    "유동성": 3,
+    "감점": 0,
+    "추격": -10,
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: 수주·계약·신기술·신제품",
+    "이틀 새 기사 15건(관심 급증)",
+    "상단 밴드 근처(%b 0.93)",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +10%",
+    "20일 +17%"
+   ],
+   "close": 134100.0,
+   "chg": 2.92,
+   "tv": 1005481800.0,
+   "vol_ratio": 0.03,
+   "close_pos": 0.95,
+   "pctb": 0.9331740944889412,
+   "bw_pctile": 0.7333333333333333,
+   "rsi14": 77.97979797979798,
+   "from_high": -0.1916817359855335,
+   "ma_aligned": false,
+   "ret5": 0.10370370370370363,
+   "ret20": 0.1660869565217391,
+   "filings": [],
+   "themes": [],
+   "news": [
+    {
+     "title": "한국콜마, 연간 영업이익률 10％ 돌파 눈앞…생산능력 확충도 '속도' - 1코노미뉴스",
+     "source": "1코노미뉴스",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBWZTNqVDJmX1puNGZsbDhJWlJKbktqLUZyUE8wUFBkemNrQXJ4QlNpUGJmWWlDQzhNS0dqNFFFNUVnSS11eF9RNnRwaVpHUW9PeDl6QWludmw5WTRZWWM3NFV2dC1UaXctRjhBVm8xV1Y?oc=5",
+     "date": "Mon, 30 Nov 2026 07:28:25 GMT"
+    },
+    {
+     "title": "한국콜마, 역대급 수주에 내년 상반기 '긴급 증설' 승부수…해외 법인은 체질 개선 박차 - 리버티코리아포스트",
+     "source": "리버티코리아포스트",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5oNGxNckp3QnctWmxMLXN2NnZMc3FZYnB0U3YxTGFBWXZ3S2FsNkhPMXBnS0hkcG1qTlhUNVgxVTR4Y0s0V2ZWSVRISENTNVR6b1ZzZWlWTHpxTXg1VFhVUjQ0d9IBZ0FVX3lxTFBjeXJhZkhUcENYV2xMazBTZllXR1d4ckVXQ2pKVGJDMHQ1VnFoTWdqMzVlcEZzSjdVS3RJbFQ5QWJfakdhWVhpSmNyaEVVMHpIdU5QWVB4dHl2T0pmY3UxenFVWDJpc2M?oc=5",
+     "date": "Mon, 30 Nov 2026 07:40:11 GMT"
+    },
+    {
+     "title": "한국콜마, 2027년 수주 성장 이어간다…생산능력 확대 속도 - 일요경제",
+     "source": "일요경제",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5aaUxpZzM5ZWpCUGRhR2Z0ajJiZG5KSUE4WXpIdHJSYk8yWXI0dUpNeDVOQ1hLQi1Ra3BvNnJTci1EQXJWUzZmZVMzVllMUGFYWlNPbmZ2ZnhfLVlZc2Z1aGg3WDRxX3hZUS1NcTln?oc=5",
+     "date": "Mon, 30 Nov 2026 00:33:31 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "089970",
+   "name": "브이엠",
+   "market": "KOSDAQ",
+   "score": 35.5,
    "parts": {
     "재료": 0,
     "거래량": 0,
     "차트": 15,
-    "종가": 5,
+    "종가": 0,
+    "유동성": 0,
+    "감점": 0,
+    "추격": 0,
+    "뉴스": 20.5
+   },
+   "why": [
+    "뉴스: 수주·계약·실적·정책·수혜",
+    "이틀 새 기사 14건(관심 급증)",
+    "오늘 급등 테마 동반: AI",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 14%)",
+    "20일간 -3% 횡보(아직 덜 오름)"
+   ],
+   "warn": [
+    "뉴스에 이미 '급등·상한가' 기사"
+   ],
+   "close": 38250.0,
+   "chg": -1.42,
+   "tv": 633955500.0,
+   "vol_ratio": 0.03,
+   "close_pos": 0.47,
+   "pctb": 0.6402814704791946,
+   "bw_pctile": 0.14166666666666666,
+   "rsi14": 48.05598755832037,
+   "from_high": -0.6867321867321867,
+   "ma_aligned": false,
+   "ret5": 0.050824175824175866,
+   "ret20": -0.03286978508217442,
+   "filings": [],
+   "themes": [
+    "AI",
+    "반도체",
+    "HBM",
+    "로봇",
+    "바이오",
+    "우주",
+    "항공"
+   ],
+   "news": [
+    {
+     "title": "[모닝 리포트] iM證 \"에이치브이엠, 로켓 발사 급증…스페이스X 수혜 기대\" - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9BN0FpWFRDN0NYbHdSWTJfbUlWU2RDMW1tTWNSUUgyMEQxMDlUWHlkR0twUkVUdVdUQjVtMUxZZ2JnVnkybm9XYmwydlB1MzF0bUFoZXljOG9aSHpQ?oc=5",
+     "date": "Sun, 29 Nov 2026 23:11:00 GMT"
+    },
+    {
+     "title": "브이엠, 코스닥 정규장 8.16% 올라 3만8450원 마감 - 비건뉴스",
+     "source": "비건뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9vMlNOZmZrRXZRamtQOHltU25NTFM2cVR0bUlIODRGRENSLXFMNzZYNUxadEtIZENINERlazJsazk3ZTROSE5SZWNJTUlvUnU5dkZKYVdRT2FTbkRSQVZpZVQ4UXI2Zw?oc=5",
+     "date": "Mon, 30 Nov 2026 18:23:49 GMT"
+    },
+    {
+     "title": "에이치브이엠, 두 달 새 우주 수주만 533억 '폭증'…\"내년 사상 최대 실적 기대 시점\" - 프라임경제",
+     "source": "프라임경제",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9UQ2hfeS1JSG84R0RqV2VzTzBkcWI3cG5MTldZNHRPbzVXcUd3c0p0M1JnS2gxOFo2eG1XWjkzeWNoajVXNnJlMU9XVDFEdmJCcWV4YUNXU2NOZjBSN190ZkpFN0lHWmRlaHhQRw?oc=5",
+     "date": "Sun, 29 Nov 2026 23:41:09 GMT"
+    }
+   ],
+   "n_news": 14
+  },
+  {
+   "code": "066570",
+   "name": "LG전자",
+   "market": "KOSPI",
+   "score": 35,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 0,
+    "유동성": 6,
+    "감점": 0,
+    "추격": -5,
+    "뉴스": 21
+   },
+   "why": [
+    "뉴스: 신기술·신제품",
+    "이틀 새 기사 15건(관심 급증)",
+    "오늘 급등 테마 동반: AI",
+    "상단 밴드 근처(%b 0.98)",
+    "20일간 +5% 횡보(아직 덜 오름)"
+   ],
+   "warn": [
+    "5일 +11%"
+   ],
+   "close": 153000.0,
+   "chg": -0.91,
+   "tv": 3846114000.0,
+   "vol_ratio": 0.04,
+   "close_pos": 0.8,
+   "pctb": 0.9843851463704297,
+   "bw_pctile": 0.275,
+   "rsi14": 57.36543909348441,
+   "from_high": -0.6506849315068493,
+   "ma_aligned": false,
+   "ret5": 0.11353711790393017,
+   "ret20": 0.04651162790697683,
+   "filings": [],
+   "themes": [
+    "AI",
+    "로봇",
+    "식품"
+   ],
+   "news": [
+    {
+     "title": "LG전자, 美서 '연봉 최대 5억' 로봇 AI 인재 모집…'클로이드'는 K팝 무대 진출 - 뉴시스",
+     "source": "뉴시스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qQkhOWjZ1QnNSWU8wRzk2NmgzSEd1c0FSVVVESTBqYlpKWGJ5aWMtYV84eEU5M25vLWhfc0VOOWlVdWJwdk96WGVnZWFLYU9felU4X2gtTE5SdTJIUjV6etIBeEFVX3lxTE9qMzRpVDdEbGFNeWIzMlRqbkhKVERHc2s2c3pYRVFLdVF4UDJ0MXduTkpUTkx4NGt6ci1Bd1RUUThjTWt0OU9vVGVsUENCT3dxbUFMOERMZ2lOOGJ4MGZJY29hWmcxTHRCNi1qdEFzMGRoajlwTVlXaw?oc=5",
+     "date": "Mon, 30 Nov 2026 20:30:00 GMT"
+    },
+    {
+     "title": "LG전자, 신선식품 유통 냉장·냉동 설루션 콜드체인 시스템 출시 - 연합뉴스",
+     "source": "연합뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBMX1FaVGpPdm5tNzc4OWl0TGdMYnpDeXNmQklZR25NY21CeHNoWnFwY0ZudHUweEZOelVGUDVFZFVucm1QWEMyLTdpTC1pVC1BV1U5aVN3YWNRMDNqVUlNUtIBYEFVX3lxTFBMX1FaVGpPdm5tNzc4OWl0TGdMYnpDeXNmQklZR25NY21CeHNoWnFwY0ZudHUweEZOelVGUDVFZFVucm1QWEMyLTdpTC1pVC1BV1U5aVN3YWNRMDNqVUlNUg?oc=5",
+     "date": "Mon, 30 Nov 2026 01:00:01 GMT"
+    },
+    {
+     "title": "LG전자, 냉장·냉동 통합 솔루션 출시…콜드체인 시장 공략 - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBTWk52a1NVSlMwUXJrenBOMGFLcjZGRmM3ckNsM0R3TkgzcDg4QVNRTm5WdnBHeE5ZX1ZBZ3Fhb1pEekpkUFBXX3Bnd0Fsenp4RklTZmN2QV94TUVn?oc=5",
+     "date": "Mon, 30 Nov 2026 01:00:00 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "247540",
+   "name": "에코프로비엠",
+   "market": "KOSDAQ",
+   "score": 34,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 10,
+    "유동성": 3,
+    "감점": 0,
+    "추격": -5,
+    "뉴스": 13
+   },
+   "why": [
+    "뉴스: 정책·수혜",
+    "이틀 새 기사 15건(관심 급증)",
+    "상단 밴드 근처(%b 0.90)",
+    "20일간 +8% 횡보(아직 덜 오름)",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +13%"
+   ],
+   "close": 96000.0,
+   "chg": 0.73,
+   "tv": 1677312000.0,
+   "vol_ratio": 0.04,
+   "close_pos": 1.0,
+   "pctb": 0.8957733315948588,
+   "bw_pctile": 0.30833333333333335,
+   "rsi14": 54.439252336448604,
+   "from_high": -0.6248637200232897,
+   "ma_aligned": false,
+   "ret5": 0.12808460634547592,
+   "ret20": 0.08352144469525968,
+   "filings": [],
+   "themes": [
+    "전기차",
+    "금융"
+   ],
+   "news": [
+    {
+     "title": "에코프로비엠 유증에 10월 주식발행 4배 이상↑…올 들어 최대 - 연합뉴스",
+     "source": "연합뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ibG5Bc0lsLV9wUkRGeHc4RmYtekozMEZsUWRFaGkyZTR3Y3V3TGNSSFZpZldXV09FOGlBU2tWSU5tMERLWjlxUEpYcEx6eUl5QVE2TDgzSzY0aTctWmV6Y9IBYEFVX3lxTE1ibG5Bc0lsLV9wUkRGeHc4RmYtekozMEZsUWRFaGkyZTR3Y3V3TGNSSFZpZldXV09FOGlBU2tWSU5tMERLWjlxUEpYcEx6eUl5QVE2TDgzSzY0aTctWmV6Yw?oc=5",
+     "date": "Mon, 30 Nov 2026 21:00:00 GMT"
+    },
+    {
+     "title": "에코프로비엠 유증에…기업 직접금융 한 달 새 17% 늘었다 - 자본시장뉴스",
+     "source": "자본시장뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1OaVRSU2NVRFBkM0ZGYnRYLVplcmFidEc4dVF4cmRON1B3UFEtNW15V3M2amFfZzROLUxDNkt4U3ZMTXlEa0FWWTdEaFkzVWRqZ252YThxRDBId29MV2RKUWQ0Tndwems?oc=5",
+     "date": "Mon, 30 Nov 2026 23:21:06 GMT"
+    },
+    {
+     "title": "에코프로비엠, 목표가 48% 하향…실적 회복 지연에 눈높이 조정-다올 - 이데일리",
+     "source": "이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVGhHWU1PSW5uQ3JBdlY3UVV1MHZDTTFvZ0JuVjdPRjFRTHFrZ1VXSkNoVm0wc0pOZkFwM3FTdzNvNmREREtPMHphbXNUUWoybGdqdDBsX1NkS201QWUwbG9zYWJETEpYZG5pMV9nZEZhZEtlVzFXSWZNQTV6M2hlNQ?oc=5",
+     "date": "Sun, 29 Nov 2026 23:36:13 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "003230",
+   "name": "삼양식품",
+   "market": "KOSPI",
+   "score": 34,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 10,
+    "유동성": 3,
+    "감점": 0,
+    "추격": -5,
+    "뉴스": 13
+   },
+   "why": [
+    "뉴스: 신기술·신제품",
+    "이틀 새 기사 15건(관심 급증)",
+    "상단 밴드 근처(%b 0.95)",
+    "정배열",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +11%"
+   ],
+   "close": 1340000.0,
+   "chg": 1.21,
+   "tv": 1122920000.0,
+   "vol_ratio": 0.02,
+   "close_pos": 0.89,
+   "pctb": 0.9524285358209814,
+   "bw_pctile": 0.525,
+   "rsi14": 58.37563451776649,
+   "from_high": -0.13937058445728967,
+   "ma_aligned": true,
+   "ret5": 0.11203319502074693,
+   "ret20": 0.14432109308283514,
+   "filings": [],
+   "themes": [
+    "식품"
+   ],
+   "news": [
+    {
+     "title": "삼양식품, 식물성 영양 브랜드 ‘칙키피’ 론칭… 제품 4종 출시 - Chosunbiz",
+     "source": "Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOd2FwVmNYU3ZRS1FvNkU3ZDZtYTR4U0plZmtCdWVrVFNMaDNmdFdyM01rMkMyMzRkOGRWWGFPX1dZNHl3SEM3U2lmZjlVckdyMktYalduM0RYclJqVzFsVEZQM3hMUVdEbXNtbE5RWmdmNjB0TllDc0NUTklKcHhWeE8zZTVvZ9IBmgFBVV95cUxNWU1mQkRveXNjRDVoQ19uV3F0RWZpV1VOM1dWZnlmcXdDaEJSVEx2bGVPb0hFVEpmSWhUS3lWclJvX2YyRkljejZkeHV3S0lzSkZyTjJnaWVhVDhMRUFOY1o2emxQMEdtRFItLXRIX3FUZFhiRWpJSXlYakFyME1FTG5paFc2cXN6Q0xvZUptOXJoTzFmWTduNmtB?oc=5",
+     "date": "Mon, 30 Nov 2026 23:53:00 GMT"
+    },
+    {
+     "title": "삼양식품, 리뉴얼 식물성 브랜드 '칙키피' 내놔 - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1kaXBfSnluYjFzWGMwdjU4NDRHTkxzMDJHV09ES3FHcU1lYm9RUV80bDVJT3R6MUhNamFNSGhJSDJ3TkJ3SzdQblVMUWw1NndydmMzMnUtc0FEcjFx?oc=5",
+     "date": "Mon, 30 Nov 2026 23:10:00 GMT"
+    },
+    {
+     "title": "삼양식품, 식물성 푸드 브랜드 '칙키피' 출시…병아리콩 활용 제품 4종 - 뉴스1",
+     "source": "뉴스1",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE83YlJnaWlmNDU3OHFFY1loNms4ZE9LYXZDR0pSbVdBZk4tTHEydUlUa3IyWHBiWm1kNXM5S2dMNklMTWMxdVY4dXlvbDNFS29hTHZUUUNZSFg4R2YyalZz?oc=5",
+     "date": "Mon, 30 Nov 2026 23:17:38 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "003550",
+   "name": "LG",
+   "market": "KOSPI",
+   "score": 34,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 0,
+    "유동성": 0,
+    "감점": 0,
+    "추격": 0,
+    "뉴스": 21
+   },
+   "why": [
+    "뉴스: 신기술·신제품",
+    "이틀 새 기사 15건(관심 급증)",
+    "오늘 급등 테마 동반: AI",
+    "상단 밴드 근처(%b 0.81)",
+    "20일간 -2% 횡보(아직 덜 오름)"
+   ],
+   "warn": [],
+   "close": 94000.0,
+   "chg": -0.32,
+   "tv": 954852000.0,
+   "vol_ratio": 0.04,
+   "close_pos": 0.25,
+   "pctb": 0.8132423816389244,
+   "bw_pctile": 0.2,
+   "rsi14": 55.08771929824562,
+   "from_high": -0.4943518020441098,
+   "ma_aligned": false,
+   "ret5": 0.05617977528089879,
+   "ret20": -0.02185223725286156,
+   "filings": [],
+   "themes": [
+    "AI",
+    "배터리",
+    "로봇",
+    "식품"
+   ],
+   "news": [
+    {
+     "title": "LG전자, 美서 '연봉 최대 5억' 로봇 AI 인재 모집…'클로이드'는 K팝 무대 진출 - 뉴시스",
+     "source": "뉴시스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qQkhOWjZ1QnNSWU8wRzk2NmgzSEd1c0FSVVVESTBqYlpKWGJ5aWMtYV84eEU5M25vLWhfc0VOOWlVdWJwdk96WGVnZWFLYU9felU4X2gtTE5SdTJIUjV6etIBeEFVX3lxTE9qMzRpVDdEbGFNeWIzMlRqbkhKVERHc2s2c3pYRVFLdVF4UDJ0MXduTkpUTkx4NGt6ci1Bd1RUUThjTWt0OU9vVGVsUENCT3dxbUFMOERMZ2lOOGJ4MGZJY29hWmcxTHRCNi1qdEFzMGRoajlwTVlXaw?oc=5",
+     "date": "Mon, 30 Nov 2026 20:30:00 GMT"
+    },
+    {
+     "title": "LG이노텍, 기판 매출 실적 견인 본격화...목표가 41만원 -신영證 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lVVZQWnBhSTVLQXNsTFpZOW91N0JIcEFHYkpsQ1l0Vl9ORXAxNmtjMDZlOXF0STVrVWVfMjcydGNldWVxTjFoVlU0TmZtLVFOLTVYZkY0NkFTZw?oc=5",
+     "date": "Mon, 30 Nov 2026 21:52:07 GMT"
+    },
+    {
+     "title": "LG생활건강, '플라셀 나이트 콜라겐' 출시…이너뷰티 강화 - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9OaExKS1FpSVFaZnBCT2xIYTRTcHlseURmcjJUUnhNSWtYZTJFYy12U19KdE9zSTRxTXQxSnF6VjB1ZDhvVkxIVWxxcEE2WlVIejhzR1NNemxETk93?oc=5",
+     "date": "Mon, 30 Nov 2026 06:58:00 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "128940",
+   "name": "한미약품",
+   "market": "KOSPI",
+   "score": 33.5,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 23,
+    "종가": 10,
+    "유동성": 3,
+    "감점": 0,
+    "추격": -15,
+    "뉴스": 12.5
+   },
+   "why": [
+    "뉴스: M&A·지배구조·신기술·신제품",
+    "이틀 새 기사 15건(관심 급증)",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 12%)",
+    "상단 밴드 근처(%b 0.95)",
+    "정배열",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +12%",
+    "20일 +22%",
+    "6일 연속 상승",
+    "뉴스에 이미 '급등·상한가' 기사"
+   ],
+   "close": 504000.0,
+   "chg": 1.92,
+   "tv": 1414224000.0,
+   "vol_ratio": 0.02,
+   "close_pos": 0.88,
+   "pctb": 0.9548205456766912,
+   "bw_pctile": 0.11666666666666667,
+   "rsi14": 53.08056872037915,
+   "from_high": -0.22102009273570322,
+   "ma_aligned": true,
+   "ret5": 0.11875693673695897,
+   "ret20": 0.22181818181818191,
+   "filings": [],
+   "themes": [
+    "제약",
+    "게임",
+    "화장품"
+   ],
+   "news": [
+    {
+     "title": "[경력채용] 한미약품, 안국약품, 신신제약, 씨어스, 이연제약 - 히트뉴스",
+     "source": "히트뉴스",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBwVUxQZy04TkdpS1pzQjFEY1VEWl9fM0dQT1lIMFR6NHRUZjRPb19vaVhOVEZKVGtrcDE5TzI0RTlsUFR5OGRNR0VZalRJM3M0OWVSOE14U3Q4X2cwd3ItX0NGZlU5d1ZnT2JN?oc=5",
+     "date": "Mon, 30 Nov 2026 21:01:00 GMT"
+    },
+    {
+     "title": "한미약품, 'APHRS 2026'서 '피도글·로수젯' 임상 근거 기반 심혈관 위험 관리 전략 공유 - 팜뉴스",
+     "source": "팜뉴스",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBPd04zVHJYZUpOTk5oZElPdUg5OWg0RFE2Y2s3Y1VFeWVDYVMwMFFLWnhRbjhlblZla01wTlAzNFJMb0t4SEV2UFVkODdjWjhKM2w2Ym8tX2s4WWhpZXR3clVVTEtTYkJRel9zZA?oc=5",
+     "date": "Mon, 30 Nov 2026 02:46:41 GMT"
+    },
+    {
+     "title": "한미약품 '에페' 출시 한 달…내년 1월 약국 공급 확대 - 전자신문",
+     "source": "전자신문",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WdmNvUktpbzBWMjA2VXJNckJsTWJfaENwSmlpWTd0OE1hX2pUX3I5LVYzVFJ4emkyeklnVlpSZlVIUmZ5Mm13aTYyTmR1UQ?oc=5",
+     "date": "Sun, 29 Nov 2026 01:21:43 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "047810",
+   "name": "한국항공우주",
+   "market": "KOSPI",
+   "score": 33,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 5,
+    "종가": 10,
+    "유동성": 3,
+    "감점": 0,
+    "추격": -10,
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: 수주·계약",
+    "이틀 새 기사 15건(관심 급증)",
+    "오늘 급등 테마 동반: AI",
+    "20일간 +9% 횡보(아직 덜 오름)",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +12%",
+    "6일 연속 상승"
+   ],
+   "close": 107600.0,
+   "chg": 1.51,
+   "tv": 1600227200.0,
+   "vol_ratio": 0.05,
+   "close_pos": 0.91,
+   "pctb": 0.7890435228409494,
+   "bw_pctile": 0.21666666666666667,
+   "rsi14": 48.32402234636872,
+   "from_high": -0.5006960556844547,
+   "ma_aligned": false,
+   "ret5": 0.11618257261410792,
+   "ret20": 0.08577194752774964,
+   "filings": [],
+   "themes": [
+    "AI",
+    "방산",
+    "우주",
+    "항공"
+   ],
+   "news": [
+    {
+     "title": "[클릭 e종목]\"한국항공우주, 양산에 수주까지…목표가↑\" - 아시아경제",
+     "source": "아시아경제",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1fNGNGQjFrTzRTdk9XMEFXenlEcmJSVUJsZWt4NXhKYTh2UzNHdjdWUnZWVDNpS2hBYjhTWE1Fc2pjQTZISkVrUEh5MXFMZTVJdHBMRlRSMWRSN1RkYUxWWg?oc=5",
+     "date": "Mon, 30 Nov 2026 09:03:00 GMT"
+    },
+    {
+     "title": "한국항공우주산업 11월 경력 채용…연구개발·운영·사업 인력 모집 - 잡포스트",
+     "source": "잡포스트",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBqT2hSaEtGakdLcEhsT1hVRjlBV3FRY28zSnQzWE5xakhSM21vSDBTRTFSN0NXSUY4SVVuWUVPcll2Rk1MdERZRV9jeHZhcHZCdl9UMzNxNWkxeVVGV3RWZ01Mc3dpZE5tZTdsVW530gFyQVVfeXFMT2MzQWRjTUNSdXkwV1NCeW9ha2dQVnExb1liUFBBcFBnVEstdHJZbTBWOVZneDBkT2hqUjc5ZUNtLVpxWndTcHl2ckVqcEd5d3BBNmJRQTd5dy1tWnFfZHI4eTNvWlZzZ0p3RHVJem1maV9R?oc=5",
+     "date": "Mon, 30 Nov 2026 01:47:15 GMT"
+    },
+    {
+     "title": "한국항공우주연구원·당진시…‘드론 산업도시 만든다’ - 쿠키뉴스",
+     "source": "쿠키뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE0xN3F4R2hyUkVUemZ5RWNXbEg1cE5BbTNVcDZuclpFV0M0djVfUWY4d2QwamlrSHFmbjhaNmxrWHFvWERxOFV4cHJzZ1F4NG5BV3k2QVFzRGxIZnQxby1fSHdIOA?oc=5",
+     "date": "Sun, 29 Nov 2026 12:41:05 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "028050",
+   "name": "삼성E&A",
+   "market": "KOSPI",
+   "score": 31.5,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 5,
+    "종가": 0,
+    "유동성": 6,
+    "감점": 0,
+    "추격": 0,
+    "뉴스": 20.5
+   },
+   "why": [
+    "뉴스: 수주·계약·정책·수혜",
+    "이틀 새 기사 9건(관심 급증)",
+    "오늘 급등 테마 동반: AI·데이터센터",
+    "20일간 -1% 횡보(아직 덜 오름)"
+   ],
+   "warn": [
+    "뉴스에 이미 '급등·상한가' 기사"
+   ],
+   "close": 61900.0,
+   "chg": 0.81,
+   "tv": 3188902300.0,
+   "vol_ratio": 0.02,
+   "close_pos": 0.55,
+   "pctb": 0.45566205006037647,
+   "bw_pctile": 0.525,
+   "rsi14": 41.2639405204461,
+   "from_high": -0.11948790896159323,
+   "ma_aligned": false,
+   "ret5": 0.069084628670121,
+   "ret20": -0.009600000000000053,
+   "filings": [],
+   "themes": [
+    "AI",
+    "반도체",
+    "건설",
+    "데이터센터"
+   ],
+   "news": [
+    {
+     "title": "반도체 투자 확대에 웃는 삼성E&A… \"내년에도 실적 개선\" - 한국경제",
+     "source": "한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TZnZ5LUhudW5FT2MtV2QwWGNWc3FwSllNcEJaME9SWnRldEt6aTVJU0tNYTc2MEpZR0Y5VzZvOHhIRVRpR2lMb0NTQ25tdURudi1iTHJSaWhrdw?oc=5",
+     "date": "Mon, 30 Nov 2026 07:40:54 GMT"
+    },
+    {
+     "title": "[모닝 리포트] \"건설업, AI 데이터센터·공공주택 수주 주목\" - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1RaHFuT2JQRnFhVHF0WDBUM3I5UHB1SjNNNHd0UTF1dkJacDJFbE5aZXgwbC1CLVNuRTZCV19pOUxzTW5yYUFNaDlWVjNvSzFWS0tCdlVmM1ZkRDhq?oc=5",
+     "date": "Mon, 30 Nov 2026 23:49:00 GMT"
+    },
+    {
+     "title": "[증권言言] 키움증권 \"삼성E&A, 삼성그룹 투자 확대 수혜 본격화\" - 마일드경제",
+     "source": "마일드경제",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1fRmJ4dUNPOXQtWEllcUc5S3hOZE0tcDlSOVljbF9laVFfUGRpVHFqR1JWX1lkdlpPWGpQOFRNdXRsN05YdndJVFo0WVNkRDhPR2dIV1VTV1BZeGVXWEtoMVJvQmJWc1JWTFIw?oc=5",
+     "date": "Mon, 30 Nov 2026 10:16:00 GMT"
+    }
+   ],
+   "n_news": 9
+  },
+  {
+   "code": "278470",
+   "name": "에이피알",
+   "market": "KOSPI",
+   "score": 31,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 8,
+    "종가": 10,
     "유동성": 10,
+    "감점": 0,
+    "추격": -22,
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: M&A·지배구조·신기술·신제품",
+    "이틀 새 기사 15건(관심 급증)",
+    "상단 밴드 근처(%b 1.00)",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +22%",
+    "20일 +30%"
+   ],
+   "close": 319500.0,
+   "chg": 4.07,
+   "tv": 8459082000.0,
+   "vol_ratio": 0.06,
+   "close_pos": 1.0,
+   "pctb": 0.997352178487004,
+   "bw_pctile": 0.9416666666666667,
+   "rsi14": 67.73333333333332,
+   "from_high": -0.32736842105263153,
+   "ma_aligned": false,
+   "ret5": 0.22413793103448265,
+   "ret20": 0.29614604462474636,
+   "filings": [],
+   "themes": [
+    "의료기기"
+   ],
+   "news": [
+    {
+     "title": "에이피알, 미용 의료기기 시장 진출…'메디큐브 맥스트리' 출시 - 연합뉴스",
+     "source": "연합뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0wYS1Ga3o5elBfYXZvR1JVUWhvQ2s1WU5NQTlzQXBueHFkalQza0xza3R5Y1hvdUxFUDNEVmlHU2tBai1JRGdqS2tFYkhUQ1F2UnZKZXdDcktYSWJOY3VYTtIBYEFVX3lxTE0wYS1Ga3o5elBfYXZvR1JVUWhvQ2s1WU5NQTlzQXBueHFkalQza0xza3R5Y1hvdUxFUDNEVmlHU2tBai1JRGdqS2tFYkhUQ1F2UnZKZXdDcktYSWJOY3VYTg?oc=5",
+     "date": "Mon, 30 Nov 2026 01:10:06 GMT"
+    },
+    {
+     "title": "에이피알, 미용 의료기기 첫 제품 '메디큐브 맥스트리' 출시 - 전자신문",
+     "source": "전자신문",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9FeWluQ1NvdXZSV3d6YkllRGRGRUtWUjhlcDNDYVBKZ2NpY2dlUngzSnBaUVVETXhTb2pBd1pyMVhjbGxqM2dfaVpPOUR4UQ?oc=5",
+     "date": "Mon, 30 Nov 2026 02:03:11 GMT"
+    },
+    {
+     "title": "에이피알 첫 미용 의료기기 나온다…HIFU '메디큐브 맥스트리' 출시 - 약사공론",
+     "source": "약사공론",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9acUpETW1KUTAwZHdpZlVhalkzd1o2MjRrMzZ5SjJOUlRsb2JmcVRPUV9ZVGpLaTAxNzlNQnp3MG5uNzVDemJQRVlKNU41Y1I3SzZrb1RJWXkwUUJsQVo5OGFoZEZ0S09UY1VnNA?oc=5",
+     "date": "Mon, 30 Nov 2026 00:56:29 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "298040",
+   "name": "효성중공업",
+   "market": "KOSPI",
+   "score": 31.0,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 0,
+    "유동성": 10,
+    "감점": 0,
+    "추격": -10,
+    "뉴스": 18.0
+   },
+   "why": [
+    "뉴스: 수주·계약",
+    "이틀 새 기사 15건(관심 급증)",
+    "오늘 급등 테마 동반: AI·데이터센터",
+    "상단 밴드 근처(%b 0.88)",
+    "20일간 -4% 횡보(아직 덜 오름)"
+   ],
+   "warn": [
+    "5일 +14%",
+    "4일 연속 상승",
+    "뉴스에 이미 '급등·상한가' 기사"
+   ],
+   "close": 1925000.0,
+   "chg": 2.18,
+   "tv": 6036800000.0,
+   "vol_ratio": 0.06,
+   "close_pos": 0.45,
+   "pctb": 0.8792386507738185,
+   "bw_pctile": 0.4083333333333333,
+   "rsi14": 56.26880641925777,
+   "from_high": -0.5940531421341206,
+   "ma_aligned": false,
+   "ret5": 0.13972764949674366,
+   "ret20": -0.03701850925462735,
+   "filings": [],
+   "themes": [
+    "AI",
+    "방산",
+    "데이터센터",
+    "전력"
+   ],
+   "news": [
+    {
+     "title": "[ET특징주]효성중공업, SK에코플랜트와 AIDC 협업 소식에 상승세 - 전자신문",
+     "source": "전자신문",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFB1SmdKalpGdHZzX0hJeWlRbHlEMEUxOGYtcldnS3Jid2h5RmdyTVI3MUY3c0dUcjFQNm02eHY1MXpPazJaT0lNa1JwRlBUUQ?oc=5",
+     "date": "Mon, 30 Nov 2026 04:33:44 GMT"
+    },
+    {
+     "title": "[장중수급포착] 효성중공업, 외국인/기관 동시 순매수… 주가 +8.29% - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBmR2piZlo2Y1JmSThNdkNYNjk0Z0RZRTdBWENpcnNHWHJkc21HcXRvRGYyZzdVTW5ra3pnZnJBb3RhY2dDbVFxY1RldkZVak9BY1lTVVNtaW5CWE0z?oc=5",
+     "date": "Mon, 30 Nov 2026 02:31:00 GMT"
+    },
+    {
+     "title": "[핫타임] 효성중공업, SK에코플랜트와 AIDC 전력 협력…주가 9%대 강세 - 아주경제",
+     "source": "아주경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fMGdNdFNXOGdJaTB2bTROOGVCa3VFUTJWXzlNMGR2X005OWpLM3BEb3kybG16dXpNYzkxTnU2MjhPd1RUWjJ6UGtyOFI4VkMyc3RSRmc2Y0dIQdIBWEFVX3lxTE9aMDFQVnk2VFViZkdjWUNqUkJVbnpWRU5sNHlMWjczSE1KVnRXTXRMUjczWGFZczdFSmlBUzhtOVhMM2RPWG5vaHBpZGgyQkducnE3R2dpemQ?oc=5",
+     "date": "Mon, 30 Nov 2026 04:56:28 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "353200",
+   "name": "대덕전자",
+   "market": "KOSPI",
+   "score": 31,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 0,
+    "종가": 0,
+    "유동성": 6,
     "감점": 0,
     "추격": 0,
     "뉴스": 25
@@ -681,234 +1404,86 @@
    "why": [
     "뉴스: 수주·계약",
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: AI·건설",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 15%)",
-    "20일간 -7% 횡보(아직 덜 오름)"
+    "오늘 급등 테마 동반: AI·데이터센터"
    ],
    "warn": [],
-   "close": 23300.0,
-   "chg": 0.43,
-   "tv": 5008614600.0,
-   "vol_ratio": 1.36,
-   "close_pos": 0.78,
-   "pctb": 0.20021357403916992,
-   "bw_pctile": 0.15,
-   "rsi14": 38.26086956521739,
-   "from_high": -0.10211946050096343,
+   "close": 80200.0,
+   "chg": -0.5,
+   "tv": 3369763400.0,
+   "vol_ratio": 0.02,
+   "close_pos": 0.67,
+   "pctb": 0.4902156162633856,
+   "bw_pctile": 0.48333333333333334,
+   "rsi14": 39.11620294599018,
+   "from_high": -0.5949494949494949,
    "ma_aligned": false,
-   "ret5": 0.0021505376344086446,
-   "ret20": -0.07355864811133206,
-   "filings": [
-    {
-     "title": "기타경영사항(자율공시)",
-     "rcept_no": "20261130801125"
-    },
-    {
-     "title": "투자판단관련주요경영사항",
-     "rcept_no": "20261130800415"
-    },
-    {
-     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-     "rcept_no": "20261130000653"
-    },
-    {
-     "title": "투자판단관련주요경영사항",
-     "rcept_no": "20261130800350"
-    }
-   ],
-   "themes": [
-    "AI",
-    "건설"
-   ],
-   "news": [
-    {
-     "title": "IPARK현대산업개발, 광주 산수·서울 방화서 잇달아 수주 - 연합인포맥스",
-     "source": "연합인포맥스",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE91YmhZdXFqYW5PWVQ1b0JLVlVYMGFGSUJHcWQ5dXhTUTEtSUt2RE9iME9rTmh3dHE1MWJ1WkJSbm05TXBvSU5aamhMODliUEw4UUg3bHl4UzdTdE9FM1Z3czczbnZWUVluc1lTd1RGRkg?oc=5",
-     "date": "Mon, 30 Nov 2026 05:04:16 GMT"
-    },
-    {
-     "title": "IPARK현대산업개발, 잇단 도시정비 수주…누적 5.2조 달성 - 머니투데이",
-     "source": "머니투데이",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8wQ3NWS3pydVFpVFU3ZkVEZzNLUVdrTlhOUFBOMjZQVVlueFlBZlplYm0yU2hwWlFHYTAxdHNKbVNLdFZwYmFoY0QtS0diZE5pYkFUeEVjNndYQ2xDeXlUOFhPNUJsUmN1b2ktVzYxcHVJUDQtX2Vz0gF8QVVfeXFMUHVTenAweHppMnNIdk9xSnZWNDVldUdMX3ZhelVuWTZBRk5wbzdibW1nRmhXSzg5ZUx1aXBWNDZuZG1XWGJlMjlGNXk5dzNfb01mVHJFUzVnbTRYNEVYb1FQbFhiVkNZZ2w4Y2ZyWnIxdXVuZC1nX3M4cncxOQ?oc=5",
-     "date": "Mon, 30 Nov 2026 05:36:18 GMT"
-    },
-    {
-     "title": "IPARK현대산업개발, 하루 만에 9722억 수주…올해 정비사업 5조 돌파 - 서울경제",
-     "source": "서울경제",
-     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9qaVZaSWx1WUpTMnM0em91V3pzZHlBMmxXMGsweEdhLU9oRXNCTkdnUDlRRHJqR2xLZHhwOW5aTS1kaURoWFp5aWx2QzlQTE1BYWfSAVNBVV95cUxQN0h4T1JqX3J4cUtKbFVjM0pvd3ZXd1lPN0pMVWhxMFp5WFVmaC1wM2w2d3JpaERSZEF5QTM3eUtmbHJPUU4wLU9fOTRxc2J2bTM0SQ?oc=5",
-     "date": "Mon, 30 Nov 2026 05:47:35 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "086450",
-   "name": "동국제약",
-   "market": "KOSDAQ",
-   "score": 54,
-   "parts": {
-    "재료": 0,
-    "거래량": 0,
-    "차트": 13,
-    "종가": 10,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 21
-   },
-   "why": [
-    "뉴스: 정책·수혜",
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 바이오·제약",
-    "상단 밴드 근처(%b 0.87)",
-    "정배열",
-    "고가 근처 마감"
-   ],
-   "warn": [],
-   "close": 26050.0,
-   "chg": 2.76,
-   "tv": 10549312200.0,
-   "vol_ratio": 0.79,
-   "close_pos": 0.86,
-   "pctb": 0.8703531784556704,
-   "bw_pctile": 0.16666666666666666,
-   "rsi14": 55.65217391304348,
-   "from_high": -0.1664,
-   "ma_aligned": true,
-   "ret5": 0.044088176352705455,
-   "ret20": 0.10147991543340384,
+   "ret5": 0.07076101468624829,
+   "ret20": -0.22958693563880883,
    "filings": [],
    "themes": [
-    "바이오",
-    "제약",
-    "화장품",
-    "금융"
+    "AI",
+    "반도체",
+    "데이터센터",
+    "전력"
    ],
    "news": [
     {
-     "title": "[장중수급포착] 동국제약, 외국인 6일 연속 순매수행진... 주가 +2.56% - 뉴스핌",
-     "source": "뉴스핌",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9aMkZOSnFaZnhqdHVvaXMxR0FSaGNpSFJQWmh2NHhOZkJnZ0tMeFFuRHh0b2gwVDdLSFRtbU1PdDBENm5rVXREWkNXY1g0blkxQ1J2ZmhZNDJwZkEt?oc=5",
-     "date": "Mon, 30 Nov 2026 01:18:00 GMT"
+     "title": "[코스피 현미경 분석] 대덕전자, 내년 1조4000억원 증설분 가동에 주가 재도약? - 데일리인베스트",
+     "source": "데일리인베스트",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GN3ktNlE2MWlPWFlWMHJFc3EzZ21hYTZDMWlGRUFVOGM2RTFpOVZlT1IzZGFOMU43NnJJWThvQVp0RlRuVlU1OXVzWi1ZR2docGJSdDFyU0FmM2ZWdGFJYWV5aEJDZGlvOTRudNIBb0FVX3lxTFB3SWVMa3FYUTkzM3lfZG9zMEZiNnA1V3FUd1h6SV9qUktudThxSFd1eDdRX3prZnlvRVVhb1lWMjJFdnZuOU55NkV1Y0VGekJ1WEdYSWZOMmI3eEtpX09Ga3pjX2RUc3QxNkp1NGExYw?oc=5",
+     "date": "Mon, 30 Nov 2026 23:45:00 GMT"
     },
     {
-     "title": "동국제약, 임시주총서 DK센텔리안 사명 변경 승인 - 메디칼업저버",
-     "source": "메디칼업저버",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ka3NjXzNBRkREOFNsSEl2blR1aUtsM29mN1h6MmNnU3VacERmcC1rZ2pjSnEyZE5MRFhCWi1mMzhOZjM0VThGOFBIcFA0NGpxWkhCVGtrQmdDZWpFSXZzSlVRWFI5eVhBaWdZ?oc=5",
-     "date": "Mon, 30 Nov 2026 03:01:11 GMT"
+     "title": "대덕전자 장중 8만원…코스피200 편입은 12월 11일 - 잡포스트",
+     "source": "잡포스트",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ycTU1WllUaFEtSnQ4OGhzLWxRWXFSd3FFU0VKTnRmOE94OVlNZGVxbFlSd2p1R2RMeHB0LWlfZHhXME1kdC1CMms5MVJRS2RXSFNBTUdSU3d3T3hBMlNLSUlXa25rZHF3SjlIN1pn0gFyQVVfeXFMTkI5Wi03R01XV2toakdlbFZPcHFqTU9iWl9wS0RiUTRTOE9tUzhLanBXNUxjTVZEYTdMMzRJeVR6d3A0RlZjUUN3RGtsRmxnS0JybmxmcXdqeDBfdkNkanJRMHdiVEFNdV9DcHhlVkRTNWln?oc=5",
+     "date": "Mon, 30 Nov 2026 05:19:25 GMT"
     },
     {
-     "title": "동국제약, ESG 전 부문 개선...사회공헌·환경경영 성과 가시화 - SDG뉴스",
-     "source": "SDG뉴스",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE93Rk51a2VEek15Z1RoeHVESzhvRVZXZzdRMlNXQ2I1d25uMjBKQU1rNEo5TGlhU19JUUtKX0pRTnJjS2lpWEJ0THp2N3dGd3cwbERHWERVbjBEUjZVVjc5OE52emNVaFVFR0xv0gFrQVVfeXFMT3dGTnVrZUR6TXlnVGh4dURLOG9FVldnN1EyU1dDYjV3bm4yMEpBTWs0SjlMaWFTX0lRS0pfSlFOcmNLaWlYQnRMenY3d0Z3dzBsREdYRFVuMERSNlVWNzk4TnZ6Y1VoVUVHTG8?oc=5",
-     "date": "Mon, 30 Nov 2026 01:03:11 GMT"
+     "title": "대덕전자 주가, 11월 30일 장중 79,500원 9.05% 상승 - 중앙이코노미뉴스",
+     "source": "중앙이코노미뉴스",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBmVTJpNXhRQjlRUkNfQTItRDMyUXp5b2ZDYjJ6QzB1MGNQY0R3Y1RSLV82LTRWeGlQTXNLZVVqa2xFMENhNUE3WVhqT2VDX19BSW4xNzgwblhxbnBZMnZPbTQxUTdpVDBZQ1lGbTc3X2RUZw?oc=5",
+     "date": "Mon, 30 Nov 2026 06:33:16 GMT"
     }
    ],
    "n_news": 15
-  },
-  {
-   "code": "271940",
-   "name": "일진하이솔루스",
-   "market": "KOSPI",
-   "score": 54,
-   "parts": {
-    "재료": 35,
-    "거래량": 10,
-    "차트": 5,
-    "종가": 0,
-    "유동성": 0,
-    "감점": -5,
-    "추격": -5,
-    "뉴스": 14
-   },
-   "why": [
-    "뉴스: 수주·계약 (공시와 같은 재료)",
-    "오늘 급등 테마 동반: 수소",
-    "오늘 공시: 공급계약",
-    "거래량 2.3배인데 주가는 +3.9%",
-    "20일간 -1% 횡보(아직 덜 오름)"
-   ],
-   "warn": [
-    "윗꼬리 8.5%",
-    "5일 +10%"
-   ],
-   "close": 9900.0,
-   "chg": 3.88,
-   "tv": 540332100.0,
-   "vol_ratio": 2.35,
-   "close_pos": 0.36,
-   "pctb": 0.6927293545275464,
-   "bw_pctile": 0.4666666666666667,
-   "rsi14": 51.008645533141205,
-   "from_high": -0.49592668024439923,
-   "ma_aligned": false,
-   "ret5": 0.09634551495016619,
-   "ret20": -0.01098901098901095,
-   "filings": [
-    {
-     "title": "단일판매ㆍ공급계약체결",
-     "rcept_no": "20261130800857"
-    }
-   ],
-   "themes": [
-    "수소"
-   ],
-   "news": [
-    {
-     "title": "일진하이솔루스, 롯데에어리퀴드에너하이와 420바 수소 튜브트레일러 공급 계약 체결 - 톱스타뉴스",
-     "source": "톱스타뉴스",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOeElRdlR0aUdQaGo4VW16RllLbG9UR2RRWmVNLV9PZHRVSV9jYkpELURYa2JWZUc4ekJYaFhUaUpVbXNfNGotZld2VlBOclNobGdUS0I1TFNmUFFMd2ltQzlGcGp1SlJrSFZpdXVKTGREQQ?oc=5",
-     "date": "Mon, 30 Nov 2026 07:25:30 GMT"
-    },
-    {
-     "title": "[전북일보ㆍ우석대 공동기획] ‘탄소배출 제로’만이 살길...전북, ‘그린수소’로 미래 승부수 - 전북일보 인터넷신문",
-     "source": "전북일보 인터넷신문",
-     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA5M3YwSVJUU016djRmRGZTVlBlN3hmclF6VGJoQVFIMU4xWU9neFR6YlhWZnlubzAwQm9mX3JPaERSVmVNalYwUDRfTWt3UHJ5WnlHWVBnTUrSAVhBVV95cUxQOTN2MElSVFNNenY0ZkRmU1ZQZTd4ZnJRelRiaEFRSDFOMVlPZ3hUemJYVmZ5bm8wMEJvZl9yT2hEUlZlTWpWMFA0X01rd1ByeVp5R1lQZ01K?oc=5",
-     "date": "Sun, 29 Nov 2026 07:32:56 GMT"
-    }
-   ],
-   "n_news": 2
   },
   {
    "code": "086790",
    "name": "하나금융지주",
    "market": "KOSPI",
-   "score": 53,
+   "score": 30,
    "parts": {
     "재료": 0,
-    "거래량": 15,
+    "거래량": 0,
     "차트": 15,
     "종가": 0,
     "유동성": 10,
     "감점": 0,
     "추격": 0,
-    "뉴스": 13
+    "뉴스": 5
    },
    "why": [
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 금융",
-    "거래량 3.5배인데 주가는 +0.1%",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 10%)",
-    "20일간 +0% 횡보(아직 덜 오름)"
+    "볼린저 스퀴즈(밴드폭 6개월 하위 7%)",
+    "20일간 +3% 횡보(아직 덜 오름)"
    ],
    "warn": [],
-   "close": 118500.0,
-   "chg": 0.08,
-   "tv": 248563111500.0,
-   "vol_ratio": 3.52,
-   "close_pos": 0.26,
-   "pctb": 0.2882897401098328,
-   "bw_pctile": 0.1,
-   "rsi14": 50.19607843137255,
-   "from_high": -0.16842105263157892,
+   "close": 120600.0,
+   "chg": 1.6,
+   "tv": 9940455000.0,
+   "vol_ratio": 0.12,
+   "close_pos": 0.39,
+   "pctb": 0.45397835670698145,
+   "bw_pctile": 0.06666666666666667,
+   "rsi14": 52.611940298507456,
+   "from_high": -0.15368421052631576,
    "ma_aligned": false,
-   "ret5": 0.004237288135593209,
-   "ret20": 0.003386960203217715,
+   "ret5": -0.012285012285012331,
+   "ret20": 0.033419023136246784,
    "filings": [],
    "themes": [
-    "금융",
-    "스테이블코인"
+    "금융"
    ],
    "news": [
     {
@@ -924,1189 +1499,508 @@
      "date": "Sun, 29 Nov 2026 01:20:31 GMT"
     },
     {
-     "title": "하나금융, 13년간 지역사회 나눔 실천…과천시장 표창 - 뉴시스",
-     "source": "뉴시스",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5YcFZkUFNNQlVNR0Fab3A2eW90ZndhVWtmQTJxbjdja1dsSG16cW9iZXZnb3N5YUlualAzUmRlRllQS3hJaXEtZFEzS1RxcjA3dlkzZFdfLVZhM0ZmalZMd9IBeEFVX3lxTE9xVS1rU1VwN2ROdzhLNEx1MlBmU0RPNVl4amZCay0xQWFfZDVoYXFEejlaaTdqNHZ1cDlpa1hnNjVmdmFwMXg5Und1QThCWU9ReVNVRDdXYlJYREh4SkpEbkdwcWVDNHV5QWN4RXljQXB2dUFSYm42YQ?oc=5",
-     "date": "Sun, 29 Nov 2026 03:38:17 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "024110",
-   "name": "기업은행",
-   "market": "KOSPI",
-   "score": 53,
-   "parts": {
-    "재료": 0,
-    "거래량": 15,
-    "차트": 15,
-    "종가": 0,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 13
-   },
-   "why": [
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: AI",
-    "거래량 3.1배인데 주가는 +1.7%",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 12%)",
-    "20일간 -1% 횡보(아직 덜 오름)"
-   ],
-   "warn": [],
-   "close": 18960.0,
-   "chg": 1.66,
-   "tv": 38723354160.0,
-   "vol_ratio": 3.13,
-   "close_pos": 0.6,
-   "pctb": 0.45172453802001195,
-   "bw_pctile": 0.125,
-   "rsi14": 46.766169154228855,
-   "from_high": -0.35837563451776655,
-   "ma_aligned": false,
-   "ret5": 0.027642276422764178,
-   "ret20": -0.00784929356357933,
-   "filings": [],
-   "themes": [
-    "AI"
-   ],
-   "news": [
-    {
-     "title": "기업은행 'IBK나라사랑카드' 디자인 전면 개편 - 중소기업신문",
-     "source": "중소기업신문",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1VVlJEMm1ENDR0X2M4b2NIdDlCSk0ybmtSN0VuWUNCd1VUVnZDaGpHbjhwczJyMUgyX0lCVHBiRmVpdFhMVU9uNkEtMVpPS2xzU1hFUDJGMXBkaFhMRlBaWkVTcDI1LTExdUh3N1hR?oc=5",
-     "date": "Mon, 30 Nov 2026 07:09:13 GMT"
-    },
-    {
-     "title": "기업은행, 중·저신용자 ‘IBK중금리 생활안정대출’ 선봬…최고금리 연 8.02% - 비즈월드",
-     "source": "비즈월드",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBnMVFQVGlzUTNZbVhFc0FOalN5bkxseWRMQ01xU3prU0dGVzM5R0sxVmt3NWNqakFKSnAtVW5zRHFoRjItSXhTNUV4bWRsOW9UU2pzZlFvcHREbFVSaVBwbUpVdGxEYlp2U3ow?oc=5",
-     "date": "Mon, 30 Nov 2026 09:42:00 GMT"
-    },
-    {
-     "title": "기업은행, ‘IBK AI 실험실’ 개소…현업 직원이 AI 서비스 개발 - 비즈월드",
-     "source": "비즈월드",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5mWFFEOGZzS01jT0Jyd2MzUUdOcGQ4WDNGVUFEcTJkV3pmV24yN29oWHRXcklpbk5RbFR5N2l2UVVKcDVEb3A1R0RyUUU1MnpYSnBjdWtWbzBrZ3k1OEFaUXFxa1E1RnFmNFE?oc=5",
-     "date": "Mon, 30 Nov 2026 00:11:00 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "000100",
-   "name": "유한양행",
-   "market": "KOSPI",
-   "score": 53,
-   "parts": {
-    "재료": 0,
-    "거래량": 10,
-    "차트": 20,
-    "종가": 0,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 13
-   },
-   "why": [
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 바이오",
-    "거래량 2.1배인데 주가는 -1.3%",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 10%)",
-    "20일간 +7% 횡보(아직 덜 오름)",
-    "정배열"
-   ],
-   "warn": [],
-   "close": 81900.0,
-   "chg": -1.33,
-   "tv": 37728954900.0,
-   "vol_ratio": 2.1,
-   "close_pos": 0.21,
-   "pctb": 0.7185943150648366,
-   "bw_pctile": 0.1,
-   "rsi14": 59.024390243902445,
-   "from_high": -0.33306188925081437,
-   "ma_aligned": true,
-   "ret5": 0.07621550591327209,
-   "ret20": 0.06779661016949157,
-   "filings": [],
-   "themes": [
-    "바이오"
-   ],
-   "news": [
-    {
-     "title": "[인사]유한양행 - 팜이데일리",
-     "source": "팜이데일리",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA2ajMyXzhCN090aEJnS2FheVVab1l2UkE2Mkl5RzNwdzREeGtkTTNVY21PZ0lyalJfT19nNGxJcHRGOTZrMGM1anVMQjBvT1U5VG5NYW9ycWI3SlIzZUVsc2xwTmxkaEZkbDlPNnFR?oc=5",
-     "date": "Mon, 30 Nov 2026 07:04:51 GMT"
-    },
-    {
-     "title": "유한양행 강대식 부사장 승진…차기 경영진 구성 주목 - 히트뉴스",
-     "source": "히트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15TVZpMUNFV3dlbWlRQjRrU0FfdUliM2hKVEVVZ0lyekpuam42c1FkUmRxRVYtQmlhaFVtNnBLQm94cDVSZTUwcGE5QkxNUDZ4NjVqM05IaWphc0RXb2xRSmplSEZvMmVudEVn?oc=5",
-     "date": "Mon, 30 Nov 2026 08:43:16 GMT"
-    },
-    {
-     "title": "유한양행, 강대식 부사장 승진 인사발령 - 바이오스펙테이터",
-     "source": "바이오스펙테이터",
-     "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1PLXI1aDliV3Y5czFOLWpVZnFvc2VXWUxWTk02VHFaYldCRTdQVzNYem14eW9jWHVRNnNTbFlpOHpVNUc3YUxzWE8wLUhSb2otdVB4NDlDdw?oc=5",
-     "date": "Mon, 30 Nov 2026 06:52:00 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "279570",
-   "name": "케이뱅크",
-   "market": "KOSPI",
-   "score": 53,
-   "parts": {
-    "재료": 0,
-    "거래량": 20,
-    "차트": 5,
-    "종가": 5,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 13
-   },
-   "why": [
-    "뉴스: 신기술·신제품",
-    "이틀 새 기사 15건(관심 급증)",
-    "거래량 5.8배인데 주가는 +1.9%",
-    "20일간 +2% 횡보(아직 덜 오름)"
-   ],
-   "warn": [],
-   "close": 5320.0,
-   "chg": 1.92,
-   "tv": 14466420640.0,
-   "vol_ratio": 5.83,
-   "close_pos": 0.62,
-   "pctb": 0.6773457991549111,
-   "bw_pctile": 0.39166666666666666,
-   "rsi14": 60.82474226804124,
-   "from_high": -0.46153846153846156,
-   "ma_aligned": false,
-   "ret5": 0.025048169556840083,
-   "ret20": 0.023076923076922995,
-   "filings": [],
-   "themes": [],
-   "news": [
-    {
-     "title": "케이뱅크, '뚜벅뚜벅 만보기' 출시 기념 이벤트…추첨 통해 최대 30만원 지급 - 뉴스핌",
-     "source": "뉴스핌",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xazRaOWlkdTZkc3pMNkFvZ2ZoV2F4TUhFeHlteTRCY3pVMEFzZGhqRUc0Sk5vSjd6RnZ3VW9Ndll6b3pIdk5vZk42N05WY25pRl9vbkJHNFpFdXdy?oc=5",
-     "date": "Mon, 30 Nov 2026 05:07:00 GMT"
-    },
-    {
-     "title": "케이뱅크, 만보기 출시 기념 최대 30만원 지급… 앱테크 서비스 강화 - 비즈트리뷴",
-     "source": "비즈트리뷴",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBsdHRyODhnRG9MdTV3OExoM2dyOFlvTnFWUlFNYWRiZlE4SGhWeWwxcURyd1MxbzF0Yl9PbjFyYzh6Q3RSMmZWcFlxWDRsNE5CQV9MYkN0M0tpeFdDOXlnLV81WWZXd2xZYkl0bGctQm0?oc=5",
-     "date": "Mon, 30 Nov 2026 10:47:35 GMT"
-    },
-    {
-     "title": "케이뱅크, '만보기 서비스' 출시 기념 이벤트…최대 '30만원' 지급 - 인더스트리뉴스",
-     "source": "인더스트리뉴스",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5IWmtjRHBKX3lqWC16UW5oRW9PSW5ONEpKSlhheWtzdURDb2ZRc2lhbE9NbF9rUG1VSkhIanVIOUQyT1ZSYi1ZaFE2STNkM2stR1BmVDdKQkotRUV5NEpzQ0hSdFdndDRWa0Q1NmxySEg5QQ?oc=5",
-     "date": "Mon, 30 Nov 2026 00:52:21 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "271560",
-   "name": "오리온",
-   "market": "KOSPI",
-   "score": 53,
-   "parts": {
-    "재료": 0,
-    "거래량": 0,
-    "차트": 20,
-    "종가": 0,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 23
-   },
-   "why": [
-    "뉴스: M&A·지배구조",
-    "오늘 급등 테마 동반: 조선·식품",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 3%)",
-    "20일간 -3% 횡보(아직 덜 오름)",
-    "정배열"
-   ],
-   "warn": [],
-   "close": 113000.0,
-   "chg": -1.74,
-   "tv": 10756809000.0,
-   "vol_ratio": 0.87,
-   "close_pos": 0.27,
-   "pctb": 0.21000231425281288,
-   "bw_pctile": 0.03333333333333333,
-   "rsi14": 48.582995951417004,
-   "from_high": -0.24716855429713525,
-   "ma_aligned": true,
-   "ret5": -0.013100436681222738,
-   "ret20": -0.025021570319240682,
-   "filings": [
-    {
-     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-     "rcept_no": "20261130001303"
-    }
-   ],
-   "themes": [
-    "조선",
-    "식품"
-   ],
-   "news": [
-    {
-     "title": "“두리안 초코파이? 무슨 맛일까”……글로벌 MZ 홀린 오리온의 이색 과자들 - 동아일보",
-     "source": "동아일보",
-     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE54X09mdnB1NVY4eUNDM1JGYVRlQ1Azb2MzVDIwRE84bGUzN2VUODZ5YVF1Rzhkc0dQZWNzX0w4Q2djVlFtclFpM1lselF2RFExODZEaG81dk1EY0k2aU1Rd0hLdjA1Z9IBZkFVX3lxTE54X09mdnB1NVY4eUNDM1JGYVRlQ1Azb2MzVDIwRE84bGUzN2VUODZ5YVF1Rzhkc0dQZWNzX0w4Q2djVlFtclFpM1lselF2RFExODZEaG81dk1EY0k2aU1Rd0hLdjA1Zw?oc=5",
-     "date": "Mon, 30 Nov 2026 00:00:00 GMT"
-    },
-    {
-     "title": "배 띄우고 과자·옷 팔아 번 돈, M&A로…'현금부자' 기업들 금고 연다 [fn마켓워치] - 파이낸셜뉴스",
-     "source": "파이낸셜뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4yTW1Ta1EtUDZJSTdYbDdlLXQ0cmtwaDdmZVZOSEVTcm8yUVA2SENIYzEwNVdqcmlweTU1Q09PVnhKQkxGS0lNNUd5WnBJQktpcG1Ic3pqUkRLZw?oc=5",
-     "date": "Mon, 30 Nov 2026 05:14:30 GMT"
-    },
-    {
-     "title": "[요즘신상] 크리스마스 기다리는 재미 더했다… 오리온·오뚜기·맥도날드 한정판 선봬 - 천지일보",
-     "source": "천지일보",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5CZEFQYklxLVBWU3Vwc2lCb3ltVmdyZUhVb2pRdGpheFp1N2NxaHl6cVFVWjlMYUdNRkpnQW5CbnlVc0FxcTlaRFlCZVZPbkdIWWVWczczemdFaHhOdWtheEI3N3BCSzI1Wnc?oc=5",
-     "date": "Sun, 29 Nov 2026 09:07:04 GMT"
-    }
-   ],
-   "n_news": 7
-  },
-  {
-   "code": "029480",
-   "name": "광무",
-   "market": "KOSDAQ",
-   "score": 53,
-   "parts": {
-    "재료": 0,
-    "거래량": 10,
-    "차트": 15,
-    "종가": 0,
-    "유동성": 3,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 25
-   },
-   "why": [
-    "뉴스: 임상·허가",
-    "오늘 급등 테마 동반: AI",
-    "거래량 3.0배인데 주가는 -0.9%",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 7%)",
-    "20일간 -1% 횡보(아직 덜 오름)"
-   ],
-   "warn": [],
-   "close": 1263.0,
-   "chg": -0.94,
-   "tv": 1707021543.0,
-   "vol_ratio": 2.97,
-   "close_pos": 0.52,
-   "pctb": 0.4069509941445079,
-   "bw_pctile": 0.06666666666666667,
-   "rsi14": 51.37111517367459,
-   "from_high": -0.5568421052631579,
-   "ma_aligned": false,
-   "ret5": 0.0063745019920318224,
-   "ret20": -0.013281250000000022,
-   "filings": [],
-   "themes": [
-    "AI"
-   ],
-   "news": [
-    {
-     "title": "울산상의·울산대, 대학기술 이전 협약…AI·친환경 전환 지원 - 연합뉴스",
+     "title": "[게시판] 하나금융, 지역사회 나눔문화 확산 공로로 과천시장 표창 - 연합뉴스",
      "source": "연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBhbnNBREF0ak01bDZDbXJlNkdsNFdxUm9ZbU5kNWZqdW8tXzNtaEtvZUVxYk5SZ1k1bmg2Y3JrN3VMVUJISmRZck44RFlmTjl6YlY0cUpsYTZiQkNKQ0c5LdIBYEFVX3lxTFBhbnNBREF0ak01bDZDbXJlNkdsNFdxUm9ZbU5kNWZqdW8tXzNtaEtvZUVxYk5SZ1k1bmg2Y3JrN3VMVUJISmRZck44RFlmTjl6YlY0cUpsYTZiQkNKQ0c5LQ?oc=5",
-     "date": "Mon, 30 Nov 2026 06:11:23 GMT"
-    },
-    {
-     "title": "울산 일반산단 안전협의회…안전관리 성과·개선책 논의 - 연합뉴스",
-     "source": "연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBKWkxHZ3dGaGlmUm5Pd20zZzl3dWpnbUQyamc1aTVWTDNscEJFTy1xcy1FSjVETENoT3BtN29LbVhDVWR5QUIzQV83clotMkxXTWJyMFVnWW15UmRSd2ZDctIBYEFVX3lxTFBKWkxHZ3dGaGlmUm5Pd20zZzl3dWpnbUQyamc1aTVWTDNscEJFTy1xcy1FSjVETENoT3BtN29LbVhDVWR5QUIzQV83clotMkxXTWJyMFVnWW15UmRSd2ZDcg?oc=5",
-     "date": "Mon, 30 Nov 2026 00:05:00 GMT"
-    },
-    {
-     "title": "울산지역 골프장 6곳 농약 잔류량 '모두 안전' - 연합뉴스",
-     "source": "연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4xSWZ5WjQtbTFQWmMyMU4ta0owMlV3RjhGQV92YThlcm0wOFRyMk9mUmIwbWpaQXZzVWFWUjVENkp5VkkwbGgycVFDNkUxWDZDSXowcWJIbnl5czNCMDF6ONIBYEFVX3lxTE4xSWZ5WjQtbTFQWmMyMU4ta0owMlV3RjhGQV92YThlcm0wOFRyMk9mUmIwbWpaQXZzVWFWUjVENkp5VkkwbGgycVFDNkUxWDZDSXowcWJIbnl5czNCMDF6OA?oc=5",
-     "date": "Mon, 30 Nov 2026 00:07:01 GMT"
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5CYklXQVhjQ2JfQTdvbEVRUnZ6RE93b2IyRzUzRHR0aFhPeENBbkhuMXlnNzJRRTR0bmlZNk9oYkwtaTVOZ1U5Zm10WjVRb09KSEppdE1LWWszYlRtNzZSUdIBYEFVX3lxTE5CYklXQVhjQ2JfQTdvbEVRUnZ6RE93b2IyRzUzRHR0aFhPeENBbkhuMXlnNzJRRTR0bmlZNk9oYkwtaTVOZ1U5Zm10WjVRb09KSEppdE1LWWszYlRtNzZSUQ?oc=5",
+     "date": "Sun, 29 Nov 2026 02:15:38 GMT"
     }
    ],
-   "n_news": 7
+   "n_news": 15
   },
   {
-   "code": "011210",
-   "name": "현대위아",
+   "code": "005380",
+   "name": "현대차",
    "market": "KOSPI",
-   "score": 52,
-   "parts": {
-    "재료": 0,
-    "거래량": 0,
-    "차트": 23,
-    "종가": 0,
-    "유동성": 6,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 23
-   },
-   "why": [
-    "뉴스: 수주·계약",
-    "오늘 급등 테마 동반: 방산",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 1%)",
-    "상단 밴드 근처(%b 0.86)",
-    "20일간 -0% 횡보(아직 덜 오름)"
-   ],
-   "warn": [],
-   "close": 50400.0,
-   "chg": 0.2,
-   "tv": 3109629600.0,
-   "vol_ratio": 1.07,
-   "close_pos": 0.21,
-   "pctb": 0.8647082367950606,
-   "bw_pctile": 0.008333333333333333,
-   "rsi14": 59.48717948717948,
-   "from_high": -0.5523978685612789,
-   "ma_aligned": false,
-   "ret5": 0.05660377358490565,
-   "ret20": -0.0039525691699604515,
-   "filings": [],
-   "themes": [
-    "방산"
-   ],
-   "news": [
-    {
-     "title": "50년 모태사업 정리한 현대위아…열관리·로보틱스로 미래 승부 - 녹색경제신문",
-     "source": "녹색경제신문",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAtRG4zTl9MVkhBWFNhTEVCNzlwZW9mWjhtWHhOMGxOSV82ZjkxbnJ4ZU56V3NKMTlBbkhxSEhKLUQyeVlyc0xTQkhSemFjTUs1QzFBUDBYQWF4X2huSXMtMlBfOGxMZkVH?oc=5",
-     "date": "Mon, 30 Nov 2026 07:19:25 GMT"
-    },
-    {
-     "title": "K2 주포 품는 현대로템…원가 낮추고 해외 수주전 선택지 넓힐까 - 데일리안",
-     "source": "데일리안",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5nbXpxREpYcE13c1o5cU13SEFuUnE1c1ZKOUV0RWRGb0hVVUFnWHBrdzBVTXRYZ2diQTlVNzRvdUlkTzJjUklaNUlLRm85dGRMOUhsVA?oc=5",
-     "date": "Mon, 30 Nov 2026 07:15:00 GMT"
-    },
-    {
-     "title": "車 목표 낮췄는데 부품사는 성장…현대차그룹 3분기 실적 온도차 - 쿠키뉴스",
-     "source": "쿠키뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9wWldHTm9USW9VX0xNa0JNNkhFbzVYNVFDTXBCa2sxamdfbzBBMG51bW5zN3pkRFljbkRCb19CM0ppeUFTckdGNGd5ZFh4eGozNkprQUR3dHBxRkpISkhtb3hYZw?oc=5",
-     "date": "Sun, 29 Nov 2026 15:11:22 GMT"
-    }
-   ],
-   "n_news": 5
-  },
-  {
-   "code": "004990",
-   "name": "롯데지주",
-   "market": "KOSPI",
-   "score": 51,
+   "score": 30,
    "parts": {
     "재료": 0,
     "거래량": 0,
     "차트": 15,
-    "종가": 5,
-    "유동성": 6,
+    "종가": 0,
+    "유동성": 10,
     "감점": 0,
     "추격": 0,
-    "뉴스": 25
+    "뉴스": 5
    },
    "why": [
-    "뉴스: 수주·계약·M&A·지배구조",
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 로봇·조선",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 6%)",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 9%)",
     "20일간 +0% 횡보(아직 덜 오름)"
    ],
    "warn": [],
-   "close": 22500.0,
-   "chg": 3.69,
-   "tv": 3735675000.0,
-   "vol_ratio": 0.56,
-   "close_pos": 0.78,
-   "pctb": 0.7007721251918555,
-   "bw_pctile": 0.058333333333333334,
-   "rsi14": 52.32558139534884,
-   "from_high": -0.43181818181818177,
+   "close": 279000.0,
+   "chg": -0.71,
+   "tv": 6995646000.0,
+   "vol_ratio": 0.05,
+   "close_pos": 0.33,
+   "pctb": 0.7158461316701549,
+   "bw_pctile": 0.09166666666666666,
+   "rsi14": 51.96078431372549,
+   "from_high": -0.6436781609195402,
    "ma_aligned": false,
-   "ret5": 0.05386416861826704,
+   "ret5": 0.05482041587901709,
    "ret20": 0.0,
-   "filings": [
-    {
-     "title": "[기재정정]대규모기업집단현황공시[분기별공시(대표회사용)]",
-     "rcept_no": "20261130001783"
-    }
-   ],
+   "filings": [],
    "themes": [
     "로봇",
     "조선",
-    "바이오",
-    "건설"
+    "전기차",
+    "전력"
    ],
    "news": [
     {
-     "title": "[오피셜] 롯데 유강남-한현희-노진혁 전부 묶었다! → 연봉 계약하게 된다. 2027시즌 보류선수 확정 - 조선일보",
-     "source": "조선일보",
-     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdXRHSWFBekNCdFNNZENtNm5pMl9TVW9qalMwdThickxhMzB4X2xjbGlvdzR6SkE1ejRaN1lOdDZFU05VT3VnWlNvZGVLVmozczFEY0pUOUlRdGJuR1VWQ3h4QnNMbzBhbHJZRzZGaF9xRU9iUFFOSWlkVmlVZFhjLUlXYw?oc=5",
-     "date": "Mon, 30 Nov 2026 09:50:00 GMT"
-    },
-    {
-     "title": "롯데관광개발, 나인앤컴퍼니 인수 PEF에 400억 출자...VIP 가족 겨냥 - 한국경제",
+     "title": "현대차 주가 바닥 찍었나… 전기차 세액공제에 기대감 '쑥' - 한국경제",
      "source": "한국경제",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1YMFY3aDJsTzZpbjJaa3BBYXJEVG8yeVZWc1VQdkVEY2RSUXBFU0R4X3NiWHJ2a3FONHQ3OWROWnV2T3lSZGJwekM1ck1iTTZod2VqMTJSVGVPQQ?oc=5",
-     "date": "Mon, 30 Nov 2026 10:32:38 GMT"
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUWTBuYkN3UHFMNUstbWRKUy1IN1oxeng2eE52aGVPWk5uQ0hTWkZTZmRmWmFDemhiREo5dnlRZkROWEx1eW12NERZTHZZdk1zU0ZjUEptMG9yUQ?oc=5",
+     "date": "Mon, 30 Nov 2026 22:00:02 GMT"
     },
     {
-     "title": "롯데바이오로직스, 송도 첫 수주로 BMS 공백 메울까 - 약사공론",
-     "source": "약사공론",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByZllYREtqQ0VqUVJnWjNuQWN6VzFmb1ZycFFfeGtOa2JLdzItTkVJeHYwSUhNQXByQjVxUnVyX1ZON2ZBZ1ZMV0YteVlaZHpwZ1AxX25jQzlsN1dHM2pkbU5ma20xaDJOLVk2OA?oc=5",
-     "date": "Mon, 30 Nov 2026 03:01:00 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "003030",
-   "name": "세아제강지주",
-   "market": "KOSPI",
-   "score": 51,
-   "parts": {
-    "재료": 35,
-    "거래량": 0,
-    "차트": 5,
-    "종가": 0,
-    "유동성": 3,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 8
-   },
-   "why": [
-    "오늘 급등 테마 동반: AI·반도체",
-    "오늘 공시: 공급계약",
-    "20일간 +5% 횡보(아직 덜 오름)"
-   ],
-   "warn": [],
-   "close": 104300.0,
-   "chg": -0.67,
-   "tv": 1481164300.0,
-   "vol_ratio": 0.76,
-   "close_pos": 0.37,
-   "pctb": 0.6515518803526681,
-   "bw_pctile": 0.16666666666666666,
-   "rsi14": 52.74390243902439,
-   "from_high": -0.5988461538461538,
-   "ma_aligned": false,
-   "ret5": 0.04404404404404394,
-   "ret20": 0.048241206030150696,
-   "filings": [
-    {
-     "title": "[기재정정]단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-     "rcept_no": "20261130800811"
-    }
-   ],
-   "themes": [
-    "AI",
-    "반도체",
-    "풍력",
-    "철강",
-    "전력"
-   ],
-   "news": [
-    {
-     "title": "세아제강, 3분기 부산물 매출 71억5700만원 - 비건뉴스",
-     "source": "비건뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4yRkpNREFUSEg1RWwyUnhLTVN5cWR3d3J5WTMzbVFDUDhjSWhjN0VLc29mUVY5eThTWGVHRTN3bHZYeGdDUUJMcWNjSi1YanZFdk40R0piNkxraThla25qbkVqcDk0dw?oc=5",
-     "date": "Sun, 29 Nov 2026 19:48:42 GMT"
+     "title": "현대차그룹, 전기차 충전 대기시간 단축 기술 국내 제조사로 확대 - 아시아경제",
+     "source": "아시아경제",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9nSlpVWlJid1NxNjhJdjVCV1dwX3NzdGpJMTA3Zmxnc2N0emdraks5MmcwMGpoZlZWdmR5V3M3YS1KZjFBUGxpOTVIRktiUXcybElaZGJhdkVHRzVjZERVZA?oc=5",
+     "date": "Mon, 30 Nov 2026 23:40:15 GMT"
     },
     {
-     "title": "[주간리뷰-강관] 멈춰 선 시장, 연말 채비 나선 업계 - 스틸데일리",
-     "source": "스틸데일리",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9YWS0zZ1o5RGpSVUhnd2J4VENJZ05IaTNvY0JGYnJPSHM3dFlidEFHYzZZYnpfZjVmX0EzbmZGb1h2LVlqMkU3TXR5TkVwck5qbjFJVWV3UFdUc1dCRFgyTERFSUNodUZuOWY5OU5kb1pzZ2gz0gF0QVVfeXFMT1hZLTNnWjlEalJVSGd3YnhUQ0lnTkhpM29jQkZick9Iczd0WWJ0QUdjNlliel9mNWZfQTNuZkZvWHYtWWoyRTdNdHlORXByTmpuMUlVZXdQV1RzV0JEWDJMREVJQ2h1Rm45Zjk5TmRvWnNnaDM?oc=5",
-     "date": "Sun, 29 Nov 2026 20:04:48 GMT"
-    },
-    {
-     "title": "이렘, 유증 흥행에 반도체 STS 공급 역량 강화 - 철강금속신문",
-     "source": "철강금속신문",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tRlQybjdINUJSelZiaWZYMVBvVXNGRGRJSVlUTWdpRllRY09NZTVNNW9EUGd2MTVvTUg3U0tOQjdxV3U5c3ZOZVpJUWR5b00tY0FEdmVlcldBVTh0NXI5eHNrcVZzbUdmWGc?oc=5",
-     "date": "Mon, 30 Nov 2026 05:48:14 GMT"
-    }
-   ],
-   "n_news": 6
-  },
-  {
-   "code": "011560",
-   "name": "세보엠이씨",
-   "market": "KOSDAQ",
-   "score": 51,
-   "parts": {
-    "재료": 35,
-    "거래량": 0,
-    "차트": 13,
-    "종가": 0,
-    "유동성": 0,
-    "감점": 0,
-    "추격": -5,
-    "뉴스": 8
-   },
-   "why": [
-    "오늘 급등 테마 동반: 건설",
-    "오늘 공시: 공급계약",
-    "상단 밴드 근처(%b 0.96)",
-    "20일간 +7% 횡보(아직 덜 오름)"
-   ],
-   "warn": [
-    "5일 +11%"
-   ],
-   "close": 21600.0,
-   "chg": 3.35,
-   "tv": 587649600.0,
-   "vol_ratio": 0.76,
-   "close_pos": 0.45,
-   "pctb": 0.9648181410749187,
-   "bw_pctile": 0.25833333333333336,
-   "rsi14": 70.53072625698324,
-   "from_high": -0.2627986348122867,
-   "ma_aligned": false,
-   "ret5": 0.1128284389489953,
-   "ret20": 0.06930693069306937,
-   "filings": [
-    {
-     "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
-     "rcept_no": "20261130900378"
-    },
-    {
-     "title": "신탁계약해지결과보고서",
-     "rcept_no": "20261130000702"
-    }
-   ],
-   "themes": [
-    "건설"
-   ],
-   "news": [
-    {
-     "title": "[데이터 뉴스룸] 건설업체 50곳 매출 3조 원대 하락…건설 업계 1~3위 현대건설·대우건설·GS건설 매출 성적표는? - 녹색경제신문",
-     "source": "녹색경제신문",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBEaXduVWNTZkJBTmNleExLNGVhdTFoU2ctQnItVnhBMldzT1ZiOXgxYlhibGp6bnNhWldSamduMld3c3BOMmQxNncxakp1ak9uMnhwNzJMdlVBeGNRUVNYSURPc1RZRDFl?oc=5",
-     "date": "Sun, 29 Nov 2026 12:25:49 GMT"
-    },
-    {
-     "title": "건설업 원가율 개선 기대...현대건설·GS건설·대우건설 무슨 호재 있나 - 핀포인트뉴스",
-     "source": "핀포인트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5vSlU0MlQ3UEdwOEpqOVNiU1lhaElISnNWNW9aeHgtMnZhSEJNVlJXQl9WMmNjQTg5U29qaGdRU1Fqa0dTZzBsZkZlRWlMS3QyaDBLNGRoNDdrRElXcVVRVmF1ZTVfWm9CY2tpUEQ3NTBuVG_SAXdBVV95cUxQbjBGZldUZC0tUmZfRGJHU0VHVXRtbXZSMWRuUldVa3J2RFlZVmFFYnNaeXJWTmdoZllURjFSMmFjejgyeTNMR3pYbm01N0pMcWRHbVFjaDFoM1JySWdGVlFpTmExUTdFQVJqNThaUnRwblZaUVB3TQ?oc=5",
-     "date": "Sun, 29 Nov 2026 06:24:13 GMT"
-    }
-   ],
-   "n_news": 2
-  },
-  {
-   "code": "375500",
-   "name": "DL이앤씨",
-   "market": "KOSPI",
-   "score": 50,
-   "parts": {
-    "재료": 0,
-    "거래량": 10,
-    "차트": 0,
-    "종가": 10,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 20
-   },
-   "why": [
-    "뉴스: 수주·계약",
-    "이틀 새 기사 15건(관심 급증)",
-    "거래량 2.2배인데 주가는 +0.5%",
-    "고가 근처 마감"
-   ],
-   "warn": [],
-   "close": 45800.0,
-   "chg": 0.55,
-   "tv": 22109446200.0,
-   "vol_ratio": 2.18,
-   "close_pos": 0.8,
-   "pctb": 0.24952385023526008,
-   "bw_pctile": 0.575,
-   "rsi14": 21.220930232558146,
-   "from_high": -0.5703564727954972,
-   "ma_aligned": false,
-   "ret5": 0.03269447576099216,
-   "ret20": -0.18214285714285716,
-   "filings": [
-    {
-     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-     "rcept_no": "20261130001546"
-    },
-    {
-     "title": "투자판단관련주요경영사항",
-     "rcept_no": "20261130800288"
-    }
-   ],
-   "themes": [],
-   "news": [
-    {
-     "title": "DL이앤씨, 9천309억원 규모 광명 하안주공9단지 재건축 수주 - 연합뉴스",
-     "source": "연합뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5YQTVnaVNCZ1haWHRyUkhicXBUVGh5U2VINFNDT0dmc2FYS190ZklzenB3RkE4RDR1U3BOMnY4RXVpVlJXWVJIXzl2U2pISVo4WE91QVc5bGdQUVFDRjNqM9IBYEFVX3lxTE5YQTVnaVNCZ1haWHRyUkhicXBUVGh5U2VINFNDT0dmc2FYS190ZklzenB3RkE4RDR1U3BOMnY4RXVpVlJXWVJIXzl2U2pISVo4WE91QVc5bGdQUVFDRjNqMw?oc=5",
-     "date": "Mon, 30 Nov 2026 02:00:27 GMT"
-    },
-    {
-     "title": "DL이앤씨, 9309억 규모 '광명 하안주공9단지 재건축' 수주 - 뉴시스",
-     "source": "뉴시스",
-     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBYeXM1cmRKN05CaTY1TXV4alVuTFo0S19mX0h6Q2lWRDJfbEM2SEtmekZYM3FoemRhNlo4YTNTR3FCS0VGTl9fbUxCamktczkybDRPOE1YT3JES3ZuQnFaX2ZHeVU1b2tCMHJyb1JWTG9pcTBSdExucNIBeEFVX3lxTFBYeXM1cmRKN05CaTY1TXV4alVuTFo0S19mX0h6Q2lWRDJfbEM2SEtmekZYM3FoemRhNlo4YTNTR3FCS0VGTl9fbUxCamktczkybDRPOE1YT3JES3ZuQnFaX2ZHeVU1b2tCMHJyb1JWTG9pcTBSdExucA?oc=5",
-     "date": "Mon, 30 Nov 2026 07:12:45 GMT"
-    },
-    {
-     "title": "DL이앤씨, 도시정비 수주 ‘4조’ 돌파… 광명 하안9단지도 품었다 - 대한경제",
-     "source": "대한경제",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1aenhVWkc4VTRqZzZmVUE3NlJONTEwcXBvY0pDXzJDVVktTjR4b0dSblRTVzNEb0hKRTB4TUJfZ2ZSZmo4NXJHakZuaFR1SnNtVHJuV1p6aW1vQXNzLXdsRnNpN1NNY0dHdW1UTlE2bmR6OEZ4?oc=5",
-     "date": "Mon, 30 Nov 2026 05:28:41 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "112610",
-   "name": "씨에스윈드",
-   "market": "KOSPI",
-   "score": 50,
-   "parts": {
-    "재료": 0,
-    "거래량": 0,
-    "차트": 5,
-    "종가": 10,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 25
-   },
-   "why": [
-    "뉴스: 수주·계약·M&A·지배구조",
-    "오늘 급등 테마 동반: AI·게임",
-    "20일간 -1% 횡보(아직 덜 오름)",
-    "고가 근처 마감"
-   ],
-   "warn": [],
-   "close": 40750.0,
-   "chg": 0.12,
-   "tv": 12282702000.0,
-   "vol_ratio": 0.45,
-   "close_pos": 0.93,
-   "pctb": 0.3339404814096831,
-   "bw_pctile": 0.5416666666666666,
-   "rsi14": 19.79166666666667,
-   "from_high": -0.48677581863979846,
-   "ma_aligned": false,
-   "ret5": 0.0435339308578746,
-   "ret20": -0.0145102781136639,
-   "filings": [],
-   "themes": [
-    "AI",
-    "풍력",
-    "게임",
-    "철강",
-    "전력"
-   ],
-   "news": [
-    {
-     "title": "[개장 전 주요공시] 카카오게임즈, 미투온 인수 마무리 외 - 자본시장뉴스",
-     "source": "자본시장뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aOUxpYWFyWHBhTENOYW8zSEN5TlFZNmFuVkRIUldpRUFQazdNeTZIa3d0V1g0cmp0eDFsT19kTnhyMzVfTVVLVkQ5ZUZrdHhQQmpDMTgwOGJkYlF3MERhVVRmcWcxV1U?oc=5",
-     "date": "Sun, 29 Nov 2026 23:00:00 GMT"
-    },
-    {
-     "title": "해상풍력 입찰 정보 미리 공개… 씨에스윈드·SK오션플랜트 '눈길' - 핀포인트뉴스",
-     "source": "핀포인트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBZUTJILVNhR2pXS0gyVnFmN2t2MTEySUpoTFBMN0xCOG1MemFIUGVEWGFlQ1MyNXBVenNYc0tWaklIN3NsVkFodHFHcGpjbjBYRkJKeDRHajFZM2x6WGVGdkZYUXlNakZ5VVhqSHBQZFdMQTTSAXdBVV95cUxNbUFWUVo4eklCT1hVX3l5eWVJeTNPVXd2Z3JKZmptRHllTDU5ZFQtVVg3R1ZITW01RHVCVWxuOUhwUnNpWnFjVkxZTC1QbF9TU0t5d0FEbThIRFpBYS1sUFlfTnM0SU94SXlGNGZXdXRMMzVsNmN3RQ?oc=5",
-     "date": "Mon, 30 Nov 2026 08:07:37 GMT"
-    },
-    {
-     "title": "해상풍력 수주 다시 열린다…씨에스윈드·LS·HD현대일렉트릭도 주목 - 핀포인트뉴스",
-     "source": "핀포인트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3dDNOYk1TeXZoVVZvZzZCUDdiVkprZzFfY3Y0UkZiSnhuMFRvTV9CajlhVS1BbUx4WGJWSHBBSjNkOW0ydXNkNnFabm5xU0NWU3lSZThEOFphWG95b3dVNk8yUDNBc3FyenM1emh0dWFsazl3WERB0gF3QVVfeXFMUHd0M05iTVN5dmhVVm9nNkJQN2JWSmtnMV9jdjRSRmJKeG4wVG9NX0JqOWFVLUFtTHhYYlZIcEFKM2Q5bTJ1c2Q2cVpubnFTQ1ZTeVJlOEQ4WmFYb3lvd1U2TzJQM0FzcXJ6czV6aHR1YWxrOXdYREE?oc=5",
-     "date": "Sun, 29 Nov 2026 07:35:19 GMT"
-    }
-   ],
-   "n_news": 6
-  },
-  {
-   "code": "004020",
-   "name": "현대제철",
-   "market": "KOSPI",
-   "score": 50,
-   "parts": {
-    "재료": 0,
-    "거래량": 0,
-    "차트": 15,
-    "종가": 0,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 25
-   },
-   "why": [
-    "뉴스: 신기술·신제품·정책·수혜",
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 반도체·방산",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 1%)",
-    "20일간 -5% 횡보(아직 덜 오름)"
-   ],
-   "warn": [],
-   "close": 27350.0,
-   "chg": 0.92,
-   "tv": 8149999150.0,
-   "vol_ratio": 0.84,
-   "close_pos": 0.43,
-   "pctb": 0.31780966577956826,
-   "bw_pctile": 0.008333333333333333,
-   "rsi14": 41.0958904109589,
-   "from_high": -0.4573412698412699,
-   "ma_aligned": false,
-   "ret5": 0.026266416510319024,
-   "ret20": -0.051993067590987874,
-   "filings": [],
-   "themes": [
-    "반도체",
-    "방산",
-    "건설",
-    "철강",
-    "전력"
-   ],
-   "news": [
-    {
-     "title": "현대제철·포스코 美 제철소 부두 건설 숨통… 설비 발주·전력 확보 - 뉴스1",
-     "source": "뉴스1",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBHdTBKbmhoY3MzMHE5R3V4blRKYk16bUVvU29ONzdVeko1czR6MVdpa1ppeUk0eFQwZnJsSHVNYWF5a0xEZ04xZTFIQ2pVYkJPWWE1SU04WjdISmxtTHhkMGdrUms?oc=5",
-     "date": "Sat, 28 Nov 2026 22:30:00 GMT"
-    },
-    {
-     "title": "현대제철, 12월 철근價 단계적 인상...동절기 대규모 비가동 - 스틸데일리",
-     "source": "스틸데일리",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE82REVBaXlZRlR1Q1lHRDNnbmlfRzExbm9KaWRnV1h2eUxuLVRMdmNKTUd6WmE0NXJSbGNMeUtfSFdRNnF3LW43cHFpeDJJUzA0dkU4NlFrTlBNREpWLTJsUER1bzVDVXRPd0pmYlFTanXSAXRBVV95cUxQak85dGFZUTJHZ1lBR1pHVHA4SmprdGcxNGRwQm9Lc282NmQ5ZEt3MU53c0JVUmhMcHlvc1p1R0RjNVMxR0phYU9oN2sxb3VyMG9aTkJ5dXJ6a2xrUFdCZUNmYkdlaXFsQV9qem1Pb2RmNHh0Zw?oc=5",
-     "date": "Mon, 30 Nov 2026 06:03:57 GMT"
-    },
-    {
-     "title": "현대제철, 발달장애 예술인 일자리 확대…8개 사업장 투자 - 뉴스투데이",
-     "source": "뉴스투데이",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1mdkZfU0R2Sk5MdzVhVzU5TUdEV0hxb1MtOVZ4aVp5WWQzdWRDWGpfa0VxSGhLZXU0RzRsX1NYZFRNeDdFMm0tNS1Dbm5DQkpNT3lRWW94bjZNQUxWZVE?oc=5",
-     "date": "Mon, 30 Nov 2026 05:56:00 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "000120",
-   "name": "CJ대한통운",
-   "market": "KOSPI",
-   "score": 50,
-   "parts": {
-    "재료": 0,
-    "거래량": 0,
-    "차트": 13,
-    "종가": 10,
-    "유동성": 6,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 21
-   },
-   "why": [
-    "뉴스: 신기술·신제품",
-    "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 금융",
-    "상단 밴드 근처(%b 0.99)",
-    "20일간 +6% 횡보(아직 덜 오름)",
-    "고가 근처 마감"
-   ],
-   "warn": [],
-   "close": 71100.0,
-   "chg": 2.01,
-   "tv": 3883766400.0,
-   "vol_ratio": 1.27,
-   "close_pos": 0.85,
-   "pctb": 0.9908522356152574,
-   "bw_pctile": 0.23333333333333334,
-   "rsi14": 64.46280991735537,
-   "from_high": -0.5383116883116883,
-   "ma_aligned": false,
-   "ret5": 0.05022156573116687,
-   "ret20": 0.05961251862891204,
-   "filings": [
-    {
-     "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-     "rcept_no": "20261130000182"
-    }
-   ],
-   "themes": [
-    "금융"
-   ],
-   "news": [
-    {
-     "title": "CJ대한통운 해상특송센터 가보니…통관부터 택배 분류 ‘원스톱’ - 서울경제TV",
+     "title": "현대차그룹·채비, 충전 시작 속도 개선…국내 인프라 확대 적용 - 서울경제TV",
      "source": "서울경제TV",
-     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCWGgxVFpTM0MyQ2Fwc0RhZXpmazNaLW9XeWZWb0tZNkxzSUNYSm5OYWFXMS1ST0loT0tmRXpyUWNqeXF6MUJ4TzV1cnd3TjA5Z1N4d3hCRWNjOV9QTFhzN2k0TE0?oc=5",
-     "date": "Mon, 30 Nov 2026 08:59:04 GMT"
-    },
-    {
-     "title": "CJ대한통운, 국내 최대 민간 특송통관장 가동…中 직구 상품 3일 배송 - 이투데이",
-     "source": "이투데이",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8tQjBXX21aN25kci1JYUN0WTFJNl9jSmxCQjdqVG0tOFVINWRobzllbHBWUEdISWVhWFlZa3FrYTlaQlpLWUI1T3RaN1BDQVQ3QVVReQ?oc=5",
-     "date": "Sun, 29 Nov 2026 01:00:00 GMT"
-    },
-    {
-     "title": "CJ대한통운, 인천항에 해상 전자상거래 물류센터 개설 - 뉴스핌",
-     "source": "뉴스핌",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5oV3gtTFVaODQtSGxVRlE1ek43NnNMbnI3cjA3NS0xcU5pME5qeGxqcE9mRUpzV0xpMWdaYnJncTdBTW1vaDYtT0p0VjgyM0QzREV2SkM4ajV0S0Zt?oc=5",
-     "date": "Sun, 29 Nov 2026 07:40:00 GMT"
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5jNENxNnRRZ05EOUNueEZjQm1rcmY5ODA5SUJqMUZDTkt2bHNiYm1tMnBlQnVTX3lfOEZQamtsNnRkTnBMTTJGUkdPUldOZ2MtMmdnTlZUYU1QaVhEUjVFZ2VjRk0?oc=5",
+     "date": "Mon, 30 Nov 2026 23:21:43 GMT"
     }
    ],
    "n_news": 15
   },
   {
-   "code": "012330",
-   "name": "현대모비스",
+   "code": "006260",
+   "name": "LS",
    "market": "KOSPI",
-   "score": 49,
+   "score": 30,
    "parts": {
     "재료": 0,
-    "거래량": 4,
-    "차트": 10,
+    "거래량": 0,
+    "차트": 5,
     "종가": 10,
-    "유동성": 10,
+    "유동성": 0,
     "감점": 0,
     "추격": -10,
     "뉴스": 25
    },
    "why": [
-    "뉴스: 수주·계약·정책·수혜",
+    "뉴스: 수주·계약·신기술·신제품",
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 조선",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 15%)",
+    "20일간 -9% 횡보(아직 덜 오름)",
     "고가 근처 마감"
    ],
    "warn": [
-    "5일 +13%"
+    "5일 +14%",
+    "4일 연속 상승"
    ],
-   "close": 355000.0,
-   "chg": 4.41,
-   "tv": 143701515000.0,
-   "vol_ratio": 1.73,
-   "close_pos": 0.81,
-   "pctb": 0.667995120173776,
-   "bw_pctile": 0.15,
-   "rsi14": 52.31788079470199,
-   "from_high": -0.5681265206812651,
+   "close": 188500.0,
+   "chg": 3.17,
+   "tv": 900276000.0,
+   "vol_ratio": 0.03,
+   "close_pos": 0.94,
+   "pctb": 0.695196573039373,
+   "bw_pctile": 0.2916666666666667,
+   "rsi14": 49.031007751937985,
+   "from_high": -0.6879139072847682,
    "ma_aligned": false,
-   "ret5": 0.12519809825673534,
-   "ret20": 0.012838801711840153,
-   "filings": [
-    {
-     "title": "자기주식처분결과보고서",
-     "rcept_no": "20261130001733"
-    }
-   ],
-   "themes": [
-    "조선"
-   ],
-   "news": [
-    {
-     "title": "[리포트 브리핑]현대모비스, '견조한 실적, 보스턴다이내믹스 수혜주' 목표가 720,000원 - 미래에셋증권 - 뉴스핌",
-     "source": "뉴스핌",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5vR1EwRE9wemMzQW5VMzl0ZU1td3BoYzZxSmhvdExyTVlCMUNmWndNQzM1SktBZnNQN0x1OVhqMjJSUWVyZU5YcVlDX2VUTmdyMUNuNm4wTjhVQmZU?oc=5",
-     "date": "Sun, 29 Nov 2026 23:31:00 GMT"
-    },
-    {
-     "title": "현대모비스, 허리띠 졸라매고 램프 매각 왜?…현금 유출 딜레마 [fn마켓워치] - 파이낸셜뉴스",
-     "source": "파이낸셜뉴스",
-     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zbnd2UTRzWFhxU29ZcEVUalFCQWRmTHRuRXhuZlQwVUFhTkFQNklCUTU4TU9QUnFEN2pmZW1UTVJXSnhia29ZWWw3cHRMTTdEN1JRamdXTC1BUQ?oc=5",
-     "date": "Mon, 30 Nov 2026 05:49:17 GMT"
-    },
-    {
-     "title": "현대모비스, '2조 육박' R&D 투자로 미래 모빌리티 경쟁력 고도화 - 이데일리",
-     "source": "이데일리",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUHRGOXdvd2FBNS1tNzI0c0JnRWIyTFZ0QXdtNFVRNG1kbmZPaWVOcUQ0ZThTak4yQ0l0Mk5RWm4zdmFYTkprS3BWUkVjVnRGQ0MtYTB5TWEtU05oSjFCTEQteUpQRTltYkxudHREWGRubk10aWJnQWptSXFKYU1Ncg?oc=5",
-     "date": "Sun, 29 Nov 2026 18:00:04 GMT"
-    }
-   ],
-   "n_news": 15
-  },
-  {
-   "code": "041190",
-   "name": "우리기술투자",
-   "market": "KOSDAQ",
-   "score": 49.0,
-   "parts": {
-    "재료": 0,
-    "거래량": 0,
-    "차트": 23,
-    "종가": 10,
-    "유동성": 6,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 10.0
-   },
-   "why": [
-    "뉴스: M&A·지배구조·정책·수혜",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 2%)",
-    "상단 밴드 근처(%b 0.81)",
-    "20일간 -0% 횡보(아직 덜 오름)",
-    "고가 근처 마감"
-   ],
-   "warn": [
-    "뉴스에 이미 '급등·상한가' 기사"
-   ],
-   "close": 4720.0,
-   "chg": 2.5,
-   "tv": 3381936640.0,
-   "vol_ratio": 1.09,
-   "close_pos": 0.82,
-   "pctb": 0.8115155520418529,
-   "bw_pctile": 0.016666666666666666,
-   "rsi14": 51.800554016620495,
-   "from_high": -0.49787234042553197,
-   "ma_aligned": false,
-   "ret5": 0.06546275395033851,
-   "ret20": -0.0010582010582010914,
+   "ret5": 0.13691194209891444,
+   "ret20": -0.08937198067632846,
    "filings": [],
-   "themes": [
-    "스테이블코인",
-    "비트코인"
-   ],
-   "news": [
-    {
-     "title": "XRP 0.90달러 사수에 운명 달렸다…우리기술투자·한화투자증권도 촉각 - 핀포인트뉴스",
-     "source": "핀포인트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5IdVg4V1ZjcGhFNEItc2VNejU5OWtubW9kZnFYXzZqVGRlOElsYUM5VDJRbzVvUDhoc3ZxQWd2QUxvVGk0eUZjWW9hOWRLbXBUN2ZxenZkSzlhUUVjc3ZmdmpXLWkzd1c2d1ZhTDU5X1ZnbW_SAXdBVV95cUxNazVPa2x1ajJLX3pTcDFZR2lFV0Fya3FDOENTeWlJQkFzYTBzQzV3QWRpd0VJMkFWX19JTFBYcjhXbEotVTVOdlNRaU1QWEE2Q2FRS1RDaS15dHIxTjBUaDFaMnBaT3pxbjJqT2hsaUt1MEVmOHkxVQ?oc=5",
-     "date": "Sun, 29 Nov 2026 20:20:07 GMT"
-    },
-    {
-     "title": "비트코인보다 뜨거운 테더 거래…우리기술투자·한화투자증권 움직이나 - 핀포인트뉴스",
-     "source": "핀포인트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ldTNLRTV3LXNjZEF1ZGI5Rl9SMlUzX1lTNWszYVBTWnB6UlRuOTNBUHd6MXRCMkFyQmItU25WdHJNcm91VmpmUXpCaUhfTmdsSXVuaWZlTkVjcGVCMy1QeG16U3g1dVU2M0dZQU5fZUs4a3fSAXdBVV95cUxQMS04SV9ENHJqWVRsQS0ybDJYZTVfTFVyQTlGYTVmd1BINXpHSUYyMGpHN0ZMeUpQZ0twRkxlRkd2ZmVZNEpHcUU4alo2VkZadXdab1A5aDZmdmh2RXJ4RjhVVHRVTWNKVGhMR2E1TDBTVGJvZlY3SQ?oc=5",
-     "date": "Sun, 29 Nov 2026 23:45:56 GMT"
-    },
-    {
-     "title": "유안타증권 \"비트코인 믿었던 투자자들마저 등 돌렸다…티사이언티픽·위지트 향방은?\" | - 핀포인트뉴스",
-     "source": "핀포인트뉴스",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1qVG5mREVTMXdlZFNkUEIzN29DX1p3b0NNSTRfekwtUjUyemJuaHhOaDlteEpLRGFXbEJRaXl6M0JkOGt1MF90T1lfajgyQ0JqM1lyT3BqWTZGV3RSRlRfTDJ4ZC1rYk9fcjhySng2LXJDd2hIeHk4?oc=5",
-     "date": "Mon, 30 Nov 2026 09:47:18 GMT"
-    }
-   ],
-   "n_news": 6
-  },
-  {
-   "code": "348370",
-   "name": "엔켐",
-   "market": "KOSDAQ",
-   "score": 48.5,
-   "parts": {
-    "재료": 28,
-    "거래량": 0,
-    "차트": 0,
-    "종가": 0,
-    "유동성": 10,
-    "감점": 0,
-    "추격": 0,
-    "뉴스": 10.5
-   },
-   "why": [
-    "이틀 새 기사 10건(관심 급증)",
-    "오늘 급등 테마 동반: 전력",
-    "오늘 공시: 공개매수·합병"
-   ],
-   "warn": [
-    "뉴스에 이미 '급등·상한가' 기사"
-   ],
-   "close": 10150.0,
-   "chg": -4.34,
-   "tv": 11323593750.0,
-   "vol_ratio": 3.72,
-   "close_pos": 0.12,
-   "pctb": 0.2076662926455294,
-   "bw_pctile": 0.9916666666666667,
-   "rsi14": 30.655858511422252,
-   "from_high": -0.9033333333333333,
-   "ma_aligned": false,
-   "ret5": -0.04694835680751175,
-   "ret20": -0.4022379269729093,
-   "filings": [
-    {
-     "title": "[기재정정]최대주주변경을수반하는주식담보제공계약체결",
-     "rcept_no": "20261130901037"
-    },
-    {
-     "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-     "rcept_no": "20261130001099"
-    },
-    {
-     "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-     "rcept_no": "20261130001075"
-    },
-    {
-     "title": "주식등의대량보유상황보고서(일반)",
-     "rcept_no": "20261130001053"
-    }
-   ],
    "themes": [
     "전력"
    ],
    "news": [
     {
-     "title": "엔켐, 차입금리 30%대인데 신용등급 또 하락…유동성 위기 심화 [크레딧첵] - 에너지경제신문",
-     "source": "에너지경제신문",
-     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1oVXJwVHVFd0VybmFpdEU3X0JkcFg0SEVlamVheWd0OFhBSWhzb0FzVkZ6QjlJem1MNmpkLU8zU0xXUlJ1NmhzZjJOLUtDcmJrQVozc2JPbHJibFE?oc=5",
-     "date": "Mon, 30 Nov 2026 01:57:50 GMT"
+     "title": "LS일렉트릭, 제13회 전국 수중사진 공모전 시상식 개최 - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE95UktzOXJFSVFVVkN2RktIQlJvZ2kzXzNKMlJGdFBQTkN1cmE0NXJjbjFnV05xaXVuVUZoXzBlNUVvNE14ZXhHNW1fc0tFd2FndlFyeHJSTlFDTC1l?oc=5",
+     "date": "Mon, 30 Nov 2026 23:49:00 GMT"
     },
     {
-     "title": "엔켐 사채등급 B+ 추락, 1200억 고금리 빚 상환 위기 - 한국신용신문",
-     "source": "한국신용신문",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE04blI4NHlRWTI4YkMwZC1NS3JHMjhSNlBDVlNnNURkOFgtRm5NRG9XZ1B4ZGxqMmN5MEVvWDlCMkZhaE1uVFN1NW80bTFDQlNyYURhTkpSalBiUW92cHpDWThuODNya21XYS13?oc=5",
-     "date": "Mon, 30 Nov 2026 02:46:00 GMT"
+     "title": "LS일렉트릭, 제13회 수중사진 공모전 시상…30점 입상 - 이투데이",
+     "source": "이투데이",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sd1FUY2FJcVQ1OEhfdVpEd2tzcnEtaS1GaWhsX1VybXVSUmFFeTNkbV9ibUl6M0dyQ3VYRnFmeDl2WnZqVlJhV0hqN2xyY2hlSXJaWA?oc=5",
+     "date": "Mon, 30 Nov 2026 23:56:00 GMT"
     },
     {
-     "title": "엔켐, 최대주주 와이어트그룹 측 주식등 보유 비율 2.04%p 감소 - 디지털투데이",
-     "source": "디지털투데이",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9vZHFPU0hYYk1tYlNQWWtaeVNKZmo4RjNXQ3lSYzFlVV9UM09FYnFGWGRJNkpucFhsS1ZSUXhGS2psT2g0ZHNndW5vcFZLQXVtN1RpT24zWlQ5cXdnZkctLUtQcHl2Y0xTdEtGdFBubHJDdWpCbk40Ml9zRQ?oc=5",
-     "date": "Mon, 30 Nov 2026 10:02:01 GMT"
+     "title": "LS證 “코스피 하단 확인, 5500선까지 반등 여력…6500선 직행은 어려워” - Chosunbiz",
+     "source": "Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTEFfQzhUOTJ5U3VCbDQwN0x6aTQtMVFWNlU4QWdteGl0M1JTSDZFV1N3VWg3a1BJR19WYTJkbng4b2tYcjNtZzlWN2Npem1SYVRUNEc4UHhKWG9KbGxjS2NjNGtOM0RyXzRsdWxBbVFGdE82dG1mdFBUc045WUpiSkFKazRYakFR0gGcAUFVX3lxTFBjYkJPdjcyUVI5MVFWR2pOcTJXVUtsR0VsWTBISEtqdGFGaXN1a25Eb0pJQlBwYTZTdFVKMVRlX01YTlBSREtsVDhETU1Kd1hPRXdmY1VCS1ZhWDFFSFpMRGpJSHBNZUp4cHFmS1NYN1MyNFZheGZBN2g2elJZS2RieUkyRTdLSnRldVlLTzQ5V1AzNk1vVmVVNTZZRQ?oc=5",
+     "date": "Sun, 29 Nov 2026 23:34:00 GMT"
     }
    ],
-   "n_news": 10
+   "n_news": 15
   },
   {
-   "code": "316140",
-   "name": "우리금융지주",
+   "code": "034220",
+   "name": "LG디스플레이",
    "market": "KOSPI",
-   "score": 48,
+   "score": 30,
    "parts": {
     "재료": 0,
-    "거래량": 10,
-    "차트": 15,
+    "거래량": 0,
+    "차트": 5,
     "종가": 0,
-    "유동성": 10,
+    "유동성": 0,
     "감점": 0,
     "추격": 0,
-    "뉴스": 13
+    "뉴스": 25
+   },
+   "why": [
+    "뉴스: M&A·지배구조·신기술·신제품",
+    "이틀 새 기사 15건(관심 급증)",
+    "20일간 -6% 횡보(아직 덜 오름)"
+   ],
+   "warn": [],
+   "close": 6850.0,
+   "chg": -1.01,
+   "tv": 628446400.0,
+   "vol_ratio": 0.04,
+   "close_pos": 0.23,
+   "pctb": 0.38666052091823155,
+   "bw_pctile": 0.35,
+   "rsi14": 39.7196261682243,
+   "from_high": -0.6183844011142061,
+   "ma_aligned": false,
+   "ret5": 0.019345238095238138,
+   "ret20": -0.05647382920110189,
+   "filings": [],
+   "themes": [],
+   "news": [
+    {
+     "title": "LG디스플레이, 2026년 특허기술상 1등 영예 - 서울Pn",
+     "source": "서울Pn",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9fTk1ydUFRQTVXWmg0cW5IMWVOWkhDdTFtTjYxMWtMUE96QVBSRzFXRFhNR0o1OExOOVUxY2FjLXI4YVRxUE54bUU2Nm5SbXRWMXZLaGotX3VfZ3JNYWlpQlln?oc=5",
+     "date": "Sun, 29 Nov 2026 04:57:17 GMT"
+    },
+    {
+     "title": "中 BOE, 비전옥스 인수 추진…삼성디스플레이 턱밑 추격 - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NOTZvNkhRR24tbFlwQWxfbmNWeUNBa3dWclhhMnBIVThMOFFudkp2Y2ttU1RmTl9iV0NuaC01SVBEaXhfNmxaRGY0WWpFaWJkZmNia2Z5RzJOQnh0?oc=5",
+     "date": "Mon, 30 Nov 2026 04:55:00 GMT"
+    },
+    {
+     "title": "삼성디스플레이, 日 에이조에 QD-OLED 공급 - 뉴스핌",
+     "source": "뉴스핌",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9PS1R4NEZNWllXYktJOVZiUTNqeDFxeXZZYi1YUElNaExfQ251SUN1VHVNUVpiTGdpaVBhTmdKaUpXUTc2N0dWa0NhM0tNdDJVaW1NSHR0NFBoRFpv?oc=5",
+     "date": "Mon, 30 Nov 2026 23:11:00 GMT"
+    }
+   ],
+   "n_news": 15
+  },
+  {
+   "code": "069540",
+   "name": "빛과전자",
+   "market": "KOSDAQ",
+   "score": 29,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 23,
+    "종가": 10,
+    "유동성": 10,
+    "감점": 0,
+    "추격": -17,
+    "뉴스": 3
+   },
+   "why": [
+    "뉴스: 신기술·신제품·정책·수혜",
+    "이틀 새 기사 13건(관심 급증)",
+    "볼린저 스퀴즈(밴드폭 6개월 하위 6%)",
+    "상단 밴드 근처(%b 0.90)",
+    "20일간 +1% 횡보(아직 덜 오름)",
+    "고가 근처 마감"
+   ],
+   "warn": [
+    "5일 +22%",
+    "4일 연속 상승",
+    "악재 뉴스"
+   ],
+   "close": 3820.0,
+   "chg": 0.53,
+   "tv": 7388972520.0,
+   "vol_ratio": 0.31,
+   "close_pos": 0.89,
+   "pctb": 0.903485668205596,
+   "bw_pctile": 0.058333333333333334,
+   "rsi14": 54.568527918781726,
+   "from_high": -0.528395061728395,
+   "ma_aligned": false,
+   "ret5": 0.22239999999999993,
+   "ret20": 0.0079155672823219,
+   "filings": [],
+   "themes": [],
+   "news": [
+    {
+     "title": "빛과전자, KF-21·6G 광부품 개발 성과 공개 - 딜사이트",
+     "source": "딜사이트",
+     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBBbDBvc2F4bFlkYmkyRnA1aThKMng5eEZkOHk4eVpZLVotRzloUThxUThrX0lBV1paMDVLVVVZTGJUbjRmaGJqMWdQaHl3NjQ?oc=5",
+     "date": "Mon, 30 Nov 2026 07:52:52 GMT"
+    },
+    {
+     "title": "빛과전자, KF-21 광부품 24개 시험 통과…6G 사양 충족 - 블로터",
+     "source": "블로터",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGVHllZUtvR0dPTzF5aWVOOVJPaTU3WDA1OGk5R2FQcE9yelcycUxkUEwzd2FLalNGYm9rWGxiRTNrZ3YwVE83TFZsTE1YMXMxQmY2LThQVHlZQlV5ZUpySE9wbEpkUG400gFsQVVfeXFMTnhLTy0xNHo5UmlweUxhbHAyUDQ5aTgyMnBENi1Cd2JjS2taTlZwMndDSnY5TU9pa0RUMGtKbDJ1ZWR3VkxfN2xpSnpZNEJPMXNTWlp2QmlQb2tqa1RpRjdEeHNHZzlweVQyUlFE?oc=5",
+     "date": "Mon, 30 Nov 2026 07:37:53 GMT"
+    },
+    {
+     "title": "빛과전자, KF-21 임무컴퓨터·6G 광부품 논문 3편 발표 - 서울경제",
+     "source": "서울경제",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBuLWdiN2NsOVRBb0syN3dQM2tvaTZBZEs1YkFGZW9HRk9QWFo4bVZrZlFzNG1SR08wMV92WXI1bkFrSW1wMkxPdlhrOVNNc1dtanfSAVNBVV95cUxPenFkYmFEdUxpTEZyQ2hTaWFlQVE4djJuVFNpSW1JRXdzQTZaVlFueThPdXEwRHJLLUFjaFJuNGdCeEd0MG1FVzgwUk5qQ0lKVFFydw?oc=5",
+     "date": "Mon, 30 Nov 2026 08:20:04 GMT"
+    }
+   ],
+   "n_news": 13
+  },
+  {
+   "code": "403870",
+   "name": "HPSP",
+   "market": "KOSDAQ",
+   "score": 29,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 23,
+    "종가": 0,
+    "유동성": 6,
+    "감점": 0,
+    "추격": 0,
+    "뉴스": 0
+   },
+   "why": [
+    "볼린저 스퀴즈(밴드폭 6개월 하위 10%)",
+    "상단 밴드 근처(%b 0.83)",
+    "20일간 +4% 횡보(아직 덜 오름)"
+   ],
+   "warn": [],
+   "close": 42200.0,
+   "chg": -1.06,
+   "tv": 3640425200.0,
+   "vol_ratio": 0.05,
+   "close_pos": 0.47,
+   "pctb": 0.8268874508423233,
+   "bw_pctile": 0.1,
+   "rsi14": 51.51006711409395,
+   "from_high": -0.5413043478260869,
+   "ma_aligned": false,
+   "ret5": 0.057644110275689275,
+   "ret20": 0.043263288009888656,
+   "filings": [],
+   "themes": [],
+   "news": [
+    {
+     "title": "HPSP 최대주주 히트2025홀딩스, 주식담보 계약…담보 실행 땐 지분 20.41%→0% - www.numbers.co.kr",
+     "source": "www.numbers.co.kr",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5wVWxFUm5DLTM1WmFmMzRpWjRRSkpIeVlIWkNjRlZiMU0tdnp1cjhCakM4U25zcEtyQTlCb3JvaGhzOVY4U3JMcWpzMVQ0Vms5cy11SGUwOXV5c0hZUDBUeWxqdXRxMVM5Z2Fz?oc=5",
+     "date": "Mon, 30 Nov 2026 05:09:02 GMT"
+    },
+    {
+     "title": "HPSP 4만2400원…3분기 매출 516억원 - 잡포스트",
+     "source": "잡포스트",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBGazFHVTVsX1pwbHR4WkFPdU55dFNGRjI0WDd0ZFdvaWltem1YMWFCdEl0QTFWRzZrTjUxTHM5LUhxb09nenFvaU0yM09uTjdzTUtITDJ6LXRYckxDQkZnNXNQMVZOUGNnRXlOaEsxRm1od9IBckFVX3lxTFBGazFHVTVsX1pwbHR4WkFPdU55dFNGRjI0WDd0ZFdvaWltem1YMWFCdEl0QTFWRzZrTjUxTHM5LUhxb09nenFvaU0yM09uTjdzTUtITDJ6LXRYckxDQkZnNXNQMVZOUGNnRXlOaEsxRm1odw?oc=5",
+     "date": "Mon, 30 Nov 2026 05:33:42 GMT"
+    }
+   ],
+   "n_news": 2
+  },
+  {
+   "code": "086520",
+   "name": "에코프로",
+   "market": "KOSDAQ",
+   "score": 29,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 10,
+    "유동성": 6,
+    "감점": 0,
+    "추격": -5,
+    "뉴스": 5
    },
    "why": [
     "이틀 새 기사 15건(관심 급증)",
-    "오늘 급등 테마 동반: 금융",
-    "거래량 2.5배인데 주가는 +0.3%",
-    "볼린저 스퀴즈(밴드폭 6개월 하위 0%)",
-    "20일간 +2% 횡보(아직 덜 오름)"
+    "상단 밴드 근처(%b 0.88)",
+    "20일간 +7% 횡보(아직 덜 오름)",
+    "고가 근처 마감"
    ],
-   "warn": [],
-   "close": 31200.0,
-   "chg": 0.32,
-   "tv": 128028825600.0,
-   "vol_ratio": 2.46,
-   "close_pos": 0.37,
-   "pctb": 0.3659562438710011,
-   "bw_pctile": 0.0,
-   "rsi14": 50.4424778761062,
-   "from_high": -0.24819277108433735,
+   "warn": [
+    "5일 +14%"
+   ],
+   "close": 76400.0,
+   "chg": 0.79,
+   "tv": 2977537200.0,
+   "vol_ratio": 0.04,
+   "close_pos": 1.0,
+   "pctb": 0.8835901003479624,
+   "bw_pctile": 0.425,
+   "rsi14": 54.285714285714285,
+   "from_high": -0.5978947368421053,
    "ma_aligned": false,
-   "ret5": 0.019607843137254832,
-   "ret20": 0.022950819672131084,
+   "ret5": 0.13521545319465078,
+   "ret20": 0.07152875175315576,
    "filings": [],
    "themes": [
+    "전기차",
     "금융"
    ],
    "news": [
     {
-     "title": "우리금융, 자본비율 '꼴찌'→1등 역전..지방지주들 13% 밑돌아 - 머니투데이 - 머니투데이",
-     "source": "머니투데이",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Ud1YycmNac2lBYzlCVmpBZXdXQ3AyX2hXbk54TDZic0VYUmsxMjNVTjY3dkZVVVZUMGVMNDEzMHBPZktRTlVqM0tvcm40QWtCU3JZZjl3TS0wQ1NvX28xZlNTMHFKVTlCMVNvWXBvTkTSAXBBVV95cUxPVHdWMnJjWnNpQWM5QlZqQWV3V0NwMl9oV25OeEw2YnNFWFJrMTIzVU42N3ZGVVVWVDBlTDQxMzBwT2ZLUU5VajNLb3JuNEFrQlNyWWY5d00tMENTb19vMWZTUzBxSlU5QjFTb1lwb05E?oc=5",
-     "date": "Sun, 29 Nov 2026 21:00:00 GMT"
+     "title": "에코프로비엠 유증에 10월 주식발행 4배 이상↑…올 들어 최대 - 연합뉴스",
+     "source": "연합뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ibG5Bc0lsLV9wUkRGeHc4RmYtekozMEZsUWRFaGkyZTR3Y3V3TGNSSFZpZldXV09FOGlBU2tWSU5tMERLWjlxUEpYcEx6eUl5QVE2TDgzSzY0aTctWmV6Y9IBYEFVX3lxTE1ibG5Bc0lsLV9wUkRGeHc4RmYtekozMEZsUWRFaGkyZTR3Y3V3TGNSSFZpZldXV09FOGlBU2tWSU5tMERLWjlxUEpYcEx6eUl5QVE2TDgzSzY0aTctWmV6Yw?oc=5",
+     "date": "Mon, 30 Nov 2026 21:00:00 GMT"
     },
     {
-     "title": "[금융권 풍향계] 우리금융, 다문화 장학생 금융교육 실시 外 - 에너지경제신문",
-     "source": "에너지경제신문",
-     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE01T0lkZ3NvX09MWjhxR0F3TnVkYVN6ZFBjMzNEUG9fcVFZRWNMZEpaSVNBRTQ2QWhZYVF2cTZfT1MwQVZBYzhWS2hveVJVTE05SHVmV29wRmhNeFR4cll4U0Z4NA?oc=5",
-     "date": "Mon, 30 Nov 2026 06:54:59 GMT"
+     "title": "에코프로비엠 유증에…기업 직접금융 한 달 새 17% 늘었다 - 자본시장뉴스",
+     "source": "자본시장뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1OaVRSU2NVRFBkM0ZGYnRYLVplcmFidEc4dVF4cmRON1B3UFEtNW15V3M2amFfZzROLUxDNkt4U3ZMTXlEa0FWWTdEaFkzVWRqZ252YThxRDBId29MV2RKUWQ0Tndwems?oc=5",
+     "date": "Mon, 30 Nov 2026 23:21:06 GMT"
     },
     {
-     "title": "우리금융·사랑의달팽이, 클라리넷 앙상블 정기연주회 진행 - 뉴스핌",
-     "source": "뉴스핌",
-     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE55Ni1EZ0tKOG82U3A0aTBTZFlwS3B0ZXlLWXpvNVhjZDlLREhZeHZXRnp6bkg5WmhlTkJNVzlWNURFV2FiOEtQWFlleUxBX3M1eFp1STJHTnNhckZu?oc=5",
-     "date": "Mon, 30 Nov 2026 05:05:00 GMT"
+     "title": "에코프로비엠, 목표가 48% 하향…실적 회복 지연에 눈높이 조정-다올 - 이데일리",
+     "source": "이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVGhHWU1PSW5uQ3JBdlY3UVV1MHZDTTFvZ0JuVjdPRjFRTHFrZ1VXSkNoVm0wc0pOZkFwM3FTdzNvNmREREtPMHphbXNUUWoybGdqdDBsX1NkS201QWUwbG9zYWJETEpYZG5pMV9nZEZhZEtlVzFXSWZNQTV6M2hlNQ?oc=5",
+     "date": "Sun, 29 Nov 2026 23:36:13 GMT"
     }
    ],
    "n_news": 15
+  },
+  {
+   "code": "001440",
+   "name": "대한전선",
+   "market": "KOSPI",
+   "score": 29,
+   "parts": {
+    "재료": 0,
+    "거래량": 0,
+    "차트": 13,
+    "종가": 0,
+    "유동성": 6,
+    "감점": 0,
+    "추격": -10,
+    "뉴스": 20
+   },
+   "why": [
+    "뉴스: M&A·지배구조",
+    "이틀 새 기사 8건(관심 급증)",
+    "상단 밴드 근처(%b 0.83)",
+    "20일간 -2% 횡보(아직 덜 오름)"
+   ],
+   "warn": [
+    "5일 +11%",
+    "4일 연속 상승"
+   ],
+   "close": 19220.0,
+   "chg": 1.16,
+   "tv": 2366058880.0,
+   "vol_ratio": 0.08,
+   "close_pos": 0.47,
+   "pctb": 0.8324887752540159,
+   "bw_pctile": 0.225,
+   "rsi14": 51.995685005393746,
+   "from_high": -0.7467720685111989,
+   "ma_aligned": false,
+   "ret5": 0.11291256514186454,
+   "ret20": -0.016376663254861867,
+   "filings": [],
+   "themes": [
+    "풍력",
+    "광통신",
+    "전력"
+   ],
+   "news": [
+    {
+     "title": "특징주, 대한전선-전선 테마 상승세에 1.11% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1hQ2M4ekhDem4xbzBYNlduMDdreHpBMUhYSkxjalV3YzlldEpIUmZ3UmhNam91UUloN1hJYlVqOWxZdUVXZnc4UTZpZFRaT2dYbGc?oc=5",
+     "date": "Mon, 30 Nov 2026 00:51:40 GMT"
+    },
+    {
+     "title": "대한전선 30일 1만8980원 마감…6.57% 상승 - 비건뉴스",
+     "source": "비건뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xTHdLNXVBT3VKQUIycjVYa20yQVBSR0lvdFlxZDBXOEY1a1NUUERUS1pfQ0F5blVTMG5DR0Y4Rlk0QUczUWtqRVpIdDlya2toTG1TLVM0NHpMNjIzc3JVd3F3aHJHQQ?oc=5",
+     "date": "Mon, 30 Nov 2026 18:55:40 GMT"
+    },
+    {
+     "title": "LS전선·대한전선, 카타르 1.1조 전력·용수 인프라 사업 올라탔다 - 더구루",
+     "source": "더구루",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBBSi03c18wS3RPZF82MzU0b1NHVHExODFVUzNhVkhwU2V6VFl2SjFRMWFqT1lFSHRqUy10bnNBWVNaYS1NLTVHZDdQbVVQSjNmaGVUcndLWF85U3QxdUE?oc=5",
+     "date": "Mon, 30 Nov 2026 06:58:40 GMT"
+    }
+   ],
+   "n_news": 8
   }
  ],
  "prev": {
-  "from": "2026-11-27",
+  "from": "2026-11-30",
   "results": [
    {
-    "code": "038500",
-    "name": "삼표시멘트",
+    "code": "097230",
+    "name": "HJ중공업",
+    "score": 69,
+    "next_chg": 1.48
+   },
+   {
+    "code": "059090",
+    "name": "미코",
     "score": 61,
-    "next_chg": 2.44
+    "next_chg": 8.05
+   },
+   {
+    "code": "051600",
+    "name": "한전KPS",
+    "score": 59,
+    "next_chg": 1.0
+   },
+   {
+    "code": "000640",
+    "name": "동아제약",
+    "score": 59,
+    "next_chg": 0.53
    },
    {
     "code": "010170",
     "name": "대한광통신",
-    "score": 60,
-    "next_chg": 2.63
-   },
-   {
-    "code": "000500",
-    "name": "가온전선",
-    "score": 60,
-    "next_chg": 15.79
-   },
-   {
-    "code": "126340",
-    "name": "비나텍",
-    "score": 60.0,
-    "next_chg": 0.53
-   },
-   {
-    "code": "011560",
-    "name": "세보엠이씨",
-    "score": 60,
-    "next_chg": 3.35
-   },
-   {
-    "code": "375500",
-    "name": "DL이앤씨",
     "score": 58,
-    "next_chg": 0.55
+    "next_chg": 0.76
    },
    {
-    "code": "005380",
-    "name": "현대차",
+    "code": "293490",
+    "name": "카카오게임즈",
+    "score": 58.0,
+    "next_chg": -2.02
+   },
+   {
+    "code": "006120",
+    "name": "SK디스커버리",
+    "score": 56.5,
+    "next_chg": 0.45
+   },
+   {
+    "code": "055550",
+    "name": "신한지주",
     "score": 56,
-    "next_chg": 3.7
+    "next_chg": 0.94
    },
    {
-    "code": "004990",
-    "name": "롯데지주",
+    "code": "161390",
+    "name": "한국타이어앤테크놀로지",
     "score": 56,
-    "next_chg": 3.69
+    "next_chg": -0.84
    },
    {
-    "code": "000400",
-    "name": "롯데손해보험",
-    "score": 56,
-    "next_chg": 2.56
-   },
-   {
-    "code": "030530",
-    "name": "원익홀딩스",
+    "code": "294870",
+    "name": "IPARK현대산업개발",
     "score": 55,
-    "next_chg": 15.37
+    "next_chg": 0.0
    }
   ],
   "n": 10,
-  "hit10": 2,
-  "up": 10,
-  "avg": 5.06,
-  "market_avg": 2.85
+  "hit10": 0,
+  "up": 7,
+  "avg": 1.04,
+  "market_avg": 0.32
  }
 }

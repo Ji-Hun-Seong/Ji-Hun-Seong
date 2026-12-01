@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-01",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 207,
+   "top": [
+    "대한광통신",
+    "한화에어로스페이스",
+    "대한항공"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-11-30",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 802,
@@ -9,8 +21,14 @@
     "미코",
     "한전KPS"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 161,
+   "graded": {
+    "avg": 1.04,
+    "up": 7,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": 0.32
+   }
   },
   {
    "date": "2026-11-27",
