@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-02",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 803,
+   "top": [
+    "OCI",
+    "아이엘",
+    "카카오페이"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-01",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 207,
@@ -9,8 +21,14 @@
     "한화에어로스페이스",
     "대한항공"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 20,
+   "graded": {
+    "avg": -0.54,
+    "up": 3,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": -0.06
+   }
   },
   {
    "date": "2026-11-30",
