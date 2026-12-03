@@ -1,0 +1,2176 @@
+{
+ "date": "2026-12-03",
+ "context": {
+  "n_gainers_list": 222,
+  "n_surge": 26,
+  "asof": "2026-12-03T16:00-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-03",
+   "code": "NTSK",
+   "name": "Netskope, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 15130003456,
+   "chg": 30.75564681614209,
+   "gap": 11.264126300963984,
+   "high_chg": 31.532487293097788,
+   "close_pos": 0.961672259673232,
+   "upper_wick": 0.7768404769556991,
+   "limit_up": true,
+   "tv": 1039561892.9105835,
+   "vol_ratio": 4.027898501599409,
+   "close": 37.029998779296875,
+   "pctb": 0.9068884462441474,
+   "bw": 0.4304980271332757,
+   "bw_pctile": 0.6916666666666667,
+   "squeeze": false,
+   "rsi14": 72.15190340830414,
+   "ma5_gap": 0.014399300231650036,
+   "ma20_gap": 0.17516467337142938,
+   "ma60_gap": 0.3365845848416473,
+   "ma120_gap": 0.667108149025768,
+   "ma_aligned": true,
+   "ret5": 0.10928315445123093,
+   "ret20": 0.2967032736704671,
+   "ret60": 0.9735190900338977,
+   "from_high": -0.033447084223700574,
+   "from_low": 2.6947162212350237,
+   "vol_ratio_prev": 2.206021028900161,
+   "tv20_avg": 174052410.34237862,
+   "tv_prev": 401812651.67007446,
+   "prev_chg": 0.022751865244340808,
+   "up_days": 1,
+   "prev_close_pos": 0.8000001907348633,
+   "fr": null,
+   "price": 28.31999969482422,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "3",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2063196/000164965926000005/xslF345X06/form3-12022026_111241.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/ntsk-20261031.htm"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "items": "2.02,5.02,7.01,9.01",
+     "items_kr": "실적 발표, 임원 변동, IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-20261202.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Netskope (NTSK) Shares Jumped, What Is Behind The Latest Attention? - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 12:13:12 GMT"
+    },
+    {
+     "title": "Netskope Stock Hits 52-Week High - Here's Why - Benzinga",
+     "date": "Thu, 03 Dec 2026 10:08:40 GMT"
+    },
+    {
+     "title": "Netskope: Take Profits Here After A Sharp Rally (Downgrade) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 11:30:00 GMT"
+    },
+    {
+     "title": "Why Netskope Stock Is Rocketing Higher Today - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 20:39:15 GMT"
+    },
+    {
+     "title": "Netskope (NTSK) Q3 2027 Earnings Call Transcript - The Motley Fool",
+     "date": "Thu, 03 Dec 2026 06:08:31 GMT"
+    },
+    {
+     "title": "Netskope (NASDAQ:NTSK) Stock Price Expected to Rise, TD Cowen Analyst Says - MarketBeat",
+     "date": "Thu, 03 Dec 2026 14:59:05 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "QNT",
+   "name": "Quantinuum Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 15042260992,
+   "chg": 27.642644654329395,
+   "gap": 9.615820370170436,
+   "high_chg": 30.097743483948403,
+   "close_pos": 0.8954503171590876,
+   "upper_wick": 2.4550988296190117,
+   "limit_up": false,
+   "tv": 677709293.7167816,
+   "vol_ratio": 4.068921668276419,
+   "close": 56.150001525878906,
+   "pctb": 0.9860354278977476,
+   "bw": 0.5430743690551287,
+   "bw_pctile": 0.8878504672897196,
+   "squeeze": false,
+   "rsi14": 55.404554439974945,
+   "ma5_gap": 0.1783456770443761,
+   "ma20_gap": 0.26395338334400886,
+   "ma60_gap": 0.08985956608761336,
+   "ma120_gap": -0.12987574582467543,
+   "ma_aligned": false,
+   "ret5": 0.4503792215338591,
+   "ret20": 0.35062947776009223,
+   "ret60": -0.12839309263931997,
+   "from_high": -0.4931443574786658,
+   "from_low": 0.6226484945806254,
+   "vol_ratio_prev": 1.2875738325701138,
+   "tv20_avg": 103760840.73993683,
+   "tv_prev": 162587046.20361328,
+   "prev_chg": 0.1219077456160167,
+   "up_days": 7,
+   "prev_close_pos": 0.8683006192312186,
+   "fr": null,
+   "price": 43.9900016784668,
+   "filings": [],
+   "news": [
+    {
+     "title": "Why Is Quantinuum Stock Surging Today? - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 12:01:55 GMT"
+    },
+    {
+     "title": "Quantinuum Stock Rises Thursday: What's Going On? - Benzinga",
+     "date": "Thu, 03 Dec 2026 14:22:44 GMT"
+    },
+    {
+     "title": "QNT: the paper dropped Dec 2, the stock is up 23% the morning after, and I can't find the part that changed - Quantisnow",
+     "date": "Thu, 03 Dec 2026 18:04:40 GMT"
+    },
+    {
+     "title": "Quantinuum (QNT) Stock Looks Fully Priced On Book Value - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 00:20:00 GMT"
+    },
+    {
+     "title": "Quantinuum Inc. (QNT) Stock Price, Chart, News & Analysis - Securities.io",
+     "date": "Wed, 02 Dec 2026 23:49:56 GMT"
+    },
+    {
+     "title": "Cybersecurity, quantum stocks climb as tech firms urge encryption upgrades (CRWD:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 15:36:13 GMT"
+    }
+   ],
+   "catalysts": [
+    "Analyst"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "IONQ",
+   "name": "IonQ, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 16034228224,
+   "chg": 20.319549454984575,
+   "gap": 7.311564693633055,
+   "high_chg": 22.143104540721858,
+   "close_pos": 0.8895896092643774,
+   "upper_wick": 1.8235550857372729,
+   "limit_up": false,
+   "tv": 2678449412.9661255,
+   "vol_ratio": 3.1584017489117295,
+   "close": 34.63999938964844,
+   "pctb": 0.5807854628324207,
+   "bw": 0.6253487100743514,
+   "bw_pctile": 0.9083333333333333,
+   "squeeze": false,
+   "rsi14": 38.68613270197295,
+   "ma5_gap": 0.09509321979571617,
+   "ma20_gap": 0.05051908497501367,
+   "ma60_gap": -0.15026118556651202,
+   "ma120_gap": -0.25553369632685285,
+   "ma_aligned": false,
+   "ret5": 0.2852679199025958,
+   "ret20": -0.04001329992494629,
+   "ret60": -0.2886088448942442,
+   "from_high": -0.6090970764554404,
+   "from_low": 0.41962524362662945,
+   "vol_ratio_prev": 0.8397478743381249,
+   "tv20_avg": 671669361.8884182,
+   "tv_prev": 588496408.7142944,
+   "prev_chg": 0.032269686108811646,
+   "up_days": 5,
+   "prev_close_pos": 0.7991456056809642,
+   "fr": null,
+   "price": 28.790000915527344,
+   "filings": [
+    {
+     "date": "2026-12-01",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824920/000195004726011708/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Why Is IonQ Stock Surging Today? - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 11:58:48 GMT"
+    },
+    {
+     "title": "Why IonQ Quantum Stock Popped Today - The Motley Fool",
+     "date": "Thu, 03 Dec 2026 17:08:03 GMT"
+    },
+    {
+     "title": "Why IonQ Quantum Stock Popped Today - Nasdaq",
+     "date": "Thu, 03 Dec 2026 17:28:00 GMT"
+    },
+    {
+     "title": "IonQ Is Up 46% in a Week. Can IONQ Stock Get Back to $50? - 24/7 Wall St.",
+     "date": "Thu, 03 Dec 2026 19:25:00 GMT"
+    },
+    {
+     "title": "IonQ (NYSE:IONQ) Stock Surges 18% as NSA Advisory Boosts Quantum Shares and Backlog Tops $1.2 Billion - Kalkine",
+     "date": "Thu, 03 Dec 2026 19:21:00 GMT"
+    },
+    {
+     "title": "IonQ (NYSE: IONQ) stock price forecast: Wall Street sees 59% upside - Beinsure",
+     "date": "Thu, 03 Dec 2026 17:55:10 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-03",
+   "code": "BIIB",
+   "name": "Biogen Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 45565583360,
+   "chg": 18.708354473045596,
+   "gap": 5.518537309373861,
+   "high_chg": 18.99718258611869,
+   "close_pos": 0.9802631578947368,
+   "upper_wick": 0.28882811307310363,
+   "limit_up": false,
+   "tv": 1792143922.5,
+   "vol_ratio": 5.270991518624122,
+   "close": 308.25,
+   "pctb": 0.7164066273923284,
+   "bw": 0.09357502111919078,
+   "bw_pctile": 0.475,
+   "squeeze": false,
+   "rsi14": 55.36357418458823,
+   "ma5_gap": -0.0026424936591966652,
+   "ma20_gap": 0.020250254728570116,
+   "ma60_gap": 0.08859352061392767,
+   "ma120_gap": 0.16317550452257357,
+   "ma_aligned": true,
+   "ret5": -0.03507848997686147,
+   "ret20": 0.04314474377517641,
+   "ret60": 0.22197653377757343,
+   "from_high": -0.038188003330053344,
+   "from_low": 0.6192941658730085,
+   "vol_ratio_prev": 0.8554094589413384,
+   "tv20_avg": 280955742.14263916,
+   "tv_prev": 246219106.73217773,
+   "prev_chg": 0.015963132940656877,
+   "up_days": 1,
+   "prev_close_pos": 0.653969584161869,
+   "fr": null,
+   "price": 259.6700134277344,
+   "filings": [],
+   "news": [
+    {
+     "title": "BIIB Stock On Track To Hit Over 3-Year Highs After Biogen’s Skin Lupus Trial Shows Promise - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 13:48:24 GMT"
+    },
+    {
+     "title": "Biogen Stock Hits 52-Week High - Here's Why - Benzinga",
+     "date": "Thu, 03 Dec 2026 17:14:43 GMT"
+    },
+    {
+     "title": "Biogen (BIIB) Surges 13.4% to $294.38 - AlphaStreet",
+     "date": "Thu, 03 Dec 2026 19:08:31 GMT"
+    },
+    {
+     "title": "Biogen jumps despite mixed data for lupus drug developed with Royalty Pharma - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 18:43:57 GMT"
+    },
+    {
+     "title": "Litifilimab Success in Cutaneous Lupus Study Sends Biogen (NASDAQ:BIIB) Shares Up 15% - Kalkine",
+     "date": "Thu, 03 Dec 2026 19:19:00 GMT"
+    },
+    {
+     "title": "An experimental lupus treatment met its skin-disease goal, but missed the main goal in two systemic lupus trials. - Stock Titan",
+     "date": "Thu, 03 Dec 2026 11:55:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "FDA·Clinical"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "FFIV",
+   "name": "F5, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 22313252864,
+   "chg": 18.141804067986158,
+   "gap": 7.3224431615629415,
+   "high_chg": 20.425360133088,
+   "close_pos": 0.829679344182654,
+   "upper_wick": 2.283556065101836,
+   "limit_up": false,
+   "tv": 1110954967.4978027,
+   "vol_ratio": 3.4723714913919292,
+   "close": 391.8999938964844,
+   "pctb": 0.9073078850497284,
+   "bw": 0.10640971709630787,
+   "bw_pctile": 0.21666666666666667,
+   "squeeze": false,
+   "rsi14": 56.62254433088334,
+   "ma5_gap": 0.01532849028033545,
+   "ma20_gap": 0.043341516819237036,
+   "ma60_gap": -0.16124442046763898,
+   "ma120_gap": -0.1681976567515352,
+   "ma_aligned": false,
+   "ret5": 0.046864664791071986,
+   "ret20": 0.0017212964962243227,
+   "ret60": -0.14860632057415224,
+   "from_high": -0.31363540327089345,
+   "from_low": 0.3860360117110073,
+   "vol_ratio_prev": 0.5989532279432296,
+   "tv20_avg": 259696656.77886963,
+   "tv_prev": 167220052.61535645,
+   "prev_chg": -0.004710634234350697,
+   "up_days": 0,
+   "prev_close_pos": 0.7391899638325161,
+   "fr": null,
+   "price": 331.7200012207031,
+   "filings": [],
+   "news": [],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-03",
+   "code": "LSCC",
+   "name": "Lattice Semiconductor Corporati",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 20476233728,
+   "chg": 18.085632695960996,
+   "gap": 13.459648875133624,
+   "high_chg": 27.657481731567213,
+   "close_pos": 0.33843545506052913,
+   "upper_wick": 9.57184903560622,
+   "limit_up": false,
+   "tv": 1596007810.622345,
+   "vol_ratio": 4.156749277723512,
+   "close": 143.97000122070312,
+   "pctb": 0.8880616654576727,
+   "bw": 0.27725836619610333,
+   "bw_pctile": 0.75,
+   "squeeze": false,
+   "rsi14": 49.496386682596274,
+   "ma5_gap": 0.08859084066665202,
+   "ma20_gap": 0.10759334334813309,
+   "ma60_gap": 0.07920544825247222,
+   "ma120_gap": 0.002819178799701838,
+   "ma_aligned": false,
+   "ret5": 0.21470553783657387,
+   "ret20": 0.15105740442404048,
+   "ret60": 0.03770533990742253,
+   "from_high": -0.22348893424337313,
+   "from_low": 0.7106777593879186,
+   "vol_ratio_prev": 1.0292825592451287,
+   "tv20_avg": 295568908.094368,
+   "tv_prev": 364930938.5192871,
+   "prev_chg": 0.0009030507557366008,
+   "up_days": 4,
+   "prev_close_pos": 0.7511042395382362,
+   "fr": null,
+   "price": 121.91999816894531,
+   "filings": [
+    {
+     "date": "2026-12-03",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/855658/000143774926038774/xslF345X06/rdgdoc.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/855658/000162828026076679/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/855658/000143774926038578/xslF345X06/rdgdoc.xml"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/855658/000143774926038570/xslF345X06/rdgdoc.xml"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/855658/000143774926038562/xslF345X06/rdgdoc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Lattice Semiconductor (NASDAQ:LSCC) Stock: Shares Surge 19% on Record Quarter and Post-Quantum Security Spotlight - Kalkine",
+     "date": "Thu, 03 Dec 2026 19:21:00 GMT"
+    },
+    {
+     "title": "Lattice Semiconductor jumps 23%, extending four-day gains (LSCC:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 15:13:49 GMT"
+    },
+    {
+     "title": "Lattice Semiconductor Corporation (0A6F.IL) latest stock news and headlines - Yahoo Finance Australia",
+     "date": "Thu, 03 Dec 2026 03:53:26 GMT"
+    },
+    {
+     "title": "At $122 a share, director Mark Edwin Jensen sold 4,193 shares of Lattice Semiconductor (LSCC). - Stock Titan",
+     "date": "Thu, 03 Dec 2026 18:57:24 GMT"
+    },
+    {
+     "title": "Lattice Semiconductor Corporati (LSCC) Stock Forecasts - Yahoo Finance",
+     "date": "Wed, 02 Dec 2026 19:50:47 GMT"
+    },
+    {
+     "title": "A director proposes selling 4,193 common shares of Lattice Semiconductor (LSCC). - Stock Titan",
+     "date": "Wed, 02 Dec 2026 19:30:52 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "SAIL",
+   "name": "SailPoint, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 15677232128,
+   "chg": 17.652094708439627,
+   "gap": 6.255351649219132,
+   "high_chg": 19.36589729311764,
+   "close_pos": 0.879879418905892,
+   "upper_wick": 1.7138025846780252,
+   "limit_up": false,
+   "tv": 272579841.09207916,
+   "vol_ratio": 2.0022314850580463,
+   "close": 27.459999084472656,
+   "pctb": 0.8239911661020032,
+   "bw": 0.2820870304691709,
+   "bw_pctile": 0.6583333333333333,
+   "squeeze": false,
+   "rsi14": 66.32521631674193,
+   "ma5_gap": -0.003075351154350092,
+   "ma20_gap": 0.09139370594395801,
+   "ma60_gap": 0.13529684131463693,
+   "ma120_gap": 0.2618120357539957,
+   "ma_aligned": true,
+   "ret5": 0.061874460358300354,
+   "ret20": 0.22906795333855823,
+   "ret60": 0.31197295960881233,
+   "from_high": -0.04383448183174232,
+   "from_low": 1.2660193903280574,
+   "vol_ratio_prev": 0.7346254915065836,
+   "tv20_avg": 106516556.47984505,
+   "tv_prev": 84530478.55262756,
+   "prev_chg": -0.0034158805911803647,
+   "up_days": 0,
+   "prev_close_pos": 0.8437494877728587,
+   "fr": null,
+   "price": 23.34000015258789,
+   "filings": [],
+   "news": [
+    {
+     "title": "SailPoint, Inc. (SAIL) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Thu, 03 Dec 2026 11:17:49 GMT"
+    },
+    {
+     "title": "SailPoint Stock Climbs Thursday on NSA Post-Quantum Push, Q3 Report Due Next Week - TradingView",
+     "date": "Thu, 03 Dec 2026 15:49:47 GMT"
+    },
+    {
+     "title": "SAIL Dec 2026 10.000 call (SAIL261218C00010000) interactive stock chart - Yahoo Finance UK",
+     "date": "Thu, 03 Dec 2026 07:14:01 GMT"
+    },
+    {
+     "title": "SAIL Jan 2028 35.000 call (SAIL280121C00035000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 02 Dec 2026 04:48:41 GMT"
+    },
+    {
+     "title": "SAIL Mar 2027 15.000 put (SAIL270319P00015000) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Wed, 02 Dec 2026 11:02:25 GMT"
+    },
+    {
+     "title": "Unveiling SailPoint, Inc. (SAIL) Q3 Outlook: Wall Street Estimates for Key Metrics - Nasdaq",
+     "date": "Thu, 03 Dec 2026 13:15:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "RBRK",
+   "name": "Rubrik, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 24460664832,
+   "chg": 16.498376481930023,
+   "gap": 4.44073981416766,
+   "high_chg": 18.106068850030166,
+   "close_pos": 0.8882829029325875,
+   "upper_wick": 1.6076923681001418,
+   "limit_up": false,
+   "tv": 657532192.5378418,
+   "vol_ratio": 1.465709116243831,
+   "close": 118.83999633789062,
+   "pctb": 0.1266027937106586,
+   "bw": 0.17554293499671628,
+   "bw_pctile": 0.075,
+   "squeeze": true,
+   "rsi14": 44.8922069648635,
+   "ma5_gap": -0.05624941000831718,
+   "ma20_gap": -0.06554724151160529,
+   "ma60_gap": -0.10052550887731893,
+   "ma120_gap": 0.03205378346945209,
+   "ma_aligned": false,
+   "ret5": -0.07791734006321849,
+   "ret20": -0.12445283438451693,
+   "ret60": 0.11328173299083355,
+   "from_high": -0.27094051264166485,
+   "from_low": 1.4144379203841533,
+   "vol_ratio_prev": 1.506198218831272,
+   "tv20_avg": 408265421.72088623,
+   "tv_prev": 556821596.660614,
+   "prev_chg": 0.011502267522661702,
+   "up_days": 1,
+   "prev_close_pos": 0.951220489741817,
+   "fr": null,
+   "price": 102.01000213623047,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/rbrk-20261031.htm"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1943896/000120743326000026/xslF345X06/form4-12022026_091233.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "items_kr": "실적 발표, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000063/rbrk-20261130.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Rubrik (RBRK) Stock Jumps 12.6% Today - 24/7 Wall St.",
+     "date": "Thu, 03 Dec 2026 19:25:13 GMT"
+    },
+    {
+     "title": "Rubrik (NYSE:RBRK): Buy, Sell or Hold? - Cantech Letter",
+     "date": "Thu, 03 Dec 2026 15:31:38 GMT"
+    },
+    {
+     "title": "RBRK Dec 2026 99.000 put (RBRK261218P00099000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Thu, 03 Dec 2026 12:23:21 GMT"
+    },
+    {
+     "title": "Analysts Are Bullish on These Technology Stocks: Rubrik, Inc. Class A (RBRK), Microchip (MCHP) - The Globe and Mail",
+     "date": "Thu, 03 Dec 2026 09:48:09 GMT"
+    },
+    {
+     "title": "Rubrik (NYSE:RBRK) Shares Up 9.7% - Should You Buy? - MarketBeat",
+     "date": "Thu, 03 Dec 2026 16:50:22 GMT"
+    },
+    {
+     "title": "Rubrik, Inc. Investigation Notice: SueWallSt Notifies Investors of Pending Investigation Into Rubrik, Inc. (RBRK) - WBOC TV",
+     "date": "Wed, 02 Dec 2026 01:23:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "RGTI",
+   "name": "Rigetti Computing, Inc.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 4123679488,
+   "chg": 16.11969239031388,
+   "gap": 5.115836913217575,
+   "high_chg": 17.181474378700944,
+   "close_pos": 0.921979886200375,
+   "upper_wick": 1.0617819883870818,
+   "limit_up": false,
+   "tv": 712116207.1232214,
+   "vol_ratio": 2.9774337848900156,
+   "close": 12.029999732971191,
+   "pctb": 0.6240324300116784,
+   "bw": 0.6689699218765305,
+   "bw_pctile": 0.95,
+   "squeeze": false,
+   "rsi14": 45.40441167877069,
+   "ma5_gap": 0.13671273145293594,
+   "ma20_gap": 0.0829739650150687,
+   "ma60_gap": -0.17048664494678933,
+   "ma120_gap": -0.2988650239238543,
+   "ma_aligned": false,
+   "ret5": 0.36495381401868543,
+   "ret20": -0.06540373287999746,
+   "ret60": -0.3447185716818333,
+   "from_high": -0.6570104392370378,
+   "from_low": 0.5080057975625638,
+   "vol_ratio_prev": 0.9320009591618401,
+   "tv20_avg": 192649964.26964998,
+   "tv_prev": 188447357.75499344,
+   "prev_chg": 0.04435479606847759,
+   "up_days": 5,
+   "prev_close_pos": 0.8673467600359671,
+   "fr": null,
+   "price": 10.359999656677246,
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": "7.01,8.01,9.01",
+     "items_kr": "IR 자료, 기타 중요사항, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926132638/tm2630817d1_8k.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Why Is Rigetti Computing Stock Surging Thursday? - Benzinga",
+     "date": "Thu, 03 Dec 2026 15:19:35 GMT"
+    },
+    {
+     "title": "Why Rigetti Quantum Stock Popped Today - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 16:01:24 GMT"
+    },
+    {
+     "title": "Why Rigetti Quantum Stock Popped Today - Nasdaq",
+     "date": "Thu, 03 Dec 2026 16:01:00 GMT"
+    },
+    {
+     "title": "Why Is Rigetti Computing Stock Surging Thursday? - TradingView",
+     "date": "Thu, 03 Dec 2026 15:19:35 GMT"
+    },
+    {
+     "title": "IonQ Is Up 46% in a Week. Can IONQ Stock Get Back to $50? - 24/7 Wall St.",
+     "date": "Thu, 03 Dec 2026 19:25:00 GMT"
+    },
+    {
+     "title": "Is It Too Early To Buy Rigetti Computing Stock? - Trefis",
+     "date": "Wed, 02 Dec 2026 16:14:17 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-03",
+   "code": "QLYS",
+   "name": "Qualys, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 8507424768,
+   "chg": 15.366403432577336,
+   "gap": 5.287823271386349,
+   "high_chg": 16.42382795217363,
+   "close_pos": 0.9050445334833026,
+   "upper_wick": 1.0574245195962821,
+   "limit_up": false,
+   "tv": 275595939.948822,
+   "vol_ratio": 1.2645443363524544,
+   "close": 243.6999969482422,
+   "pctb": 0.8555287057055602,
+   "bw": 0.2648744587110554,
+   "bw_pctile": 0.49166666666666664,
+   "squeeze": false,
+   "rsi14": 63.90377109230015,
+   "ma5_gap": 0.023598411802365993,
+   "ma20_gap": 0.0941704734800024,
+   "ma60_gap": 0.09630088696593209,
+   "ma120_gap": 0.2116403609506421,
+   "ma_aligned": true,
+   "ret5": 0.09929226408948555,
+   "ret20": 0.003181830961869636,
+   "ret60": 0.24025361912444376,
+   "from_high": -0.10320525257328084,
+   "from_low": 1.8350556896635584,
+   "vol_ratio_prev": 0.5523114355231143,
+   "tv20_avg": 170502625.26939392,
+   "tv_prev": 105493258.74328613,
+   "prev_chg": 0.01856408753964156,
+   "up_days": 1,
+   "prev_close_pos": 0.7294956895099375,
+   "fr": null,
+   "price": 211.24000549316406,
+   "filings": [
+    {
+     "date": "2026-12-01",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1107843/000125478126000039/xslF345X06/form4-12012026_101242.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1107843/000132963226000007/xslF345X06/form4-11302026_101115.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Qualys, Inc. (QLYS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 02 Dec 2026 12:04:48 GMT"
+    },
+    {
+     "title": "Qualys (NASDAQ:QLYS) Stock Price Up 8.1% - Still a Buy? - MarketBeat",
+     "date": "Thu, 03 Dec 2026 17:08:19 GMT"
+    },
+    {
+     "title": "Qualys, Inc. (QLYS) stock price, news, quote and history - Yahoo Finance Singapore",
+     "date": "Wed, 02 Dec 2026 14:32:19 GMT"
+    },
+    {
+     "title": "Understanding Momentum Shifts in (QLYS) - Stock Traders Daily",
+     "date": "Thu, 03 Dec 2026 00:06:01 GMT"
+    },
+    {
+     "title": "Qualys, Inc. (QLYS) Stock forecasts - Yahoo Finance UK",
+     "date": "Thu, 03 Dec 2026 11:03:19 GMT"
+    },
+    {
+     "title": "Qualys, Inc. (QLYS) Stock Forecasts - Yahoo Finance",
+     "date": "Wed, 02 Dec 2026 23:01:13 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "ZS",
+   "name": "Zscaler, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 49689878528,
+   "chg": 14.271154680371744,
+   "gap": 9.194528997919038,
+   "high_chg": 16.849091763986035,
+   "close_pos": 0.6820301311631924,
+   "upper_wick": 2.5779370836142927,
+   "limit_up": false,
+   "tv": 2075572257.5,
+   "vol_ratio": 1.8151257611861265,
+   "close": 302.75,
+   "pctb": 1.0034869345964916,
+   "bw": 0.46800984641632637,
+   "bw_pctile": 0.9166666666666666,
+   "squeeze": false,
+   "rsi14": 80.45722957621189,
+   "ma5_gap": 0.056682936671035744,
+   "ma20_gap": 0.23563684293313103,
+   "ma60_gap": 0.23902166383756418,
+   "ma120_gap": 0.43356428702775296,
+   "ma_aligned": true,
+   "ret5": 0.1438563510346358,
+   "ret20": 0.17704032498936728,
+   "ret60": 0.6360380291908903,
+   "from_high": -0.010941832941293583,
+   "from_low": 1.3113631619751906,
+   "vol_ratio_prev": 0.8962667291519653,
+   "tv20_avg": 839316840.7073212,
+   "tv_prev": 876580492.0776367,
+   "prev_chg": 0.027337187919351802,
+   "up_days": 1,
+   "prev_close_pos": 0.9659089028253192,
+   "fr": null,
+   "price": 264.94000244140625,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "425",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000255/stockadmineml12226.htm"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "425",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000252/jconmarketclosetranscript1.htm"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "425",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000110465926133756/tm2630454d21_425.htm"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "425",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000248/salesteamcommunicationtemp.htm"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "425",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000246/bcemltoemployees12126.htm"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "425",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000244/employeefaqupdate1113026.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Why Are Zscaler (ZS) Shares Rising On Post Quantum Crypto Urgency? - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 20:16:37 GMT"
+    },
+    {
+     "title": "Zscaler Stock Soars After NSA Urges Post-Quantum Cryptography - Benzinga",
+     "date": "Thu, 03 Dec 2026 17:51:46 GMT"
+    },
+    {
+     "title": "Zscaler's Acquisition-Led Rally: Why Exiting the Stock Makes Sense Now - TradingView",
+     "date": "Thu, 03 Dec 2026 15:48:00 GMT"
+    },
+    {
+     "title": "Zscaler, Inc. (ZS) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Wed, 02 Dec 2026 17:06:58 GMT"
+    },
+    {
+     "title": "Cybersecurity, quantum stocks climb as tech firms urge encryption upgrades (CRWD:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 15:36:13 GMT"
+    },
+    {
+     "title": "A shorter stock purchase period is among the changes Zscaler (ZS) outlined for its proposed CrowdStrike merger. - Stock Titan",
+     "date": "Wed, 02 Dec 2026 21:40:43 GMT"
+    }
+   ],
+   "catalysts": [
+    "M&A",
+    "Analyst"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 379228127232,
+   "chg": 14.170255324679415,
+   "gap": 10.289684676574229,
+   "high_chg": 17.220331143416544,
+   "close_pos": 0.5793779665900715,
+   "upper_wick": 3.0500758187371355,
+   "limit_up": false,
+   "tv": 8147785294.447174,
+   "vol_ratio": 2.1026003972920253,
+   "close": 461.9100036621094,
+   "pctb": 1.0103560387286692,
+   "bw": 0.3320892672215635,
+   "bw_pctile": 0.9166666666666666,
+   "squeeze": false,
+   "rsi14": 70.5059974779031,
+   "ma5_gap": 0.048672595072283054,
+   "ma20_gap": 0.16948376292350376,
+   "ma60_gap": 0.10286106382923288,
+   "ma120_gap": 0.14550832757555532,
+   "ma_aligned": false,
+   "ret5": 0.14615144271835123,
+   "ret20": 0.15528261698941925,
+   "ret60": 0.20060529818393347,
+   "from_high": -0.06418708130799866,
+   "from_low": 1.8987602302866775,
+   "vol_ratio_prev": 0.6843320613421338,
+   "tv20_avg": 2920901933.799286,
+   "tv_prev": 2318850193.0389404,
+   "prev_chg": 0.017632062577422225,
+   "up_days": 1,
+   "prev_close_pos": 0.880096886018192,
+   "fr": null,
+   "price": 404.5799865722656,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226055018/xslF345X06/ownership.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000121923126000010/xslF345X06/form4.xml"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000195004726011711/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000195004726011675/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000195004726011618/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Why Is Palo Alto Networks Stock Surging Today? - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 11:51:35 GMT"
+    },
+    {
+     "title": "Palo Alto Networks jumps 14% as cybersecurity stocks rally (PANW:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 14:42:07 GMT"
+    },
+    {
+     "title": "Why Is Palo Alto Networks Stock Soaring Thursday? - Benzinga",
+     "date": "Thu, 03 Dec 2026 13:53:52 GMT"
+    },
+    {
+     "title": "QQQ is up 0.7% today, on PANW stock price movement - Quiver Quantitative",
+     "date": "Thu, 03 Dec 2026 16:15:00 GMT"
+    },
+    {
+     "title": "PANW 261204 265.00P (PANW261204P265000) Stock Options Chain | Quotes & News - Moomoo",
+     "date": "Wed, 02 Dec 2026 19:59:00 GMT"
+    },
+    {
+     "title": "PANW Dec 2026 380.000 put (PANW261204P00380000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Thu, 03 Dec 2026 19:10:28 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-03",
+   "code": "LYCA",
+   "name": "Lycia Therapeutics, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 2477956864,
+   "chg": 13.620728707033592,
+   "gap": -1.9307048815713657,
+   "high_chg": 19.88891876390091,
+   "close_pos": 0.7237759626106396,
+   "upper_wick": 6.268190056867337,
+   "limit_up": false,
+   "tv": 23276801.503944397,
+   "vol_ratio": 1.6445850786134888,
+   "close": 42.959999084472656,
+   "pctb": 1.225240576962297,
+   "bw": 0.2625301449868324,
+   "bw_pctile": null,
+   "squeeze": false,
+   "rsi14": 66.09398358447069,
+   "ma5_gap": 0.10899280458419791,
+   "ma20_gap": 0.19039751382024583,
+   "ma60_gap": null,
+   "ma120_gap": null,
+   "ma_aligned": false,
+   "ret5": 0.21771343968865198,
+   "ret20": 0.36992756705453345,
+   "ret60": null,
+   "from_high": -0.02501282714128661,
+   "from_low": 0.7039207058719776,
+   "vol_ratio_prev": 1.8432066967160334,
+   "tv20_avg": 10617867.863483429,
+   "tv_prev": 21646225.786209106,
+   "prev_chg": 0.10685016224188959,
+   "up_days": 1,
+   "prev_close_pos": 0.7918460433975038,
+   "fr": null,
+   "price": 37.810001373291016,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1806540/000162828026076820/lyca-20260930.htm"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "items": "2.02,5.02,9.01",
+     "items_kr": "실적 발표, 임원 변동, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1806540/000162828026076810/lyca-20261201.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Lycia Therapeutics, Inc. (LYCA) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Wed, 02 Dec 2026 23:37:09 GMT"
+    },
+    {
+     "title": "After raising $365.2 million in its IPO, Lycia expects cash to fund operations into 2030 - Stock Titan",
+     "date": "Wed, 02 Dec 2026 21:30:00 GMT"
+    },
+    {
+     "title": "Lycia Therapeutics, Inc. Common Stock (US: LYCA) Share Price, LYCA Stock News, LYCA Share Price & Updates - Kalkine",
+     "date": "Wed, 02 Dec 2026 19:43:14 GMT"
+    },
+    {
+     "title": "LYCA: SEC Form 10-Q filed by Lycia Therapeutics Inc. - Quantisnow",
+     "date": "Wed, 02 Dec 2026 21:41:46 GMT"
+    },
+    {
+     "title": "Lycia Therapeutics (LYCA) Earnings Date and Reports 2027 $LYCA - MarketBeat",
+     "date": "Wed, 02 Dec 2026 22:27:45 GMT"
+    },
+    {
+     "title": "With its Eli Lilly deal over, Lycia (LYCA) had no Q3 collaboration revenue and a wider net loss. - Stock Titan",
+     "date": "Wed, 02 Dec 2026 21:39:17 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Contract·Partnership"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "CRWD",
+   "name": "CrowdStrike Holdings, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 279930634240,
+   "chg": 13.529778523380354,
+   "gap": 8.986415882967602,
+   "high_chg": 16.35109513780042,
+   "close_pos": 0.6325529779980995,
+   "upper_wick": 2.8213166144200628,
+   "limit_up": false,
+   "tv": 5712085653.215942,
+   "vol_ratio": 1.708762307553237,
+   "close": 271.6199951171875,
+   "pctb": 0.822294183480135,
+   "bw": 0.1808269049696796,
+   "bw_pctile": 0.06666666666666667,
+   "squeeze": true,
+   "rsi14": 54.74350716599079,
+   "ma5_gap": 0.05493138463202474,
+   "ma20_gap": 0.058279459688442836,
+   "ma60_gap": -0.012005289115905704,
+   "ma120_gap": 0.09110011494554882,
+   "ma_aligned": false,
+   "ret5": 0.13463909374689953,
+   "ret20": -0.02219222183391345,
+   "ret60": 0.13917719804261464,
+   "from_high": -0.16634723111906224,
+   "from_low": 1.7923669368328343,
+   "vol_ratio_prev": 0.9135530061515347,
+   "tv20_avg": 2747844128.1246185,
+   "tv_prev": 2638855725.0,
+   "prev_chg": 0.026956255081732827,
+   "up_days": 1,
+   "prev_close_pos": 0.9791303993999094,
+   "fr": null,
+   "price": 239.25,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000120132626000031/xslF345X06/form4-12022026_081204.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000219/xslF345X06/form4-12022026_081201.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "425",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926133756/tm2630454d21_425.htm"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000217/xslF345X06/form4-11302026_081102.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Why Is CrowdStrike Stock Surging Today? - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 11:53:21 GMT"
+    },
+    {
+     "title": "CRWD Stock Rises 32% in 6 Months: Should You Buy, Sell or Hold? - TradingView",
+     "date": "Thu, 03 Dec 2026 13:27:00 GMT"
+    },
+    {
+     "title": "CRWD Stock Rises 32% in 6 Months: Should You Buy, Sell or Hold? - Zacks Investment Research",
+     "date": "Thu, 03 Dec 2026 13:32:04 GMT"
+    },
+    {
+     "title": "Cybersecurity, quantum stocks climb as tech firms urge encryption upgrades (CRWD:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 15:36:13 GMT"
+    },
+    {
+     "title": "CrowdStrike (NASDAQ:CRWD) Stock Jumps 8% Pre-Market Today as Cybersecurity Names Rally on an Encryption Warning - kalkine.com",
+     "date": "Thu, 03 Dec 2026 17:07:00 GMT"
+    },
+    {
+     "title": "CrowdStrike Stock Climbs as NSA Pushes Post-Quantum Cryptography - Benzinga",
+     "date": "Thu, 03 Dec 2026 14:09:14 GMT"
+    }
+   ],
+   "catalysts": [
+    "Analyst"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "QBTS",
+   "name": "D-Wave Quantum Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 4043870464,
+   "chg": 13.43283809711271,
+   "gap": 5.8901893856863285,
+   "high_chg": 16.364603717316694,
+   "close_pos": 0.7533635201965169,
+   "upper_wick": 2.9317656202039863,
+   "limit_up": false,
+   "tv": 605314790.5717983,
+   "vol_ratio": 3.0484781584755702,
+   "close": 10.640000343322754,
+   "pctb": 0.6056606009829957,
+   "bw": 0.6634866388945025,
+   "bw_pctile": 0.95,
+   "squeeze": false,
+   "rsi14": 42.18942505404448,
+   "ma5_gap": 0.1472602847580986,
+   "ma20_gap": 0.070104397009781,
+   "ma60_gap": -0.25550138479169837,
+   "ma120_gap": -0.4242352100692999,
+   "ma_aligned": false,
+   "ret5": 0.3916914588981919,
+   "ret20": -0.09546767425685365,
+   "ret60": -0.46915675869039086,
+   "from_high": -0.7104044368263037,
+   "from_low": 0.5440329891262285,
+   "vol_ratio_prev": 1.1845545670857305,
+   "tv20_avg": 163847338.57920885,
+   "tv_prev": 200234862.44297028,
+   "prev_chg": 0.06590908081078362,
+   "up_days": 5,
+   "prev_close_pos": 0.9013812289796624,
+   "fr": null,
+   "price": 9.380000114440918,
+   "filings": [],
+   "news": [
+    {
+     "title": "D-Wave Quantum Inc. (QBTS) stock price, news, quote and history - Yahoo Finance Singapore",
+     "date": "Thu, 03 Dec 2026 02:10:31 GMT"
+    },
+    {
+     "title": "Here's How QBTS' Revenue Volatility and Enterprise Pipeline Influence Growth - TradingView",
+     "date": "Thu, 03 Dec 2026 17:12:00 GMT"
+    },
+    {
+     "title": "D-Wave Quantum Stock Is Surging Thursday: What's Going On? - Benzinga",
+     "date": "Thu, 03 Dec 2026 10:18:47 GMT"
+    },
+    {
+     "title": "D-Wave Quantum (NASDAQ:QBTS) Stock Sees Heavy Call Option Buying - MarketBeat",
+     "date": "Thu, 03 Dec 2026 17:06:30 GMT"
+    },
+    {
+     "title": "QBTS DEADLINE: SueWallSt Reminds D-Wave Quantum Inc. Investors of Upcoming Securities Class Action Deadline - PR Newswire",
+     "date": "Thu, 03 Dec 2026 18:08:00 GMT"
+    },
+    {
+     "title": "D-Wave Quantum Inc. (QBTS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 02 Dec 2026 19:02:38 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "NET",
+   "name": "Cloudflare, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 133916852224,
+   "chg": 13.237163228529925,
+   "gap": 11.52190670581168,
+   "high_chg": 17.870779822219717,
+   "close_pos": 0.4087393982163867,
+   "upper_wick": 4.633616593689785,
+   "limit_up": false,
+   "tv": 3523499494.572571,
+   "vol_ratio": 2.17289575983538,
+   "close": 373.6600036621094,
+   "pctb": 0.8746087193213365,
+   "bw": 0.3017382654544233,
+   "bw_pctile": 0.6916666666666667,
+   "squeeze": false,
+   "rsi14": 54.66608719028289,
+   "ma5_gap": 0.048008058879897675,
+   "ma20_gap": 0.11303378519212304,
+   "ma60_gap": 0.03934586168798693,
+   "ma120_gap": 0.11906566532573382,
+   "ma_aligned": false,
+   "ret5": 0.1485954999187904,
+   "ret20": 0.20597915676813905,
+   "ret60": 0.16067543142711704,
+   "from_high": -0.10900498029397565,
+   "from_low": 1.0775672554441154,
+   "vol_ratio_prev": 0.6115898497238985,
+   "tv20_avg": 1271898993.1707,
+   "tv_prev": 881508601.348877,
+   "prev_chg": -0.007578914326832664,
+   "up_days": 0,
+   "prev_close_pos": 0.7877758693495196,
+   "fr": null,
+   "price": 329.9800109863281,
+   "filings": [],
+   "news": [
+    {
+     "title": "Cloudflare (NYSE: NET) stock price forecast and cybersecurity outlook - Beinsure",
+     "date": "Thu, 03 Dec 2026 15:43:06 GMT"
+    },
+    {
+     "title": "Warren Buffett's net worth was $157 billion —here's where his fortune goes now - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 18:01:08 GMT"
+    },
+    {
+     "title": "Why Is Cloudflare Stock Surging Thursday? - Benzinga",
+     "date": "Thu, 03 Dec 2026 14:42:14 GMT"
+    },
+    {
+     "title": "Rice-Led Net Power Gets NYSE Warning as Stock Stays Under $1 - Marcellus Drilling News",
+     "date": "Thu, 03 Dec 2026 16:06:45 GMT"
+    },
+    {
+     "title": "Inside Commercial Metals Company (NYSE:CMC) Undervalued Growth Stock: Net Sales, Net Earnings and Capital Deployment - kalkine.com",
+     "date": "Thu, 03 Dec 2026 16:04:00 GMT"
+    },
+    {
+     "title": "A Stock Market Crash: The Quickest Route to Affordability - Center for Economic and Policy Research",
+     "date": "Thu, 03 Dec 2026 15:02:47 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "MAAS",
+   "name": "Maase Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 6398928896,
+   "chg": 12.782543671668446,
+   "gap": -2.4941519620195307,
+   "high_chg": 14.886982531332627,
+   "close_pos": 0.8794644947867218,
+   "upper_wick": 2.1044388596641848,
+   "limit_up": false,
+   "tv": 1916971.1653757095,
+   "vol_ratio": 2.3773710183938985,
+   "close": 14.470000267028809,
+   "pctb": 1.341940361029571,
+   "bw": 0.30602903869490405,
+   "bw_pctile": 0.25833333333333336,
+   "squeeze": false,
+   "rsi14": 67.46143102526287,
+   "ma5_gap": 0.18161723454789835,
+   "ma20_gap": 0.2576581993243201,
+   "ma60_gap": 0.015332867959636953,
+   "ma120_gap": -0.1276436060090791,
+   "ma_aligned": false,
+   "ret5": 0.26403944885702835,
+   "ret20": 0.059455019607024706,
+   "ret60": -0.15033115234548933,
+   "from_high": -0.4847389509934721,
+   "from_low": 2.430481254275518,
+   "vol_ratio_prev": 3.737841155916517,
+   "tv20_avg": 598896.940164566,
+   "tv_prev": 2539056.984901428,
+   "prev_chg": 0.2677865680625211,
+   "up_days": 1,
+   "prev_close_pos": 0.7916062856937808,
+   "fr": null,
+   "price": 12.829999923706055,
+   "filings": [],
+   "news": [
+    {
+     "title": "Maase (MAAS) Stock Looks Stretched Despite Fresh AI Contract News - Yahoo Finance",
+     "date": "Wed, 02 Dec 2026 21:13:33 GMT"
+    },
+    {
+     "title": "Maase: Sell Thesis Stronger, Financial Issues Become Clearer (NASDAQ:MAAS) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 10:17:17 GMT"
+    },
+    {
+     "title": "Maase (MAAS) Secures $50 Million Private Placement - Yahoo Finance",
+     "date": "Wed, 02 Dec 2026 17:16:53 GMT"
+    },
+    {
+     "title": "Banks pull back and buyers vanish on Wes Maas - AFR",
+     "date": "Wed, 02 Dec 2026 09:08:00 GMT"
+    },
+    {
+     "title": "Maas Group Holdings Buys Back 133,791 Shares on 2 December 2026 Under On-Market Programme - Kalkine",
+     "date": "Thu, 03 Dec 2026 02:51:59 GMT"
+    },
+    {
+     "title": "Maase (MAAS) Wins New AI Contract, Is The Valuation Premium Already Too High? - Yahoo Finance",
+     "date": "Wed, 02 Dec 2026 16:17:46 GMT"
+    }
+   ],
+   "catalysts": [
+    "Contract·Partnership",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "SAIC",
+   "name": "Science Applications Internatio",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 7088241664,
+   "chg": 12.779147304129612,
+   "gap": 4.99300431133789,
+   "high_chg": 17.705495493616908,
+   "close_pos": 0.6191698375516129,
+   "upper_wick": 4.926348189487293,
+   "limit_up": false,
+   "tv": 288784157.01782227,
+   "vol_ratio": 4.0507938014665745,
+   "close": 169.17999267578125,
+   "pctb": 0.6697206877452546,
+   "bw": 0.08423969391673923,
+   "bw_pctile": 0.2,
+   "squeeze": false,
+   "rsi14": 45.822433308781825,
+   "ma5_gap": 0.007251721011747758,
+   "ma20_gap": 0.014297218786998744,
+   "ma60_gap": 0.07689211113611205,
+   "ma120_gap": 0.16496254619264406,
+   "ma_aligned": true,
+   "ret5": 0.03633847673116364,
+   "ret20": -0.010422863442340224,
+   "ret60": 0.17608773749667583,
+   "from_high": -0.03287993090998198,
+   "from_low": 0.8501478924409716,
+   "vol_ratio_prev": 1.4412792163359383,
+   "tv20_avg": 62219485.87562561,
+   "tv_prev": 90050999.70245361,
+   "prev_chg": 0.015021322968768569,
+   "up_days": 2,
+   "prev_close_pos": 0.6391417758967444,
+   "fr": null,
+   "price": 150.00999450683594,
+   "filings": [
+    {
+     "date": "2026-12-03",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1571123/000157112326000157/saic-20261030.htm"
+    },
+    {
+     "date": "2026-12-03",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "items_kr": "실적 발표, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1571123/000157112326000154/saic-20261203.htm"
+    }
+   ],
+   "news": [],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "SNDK",
+   "name": "Sandisk Corporation",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 115106406400,
+   "chg": 12.26823924636118,
+   "gap": 4.102364502435485,
+   "high_chg": 14.255583447085307,
+   "close_pos": 0.8045851310156419,
+   "upper_wick": 1.9873442007241444,
+   "limit_up": false,
+   "tv": 14309234339.381836,
+   "vol_ratio": 1.153217451816285,
+   "close": 101.12000274658203,
+   "pctb": 0.35192143001924153,
+   "bw": 0.5875076282039433,
+   "bw_pctile": 0.7416666666666667,
+   "squeeze": false,
+   "rsi14": 32.064285942969704,
+   "ma5_gap": 0.0406941645270078,
+   "ma20_gap": -0.08699728943722707,
+   "ma60_gap": -0.439633219303715,
+   "ma120_gap": -0.5062196946669442,
+   "ma_aligned": false,
+   "ret5": 0.155484326120366,
+   "ret20": -0.36036645149153945,
+   "ret60": -0.5854061291449537,
+   "from_high": -0.6939504370834859,
+   "from_low": 2.7988191975009307,
+   "vol_ratio_prev": 0.9909211515790646,
+   "tv20_avg": 12072175475.002518,
+   "tv_prev": 10725688682.65915,
+   "prev_chg": -0.040481548317587324,
+   "up_days": 0,
+   "prev_close_pos": 0.5979377041480755,
+   "fr": null,
+   "price": 90.06999969482422,
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2023554/000124264826000065/xslF345X06/edgardoc.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2023554/000124264826000064/xslF345X06/edgardoc.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2023554/000124264826000063/xslF345X06/edgardoc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "SanDisk Rallies 9% With $100 in Sight: Is SNDK the Best Value in Tech Today? - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 15:58:56 GMT"
+    },
+    {
+     "title": "Sandisk advances 11% as volatile trading continues (SNDK:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 20:08:23 GMT"
+    },
+    {
+     "title": "SanDisk Stock Surges Over 12% as AI Storage Demand, Tight Chip Supply Spark Rebound - TradingView",
+     "date": "Thu, 03 Dec 2026 16:43:12 GMT"
+    },
+    {
+     "title": "Sandisk Stock Is Down 35% in 1 Month. History Says This Is What Happens Next - The Motley Fool",
+     "date": "Wed, 02 Dec 2026 16:22:01 GMT"
+    },
+    {
+     "title": "SNDK Stock: Collect 15% A Year While Setting A 60%-Off Buy Price - Trefis",
+     "date": "Wed, 02 Dec 2026 18:05:06 GMT"
+    },
+    {
+     "title": "‘Something to Fall Back On,’ Says Top Investor About Sandisk Stock - The Globe and Mail",
+     "date": "Thu, 03 Dec 2026 16:39:12 GMT"
+    }
+   ],
+   "catalysts": [
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "NBIS",
+   "name": "Nebius Group N.V.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 33639839744,
+   "chg": 12.245894074148133,
+   "gap": 0.6235344900157536,
+   "high_chg": 14.2786370912799,
+   "close_pos": 0.8548557725839332,
+   "upper_wick": 2.032743017131764,
+   "limit_up": false,
+   "tv": 3383180622.3015976,
+   "vol_ratio": 0.8488382044527332,
+   "close": 114.8499984741211,
+   "pctb": 0.3912162432359127,
+   "bw": 0.7388136953285,
+   "bw_pctile": 0.9333333333333333,
+   "squeeze": false,
+   "rsi14": 28.967871671753443,
+   "ma5_gap": 0.07537730855377922,
+   "ma20_gap": -0.08037092932659207,
+   "ma60_gap": -0.41076030803722163,
+   "ma120_gap": -0.4822934378157159,
+   "ma_aligned": false,
+   "ret5": 0.17191619008072068,
+   "ret20": -0.3252439982414759,
+   "ret60": -0.5804494109962385,
+   "from_high": -0.6587740789259962,
+   "from_low": 0.3917302008537824,
+   "vol_ratio_prev": 0.6018116596766928,
+   "tv20_avg": 3842448808.3264923,
+   "tv_prev": 2122914889.668274,
+   "prev_chg": -0.012736392344634306,
+   "up_days": 0,
+   "prev_close_pos": 0.5662296702259388,
+   "fr": null,
+   "price": 102.31999969482422,
+   "filings": [
+    {
+     "date": "2026-12-03",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000160/xslF345X06/form4.xml"
+    },
+    {
+     "date": "2026-12-03",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000158/xslF345X06/form4.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "SCHEDULE 13G",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000159588826000174/xslSCHEDULE_13G_X02/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000195004726011688/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000197337926000384/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Nebius (NASDAQ:NBIS) Stock: 13% Climb as AI Cloud Partner Network Welcomes CDW and World Wide Technology - Kalkine",
+     "date": "Thu, 03 Dec 2026 19:21:00 GMT"
+    },
+    {
+     "title": "Nebius Group Stock Is Surging Thursday: What's Going On? - Benzinga",
+     "date": "Thu, 03 Dec 2026 16:09:52 GMT"
+    },
+    {
+     "title": "Will Partner Network Expansion Change Nebius Group (NBIS) Stock Narrative - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 03:16:00 GMT"
+    },
+    {
+     "title": "Nebius Group climbs 11%, renewing its recent rebound (NBIS:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 20:15:05 GMT"
+    },
+    {
+     "title": "Nebius Just Gained 18% in a Week. Can NBIS Stock Make a ‘Forever Floor’ Out of $100? - 24/7 Wall St.",
+     "date": "Wed, 02 Dec 2026 20:10:00 GMT"
+    },
+    {
+     "title": "Nebius Group (NASDAQ:NBIS) Stock: Insider Sanchez Maria Del Dado Alonso Sells 404 Shares - MarketBeat",
+     "date": "Thu, 03 Dec 2026 14:17:50 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "TENB",
+   "name": "Tenable Holdings, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 5849291776,
+   "chg": 12.18681480344177,
+   "gap": 2.305074243231031,
+   "high_chg": 13.830430166953601,
+   "close_pos": 0.858376586327442,
+   "upper_wick": 1.6436153635118276,
+   "limit_up": false,
+   "tv": 437189739.2150879,
+   "vol_ratio": 2.7001132083950505,
+   "close": 55.970001220703125,
+   "pctb": 0.9706850978374899,
+   "bw": 0.26900666642807175,
+   "bw_pctile": 0.48333333333333334,
+   "squeeze": false,
+   "rsi14": 64.87179194577261,
+   "ma5_gap": 0.03837987521781128,
+   "ma20_gap": 0.12661742910663398,
+   "ma60_gap": 0.21633481024740142,
+   "ma120_gap": 0.31685394586623294,
+   "ma_aligned": true,
+   "ret5": 0.1030289607467394,
+   "ret20": 0.06081226205794765,
+   "ret60": 0.48041537864038975,
+   "from_high": -0.06257049520245561,
+   "from_low": 2.1716465887802303,
+   "vol_ratio_prev": 0.7797495530174314,
+   "tv20_avg": 127350781.45814896,
+   "tv_prev": 113794099.60784912,
+   "prev_chg": 0.027812081760576257,
+   "up_days": 1,
+   "prev_close_pos": 0.9435485938421309,
+   "fr": null,
+   "price": 49.88999938964844,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660280/000165157926000016/xslF345X06/wk-form4_1796245491.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660280/000130940326000017/xslF345X06/wk-form4_1796245485.xml"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660280/000195917326008428/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660280/000158579926000008/xslF345X06/wk-form4_1796072478.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660280/000195917326008400/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660280/000195917326008386/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Tenable Rallies as Cybersecurity Shares Jump on AI-Driven Encryption Fears and Bullish Company Commentary - Quiver Quantitative",
+     "date": "Thu, 03 Dec 2026 17:36:00 GMT"
+    },
+    {
+     "title": "In two planned sales, Tenable Holdings (TENB) co-CEO Thurmond sold 25,395 shares. - Stock Titan",
+     "date": "Wed, 02 Dec 2026 21:05:27 GMT"
+    },
+    {
+     "title": "Why (TENB) Price Action Is Critical for Tactical Trading - Stock Traders Daily",
+     "date": "Thu, 03 Dec 2026 15:18:01 GMT"
+    },
+    {
+     "title": "TENB Mar 2027 41.000 put (TENB270319P00041000) interactive stock chart - Yahoo Finance UK",
+     "date": "Wed, 02 Dec 2026 09:42:49 GMT"
+    },
+    {
+     "title": "Tenable (NASDAQ:TENB) Sets New 52-Week High - Should You Buy? - MarketBeat",
+     "date": "Thu, 03 Dec 2026 17:06:55 GMT"
+    },
+    {
+     "title": "Sell Palo Alto Networks: Take Profits And Avoid Even The Slightest Risk Concerns (PANW) - Seeking Alpha",
+     "date": "Wed, 02 Dec 2026 16:00:39 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "BAH",
+   "name": "Booz Allen Hamilton Holding Cor",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 11632546816,
+   "chg": 11.365961361322396,
+   "gap": 1.9984127879290714,
+   "high_chg": 12.549674011659029,
+   "close_pos": 0.8878131604139949,
+   "upper_wick": 1.1837126503366264,
+   "limit_up": false,
+   "tv": 321677787.9253998,
+   "vol_ratio": 1.8371679680935682,
+   "close": 98.08000183105469,
+   "pctb": 0.722658948217596,
+   "bw": 0.10110630550589074,
+   "bw_pctile": 0.11666666666666667,
+   "squeeze": false,
+   "rsi14": 53.45029359786662,
+   "ma5_gap": 0.0026184005780274244,
+   "ma20_gap": 0.022512223642108475,
+   "ma60_gap": 0.1098928793583438,
+   "ma120_gap": 0.17937203346911823,
+   "ma_aligned": true,
+   "ret5": 0.043236218965254425,
+   "ret20": 0.012066227215161263,
+   "ret60": 0.22132851129364095,
+   "from_high": -0.19275892826236163,
+   "from_low": 0.4801680620978861,
+   "vol_ratio_prev": 0.7131417240477643,
+   "tv20_avg": 154256333.82019043,
+   "tv_prev": 115292436.60049438,
+   "prev_chg": 0.011601219441233157,
+   "up_days": 1,
+   "prev_close_pos": 0.3190168829892299,
+   "fr": null,
+   "price": 88.06999969482422,
+   "filings": [],
+   "news": [
+    {
+     "title": "Booz Allen Hamilton (NYSE:BAH) Stock: 12% Surge as NSA Presses Organisations to Adopt Post-Quantum Cryptography Now - Kalkine",
+     "date": "Thu, 03 Dec 2026 19:19:00 GMT"
+    },
+    {
+     "title": "Booz Allen Hamilton (NYSE:BAH) Stock Climbs 12% With Post-Quantum Cryptography Advisory in Focus - kalkine.com",
+     "date": "Thu, 03 Dec 2026 18:48:00 GMT"
+    },
+    {
+     "title": "Booz Allen Hamilton (NYSE:BAH) Stock Price Up 9.4% - Here's Why - MarketBeat",
+     "date": "Thu, 03 Dec 2026 16:50:21 GMT"
+    },
+    {
+     "title": "Booz Allen Hamilton picks up 9% alongside $9.41M Air Force contract modification (BAH:NYSE) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 15:19:24 GMT"
+    },
+    {
+     "title": "Booz Allen Hamilton Holding Cor (BAH) Stock Forecasts - Yahoo Finance",
+     "date": "Wed, 02 Dec 2026 19:01:05 GMT"
+    },
+    {
+     "title": "BAH vs YFOR stock comparison - side by side - Quantisnow",
+     "date": "Thu, 03 Dec 2026 11:32:48 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Contract·Partnership"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "FTNT",
+   "name": "Fortinet, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 120918532096,
+   "chg": 11.323055944146887,
+   "gap": 7.565610007883294,
+   "high_chg": 15.198864838543136,
+   "close_pos": 0.5215031224794309,
+   "upper_wick": 3.875808894396255,
+   "limit_up": false,
+   "tv": 1702685285.5634308,
+   "vol_ratio": 1.9884886209544348,
+   "close": 164.5800018310547,
+   "pctb": 1.0369068877516943,
+   "bw": 0.24502489601955071,
+   "bw_pctile": 0.8333333333333334,
+   "squeeze": false,
+   "rsi14": 71.09875714868647,
+   "ma5_gap": 0.03791067797936698,
+   "ma20_gap": 0.1315555543435396,
+   "ma60_gap": -0.0683997210102203,
+   "ma120_gap": -0.06323118124486105,
+   "ma_aligned": false,
+   "ret5": 0.11577355726709904,
+   "ret20": 0.15400824005573255,
+   "ret60": -0.061154536153940176,
+   "from_high": -0.25003808311283315,
+   "from_low": 1.0100610496760178,
+   "vol_ratio_prev": 0.8671746459239169,
+   "tv20_avg": 675373890.5337524,
+   "tv_prev": 675954031.2561035,
+   "prev_chg": 0.016082449057667425,
+   "up_days": 7,
+   "prev_close_pos": 0.8789238997798989,
+   "fr": null,
+   "price": 147.83999633789062,
+   "filings": [
+    {
+     "date": "2026-12-01",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000182100826000009/xslF345X06/form4-12012026_041204.xml"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000195004726011628/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Fortinet, Inc. (FTNT) stock price, news, quote and history - Yahoo Finance Australia",
+     "date": "Thu, 03 Dec 2026 08:32:50 GMT"
+    },
+    {
+     "title": "7 Green Days In A Row: Fortinet Stock Is Up 19% - Trefis",
+     "date": "Thu, 03 Dec 2026 09:26:09 GMT"
+    },
+    {
+     "title": "Fortinet gains 12% as cybersecurity peers also advance sharply (FTNT:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 14:57:32 GMT"
+    },
+    {
+     "title": "Fortinet (NASDAQ:FTNT) Stock Sees Heavy Call Option Buying - MarketBeat",
+     "date": "Thu, 03 Dec 2026 17:08:23 GMT"
+    },
+    {
+     "title": "Fortinet Stock Climbs 17% On A 6-Day Winning Streak - Trefis",
+     "date": "Wed, 02 Dec 2026 12:57:10 GMT"
+    },
+    {
+     "title": "Schools worldwide can access free cybersecurity education through Fortinet's expanded Crime Stoppers partnership. - Stock Titan",
+     "date": "Wed, 02 Dec 2026 14:00:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Contract·Partnership"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "ENTG",
+   "name": "Entegris, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 26009794560,
+   "chg": 11.134249244631844,
+   "gap": 1.6659058951632666,
+   "high_chg": 11.270910086936482,
+   "close_pos": 0.986459923814321,
+   "upper_wick": 0.13666084230462827,
+   "limit_up": false,
+   "tv": 635488257.9976501,
+   "vol_ratio": 1.0257161365014609,
+   "close": 170.77999877929688,
+   "pctb": 0.8491300034397664,
+   "bw": 0.2732316576284795,
+   "bw_pctile": 0.3,
+   "squeeze": false,
+   "rsi14": 49.71901344681828,
+   "ma5_gap": 0.06782014812868886,
+   "ma20_gap": 0.09539336956768407,
+   "ma60_gap": 0.05059135814043869,
+   "ma120_gap": 0.053261655509087014,
+   "ma_aligned": false,
+   "ret5": 0.20223751005976442,
+   "ret20": 0.0059570810083307,
+   "ret60": 0.08916296092975551,
+   "from_high": -0.1779715622015623,
+   "from_low": 0.8419033633805708,
+   "vol_ratio_prev": 0.6082230405164507,
+   "tv20_avg": 498992872.4958801,
+   "tv_prev": 343421711.907959,
+   "prev_chg": -0.009794472894829931,
+   "up_days": 0,
+   "prev_close_pos": 0.5403425582557957,
+   "fr": null,
+   "price": 153.6699981689453,
+   "filings": [],
+   "news": [
+    {
+     "title": "Why Entegris (ENTG) Stock Is Up Today - Quiver Quantitative",
+     "date": "Thu, 03 Dec 2026 18:33:00 GMT"
+    },
+    {
+     "title": "Entegris, Inc. (ENTG) Stock Forecasts - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 04:51:48 GMT"
+    },
+    {
+     "title": "ENTG Feb 2027 70.000 call (ENTG270219C00070000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 02 Dec 2026 23:54:26 GMT"
+    },
+    {
+     "title": "Entegris, Inc. (ENTG) Stock Forecasts - Yahoo Finance",
+     "date": "Wed, 02 Dec 2026 08:00:00 GMT"
+    },
+    {
+     "title": "Entegris Inc (ENQ.HM) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Wed, 02 Dec 2026 02:27:28 GMT"
+    },
+    {
+     "title": "Entegris (ENTG) Stock Is Up 10.6% Today as Chip Stocks Rally - GuruFocus",
+     "date": "Thu, 03 Dec 2026 20:56:42 GMT"
+    }
+   ],
+   "catalysts": [
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "OKTA",
+   "name": "Okta, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 40621563904,
+   "chg": 10.378435966114075,
+   "gap": 9.142346354060503,
+   "high_chg": 16.47328275507256,
+   "close_pos": 0.219721383793824,
+   "upper_wick": 6.094846788958481,
+   "limit_up": false,
+   "tv": 1363337983.427765,
+   "vol_ratio": 1.5035774320789768,
+   "close": 232.1699981689453,
+   "pctb": 0.8325249741379319,
+   "bw": 0.29791491170467826,
+   "bw_pctile": 0.5,
+   "squeeze": false,
+   "rsi14": 62.57498241735062,
+   "ma5_gap": 0.00926057157471738,
+   "ma20_gap": 0.0990641483099024,
+   "ma60_gap": 0.05523722399563957,
+   "ma120_gap": 0.23258368977418975,
+   "ma_aligned": false,
+   "ret5": 0.061679797707823614,
+   "ret20": 0.10892031031139582,
+   "ret60": 0.25504934398906864,
+   "from_high": -0.10493618579621011,
+   "from_low": 2.356846422759412,
+   "vol_ratio_prev": 1.6049321939169994,
+   "tv20_avg": 757491571.0055542,
+   "tv_prev": 1748619491.5557861,
+   "prev_chg": 0.01968197393164428,
+   "up_days": 1,
+   "prev_close_pos": 0.7583889180941198,
+   "fr": null,
+   "price": 210.33999633789062,
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/okta-20261031.htm"
+    },
+    {
+     "date": "2026-12-01",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "items_kr": "실적 발표, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/okta-20261201.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "AI Cyberattacks Put Okta Stock And Cybersecurity Spending In Focus - Yahoo! Finance Canada",
+     "date": "Thu, 03 Dec 2026 04:51:48 GMT"
+    },
+    {
+     "title": "Okta stock hits 52-week high at 235.88 USD - Investing.com",
+     "date": "Thu, 03 Dec 2026 14:38:04 GMT"
+    },
+    {
+     "title": "Okta advances 11% alongside gains in cybersecurity peers (OKTA:NASDAQ) - Seeking Alpha",
+     "date": "Thu, 03 Dec 2026 15:16:42 GMT"
+    },
+    {
+     "title": "Okta's Stock Price Grew Sevenfold as a Top Dog. Can It Lead in AI? - The Motley Fool",
+     "date": "Wed, 02 Dec 2026 18:43:36 GMT"
+    },
+    {
+     "title": "Okta Earnings Top Views. Guidance Slightly Above Views. Shares Fall. - Investor's Business Daily",
+     "date": "Tue, 01 Dec 2026 21:13:00 GMT"
+    },
+    {
+     "title": "Okta Stock Beat, Topped $5 Billion in Backlog, and Still Dropped 8% After Hours - 24/7 Wall St.",
+     "date": "Wed, 02 Dec 2026 18:22:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "code": "INFQ",
+   "name": "Infleqtion, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 2287356416,
+   "chg": 10.130711553213366,
+   "gap": 5.337687961098392,
+   "high_chg": 15.030498877614718,
+   "close_pos": 0.482869397797494,
+   "upper_wick": 4.899787324401346,
+   "limit_up": false,
+   "tv": 215738910.38378048,
+   "vol_ratio": 2.761973736920071,
+   "close": 10.109999656677246,
+   "pctb": 0.80271571729958,
+   "bw": 0.5267546923996778,
+   "bw_pctile": 0.8083333333333333,
+   "squeeze": false,
+   "rsi14": 48.265897626646435,
+   "ma5_gap": 0.2059905529365218,
+   "ma20_gap": 0.15945692455068805,
+   "ma60_gap": -0.1048268863005839,
+   "ma120_gap": -0.17637380410180992,
+   "ma_aligned": false,
+   "ret5": 0.4479495401003495,
+   "ret20": 0.08767781535350183,
+   "ret60": -0.32796483106001395,
+   "from_high": -0.5686090221351925,
+   "from_low": 0.59098792643353,
+   "vol_ratio_prev": 1.465161219784915,
+   "tv20_avg": 60426655.51152468,
+   "tv_prev": 100261209.33303833,
+   "prev_chg": 0.1389577949441776,
+   "up_days": 5,
+   "prev_close_pos": 0.9850749933367329,
+   "fr": null,
+   "price": 9.180000305175781,
+   "filings": [
+    {
+     "date": "2026-12-01",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2007825/000101297526001128/xslF345X06/form4.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Infleqtion, Inc. (INFQ) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Thu, 03 Dec 2026 09:48:42 GMT"
+    },
+    {
+     "title": "Infleqtion (NYSE:INFQ) Stock: 11% Rally as Quantum Machine Is Slated for Nvidia Facility - Kalkine",
+     "date": "Thu, 03 Dec 2026 19:21:00 GMT"
+    },
+    {
+     "title": "Infleqtion Inc. (INFQ) Profile, Company FAQs & Facts, Industry, Sector, Employee Strength - Stocktwits",
+     "date": "Thu, 03 Dec 2026 03:10:45 GMT"
+    },
+    {
+     "title": "Infleqtion Stock Extends Rally As Investors Pile Into Quantum Computing Stocks - Benzinga",
+     "date": "Thu, 03 Dec 2026 10:39:34 GMT"
+    },
+    {
+     "title": "Infleqtion (INFQ) Just Delivered Something Investors Were Waiting For - Yahoo Finance",
+     "date": "Thu, 03 Dec 2026 08:51:43 GMT"
+    },
+    {
+     "title": "Top Infleqtion (INFQ) Competitors 2026 - MarketBeat",
+     "date": "Thu, 03 Dec 2026 11:45:56 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  }
+ ]
+}
