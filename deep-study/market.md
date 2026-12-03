@@ -91,7 +91,7 @@
 - [x] 박스 돌파와 거짓 돌파 통계 (20261130-box-breakout-false-breakout-statistics)
 - [x] 차트 패턴 연구 논문 정리 (20261201-chart-pattern-research-papers)
 - [x] 다중 시간프레임 분석 (20261201-multi-timeframe-analysis)
-- [ ] 갭의 종류와 이후 수익률
+- [x] 갭의 종류와 이후 수익률 (20261204-price-gaps-subsequent-returns)
 
 ## 전략과 팩터
 - [ ] 가치 팩터의 장기 성과와 침체기
