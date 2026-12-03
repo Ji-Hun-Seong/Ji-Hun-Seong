@@ -38,6 +38,7 @@ os.makedirs(STATE_DIR, exist_ok=True)
 STATE = os.path.join(STATE_DIR, "ledger.json")
 LOG = os.path.join(STATE_DIR, "bot.log")
 DET = os.path.join(STATE_DIR, "detections.jsonl")      # 공시 감지 기록(속도·가격 측정용)
+EXEC = os.path.join(STATE_DIR, "exec.jsonl")           # 체결 기록: 신호 시점 가격·주문가·체결가 → 다음 날 시가 대비 슬리피지 (2026-12-04)
 DART = "https://opendart.fss.or.kr/api"
 PAPER_SLIP = 0.003                                     # 가상 체결 시 불리하게 0.3% 가정
 KR_FEE_BUY, KR_FEE_SELL = 0.00015, 0.00015 + 0.0018   # 수수료 + 매도 거래세(근사)
@@ -61,6 +62,11 @@ CFG = dict(
     kr_hold=int(os.environ.get("KR_HOLD_DAYS") or 10),
     kr_min_tv=float(os.environ.get("KR_MIN_TV") or 3e8),
     kr_chase=float(os.environ.get("KR_MAX_CHASE") or 0.05),
+    # 2026-12-04 안전장치 (백테스트 improve.py: 하루 2종목+그룹 금지+계좌 -8% 중지 → 연 24.0%·MDD -15% vs 26.3%·-20%)
+    kr_max_new_day=int(os.environ.get("KR_MAX_NEW_DAY") or 2),      # 같은 진입일 신규 최대 종목 수
+    kr_halt=float(os.environ.get("KR_HALT") or 0.08),               # 계좌가 고점 대비 이만큼 빠지면 신규 매수 중지 (0=끔)
+    kr_halt_days=int(os.environ.get("KR_HALT_DAYS") or 14),         # 중지 기간(달력일, 약 10거래일)
+    kr_after=(os.environ.get("KR_AFTER_MARKET") or "allow").strip().lower() != "block",   # block: 애프터마켓 즉시매수 대신 다음 날 시가 예약
     us_capital=float(os.environ.get("US_CAPITAL_USD") or 2000),
     us_symbol=os.environ.get("US_SYMBOL") or "TQQQ",
 )
@@ -216,6 +222,20 @@ def buyback_filings(rows):
     return out
 
 
+def exec_log(**kw):
+    """체결 기록 한 줄 추가 (실패해도 매매에는 영향 없음)"""
+    with contextlib.suppress(Exception):
+        with open(EXEC, "a") as fh:
+            fh.write(json.dumps({"t": now().isoformat(timespec="seconds"), **kw}, ensure_ascii=False) + "\n")
+
+
+def entries_on(k, day):
+    """그 거래일에 진입하는(했거나 예약된) 종목 수"""
+    n = sum(1 for p in k["positions"].values() if p.get("date") == day)
+    n += sum(1 for p in k["pending"] if (p.get("for") if p.get("how") == "open" else (p.get("detected") or "")[:10]) == day)
+    return n
+
+
 def kr_buy_now(a, s, f, sess, t):
     """공시 1건 처리: 조건 확인 → 지금 매수(장중·애프터) 또는 내일 시가 예약"""
     code = f["code"]
@@ -224,7 +244,13 @@ def kr_buy_now(a, s, f, sess, t):
         return f"{f['name']} 이미 보유/예약 → 건너뜀"
     if len(k["positions"]) + len(k["pending"]) >= CFG["kr_slots"]:
         return f"{f['name']} 자리 없음({CFG['kr_slots']}종목 보유 중)"
-    bars = daily(a, code, 260)                            # 52주 고점 계산용
+    halt = k.get("halt_until")
+    if halt and t.date().isoformat() <= halt:             # 계좌 손실 한도 중지 (kr_close 가 설정)
+        return f"{f['name']} 계좌가 고점 대비 -{CFG['kr_halt']:.0%} 이상 빠져 신규 매수 중지 중({halt}까지)"
+    grp = BQ.group_of(f["name"])
+    if grp and any(BQ.group_of(p["name"]) == grp for p in list(k["positions"].values()) + k["pending"]):
+        return f"{f['name']} 같은 그룹({grp}) 종목을 이미 보유/예약 중 → 안 삼"
+    bars = daily(a, code, 260)                          # 52주 고점 계산용
     if len(bars) < 21:
         return f"{f['name']} 일봉 부족"
     today = t.date().isoformat()
@@ -242,12 +268,17 @@ def kr_buy_now(a, s, f, sess, t):
         try:
             qv = BQ.assess(code=code, corp_code=f.get("corp_code"), rcept_no=f["rcept_no"], trust="신탁" in f["kind"],
                            key=key, day=today.replace("-", ""), closes=[b[4] for b in hist])
-        except Exception as e:                            # 판별 실패 시엔 예전처럼 매수(전체 자사주 공시도 초과수익 +)
-            log("품질 판별 실패", code, e); qv = {"good": True, "reasons": ["판별 실패 → 기본 규칙"], "notes": []}
+        except Exception as e:                            # 2026-12-04: 판별 실패 시 매수하지 않음 (예전엔 그냥 매수 → 5조↑ 대형주도 통과)
+            log("품질 판별 실패 → 안 삼", code, e)
+            return f"{f['name']} 공시 품질 판별 실패({type(e).__name__}) → 안전을 위해 안 삼"
+        exec_log(event="assess", code=code, name=f["name"], rcept_no=f["rcept_no"], good=qv["good"], cap=qv.get("cap"),
+                 fin=qv.get("fin"), fin_pass=qv.get("fin_pass"), fin_mode=BQ.FIN_MODE, stars=qv.get("stars", 0),
+                 ideal=qv.get("ideal"), pbr=qv.get("pbr"), burn=qv.get("burn"), ideal_mode=BQ.IDEAL_MODE)
         if not qv["good"]:
-            return (f"{f['name']} 약한 공시 → 안 삼 (첫 매입+고점 근처, 매입 규모 시총 1% 미만, 또는 시총 5조↑: 백테스트 초과수익 0%) "
+            return (f"{f['name']} 약한 공시 → 안 삼 (첫 매입+고점 근처, 매입 규모 시총 1% 미만, 시총 5조↑·조회 실패, 또는 재무 기준 미달) "
                     f"[{' / '.join(qv['notes']) or '정보 없음'}]")
-        f["quality"] = ("⭐" * qv.get("stars", 0) + " 확실 등급 · " if qv.get("stars") else "") + " / ".join(qv["reasons"])
+        f["quality"] = ("⭐" * qv.get("stars", 0) + " 확실 등급 · " if qv.get("stars") else "") + " / ".join(qv["reasons"]) \
+            + (f" · 재무 {qv['fin']}" if qv.get("fin") else "")
     last = float(a.prices([code])[0]["lastPrice"])
     cap = prev_close * (1 + CFG["kr_chase"])
     slot = min(CFG["kr_capital"] / CFG["kr_slots"], k["cash"])
@@ -263,7 +294,15 @@ def kr_buy_now(a, s, f, sess, t):
     rec = {"code": code, "name": f["name"], "rcept_no": f["rcept_no"], "detected": t.isoformat(timespec="seconds"),
            "prev_close": prev_close, "last": last, "qty": qty, "quality": f.get("quality", "")}
     why = f"\n  ⭐ {f['quality']}" if f.get("quality") else ""
-    if (in_regular or (in_after and nxt)):
+    # 애프터마켓 즉시 매수는 KR_AFTER_MARKET=block 이면 건너뛰고 다음 날 시가 예약으로 (기본은 예전처럼 허용)
+    will_now = bool(in_regular or (in_after and nxt and CFG["kr_after"]))
+    day_for = today if (sess["open"] and t < sess["start"]) else sess["next"]
+    entry_day = today if will_now else day_for
+    if entries_on(k, entry_day) >= CFG["kr_max_new_day"]:        # 하루 신규 최대 종목 수 (같은 날 몰린 공시 = 한 베팅)
+        return f"{f['name']} {entry_day} 신규 진입 {CFG['kr_max_new_day']}종목 한도 → 안 삼"
+    sig = dict(event="signal", code=code, name=f["name"], rcept_no=f["rcept_no"], prev_close=prev_close, last=last, qty=qty,
+               session="regular" if in_regular else "after" if in_after else "closed", nxt=nxt)
+    if will_now:
         if last > cap:
             return f"{f['name']} 이미 +{last / prev_close - 1:.1%} 올라 추격 안 함(상한 +{CFG['kr_chase']:.0%})"
         limit = tick(min(cap, last * 1.005))                  # 현재가 +0.5% 지정가 (전일 종가+5% 상한)
@@ -272,15 +311,17 @@ def kr_buy_now(a, s, f, sess, t):
                 r = a.order(code, "BUY", qty, f"{today}-B-{code}", order_type="LIMIT", tif="DAY", price=limit)
                 k["pending"].append({**rec, "how": "now", "order_id": r["orderId"], "limit": limit,
                                      "placed": t.isoformat(timespec="seconds")})
+                exec_log(**sig, how="now", limit=limit, order_id=r["orderId"])
                 return f"🔺 {f['name']} {qty}주 지정가 {won(limit)} 주문 (현재 {won(last)}, 전일比 {last / prev_close - 1:+.1%}){why}"
             except TossError as e:
                 log("즉시 주문 실패 → 내일 시가로", code, e)
         elif s["mode"] == "paper":
             px = min(limit, last * (1 + PAPER_SLIP))
+            exec_log(**sig, how="now", limit=limit)
             kr_fill(s, rec, px, qty, today, "공시 직후 " + ("장중" if in_regular else "애프터마켓"))
             return f"🧪 {f['name']} {qty}주 @ {won(px)} 가상 매수 (전일比 {px / prev_close - 1:+.1%}){why}"
     # 장 마감 후(NXT 미지원)·장 시작 전·휴장일 → 다음 거래일 시가, 전일 종가+5% 지정가(갭이 크면 안 삼)
-    day_for = today if (sess["open"] and t < sess["start"]) else sess["next"]
+    exec_log(**sig, how="open", day_for=day_for)
     k["pending"].append({**rec, "how": "open", "for": day_for})
     return f"⏰ {f['name']} {qty}주 → {day_for} 시가 매수 예약 (상한 {won(tick(cap))}){why}"
 
@@ -291,6 +332,35 @@ def kr_fill(s, rec, px, qty, day, how):
     k["cash"] -= cost
     k["positions"][rec["code"]] = {"name": rec["name"], "qty": qty, "entry": px, "cost": cost, "date": day,
                                    "days": 0, "rcept_no": rec.get("rcept_no"), "how": how, "last": px}
+    exec_log(event="fill", code=rec["code"], name=rec["name"], px=px, qty=qty, how=how, day=day,
+             detected=rec.get("detected"), prev_close=rec.get("prev_close"), signal_last=rec.get("last"))
+
+
+def exec_followup(a, today):
+    """체결가를 '신호 다음 거래일 시가'(백테스트가 가정한 진입가)와 비교해 슬리피지를 기록하고, 최근 슬리피지 목록을 돌려준다."""
+    try:
+        rows = [json.loads(x) for x in open(EXEC)] if os.path.exists(EXEC) else []
+    except Exception:
+        return []
+    done = {(r["code"], r.get("fill_day")) for r in rows if r.get("event") == "follow"}
+    for r in rows:
+        if r.get("event") != "fill" or (r["code"], r["day"]) in done:
+            continue
+        sig_day = (r.get("detected") or r["day"])[:10]
+        if sig_day >= today:
+            continue
+        try:
+            bars = daily(a, r["code"], 12)
+        except Exception:
+            continue
+        nb = next((b for b in bars if b[0] > sig_day), None)
+        if nb and nb[1] > 0:
+            exec_log(event="follow", code=r["code"], name=r["name"], fill_day=r["day"], px=r["px"], how=r["how"],
+                     ref_open=nb[1], ref_close=nb[4], slip=round(r["px"] / nb[1] - 1, 4))
+    try:
+        return [json.loads(x)["slip"] for x in open(EXEC) if '"event": "follow"' in x][-20:]
+    except Exception:
+        return []
 
 
 def watch(a):
@@ -491,6 +561,13 @@ def kr_close(a):
                      + (f" → 내일 매도({why})" if why else ""))
         eq = k["cash"] + sum(p["qty"] * p["last"] for p in k["positions"].values())
         k["equity"].append([today, round(eq)])
+        # 계좌 손실 한도: 고점 대비 -KR_HALT 이하면 kr_halt_days 동안 신규 매수 중지 (보유 종목 관리는 그대로)
+        peak = max(k.get("peak") or CFG["kr_capital"], eq)
+        halted_now = None
+        if CFG["kr_halt"] and eq / peak - 1 <= -CFG["kr_halt"] and not (k.get("halt_until") and today <= k["halt_until"]):
+            k["halt_until"] = (now().date() + dt.timedelta(days=CFG["kr_halt_days"])).isoformat()
+            halted_now = (eq / peak - 1, k["halt_until"]); peak = eq
+        k["peak"] = peak
         with contextlib.suppress(Exception):                       # 대시보드용 미국 평가 기록
             u = s["us"]; upx = float(a.prices([CFG["us_symbol"]])[0]["lastPrice"])
             u.setdefault("equity", []).append([today, round(u["cash"] + u["qty"] * upx, 2)])
@@ -501,6 +578,13 @@ def kr_close(a):
     head = [f"📈 <b>토스봇 한국 마감 보고</b> {today} [{'💰 실전' if mode == 'live' else '🧪 가상'}]",
             f"평가 {won(eq)} (원금 {won(CFG['kr_capital'])}, {eq / CFG['kr_capital'] - 1:+.1%}) · 현금 {won(k['cash'])}",
             f"청산 {len(cl)}건" + (f", 승률 {sum(1 for x in cl if x['ret'] > 0) / len(cl):.0%}, 손익 {won(sum(x['pnl'] for x in cl))}" if cl else "")]
+    if halted_now:
+        head += ["", f"⛔ 계좌가 고점 대비 {halted_now[0]:+.1%} → {halted_now[1]}까지 신규 매수 중지"]
+    slips = exec_followup(a, today)
+    if slips:
+        avg = sum(slips) / len(slips)
+        head += ["", f"📏 체결가 vs 신호 다음 날 시가(백테스트 가정): 평균 {avg:+.2%} ({len(slips)}건)"
+                 + (" ⚠️ 0.5% 초과 — 진입 방식 점검(KR_AFTER_MARKET=block 등)" if len(slips) >= 5 and avg > 0.005 else "")]
     if L:
         head += ["", "<b>보유</b>"] + L
     if pend:
