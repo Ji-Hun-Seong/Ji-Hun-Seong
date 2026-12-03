@@ -2022,5 +2022,74 @@
   "up": 3,
   "avg": -0.54,
   "market_avg": -0.06
+ },
+ "graded": {
+  "results": [
+   {
+    "code": "456040",
+    "name": "OCI",
+    "score": 66,
+    "next_chg": 3.75
+   },
+   {
+    "code": "307180",
+    "name": "아이엘",
+    "score": 56,
+    "next_chg": 4.5
+   },
+   {
+    "code": "377300",
+    "name": "카카오페이",
+    "score": 54,
+    "next_chg": 4.32
+   },
+   {
+    "code": "030210",
+    "name": "다올투자증권",
+    "score": 53,
+    "next_chg": 0.93
+   },
+   {
+    "code": "145720",
+    "name": "덴티움",
+    "score": 51,
+    "next_chg": 0.35
+   },
+   {
+    "code": "055550",
+    "name": "신한지주",
+    "score": 50,
+    "next_chg": -0.46
+   },
+   {
+    "code": "003490",
+    "name": "대한항공",
+    "score": 50,
+    "next_chg": 1.14
+   },
+   {
+    "code": "097950",
+    "name": "CJ제일제당",
+    "score": 50,
+    "next_chg": -0.27
+   },
+   {
+    "code": "068270",
+    "name": "셀트리온",
+    "score": 48,
+    "next_chg": -1.8
+   },
+   {
+    "code": "012750",
+    "name": "에스원",
+    "score": 48,
+    "next_chg": 1.84
+   }
+  ],
+  "n": 10,
+  "hit10": 0,
+  "up": 7,
+  "avg": 1.43,
+  "market_avg": 2.72
  }
 }

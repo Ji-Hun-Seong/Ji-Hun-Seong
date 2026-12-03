@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-03",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 790,
+   "top": [
+    "하이트진로홀딩스",
+    "아이빔테크놀로지",
+    "롯데지주"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-02",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 803,
@@ -9,8 +21,14 @@
     "아이엘",
     "카카오페이"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 35,
+   "graded": {
+    "avg": 1.43,
+    "up": 7,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": 2.72
+   }
   },
   {
    "date": "2026-12-01",
