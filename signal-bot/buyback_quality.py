@@ -47,11 +47,26 @@ def _n(x):
 
 
 # ── 같은 그룹 중복 매수 방지용 (백테스트 improve.py 와 같은 접두어 규칙) ──
-GROUP_PAT = r"^(한화|SNT|현대|삼성|SK|LG|롯데|GS|CJ|두산|DB|KG|HD|포스코|대한|동원|코오롱|효성|한진|HL)"
+# '현대' '대한' 처럼 이름만 같고 남남인 회사가 많아서, 접두어가 모호한 곳은 실제 그룹별로 직접 지정한다.
+GROUP_PAT = r"^(한화|SNT|삼성|SK|LG|롯데|GS|CJ|두산|DB|KG|HD현대|HD|포스코|동원|코오롱|효성|한진|HL)"
+GROUP_EXACT = [  # (그룹명, 회사 이름 패턴) — 위에서부터 먼저 맞는 것
+    ("현대차그룹", r"^(현대차|현대자동차|기아|현대모비스|현대위아|현대로템|현대제철|현대글로비스|현대오토에버|현대건설|현대엘리베이터|현대카드|현대캐피탈|현대트랜시스|이노션)"),
+    ("현대백화점그룹", r"^(현대백화점|현대지에프홀딩스|현대그린푸드|현대홈쇼핑|현대리바트|현대퓨처넷|한섬|지누스)"),
+    ("HD현대", r"^(HD현대|한국조선해양|현대미포|현대일렉트릭|현대두산인프라코어)"),
+    ("현대해상", r"^(현대해상|HK이노엔)"),
+    ("HDC", r"^(HDC|IPARK|아이파크)"),
+    ("한진", r"^(대한항공|한진|진에어|한국공항)"),
+]
 
 
 def group_of(name: str | None) -> str | None:
-    m = re.match(GROUP_PAT, (name or "").strip())
+    n = (name or "").strip()
+    for g, pat in GROUP_EXACT:
+        if re.match(pat, n):
+            return g
+    if n.startswith(("현대", "대한")):      # 위에 없는 '현대…' '대한…' 은 남남으로 본다
+        return None
+    m = re.match(GROUP_PAT, n)
     return m.group(1) if m else None
 
 
