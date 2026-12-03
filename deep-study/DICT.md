@@ -216,6 +216,8 @@
 - [x] 진행기준 수익인식 (percentage-of-completion)
 
 ### 가치 지표
+- [x] 가치 팩터(HML) (value-factor-hml)
+- [x] 가치 스프레드 (value-spread)
 - [x] PEG (peg)
 - [x] 이익수익률 (earnings-yield)
 - [x] PSR (psr)
@@ -296,6 +298,7 @@
 - [x] MACD (macd)
 - [x] 휩소 (whipsaw)
 - [x] 미래참조 편향 (look-ahead-bias)
+- [x] 생존 편향 (survivorship-bias)
 - [x] 볼린저밴드 (bollinger-bands)
 - [x] 볼린저 밴드폭·스퀴즈 (bollinger-squeeze)
 - [x] 변동성 군집 (volatility-clustering)

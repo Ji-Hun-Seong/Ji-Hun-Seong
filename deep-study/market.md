@@ -94,7 +94,7 @@
 - [x] 갭의 종류와 이후 수익률 (20261204-price-gaps-subsequent-returns)
 
 ## 전략과 팩터
-- [ ] 가치 팩터의 장기 성과와 침체기
+- [x] 가치 팩터의 장기 성과와 침체기 (20261204-value-factor-long-run-performance-winters)
 - [ ] 모멘텀 팩터와 급락 위험
 - [ ] 퀄리티·저변동성 팩터
 - [ ] 소형주 효과의 실체
