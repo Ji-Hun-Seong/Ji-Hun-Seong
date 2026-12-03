@@ -12,12 +12,21 @@
 from __future__ import annotations
 
 import io
+import os
 import re
 import time
 import zipfile
 from datetime import datetime, timedelta
 
 import requests
+
+# 재무 필터(2026-12-04, 사용자 요청: 매출·영업이익이 늘고 적자가 아닌 회사만) — ※ 과거 데이터로 검증 안 됨(아래 fin_check 설명)
+#   off      끔
+#   shadow   막지는 않고 통과/미달만 기록(알림·exec 로그에 표시) → 가상 운용 중 효과 확인용
+#   noloss   최근 사업연도 영업이익 > 0
+#   growth   noloss + 매출·영업이익이 전년보다 증가 (기본)
+#   strict3  growth + 그 전 해에도 매출·영업이익이 증가 (3개년 연속)
+FIN_MODE = (os.environ.get("FIN_MODE") or "growth").strip().lower()
 
 DART = "https://opendart.fss.or.kr/api"
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -35,6 +44,89 @@ NUM = r"(-?[\d,]+(?:\.\d+)?)"
 
 def _n(x):
     return float(str(x).replace(",", ""))
+
+
+# ── 같은 그룹 중복 매수 방지용 (백테스트 improve.py 와 같은 접두어 규칙) ──
+GROUP_PAT = r"^(한화|SNT|현대|삼성|SK|LG|롯데|GS|CJ|두산|DB|KG|HD|포스코|대한|동원|코오롱|효성|한진|HL)"
+
+
+def group_of(name: str | None) -> str | None:
+    m = re.match(GROUP_PAT, (name or "").strip())
+    return m.group(1) if m else None
+
+
+# ── 재무 필터 ────────────────────────────────────────────────────
+_fin_cache: dict = {}
+# 2026-12-04: '이상형' = PBR 1 미만 + 소각 목적 + 매입 규모 시총 1%↑ + 시총 5조 미만 (백테스트 26건, 10일 초과수익 +2.9%, -10%↓ 손실 0건, 표본 작음)
+# IDEAL_MODE: off | mark(기본: 표시·기록만, 매수 이유 아님) | on(지금 규칙 OR 이상형 → 매수. 백테스트 연 26.3%→27.8%)
+IDEAL_MODE = (os.environ.get("IDEAL_MODE") or "mark")
+_REV = ("매출액", "수익(매출액)", "영업수익", "매출")
+_OP = ("영업이익", "영업이익(손실)")
+_NI = ("당기순이익", "당기순이익(손실)", "연결당기순이익")      # 영업이익이 없는 금융업 대비 (순이익으로 대체)
+
+
+def _amt(x):
+    s = re.sub(r"[^\d\-]", "", str(x or ""))
+    return float(s) if s not in ("", "-") else None
+
+
+def fin_years(corp_code: str, key: str, day: str) -> dict | None:
+    """공시 시점에 이미 나와 있던 최근 사업보고서의 [당기, 전기, 전전기] 매출·영업이익(원). 없거나 실패하면 None.
+    DART fnlttSinglAcnt (사업보고서 11011): 한 번 호출로 3개 연도(thstrm/frmtrm/bfefrmtrm)가 나옴. 연결(CFS) 우선, 없으면 개별(OFS).
+    1~3월 공시는 아직 직전 사업보고서가 안 나왔으므로 전전년도(fetch_bb_detail.py 와 같은 규칙).
+    영업이익 행이 없으면(금융업 등) 당기순이익으로 대체하고 op_label 에 표시."""
+    d = datetime.strptime(day, "%Y%m%d")
+    fy = d.year - 2 if d.month <= 3 else d.year - 1
+    k = (corp_code, fy)
+    if k in _fin_cache:
+        return _fin_cache[k]
+    out = None
+    try:
+        j = requests.get(f"{DART}/fnlttSinglAcnt.json", params={"crtfc_key": key, "corp_code": corp_code,
+                         "bsns_year": str(fy), "reprt_code": "11011"}, timeout=20).json()
+        rows = j.get("list", []) if j.get("status") == "000" else []
+        for div in ("CFS", "OFS"):
+            inc = [r for r in rows if r.get("fs_div") == div and r.get("sj_div") in ("IS", "CIS")]
+            nm = lambda r: re.sub(r"\s+", "", r.get("account_nm") or "")
+            three = lambda r: [_amt(r.get("thstrm_amount")), _amt(r.get("frmtrm_amount")), _amt(r.get("bfefrmtrm_amount"))]
+            rev = next((r for n in _REV for r in inc if nm(r) == n), None)
+            op = next((r for n in _OP for r in inc if nm(r) == n), None)
+            label = "영업이익"
+            if op is None:
+                op = next((r for n in _NI for r in inc if nm(r) == n), None); label = "순이익(영업이익 없음)"
+            if rev and op:
+                bs = [r for r in rows if r.get("fs_div") == div and r.get("sj_div") == "BS"]
+                eq = next((r for r in bs if nm(r) == "자본총계"), None)
+                out = {"fy": fy, "div": div, "rev": three(rev), "op": three(op), "op_label": label,
+                       "equity": _amt(eq.get("thstrm_amount")) if eq else None}
+                break
+    except Exception:
+        out = None
+    if out is not None:                      # 실패는 캐시하지 않음(다음에 다시 시도)
+        _fin_cache[k] = out
+    return out
+
+
+def fin_check(fy: dict | None, mode: str = FIN_MODE) -> tuple[bool | None, str]:
+    """(통과 여부, 설명). 자료가 없으면 (None, ...). 과거 데이터로 효과를 검증하지 못한 사용자 선호 필터:
+    ChatGPT 안 C(재무 근사: 자본·PBR)는 효과가 없었고, 영업이익·매출 증가 조건은 과거 공시별 재무 데이터가 없어 백테스트 못 함."""
+    if mode == "off":
+        return True, ""
+    if not fy:
+        return None, "재무 조회 실패/없음"
+    rev, op = fy["rev"], fy["op"]
+    f = lambda v: "?" if v is None else f"{v / 1e8:,.0f}"
+    txt = f"{fy['fy']}년 매출 {f(rev[2])}→{f(rev[1])}→{f(rev[0])}억 · {fy['op_label']} {f(op[2])}→{f(op[1])}→{f(op[0])}억"
+    if rev[0] is None or rev[1] is None or op[0] is None or op[1] is None:
+        return None, "재무 일부 없음: " + txt
+    ok = op[0] > 0
+    if mode in ("growth", "strict3"):
+        ok = ok and rev[0] > rev[1] and op[0] > op[1]
+    if mode == "strict3":
+        if rev[2] is None or op[2] is None:
+            return None, "3개년 자료 없음: " + txt
+        ok = ok and rev[1] > rev[2] and op[1] > op[2]
+    return ok, txt
 
 
 def doc_text(rcept_no: str, key: str) -> str:
@@ -161,6 +253,37 @@ def assess(*, code: str, corp_code: str | None, rcept_no: str, trust: bool, key:
     r["huge"] = bool(cap and cap >= CAP_MAX)
     if r["huge"]:
         r["notes"].append(f"시총 {cap / 1e12:,.1f}조 → 5조 이상 대형주 제외(백테스트 초과수익 0%)")
+    # 2026-12-04: 시총을 못 구하면 5조 제외 규칙이 조용히 통과되던 구멍(삼성에스디에스 18조 매수) → 못 구하면 안 산다
+    r["cap_unknown"] = cap is None
+    if r["cap_unknown"]:
+        r["notes"].append("시총 조회 실패 → 안전을 위해 안 삼")
+    # 재무 필터 (FIN_MODE). 자료를 못 구하면 growth 계열은 안 산다(shadow/off 는 통과)
+    r["fin_ok"], r["fin"] = True, ""
+    if FIN_MODE != "off":
+        okf, why = fin_check(fin_years(corp_code, key, day) if corp_code else None)
+        r["fin"] = why
+        r["fin_pass"] = okf                       # shadow 기록용 (True/False/None)
+        if FIN_MODE != "shadow":
+            r["fin_ok"] = bool(okf)
+            if okf is not True:
+                r["notes"].append(("재무 기준 미달: " if okf is False else "재무 확인 불가 → 안 삼: ") + why)
+        elif okf is not True:
+            r["notes"].append(f"(그림자 기록) 재무 기준 {'미달' if okf is False else '확인 불가'}: {why}")
+    # 이상형 판정 (PBR = 시총 / 최근 사업보고서 자본총계, 소각 문구는 공시 원문)
+    r["ideal"], r["pbr"] = False, None
+    if IDEAL_MODE != "off":
+        eq = (fin_years(corp_code, key, day) or {}).get("equity") if corp_code else None
+        if cap and eq and eq > 0:
+            r["pbr"] = cap / eq
+        burn = bool(re.search(r"전량\s*소각|소각\s*(예정|할\s*예정)|소각을?\s*목적", text or ""))
+        r["burn"] = burn
+        r["ideal"] = bool(r["pbr"] is not None and r["pbr"] < 1 and burn and not r["small"]
+                          and r.get("pct") is not None and not r["huge"])
+        if r["ideal"]:
+            r["notes"].append(f"⭐ 이상형: PBR {r['pbr']:.2f}·소각 목적·규모 {r['pct']:.1%}"
+                              + ("" if IDEAL_MODE == "on" else " (표시만, 매수 이유 아님)"))
+            if IDEAL_MODE == "on":
+                r["reasons"].append(f"이상형(PBR {r['pbr']:.2f} + 소각 + 규모 {r['pct']:.1%})")
     pts = 0
     if cap:
         pts += (cap < 1e12) + (cap < 3e11)
@@ -171,7 +294,7 @@ def assess(*, code: str, corp_code: str | None, rcept_no: str, trust: bool, key:
         pts += r["ret20"] <= -0.10
     r["score"] = int(pts)
     r["stars"] = 2 if pts >= 4 else 1 if pts >= 3 else 0
-    r["good"] = bool(r["reasons"]) and not r["small"] and not r["huge"]
+    r["good"] = bool(r["reasons"]) and not r["small"] and not r["huge"] and not r["cap_unknown"] and r["fin_ok"]
     return r
 
 
