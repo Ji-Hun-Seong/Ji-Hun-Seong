@@ -495,6 +495,8 @@
 - [x] 데이터센터 kW 임대료와 전력비 통과(PUE) (data-center-power-pass-through)
 - [x] 건축물 사용승인 (building-use-approval)
 - [x] 리스업 공제와 안정화 가치 (lease-up-stabilization)
+- [x] PF 중순위 대출 (pf-mezzanine-loan)
+- [x] PIK(원금가산 이자) (pik-interest)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
