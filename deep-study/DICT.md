@@ -314,6 +314,9 @@
 - [x] 데이터 스누핑 (data-snooping)
 - [x] 다중 시간프레임 분석 (multi-timeframe-analysis)
 - [x] 시계열 모멘텀 (time-series-momentum)
+- [x] 모멘텀 팩터(UMD) (momentum-factor-umd)
+- [x] 변동성 타기팅 (volatility-targeting)
+- [x] 샤프 비율 (sharpe-ratio)
 - [x] 주봉·월봉 (weekly-monthly-candles)
 - [ ] 갭
 - [ ] 캔들
