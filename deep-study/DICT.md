@@ -515,6 +515,8 @@
 - [x] FIRPTA 원천징수 (firpta-withholding)
 - [x] 캐시트랩(현금 유보 약정) (cash-trap)
 - [x] 에쿼티 큐어(재무약정 치유) (equity-cure)
+- [x] 스탠드스틸(채무 유예 약정) (standstill-agreement)
+- [x] 연체이자(지연배상금) (default-interest)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
