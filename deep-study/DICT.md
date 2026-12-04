@@ -319,6 +319,9 @@
 - [x] 저변동성 이상현상 (low-volatility-anomaly)
 - [x] BAB(베타 역베팅) (betting-against-beta)
 - [x] 복권주 효과(MAX) (max-lottery-effect)
+- [x] 규모 팩터(SMB) (size-factor-smb)
+- [x] 아미후드 비유동성(ILLIQ) (amihud-illiquidity)
+- [x] 1월 효과 (january-effect)
 - [x] 샤프 비율 (sharpe-ratio)
 - [x] 주봉·월봉 (weekly-monthly-candles)
 - [ ] 갭
