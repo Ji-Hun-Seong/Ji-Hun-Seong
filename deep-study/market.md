@@ -96,7 +96,8 @@
 ## 전략과 팩터
 - [x] 가치 팩터의 장기 성과와 침체기 (20261204-value-factor-long-run-performance-winters)
 - [x] 모멘텀 팩터와 급락 위험 (20261204-momentum-factor-crash-risk)
-- [ ] 퀄리티·저변동성 팩터
+- [x] 퀄리티·저변동성 팩터 ①: 저변동성·저베타 이상현상 — BAB·복권주 원문과 한국·미국 직접 검증 (20261204-low-volatility-anomaly-bab-lottery)
+- [ ] 퀄리티·저변동성 팩터 ②: 퀄리티(수익성·GP/A·QMJ·발생액)와 DART 재무로 한국 검증, 저변동성과의 겹침
 - [ ] 소형주 효과의 실체
 - [ ] 실적 발표 후 드리프트(PEAD)
 - [ ] 페어트레이딩과 공적분
