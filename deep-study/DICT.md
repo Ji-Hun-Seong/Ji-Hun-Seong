@@ -505,6 +505,8 @@
 - [x] 리스업 공제와 안정화 가치 (lease-up-stabilization)
 - [x] PF 중순위 대출 (pf-mezzanine-loan)
 - [x] PIK(원금가산 이자) (pik-interest)
+- [x] 헤지 해소(조기 인수도·조기청산·롤오버) (fx-hedge-unwind)
+- [x] FIRPTA 원천징수 (firpta-withholding)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
