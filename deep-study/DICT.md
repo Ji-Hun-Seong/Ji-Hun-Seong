@@ -510,6 +510,8 @@
 - [x] PIK(원금가산 이자) (pik-interest)
 - [x] 헤지 해소(조기 인수도·조기청산·롤오버) (fx-hedge-unwind)
 - [x] FIRPTA 원천징수 (firpta-withholding)
+- [x] 캐시트랩(현금 유보 약정) (cash-trap)
+- [x] 에쿼티 큐어(재무약정 치유) (equity-cure)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
