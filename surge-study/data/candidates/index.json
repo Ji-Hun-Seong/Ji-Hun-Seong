@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-04",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 953,
+   "top": [
+    "엑셈",
+    "F&F",
+    "SK디스커버리"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-03",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 790,
@@ -9,8 +21,14 @@
     "아이빔테크놀로지",
     "롯데지주"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 159,
+   "graded": {
+    "avg": -2.76,
+    "up": 0,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": -2.45
+   }
   },
   {
    "date": "2026-12-02",
