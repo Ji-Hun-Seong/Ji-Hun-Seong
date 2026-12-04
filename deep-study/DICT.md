@@ -443,7 +443,7 @@
 - [x] 단위형·추가형 (unit-additional-fund)
 - [x] 공모펀드·사모펀드 (public-private-fund)
 - [x] ETF와 PDF (etf-pdf)
-- [ ] TDF
+- [x] TDF (tdf)
 - [ ] MMF와 장부가 평가
 - [ ] 성과보수와 하이워터마크
 - [ ] 판매수수료(선취·후취)
@@ -520,6 +520,7 @@
 - [x] 에쿼티 큐어(재무약정 치유) (equity-cure)
 - [x] 스탠드스틸(채무 유예 약정) (standstill-agreement)
 - [x] 연체이자(지연배상금) (default-interest)
+- [x] 사업 양도(포괄양수도) 부가세 (business-transfer-vat)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
