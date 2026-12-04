@@ -455,6 +455,7 @@
 - [ ] 위험평가액
 - [x] 적용 환율과 외화환산 (fx-translation-rate)
 - [ ] 환헤지 클래스
+- [x] 간접투자 외국납부세액 (fund-foreign-tax-credit)
 
 ### 대체자산
 - [x] 사실상취득가격(취득세 과세표준) (actual-acquisition-price)
@@ -468,6 +469,7 @@
 - [x] WALE와 공실률 (wale-vacancy-rate)
 - [x] 인수금융 (acquisition-financing)
 - [x] 리츠 (reits)
+- [x] 주주대여금(해외 SPV) (shareholder-loan-spv)
 - [x] 개발형 펀드의 건설중인자산 (construction-in-progress-fund)
 - [x] 차입원가 자본화 (borrowing-cost-capitalization)
 - [x] 이자유보금 (interest-reserve)
