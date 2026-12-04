@@ -327,6 +327,9 @@
 - [x] 1월 효과 (january-effect)
 - [x] 샤프 비율 (sharpe-ratio)
 - [x] 주봉·월봉 (weekly-monthly-candles)
+- [x] 페어트레이딩 (pairs-trading)
+- [x] 공적분 (cointegration)
+- [x] 평균회귀 반감기 (mean-reversion-half-life)
 - [ ] 갭
 - [ ] 캔들
 

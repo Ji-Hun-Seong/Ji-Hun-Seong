@@ -100,7 +100,7 @@
 - [ ] 퀄리티·저변동성 팩터 ②: 퀄리티(수익성·GP/A·QMJ·발생액)와 DART 재무로 한국 검증, 저변동성과의 겹침
 - [x] 소형주 효과의 실체 (20261204-small-cap-effect-reality)
 - [x] 실적 발표 후 드리프트(PEAD): 원인 분해 — 다음 발표·주의력·유동성·비대칭 검증 (20261205-pead-mechanisms-attention-liquidity)
-- [ ] 페어트레이딩과 공적분
+- [x] 페어트레이딩과 공적분 (20261205-pairs-trading-cointegration)
 - [ ] 스윙 트레이딩 규칙 설계
 - [ ] 데이 트레이딩의 비용 구조
 
