@@ -544,6 +544,8 @@
 - [x] 매각예정 비유동자산 (held-for-sale-asset)
 - [x] 사모대출(프라이빗 크레딧) (private-credit)
 - [x] 수익률법(대출 공정가치) (loan-yield-method)
+- [x] 이자 계상 중지(비발생 대출) (non-accrual-loan)
+- [x] 대출 조건변경(만기연장·이자 자본화) (loan-modification)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
