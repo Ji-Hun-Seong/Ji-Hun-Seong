@@ -333,6 +333,9 @@
 - [x] 평균 실제 범위(ATR) (average-true-range)
 - [x] 손절매 (stop-loss)
 - [x] 매매 기대값 (trade-expectancy)
+- [x] 실적 발표 프리미엄 (earnings-announcement-premium)
+- [x] 시장 폭 (market-breadth)
+- [x] 분할 매수 (scaling-in)
 - [ ] 갭
 - [ ] 캔들
 
