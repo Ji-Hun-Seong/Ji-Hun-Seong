@@ -295,6 +295,9 @@
 - [x] 백테스트 (backtest)
 - [x] 시점 기준 데이터 (point-in-time-data)
 - [x] 상장폐지 수익률 (delisting-return)
+- [x] 슬리피지 (slippage)
+- [x] 시장충격 (market-impact)
+- [x] 매수·매도 호가 스프레드 (bid-ask-spread)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)

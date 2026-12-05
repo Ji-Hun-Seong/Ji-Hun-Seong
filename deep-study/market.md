@@ -108,7 +108,7 @@
 
 ## 백테스트
 - [x] 생존편향과 미래참조 오류 (20261206-survivorship-look-ahead-bias)
-- [ ] 거래비용과 슬리피지 모델링
+- [x] 거래비용과 슬리피지 모델링 (20261206-transaction-cost-slippage-modeling)
 - [ ] 과최적화와 워크포워드 검증
 - [ ] 성과지표: 샤프·소르티노·MDD
 - [ ] 통계적 유의성과 다중검정
