@@ -528,9 +528,9 @@
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
 - [x] 기업회계기준서 제5003호(집합투자기구) (fund-accounting-5003)
-- [ ] 분배 가능 이익과 유보
+- [x] 분배 가능 이익과 유보 (distributable-income-retention)
 - [ ] 비과세 손익 범위
-- [ ] 배당소득 원천징수(펀드 환매·분배)
+- [x] 배당소득 원천징수(펀드 환매·분배) (fund-income-withholding)
 - [ ] 외국납부세액
 - [ ] 자산운용보고서
 - [ ] 수탁 대사
