@@ -1,0 +1,322 @@
+{
+ "date": "2026-12-04",
+ "context": {
+  "n_gainers_list": 112,
+  "n_surge": 3,
+  "asof": "2026-12-04T16:03-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-04",
+   "code": "ATRC",
+   "name": "AtriCure, Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 3361889024,
+   "chg": 23.888150701513446,
+   "gap": 5.066617970638365,
+   "high_chg": 26.15875811956403,
+   "close_pos": 0.8981476248702747,
+   "upper_wick": 2.270607418050583,
+   "limit_up": false,
+   "tv": 153905816.1743164,
+   "vol_ratio": 3.575816607483875,
+   "close": 66.0199966430664,
+   "pctb": 0.12084649987406909,
+   "bw": 0.12801479525963244,
+   "bw_pctile": 0.05,
+   "squeeze": true,
+   "rsi14": 40.000005672411966,
+   "ma5_gap": -0.019647508443661588,
+   "ma20_gap": -0.04853725769059403,
+   "ma60_gap": -0.0682751799739093,
+   "ma120_gap": 0.10886847241587816,
+   "ma_aligned": false,
+   "ret5": -0.03878062345668687,
+   "ret20": -0.18678464965326014,
+   "ret60": 0.0049029255556380935,
+   "from_high": -0.19282030255716476,
+   "from_low": 1.101340679533548,
+   "vol_ratio_prev": 0.7972047195676865,
+   "tv20_avg": 36622758.549957275,
+   "tv_prev": 29362790.504455566,
+   "prev_chg": -0.01660818848476686,
+   "up_days": 0,
+   "prev_close_pos": 0.622093784030145,
+   "fr": null,
+   "price": 53.290000915527344,
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1323885/000195004726011916/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-04",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1323885/000186245826000013/xslF345X06/wk-form4_1796393096.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1323885/000195004726011765/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1323885/000186199626000008/xslF345X06/wk-form4_1796220733.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "AtriCure climbs 17%, rebounding after a 2-day slide (ATRC:NASDAQ) - Seeking Alpha",
+     "date": "Fri, 04 Dec 2026 16:04:52 GMT"
+    },
+    {
+     "title": "AtriCure, Inc. (ATRC) Nearly Doubled in Q3: Is More Upside Ahead for the Stock? - Yahoo Finance Singapore",
+     "date": "Thu, 03 Dec 2026 17:36:51 GMT"
+    },
+    {
+     "title": "AtriCure (ATRC) executive Doraiswamy sold 6,000 shares for $329K at $54.79 - Quantisnow",
+     "date": "Fri, 04 Dec 2026 16:11:04 GMT"
+    },
+    {
+     "title": "Why Is AtriCure (NASDAQ:ATRC) Up 21% After 15% Sales Growth and Raised Adjusted EBITDA Guidance? - kalkine.ca",
+     "date": "Fri, 04 Dec 2026 19:23:00 GMT"
+    },
+    {
+     "title": "Raised Guidance and 15% Sales Growth Back AtriCure (NASDAQ:ATRC) Stock as Shares Jump 21% - kalkine.com",
+     "date": "Fri, 04 Dec 2026 18:28:00 GMT"
+    },
+    {
+     "title": "At $54.79 a share, Vinayak Doraiswamy sold 6,000 shares of AtriCure (ATRC). - Stock Titan",
+     "date": "Fri, 04 Dec 2026 14:05:24 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "code": "S",
+   "name": "SentinelOne, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 11099286528,
+   "chg": 19.977424684664967,
+   "gap": 9.894654508335687,
+   "high_chg": 21.519937282817537,
+   "close_pos": 0.8876712629418844,
+   "upper_wick": 1.5425125981525698,
+   "limit_up": false,
+   "tv": 1337383660.4034424,
+   "vol_ratio": 3.689421857968686,
+   "close": 31.889999389648438,
+   "pctb": 0.9620888484587428,
+   "bw": 0.26446333670754146,
+   "bw_pctile": 0.625,
+   "squeeze": false,
+   "rsi14": 70.56566681753553,
+   "ma5_gap": 0.02736549900293994,
+   "ma20_gap": 0.1222055587187445,
+   "ma60_gap": 0.12162152420431149,
+   "ma120_gap": 0.24017746021790454,
+   "ma_aligned": false,
+   "ret5": 0.1033623808778048,
+   "ret20": 0.13154534621950753,
+   "ret60": 0.36728390913053843,
+   "from_high": -0.03904555060245596,
+   "from_low": 1.2506349686115188,
+   "vol_ratio_prev": 2.4241235399908425,
+   "tv20_avg": 271202398.8615799,
+   "tv_prev": 673372402.0671844,
+   "prev_chg": 0.03706596933462558,
+   "up_days": 1,
+   "prev_close_pos": 0.1074374042384156,
+   "fr": null,
+   "price": 26.579999923706055,
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000064/s-20261031.htm"
+    },
+    {
+     "date": "2026-12-03",
+     "form": "8-K",
+     "items": "2.02,7.01,9.01",
+     "items_kr": "실적 발표, IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/s-20261203.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Biggest stock movers Friday: AI, crypto stocks, S, PATH, and more - Seeking Alpha",
+     "date": "Fri, 04 Dec 2026 15:00:54 GMT"
+    },
+    {
+     "title": "SentinelOne Stock Hits 52-Week High - Here's Why - Benzinga",
+     "date": "Fri, 04 Dec 2026 10:21:39 GMT"
+    },
+    {
+     "title": "Stock Futures Slide As AI Fears Rattle Tech — NVDA, S, AMZN In Focus, While Jobs Data Looms - TradingView",
+     "date": "Fri, 04 Dec 2026 10:49:30 GMT"
+    },
+    {
+     "title": "SentinelOne, Inc. (S) Stock Forecasts - Yahoo! Finance Canada",
+     "date": "Fri, 04 Dec 2026 13:04:48 GMT"
+    },
+    {
+     "title": "SentinelOne Stock Has More Than Doubled Since April. Time to Take Profits? - 24/7 Wall St.",
+     "date": "Fri, 04 Dec 2026 13:53:00 GMT"
+    },
+    {
+     "title": "Anthropic Stock‘s 6-Day Surge Puts ‘IPO Bust’ Narrative to Rest - Barron's",
+     "date": "Thu, 03 Dec 2026 17:22:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "code": "DOCU",
+   "name": "DocuSign, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 16499747840,
+   "chg": 15.067775514417292,
+   "gap": 14.29875006016401,
+   "high_chg": 21.663184114630262,
+   "close_pos": 0.290322649680111,
+   "upper_wick": 6.595408600212971,
+   "limit_up": false,
+   "tv": 893005155.6518555,
+   "vol_ratio": 3.9393650268223106,
+   "close": 88.27999877929688,
+   "pctb": 0.2965088039332469,
+   "bw": 0.10066910516128315,
+   "bw_pctile": 0.05,
+   "squeeze": true,
+   "rsi14": 43.36043544539196,
+   "ma5_gap": -0.025678781347861834,
+   "ma20_gap": -0.020485276616239223,
+   "ma60_gap": 0.019304619013471358,
+   "ma120_gap": 0.18382503263911887,
+   "ma_aligned": true,
+   "ret5": -0.04990710562596745,
+   "ret20": -0.04695650657511641,
+   "ret60": 0.1903802149488789,
+   "from_high": -0.1068684533423453,
+   "from_low": 0.9103586033914521,
+   "vol_ratio_prev": 3.086955592140429,
+   "tv20_avg": 200257787.04387665,
+   "tv_prev": 553841688.8122559,
+   "prev_chg": -0.054007365423263454,
+   "up_days": 0,
+   "prev_close_pos": 0.3182907977883812,
+   "fr": null,
+   "price": 76.72000122070312,
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000126133326000112/docu-20261031.htm"
+    },
+    {
+     "date": "2026-12-03",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "items_kr": "실적 발표, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000126133326000108/docu-20261203.htm"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000119312526485669/xslF345X06/ownership.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000168630826000008/xslF345X06/wk-form4_1796252528.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000176765926000021/xslF345X06/wk-form4_1796252522.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000183447126000007/xslF345X06/wk-form4_1796252517.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000127250526000011/xslF345X06/wk-form4_1796252508.xml"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1261333/000184265626000020/xslF345X06/wk-form4_1796252500.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Buy the Spike in Docusign (DOCU) Stock After Strong Q3 Earnings? - Nasdaq",
+     "date": "Fri, 04 Dec 2026 18:49:00 GMT"
+    },
+    {
+     "title": "DocuSign stock soars 15% to highest level in 18 months. Why one analyst thinks it's a buy. - Yahoo Finance",
+     "date": "Fri, 04 Dec 2026 21:55:23 GMT"
+    },
+    {
+     "title": "DOCU Stock Eyes Biggest One-Day Gain In Two Years, Raised Outlook Sparks Wave Of Analyst Target Hikes - TradingView",
+     "date": "Fri, 04 Dec 2026 17:12:50 GMT"
+    },
+    {
+     "title": "Docusign Stock Has Nearly Doubled From Its Low. Time to Take Profits? - 24/7 Wall St.",
+     "date": "Fri, 04 Dec 2026 21:22:00 GMT"
+    },
+    {
+     "title": "Why Is DocuSign Stock Soaring Friday? - Benzinga",
+     "date": "Fri, 04 Dec 2026 11:14:06 GMT"
+    },
+    {
+     "title": "Why Docusign Stock Popped on Friday - The Globe and Mail",
+     "date": "Fri, 04 Dec 2026 22:15:29 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  }
+ ]
+}
