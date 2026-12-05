@@ -330,6 +330,9 @@
 - [x] 페어트레이딩 (pairs-trading)
 - [x] 공적분 (cointegration)
 - [x] 평균회귀 반감기 (mean-reversion-half-life)
+- [x] 평균 실제 범위(ATR) (average-true-range)
+- [x] 손절매 (stop-loss)
+- [x] 매매 기대값 (trade-expectancy)
 - [ ] 갭
 - [ ] 캔들
 
