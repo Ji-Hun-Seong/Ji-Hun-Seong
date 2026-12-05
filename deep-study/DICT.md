@@ -537,6 +537,8 @@
 - [x] 투자부동산 원가모형·공정가치모형 (investment-property-model)
 - [x] 자본준비금 감액배당 (capital-reserve-reduction-dividend)
 - [x] 매각예정 비유동자산 (held-for-sale-asset)
+- [x] 사모대출(프라이빗 크레딧) (private-credit)
+- [x] 수익률법(대출 공정가치) (loan-yield-method)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
