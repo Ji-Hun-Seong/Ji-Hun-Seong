@@ -464,7 +464,8 @@
 - [x] 공모펀드·사모펀드 (public-private-fund)
 - [x] ETF와 PDF (etf-pdf)
 - [x] TDF (tdf)
-- [ ] MMF와 장부가 평가
+- [x] MMF와 장부가 평가 (mmf-book-value)
+- [x] 기업성장집합투자기구(BDC) (bdc)
 - [ ] 성과보수와 하이워터마크
 - [ ] 판매수수료(선취·후취)
 - [ ] 환매수수료
