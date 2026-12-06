@@ -115,7 +115,7 @@
 - [x] 저장소 BB+RSI 봇 전략 재검증 (20261207-bb-rsi-bot-strategy-revalidation)
 
 ## 위험관리와 심리
-- [ ] 포지션 사이징과 켈리 기준
+- [x] 포지션 사이징과 켈리 기준 (20261207-position-sizing-kelly-criterion)
 - [ ] 손절 규칙의 수학
 - [ ] 포트폴리오 상관관계와 분산
 - [ ] 연속 손실과 파산 확률

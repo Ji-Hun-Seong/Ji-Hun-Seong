@@ -310,6 +310,9 @@
 - [x] 위약 검정 (placebo-test)
 - [x] 시장 국면 필터 (regime-filter)
 - [x] 모수 민감도 분석 (parameter-sensitivity)
+- [x] 켈리 기준 (kelly-criterion)
+- [x] 포지션 사이징 (position-sizing)
+- [x] 파산 확률 (risk-of-ruin)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
