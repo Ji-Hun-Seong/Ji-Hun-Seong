@@ -561,6 +561,8 @@
 - [x] 대출 조건변경(만기연장·이자 자본화) (loan-modification)
 - [x] 조건부지분인수계약(SAFE) (safe-conditional-equity)
 - [x] 의무보유확약 주식 평가 (lockup-share-valuation)
+- [x] 최초인식 손익(첫날 손익) (day-one-gain)
+- [x] 이연 지급(이연 매입대금) (deferred-consideration)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
