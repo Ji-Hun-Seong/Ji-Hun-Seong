@@ -21,6 +21,16 @@
 "chars": 16233
 },
 {
+"id": "20261206-statistical-significance-multiple-testing",
+"area": "백테스트",
+"t": "통계적 유의성과 다중검정",
+"date": "2026-12-06",
+"sum": "p값의 정확한 뜻과 t값·검정력을 끝까지 계산하고, 본페로니·홈·BH·BHY를 같은 숫자로 비교한 뒤, 코스피·S&P 500 규칙 71개와 위약 1,000회로 '유의한 규칙'이 얼마나 쉽게 우연히 생기는지 직접 잰다.",
+"n_sections": 17,
+"n_qs": 13,
+"chars": 17570
+},
+{
 "id": "20261206-sharpe-sortino-mdd-performance-metrics",
 "area": "백테스트",
 "t": "성과지표: 샤프·소르티노·MDD",

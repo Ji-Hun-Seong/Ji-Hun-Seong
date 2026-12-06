@@ -304,6 +304,9 @@
 - [x] 소르티노 비율 (sortino-ratio)
 - [x] 칼마 비율 (calmar-ratio)
 - [x] 변동성 끌림 (volatility-drag)
+- [x] p값 (p-value)
+- [x] t값 (t-statistic)
+- [x] 거짓발견율 (false-discovery-rate)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)

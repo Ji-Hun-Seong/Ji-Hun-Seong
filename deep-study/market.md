@@ -111,7 +111,7 @@
 - [x] 거래비용과 슬리피지 모델링 (20261206-transaction-cost-slippage-modeling)
 - [x] 과최적화와 워크포워드 검증 (20261206-overfitting-walk-forward-validation)
 - [x] 성과지표: 샤프·소르티노·MDD (20261206-sharpe-sortino-mdd-performance-metrics)
-- [ ] 통계적 유의성과 다중검정
+- [x] 통계적 유의성과 다중검정 (20261206-statistical-significance-multiple-testing)
 - [ ] 저장소 BB+RSI 봇 전략 재검증
 
 ## 위험관리와 심리
