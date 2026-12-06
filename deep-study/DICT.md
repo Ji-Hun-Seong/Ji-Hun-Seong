@@ -307,6 +307,9 @@
 - [x] p값 (p-value)
 - [x] t값 (t-statistic)
 - [x] 거짓발견율 (false-discovery-rate)
+- [x] 위약 검정 (placebo-test)
+- [x] 시장 국면 필터 (regime-filter)
+- [x] 모수 민감도 분석 (parameter-sensitivity)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)

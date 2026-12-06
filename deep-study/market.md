@@ -112,7 +112,7 @@
 - [x] 과최적화와 워크포워드 검증 (20261206-overfitting-walk-forward-validation)
 - [x] 성과지표: 샤프·소르티노·MDD (20261206-sharpe-sortino-mdd-performance-metrics)
 - [x] 통계적 유의성과 다중검정 (20261206-statistical-significance-multiple-testing)
-- [ ] 저장소 BB+RSI 봇 전략 재검증
+- [x] 저장소 BB+RSI 봇 전략 재검증 (20261207-bb-rsi-bot-strategy-revalidation)
 
 ## 위험관리와 심리
 - [ ] 포지션 사이징과 켈리 기준
