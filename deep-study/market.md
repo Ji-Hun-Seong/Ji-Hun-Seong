@@ -109,7 +109,7 @@
 ## 백테스트
 - [x] 생존편향과 미래참조 오류 (20261206-survivorship-look-ahead-bias)
 - [x] 거래비용과 슬리피지 모델링 (20261206-transaction-cost-slippage-modeling)
-- [ ] 과최적화와 워크포워드 검증
+- [x] 과최적화와 워크포워드 검증 (20261206-overfitting-walk-forward-validation)
 - [ ] 성과지표: 샤프·소르티노·MDD
 - [ ] 통계적 유의성과 다중검정
 - [ ] 저장소 BB+RSI 봇 전략 재검증
