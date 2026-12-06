@@ -89,7 +89,7 @@
 - [x] 사모대출(프라이빗 크레딧) 펀드 1: 기업 직접대출의 공정가치 — 실행일 보정·수익률법 롤포워드·섀도 레이팅과 회수율 방식 전환 (20261206-private-credit-loan-valuation-impairment-1)
 - [x] 사모대출(프라이빗 크레딧) 펀드 2: 조건변경(만기연장·PIK 전환)·이자 계상 중지 중 회수·재계상과 출자전환 (20261206-private-credit-modification-pik-des-2)
 - [x] 사모대출(프라이빗 크레딧) 펀드 3: 수준3 공시(평가기법 전환·PIK·비현금 교환의 변동표와 민감도)와 BDC(기업성장집합투자기구) 대출 규율 (20261206-private-credit-level3-disclosure-bdc-3)
-- [ ] 블라인드 PEF·프로젝트 PEF 구조와 출자 회계
+- [x] 블라인드 PEF·프로젝트 PEF 구조와 출자 회계 (20261206-blind-project-pef-structure-contribution)
 - [ ] 벤처펀드(VC)·세컨더리 펀드 평가
 - [ ] 헤지펀드형 일반 사모펀드: 공매도·레버리지·프라임브로커
 - [ ] 신재생에너지(태양광·풍력) 발전 인프라 펀드

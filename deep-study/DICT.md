@@ -469,7 +469,7 @@
 - [x] TDF (tdf)
 - [x] MMF와 장부가 평가 (mmf-book-value)
 - [x] 기업성장집합투자기구(BDC) (bdc)
-- [ ] 성과보수와 하이워터마크
+- [x] 성과보수와 하이워터마크 (performance-fee-hwm)
 - [ ] 판매수수료(선취·후취)
 - [ ] 환매수수료
 - [ ] 기준가 오류와 투자자 보전
@@ -510,7 +510,7 @@
 - [x] 차입원가 자본화 (borrowing-cost-capitalization)
 - [x] 이자유보금 (interest-reserve)
 - [x] 책임준공 (completion-guarantee)
-- [ ] 블라인드 펀드
+- [x] 블라인드 펀드 (blind-fund)
 - [x] 세컨더리 (lp-secondary)
 - [x] 추가 클로징 이퀄라이제이션 (subsequent-close-equalization)
 - [x] 출자 불이행 LP(디폴트 LP) (defaulting-lp)
