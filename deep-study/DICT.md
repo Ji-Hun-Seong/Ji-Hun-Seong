@@ -464,6 +464,7 @@
 - [x] RP 매도(펀드의 환매조건부매도) (repo-sell)
 
 ### 펀드 기본·구조
+- [x] 전담중개업무(프라임브로커) (prime-brokerage)
 - [x] 설정조정금·환매조정금 (adjustment-account)
 - [x] 원본 (fund-principal)
 - [x] 집합투자규약 (fund-bylaws)
@@ -492,6 +493,7 @@
 - [ ] 합병·분할 장부 승계
 
 ### 파생·외화
+- [x] 공매도 순보유잔고 보고·공시 (short-position-report)
 - [ ] 선물 일일정산
 - [ ] 옵션 프리미엄과 행사
 - [ ] 이자율스왑(IRS)
