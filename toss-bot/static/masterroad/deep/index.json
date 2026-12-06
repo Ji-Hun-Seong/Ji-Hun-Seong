@@ -21,6 +21,16 @@
 "chars": 16233
 },
 {
+"id": "20261206-sharpe-sortino-mdd-performance-metrics",
+"area": "백테스트",
+"t": "성과지표: 샤프·소르티노·MDD",
+"date": "2026-12-06",
+"sum": "샤프·소르티노·MDD·칼마를 끝까지 손으로 계산하고, 측정 주기·자기상관(로 보정)·평활화·표본 길이·레버리지·옵션 매도가 각 지표를 어떻게 바꾸는지 미국 ETF 16.7년, S&P 500 76년, 섹터 ETF 27년 자료로 직접 검증한다.",
+"n_sections": 19,
+"n_qs": 13,
+"chars": 25156
+},
+{
 "id": "20261206-overfitting-walk-forward-validation",
 "area": "백테스트",
 "t": "과최적화와 워크포워드 검증",

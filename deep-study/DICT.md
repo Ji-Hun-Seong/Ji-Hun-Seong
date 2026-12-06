@@ -301,6 +301,9 @@
 - [x] 과최적화 (backtest-overfitting)
 - [x] 워크포워드 분석 (walk-forward-analysis)
 - [x] 최소 백테스트 길이 (minimum-backtest-length)
+- [x] 소르티노 비율 (sortino-ratio)
+- [x] 칼마 비율 (calmar-ratio)
+- [x] 변동성 끌림 (volatility-drag)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
