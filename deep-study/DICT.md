@@ -290,6 +290,7 @@
 - [ ] 선물옵션 만기일
 - [ ] 수급(외국인·기관·개인)
 - [ ] 거래대금과 회전율
+- [x] 스톱 주문 (stop-order)
 
 ### 백테스트
 - [x] 백테스트 (backtest)
@@ -313,6 +314,8 @@
 - [x] 켈리 기준 (kelly-criterion)
 - [x] 포지션 사이징 (position-sizing)
 - [x] 파산 확률 (risk-of-ruin)
+- [x] 무작위 보행 (random-walk)
+- [x] 자기상관 (autocorrelation)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
