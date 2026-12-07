@@ -591,6 +591,8 @@
 - [x] SMP(계통한계가격) (smp-system-marginal-price)
 - [x] P50·P90 발전량(초과확률) (p50-p90-energy-yield)
 - [x] 출력제어 (curtailment)
+- [x] 최소운영수입보장(MRG) (mrg-minimum-revenue-guarantee)
+- [x] 해지시지급금 (ppp-termination-payment)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
