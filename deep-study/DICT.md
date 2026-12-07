@@ -579,6 +579,8 @@
 - [x] 의무보유확약 주식 평가 (lockup-share-valuation)
 - [x] 최초인식 손익(첫날 손익) (day-one-gain)
 - [x] 이연 지급(이연 매입대금) (deferred-consideration)
+- [x] REC(신재생에너지 공급인증서) (rec-certificate)
+- [x] SMP(계통한계가격) (smp-system-marginal-price)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
