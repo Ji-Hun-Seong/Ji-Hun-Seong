@@ -319,6 +319,9 @@
 - [x] 상관계수 (correlation-coefficient)
 - [x] 체계적 위험 (systematic-risk)
 - [x] 분산 비율 (diversification-ratio)
+- [x] 런 검정 (runs-test)
+- [x] 마틴게일 베팅 (martingale-betting)
+- [x] 도박사의 오류 (gamblers-fallacy)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
