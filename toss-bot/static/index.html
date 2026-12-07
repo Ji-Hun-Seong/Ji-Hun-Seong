@@ -530,15 +530,15 @@ function render(d) {
   line("k-chart", k.curve.map(x => x[0].slice(5)), [{data: k.curve.map(x => x[1]), color: "#4f8cff"}]);
   $("k-pos-h").textContent = `보유 종목 ${k.positions.length}`;
   $("k-pos").innerHTML = k.positions.length ? k.positions.map(p => `
-    <div class="item" data-stock="${esc(p.code)}"><div class="row"><div><span class="name">${esc(p.name)}</span>${p.sell ? `<span class="pill sell">내일 매도</span>` : ""}
+    <div class="item tap" data-stock="${esc(p.code)}"><div class="row"><div><span class="name">${esc(p.name)}</span>${p.sell ? `<span class="pill sell">내일 매도</span>` : ""}
       <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}</div></div>
       <div style="text-align:right"><div class="${cls(p.rate)} name">${pct(p.rate)}</div><div class="tiny mut">${won(p.last)}</div></div></div></div>`).join("")
     : `<div class="empty">보유 종목 없음 — 남는 돈은 현금으로 대기</div>`;
-  $("k-pend").innerHTML = k.pending.length ? k.pending.map(p => `<div class="item small"><b>${esc(p.name)}</b> ${p.qty}주
+  $("k-pend").innerHTML = k.pending.length ? k.pending.map(p => `<div class="item small tap" data-stock="${esc(p.code)}"><b>${esc(p.name)}</b> ${p.qty}주
     <span class="mut">· ${p.how === "open" ? p.for + " 시가" : "지정가 대기"}</span></div>`).join("") : `<div class="empty">없음</div>`;
   const st = k.stats;
   $("k-stat").textContent = st.n ? `${st.n}건 · 승률 ${(st.win * 100).toFixed(0)}% · 평균 ${pct(st.avg)} · 손익 ${won(st.pnl)}` : "";
-  $("k-closed").innerHTML = k.closed.length ? k.closed.map(c => `<div class="item"><div class="row"><div><span class="name">${esc(c.name)}</span>
+  $("k-closed").innerHTML = k.closed.length ? k.closed.map(c => `<div class="item tap" data-stock="${esc(c.code)}"><div class="row"><div><span class="name">${esc(c.name)}</span>
       <div class="tiny mut">${c.in} → ${c.out} · ${esc(c.why || "")}</div></div>
       <div style="text-align:right"><div class="${cls(c.ret)} name">${pct(c.ret)}</div><div class="tiny mut">${won(c.pnl)}</div></div></div></div>`).join("")
     : `<div class="empty">아직 청산 없음</div>`;
