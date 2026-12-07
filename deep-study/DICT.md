@@ -128,6 +128,11 @@
 - [x] 주요 유통업체 매출 동향 (major-retailer-sales-trend)
 - [x] 소비자심리지수 (consumer-sentiment-index)
 
+### 위험관리·심리
+- [x] 처분효과 (disposition-effect)
+- [x] 손실회피 (loss-aversion)
+- [x] 과잉확신 (overconfidence)
+
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
 - [ ] 신주배정기준일
