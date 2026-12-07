@@ -497,6 +497,8 @@
 
 ### 파생·외화
 - [x] 공매도 순보유잔고 보고·공시 (short-position-report)
+- [x] 총수익스왑(TRS) (total-return-swap)
+- [x] 차액결제거래(CFD) (contract-for-difference)
 - [ ] 선물 일일정산
 - [ ] 옵션 프리미엄과 행사
 - [ ] 이자율스왑(IRS)
