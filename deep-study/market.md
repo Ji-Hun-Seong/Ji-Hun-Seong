@@ -117,7 +117,7 @@
 ## 위험관리와 심리
 - [x] 포지션 사이징과 켈리 기준 (20261207-position-sizing-kelly-criterion)
 - [x] 손절 규칙의 수학 (20261207-stop-loss-rule-mathematics)
-- [ ] 포트폴리오 상관관계와 분산
+- [x] 포트폴리오 상관관계와 분산 (20261207-portfolio-correlation-diversification)
 - [ ] 연속 손실과 파산 확률
 - [ ] 행동재무학 편향별 대응
 - [ ] 매매일지 분석 방법

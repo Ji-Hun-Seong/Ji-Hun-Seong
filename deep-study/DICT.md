@@ -316,6 +316,9 @@
 - [x] 파산 확률 (risk-of-ruin)
 - [x] 무작위 보행 (random-walk)
 - [x] 자기상관 (autocorrelation)
+- [x] 상관계수 (correlation-coefficient)
+- [x] 체계적 위험 (systematic-risk)
+- [x] 분산 비율 (diversification-ratio)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
