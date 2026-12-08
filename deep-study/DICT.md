@@ -137,6 +137,9 @@
 - [x] 앵커링 (anchoring)
 - [x] 심적 회계 (mental-accounting)
 - [x] 52주 신고가 (52-week-high)
+- [x] 최대 역행폭·최대 순행폭(MAE·MFE) (mae-mfe)
+- [x] 결과 편향 (outcome-bias)
+- [x] 사후확신 편향 (hindsight-bias)
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
