@@ -600,6 +600,8 @@
 - [x] 해지시지급금 (ppp-termination-payment)
 - [x] 사회기반시설투융자회사 (infra-investment-company)
 - [x] 투융자집합투자기구 전용계좌 (infra-fund-tax-account)
+- [x] 용선계약(선체용선·BBCHP·정기용선) (charter-party-types)
+- [x] 중고선 시장가치(용선 포함 가치·해체가치) (secondhand-ship-value)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
