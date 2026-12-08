@@ -596,6 +596,8 @@
 - [x] 출력제어 (curtailment)
 - [x] 최소운영수입보장(MRG) (mrg-minimum-revenue-guarantee)
 - [x] 해지시지급금 (ppp-termination-payment)
+- [x] 사회기반시설투융자회사 (infra-investment-company)
+- [x] 투융자집합투자기구 전용계좌 (infra-fund-tax-account)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
