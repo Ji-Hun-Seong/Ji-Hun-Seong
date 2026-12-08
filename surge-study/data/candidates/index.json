@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-08",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 426,
+   "top": [
+    "현대글로비스",
+    "기업은행",
+    "삼성물산"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-04",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 953,
@@ -9,8 +21,14 @@
     "F&F",
     "SK디스커버리"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 23,
+   "graded": {
+    "avg": -1.49,
+    "up": 3,
+    "n": 9,
+    "hit10": 0,
+    "market_avg": -0.79
+   }
   },
   {
    "date": "2026-12-03",
