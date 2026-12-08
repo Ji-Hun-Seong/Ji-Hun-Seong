@@ -120,7 +120,8 @@
 - [x] 포트폴리오 상관관계와 분산 (20261207-portfolio-correlation-diversification)
 - [x] 연속 손실과 파산 확률 (20261207-losing-streaks-risk-of-ruin)
 - [x] 행동재무학 편향별 대응 ①: 손실회피·처분효과·과잉확신 — 원 연구 수치와 코스피 검증 (20261208-behavioral-biases-loss-aversion-disposition-overconfidence)
-- [ ] 행동재무학 편향별 대응 ②: 앵커링·확증·군집·주의력·심적 회계와 복권 선호 — 원 연구와 저장소 검증
+- [x] 행동재무학 편향별 대응 ②: 앵커링·심적 회계 — 52주 고점·평가 주기·배당 착시, 원 연구와 코스피 검증 (20261208-anchoring-mental-accounting-52-week-high-dividends)
+- [ ] 행동재무학 편향별 대응 ③: 확증·군집·주의력·복권 선호 — 원 연구와 저장소 검증(개인 매매 행동 중심)
 - [ ] 매매일지 분석 방법
 
 ## 파생과 해외

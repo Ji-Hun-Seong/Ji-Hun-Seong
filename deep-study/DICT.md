@@ -132,6 +132,9 @@
 - [x] 처분효과 (disposition-effect)
 - [x] 손실회피 (loss-aversion)
 - [x] 과잉확신 (overconfidence)
+- [x] 앵커링 (anchoring)
+- [x] 심적 회계 (mental-accounting)
+- [x] 52주 신고가 (52-week-high)
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
