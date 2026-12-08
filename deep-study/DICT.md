@@ -129,6 +129,8 @@
 - [x] 소비자심리지수 (consumer-sentiment-index)
 
 ### 위험관리·심리
+- [x] 확증편향 (confirmation-bias)
+- [x] 군집행동 (herding)
 - [x] 처분효과 (disposition-effect)
 - [x] 손실회피 (loss-aversion)
 - [x] 과잉확신 (overconfidence)
@@ -180,7 +182,7 @@
 - [ ] 단기매매차익 반환
 - [x] 지주회사 (holding-company)
 - [x] 상장폐지·관리종목 (delisting-administrative-issue)
-- [ ] 투자주의·경고·위험 종목
+- [x] 투자주의·경고·위험 종목 (market-warning-designation)
 - [x] 거래정지 (trading-halt)
 - [x] 기업가치 제고 계획 (corporate-value-up-plan)
 - [x] 조회공시 (inquiry-disclosure)
