@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-09",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 170,
+   "top": [
+    "현대차",
+    "대한광통신",
+    "카카오"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-08",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 426,
@@ -9,8 +21,14 @@
     "기업은행",
     "삼성물산"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 17,
+   "graded": {
+    "avg": -1.49,
+    "up": 1,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": -0.49
+   }
   },
   {
    "date": "2026-12-04",
