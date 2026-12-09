@@ -1,0 +1,596 @@
+{
+ "date": "2026-12-08",
+ "context": {
+  "n_gainers_list": 139,
+  "n_surge": 7,
+  "asof": "2026-12-08T16:03-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-08",
+   "code": "FRHC",
+   "name": "Freedom Holding Corp.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 11012707328,
+   "chg": 20.682422701304894,
+   "gap": 0.6852158427237409,
+   "high_chg": 22.759056131580223,
+   "close_pos": 0.9059233281069052,
+   "upper_wick": 2.076633430275327,
+   "limit_up": false,
+   "tv": 100832923.56567383,
+   "vol_ratio": 2.430318662118313,
+   "close": 172.60000610351562,
+   "pctb": 0.11259860112872423,
+   "bw": 0.28381977382311346,
+   "bw_pctile": 0.8333333333333334,
+   "squeeze": false,
+   "rsi14": 43.40571940341853,
+   "ma5_gap": -0.0841678893611345,
+   "ma20_gap": -0.10995217740640328,
+   "ma60_gap": -0.15584483394704918,
+   "ma120_gap": -0.11747257527518873,
+   "ma_aligned": false,
+   "ret5": -0.15342723922319812,
+   "ret20": -0.20033548005761226,
+   "ret60": -0.13583078989449582,
+   "from_high": -0.24963274033272487,
+   "from_low": 0.32456593001702383,
+   "vol_ratio_prev": 2.358090486449711,
+   "tv20_avg": 36274440.94856262,
+   "tv_prev": 74356100.22125244,
+   "prev_chg": 0.09167246980533483,
+   "up_days": 1,
+   "prev_close_pos": 0.9507044334540553,
+   "fr": null,
+   "price": 143.02000427246094,
+   "filings": [
+    {
+     "date": "2026-12-07",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/924805/000092963826004573/xslF345X06/form4.xml"
+    },
+    {
+     "date": "2026-12-07",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/924805/000092963826004570/xslF345X06/form4.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Freedom Holding (FRHC) Jumped, But What Is Behind The Latest Attention? - Yahoo Finance",
+     "date": "Wed, 09 Dec 2026 04:23:00 GMT"
+    },
+    {
+     "title": "Freedom Holding (FRHC) Stock Chart & Technical Analysis - Stock Titan",
+     "date": "Wed, 09 Dec 2026 03:41:22 GMT"
+    },
+    {
+     "title": "Freedom Holding climbs 19%, rebounding after a five-day slide (FRHC:NASDAQ) - Seeking Alpha",
+     "date": "Tue, 08 Dec 2026 15:34:49 GMT"
+    },
+    {
+     "title": "FRHC Securities Alert: Freedom Holding Corp. Stock Dropped 25% after SEC Lawsuit Revealed Triggering Securities Fraud Investigation - PR Newswire",
+     "date": "Tue, 08 Dec 2026 10:46:00 GMT"
+    },
+    {
+     "title": "FRHC Stock Alert: What to Know About the Fraud Charges Sending Freedom Holding Shares Plunging - Yahoo Finance",
+     "date": "Mon, 07 Dec 2026 18:42:19 GMT"
+    },
+    {
+     "title": "Freedom Holding Corp. CEO Timur Turlov Reaffirms Commitment to Nasdaq Listing - Quantisnow",
+     "date": "Tue, 08 Dec 2026 21:44:43 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-08",
+   "code": "MANU",
+   "name": "Manchester",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 4184641280,
+   "chg": 13.896718769224602,
+   "gap": 0.4694853758291817,
+   "high_chg": 21.690145562047313,
+   "close_pos": 0.6497890448166591,
+   "upper_wick": 7.793426792822709,
+   "limit_up": false,
+   "tv": 101707624.95956421,
+   "vol_ratio": 12.905847404146593,
+   "close": 24.260000228881836,
+   "pctb": 0.44522354477212667,
+   "bw": 0.20801859788435237,
+   "bw_pctile": 0.85,
+   "squeeze": false,
+   "rsi14": 43.415337410442895,
+   "ma5_gap": 0.01641530337264485,
+   "ma20_gap": -0.011394521413577219,
+   "ma60_gap": 0.014358132230406717,
+   "ma120_gap": -0.017550369821795475,
+   "ma_aligned": false,
+   "ret5": 0.004243288848313931,
+   "ret20": -0.05793902423387176,
+   "ret60": 0.06234414202318228,
+   "from_high": -0.12883441421619835,
+   "from_low": 0.43434334612134573,
+   "vol_ratio_prev": 1.4303147881594593,
+   "tv20_avg": 6955110.964746475,
+   "tv_prev": 9736229.651260376,
+   "prev_chg": 0.025517514088391202,
+   "up_days": 2,
+   "prev_close_pos": 0.6491212806681746,
+   "fr": null,
+   "price": 21.299999237060547,
+   "filings": [],
+   "news": [
+    {
+     "title": "Manchester United stock jumps on report of Saudi takeover interest - Yahoo Finance",
+     "date": "Tue, 08 Dec 2026 20:05:31 GMT"
+    },
+    {
+     "title": "Takeover Rumors Are Pushing Manchester United Stock Higher. How to Play MANU Shares Here - Barchart.com",
+     "date": "Tue, 08 Dec 2026 22:31:01 GMT"
+    },
+    {
+     "title": "Biggest stock movers Tuesday: MANU, COGT, TOL, and more - Seeking Alpha",
+     "date": "Tue, 08 Dec 2026 15:50:23 GMT"
+    },
+    {
+     "title": "Manchester United Scores Breakout On Saudi Arabia Takeover Reports - Investor's Business Daily",
+     "date": "Tue, 08 Dec 2026 21:11:00 GMT"
+    },
+    {
+     "title": "AI Sets Manchester United Stock Price Target for 2027 Amid Takeover Bid From Saudi Arabian Consortium - Coinpedia",
+     "date": "Tue, 08 Dec 2026 23:01:41 GMT"
+    },
+    {
+     "title": "Manchester United Stock Rises as Saudi Investors Explore Takeover Bid - Benzinga",
+     "date": "Tue, 08 Dec 2026 17:56:06 GMT"
+    }
+   ],
+   "catalysts": [
+    "M&A",
+    "Analyst",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "code": "UNFI",
+   "name": "United Natural Foods, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 3326343936,
+   "chg": 13.854054783912506,
+   "gap": 3.8848907099068963,
+   "high_chg": 15.909553177819147,
+   "close_pos": 0.8529411599710307,
+   "upper_wick": 2.0554983939066465,
+   "limit_up": false,
+   "tv": 76355114.15863037,
+   "vol_ratio": 2.669493987102771,
+   "close": 55.38999938964844,
+   "pctb": 0.3921440209634615,
+   "bw": 0.1253961534828328,
+   "bw_pctile": 0.525,
+   "squeeze": false,
+   "rsi14": 50.728705688347716,
+   "ma5_gap": -0.0012317611110829185,
+   "ma20_gap": -0.013524724901306961,
+   "ma60_gap": 0.03285391432752127,
+   "ma120_gap": 0.02508637972122507,
+   "ma_aligned": false,
+   "ret5": 0.005373055166561613,
+   "ret20": 0.0739514866498645,
+   "ret60": 0.09448820451857531,
+   "from_high": -0.1467905798788034,
+   "from_low": 0.5739243534791558,
+   "vol_ratio_prev": 1.7237124246470041,
+   "tv20_avg": 25554727.22618103,
+   "tv_prev": 41454666.300201416,
+   "prev_chg": -0.04194559481333371,
+   "up_days": 0,
+   "prev_close_pos": 0.11718862922801596,
+   "fr": null,
+   "price": 48.650001525878906,
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1020859/000102085926000039/unfi-20261031.htm"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "items_kr": "실적 발표, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1020859/000102085926000037/unfi-20261208.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "United Natural Foods, Inc. (UNFI) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Tue, 08 Dec 2026 12:23:15 GMT"
+    },
+    {
+     "title": "UNFI Stock Jumps As Q1 Earnings Beat Estimates, Company Reaffirms FY27 Outlook - TradingView",
+     "date": "Tue, 08 Dec 2026 16:35:27 GMT"
+    },
+    {
+     "title": "United Natural Foods (UNFI) Shares Jumped, What Is Behind The Latest Attention? - Yahoo Finance",
+     "date": "Wed, 09 Dec 2026 02:11:00 GMT"
+    },
+    {
+     "title": "UNFI Expands AI to Suppliers and Sales Teams, Completes Joliet Automation - Distribution Strategy Group",
+     "date": "Tue, 08 Dec 2026 16:18:23 GMT"
+    },
+    {
+     "title": "UNFI Returns to Profit, but Cash Flow Tests the Recovery - finchannel",
+     "date": "Tue, 08 Dec 2026 18:11:45 GMT"
+    },
+    {
+     "title": "United Natural Foods advances 9% on earnings (UNFI:NYSE) - Seeking Alpha",
+     "date": "Tue, 08 Dec 2026 15:02:03 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "code": "WLY",
+   "name": "John Wiley & Sons, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 2702467072,
+   "chg": 13.326249860648009,
+   "gap": 0.9776813856148259,
+   "high_chg": 13.75133119153551,
+   "close_pos": 0.9684043119927298,
+   "upper_wick": 0.42508133088749483,
+   "limit_up": false,
+   "tv": 51113991.34745026,
+   "vol_ratio": 2.488482396871132,
+   "close": 53.31999969482422,
+   "pctb": 0.33596545767199976,
+   "bw": 0.1492755631102686,
+   "bw_pctile": 0.5666666666666667,
+   "squeeze": false,
+   "rsi14": 26.71330372634091,
+   "ma5_gap": 0.0015326186580515433,
+   "ma20_gap": -0.024486348675547442,
+   "ma60_gap": -0.04995559815858264,
+   "ma120_gap": -0.05966138873357907,
+   "ma_aligned": false,
+   "ret5": 0.007926283836029446,
+   "ret20": -0.06330878626629988,
+   "ret60": 0.00042527021651705965,
+   "from_high": -0.18102559025486276,
+   "from_low": 0.6578576683717432,
+   "vol_ratio_prev": 1.3779720827560242,
+   "tv20_avg": 18457002.419437982,
+   "tv_prev": 24248111.056804657,
+   "prev_chg": -0.00233249810660463,
+   "up_days": 0,
+   "prev_close_pos": 0.37752077745041995,
+   "fr": null,
+   "price": 47.04999923706055,
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": "2.02,7.01,9.01",
+     "items_kr": "실적 발표, IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/jwa-20261208.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "John Wiley & Sons (WLY) Q2 Earnings Miss Estimates - Yahoo Finance",
+     "date": "Tue, 08 Dec 2026 12:45:01 GMT"
+    },
+    {
+     "title": "John Wiley (WLY) Q2 2027 Earnings Call Transcript - The Motley Fool",
+     "date": "Tue, 08 Dec 2026 21:38:20 GMT"
+    },
+    {
+     "title": "John Wiley & Sons: Higher Debt Hasn't Spoiled The Bargain (NYSE:WLY) - Seeking Alpha",
+     "date": "Tue, 08 Dec 2026 17:12:04 GMT"
+    },
+    {
+     "title": "John Wiley & Sons: Fiscal Q2 Earnings Snapshot - kare11.com",
+     "date": "Tue, 08 Dec 2026 13:03:55 GMT"
+    },
+    {
+     "title": "Earnings Flash (WLY) John Wiley & Sons, Inc. Posts Q2 Adjusted EPS $1.19 per Share, vs. FactSet Est of $1.24 - marketscreener.com",
+     "date": "Tue, 08 Dec 2026 12:33:41 GMT"
+    },
+    {
+     "title": "Strong Research Growth and AI Momentum Drive Wiley’s Second Quarter 2027 Results - Quantisnow",
+     "date": "Tue, 08 Dec 2026 19:33:49 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "code": "CHTR",
+   "name": "Charter Communications, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 31941005312,
+   "chg": 11.479811665239993,
+   "gap": 4.60567111636796,
+   "high_chg": 14.985623726586761,
+   "close_pos": 0.6762838997340058,
+   "upper_wick": 3.5058120613467763,
+   "limit_up": false,
+   "tv": 1049486205.4092407,
+   "vol_ratio": 1.7666966966966966,
+   "close": 178.38999938964844,
+   "pctb": 0.9843417889523355,
+   "bw": 0.28119614603943666,
+   "bw_pctile": 0.6416666666666667,
+   "squeeze": false,
+   "rsi14": 66.84252690351813,
+   "ma5_gap": 0.052154040810016955,
+   "ma20_gap": 0.13619504441924302,
+   "ma60_gap": 0.3004575809717438,
+   "ma120_gap": 0.2085319548461717,
+   "ma_aligned": true,
+   "ret5": 0.06516680305760825,
+   "ret20": 0.3552977444402896,
+   "ret60": 0.09775673720476208,
+   "from_high": -0.37027270123920386,
+   "from_low": 0.5826328088863468,
+   "vol_ratio_prev": 1.2995770012273087,
+   "tv20_avg": 472489953.3256531,
+   "tv_prev": 713353177.0462036,
+   "prev_chg": 0.06474157576016015,
+   "up_days": 1,
+   "prev_close_pos": 0.8878317569712272,
+   "fr": null,
+   "price": 160.02000427246094,
+   "filings": [],
+   "news": [
+    {
+     "title": "Charter Communications (CHTR) Joins Telco Rally as Merger Buzz Heats Up - Yahoo Finance",
+     "date": "Wed, 09 Dec 2026 05:14:00 GMT"
+    },
+    {
+     "title": "Charter Communications, Inc. (CHTR) Stock Forecasts - Yahoo Finance",
+     "date": "Tue, 08 Dec 2026 22:28:54 GMT"
+    },
+    {
+     "title": "Charter Communications Inc Stock (CHTR) Moved Up by 13.44% on Dec 8: What Signal Does It Send? - TradingKey",
+     "date": "Tue, 08 Dec 2026 20:18:46 GMT"
+    },
+    {
+     "title": "Trading the Move, Not the Narrative: (CHTR) Edition - Stock Traders Daily",
+     "date": "Tue, 08 Dec 2026 17:40:01 GMT"
+    },
+    {
+     "title": "CHTR Dec 2026 124.000 put (CHTR261211P00124000) Interactive Stock Chart - Yahoo Finance",
+     "date": "Tue, 08 Dec 2026 16:50:46 GMT"
+    },
+    {
+     "title": "CHTR Stock Jumps 6% At Close: Charter CEO Sees No ‘Material Impact’ From SpaceX’s Starlink Yet, Touts $3B In Cox Merger Savings - Yahoo Finance",
+     "date": "Tue, 08 Dec 2026 04:22:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "M&A"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "code": "APP",
+   "name": "Applovin Corporation",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 143588360192,
+   "chg": 11.397284434505849,
+   "gap": 1.7890168882911839,
+   "high_chg": 12.148104382603076,
+   "close_pos": 0.9413467542630305,
+   "upper_wick": 0.7508199480972129,
+   "limit_up": false,
+   "tv": 4630838704.174805,
+   "vol_ratio": 2.333122992574025,
+   "close": 433.3800048828125,
+   "pctb": 0.40650592797972457,
+   "bw": 0.18145600833090558,
+   "bw_pctile": 0.23333333333333334,
+   "squeeze": false,
+   "rsi14": 43.205648207959285,
+   "ma5_gap": -0.04061549434744094,
+   "ma20_gap": -0.01696506111140139,
+   "ma60_gap": 0.2011998681711331,
+   "ma120_gap": 0.0815697531672741,
+   "ma_aligned": true,
+   "ret5": -0.0485692972560674,
+   "ret20": -0.005572293515104354,
+   "ret60": 0.20088905669349622,
+   "from_high": -0.47285266677009974,
+   "from_low": 0.7276078170750448,
+   "vol_ratio_prev": 1.450502219107685,
+   "tv20_avg": 1815380409.8703003,
+   "tv_prev": 2717755691.693115,
+   "prev_chg": 0.004000150583526985,
+   "up_days": 1,
+   "prev_close_pos": 0.18875375518348733,
+   "fr": null,
+   "price": 389.0400085449219,
+   "filings": [],
+   "news": [
+    {
+     "title": "AppLovin Corp. (APP) Gets Double Boost From Investors, Analyst - Yahoo Finance",
+     "date": "Wed, 09 Dec 2026 05:16:00 GMT"
+    },
+    {
+     "title": "APP Stock Quote Price and Forecast - CNN",
+     "date": "Mon, 07 Dec 2026 21:23:03 GMT"
+    },
+    {
+     "title": "LULU, AVAV, SNPS, APP, GME: 5 Trending Stocks Today - GameStop (NYSE:GME) - Benzinga",
+     "date": "Wed, 09 Dec 2026 01:27:13 GMT"
+    },
+    {
+     "title": "AppLovin Stock Climbs Despite Short Report Alleging 'Shell and Scam' Storefronts - TradingView",
+     "date": "Tue, 08 Dec 2026 19:53:32 GMT"
+    },
+    {
+     "title": "APP Jan 2027 500.000 call (APP270108C00500000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Tue, 08 Dec 2026 23:04:36 GMT"
+    },
+    {
+     "title": "AppLovin Stock Climbs Despite Short Report Alleging 'Shell and Scam' Storefronts - Benzinga",
+     "date": "Tue, 08 Dec 2026 19:53:32 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-08",
+   "code": "SAIL",
+   "name": "SailPoint, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 14952175616,
+   "chg": 11.115828906050984,
+   "gap": 7.615613489753725,
+   "high_chg": 14.255412192853756,
+   "close_pos": 0.7075100512722313,
+   "upper_wick": 3.1395832868027655,
+   "limit_up": false,
+   "tv": 675343210.7713699,
+   "vol_ratio": 4.445641689172473,
+   "close": 26.190000534057617,
+   "pctb": 0.6534775886004491,
+   "bw": 0.3450714544102012,
+   "bw_pctile": 0.8083333333333333,
+   "squeeze": false,
+   "rsi14": 58.26719635121153,
+   "ma5_gap": -0.050056432520992344,
+   "ma20_gap": 0.05296073471772744,
+   "ma60_gap": 0.12385264760770731,
+   "ma120_gap": 0.25481077728991575,
+   "ma_aligned": true,
+   "ret5": -0.014219998107808052,
+   "ret20": 0.2269651649216229,
+   "ret60": 0.3671693739990982,
+   "from_high": -0.15398423623628232,
+   "from_low": 1.2883494425588546,
+   "vol_ratio_prev": 2.2265602328891427,
+   "tv20_avg": 132459835.95060349,
+   "tv_prev": 284834018.31207275,
+   "prev_chg": -0.10277886242447754,
+   "up_days": 0,
+   "prev_close_pos": 0.059701428803238504,
+   "fr": null,
+   "price": 23.56999969482422,
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491338/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491337/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491336/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491335/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491329/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491325/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491324/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000119312526491323/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "SailPoint (SAIL) Stock Could Be Pricey Following Its 24% Run - Yahoo Finance",
+     "date": "Tue, 08 Dec 2026 17:18:54 GMT"
+    },
+    {
+     "title": "SailPoint (NASDAQ:SAIL) Q3 Results In Line With Estimates, Shares Rise Premarket - ChartMill",
+     "date": "Tue, 08 Dec 2026 13:22:09 GMT"
+    },
+    {
+     "title": "Why SailPoint Stock Trounced the Market on Tuesday - The Globe and Mail",
+     "date": "Wed, 09 Dec 2026 02:47:16 GMT"
+    },
+    {
+     "title": "SailPoint Earnings In Line, But Stock Jumps On Key AI Metric - Investor's Business Daily",
+     "date": "Tue, 08 Dec 2026 13:16:00 GMT"
+    },
+    {
+     "title": "SailPoint (SAIL) Gets Double-Digit Boost From Strong Q3 - Yahoo Finance",
+     "date": "Wed, 09 Dec 2026 05:19:00 GMT"
+    },
+    {
+     "title": "A 10% holder of SailPoint (SAIL) proposes selling shares it received in connection with the IPO. - Stock Titan",
+     "date": "Wed, 09 Dec 2026 02:35:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech"
+   ]
+  }
+ ]
+}
