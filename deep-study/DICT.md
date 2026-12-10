@@ -291,6 +291,9 @@
 - [x] 순이자마진(NIM) (net-interest-margin)
 - [x] 대손비용률 (credit-cost-ratio)
 - [x] 고정이하여신비율 (npl-ratio)
+- [x] 블랙-숄즈 모형 (black-scholes-model)
+- [x] 옵션 그릭스 (option-greeks)
+- [x] 내재변동성 (implied-volatility)
 - [ ] 신종자본증권(조건부자본증권)
 
 ### 거래 제도

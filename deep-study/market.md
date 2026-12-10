@@ -125,7 +125,7 @@
 - [x] 매매일지 분석 방법 (20261208-trade-journal-analysis-mae-mfe)
 
 ## 파생과 해외
-- [ ] 옵션 그릭스 직접 계산
+- [x] 옵션 그릭스 직접 계산 (20261211-option-greeks-hand-calculation)
 - [ ] 변동성 지수와 스큐
 - [ ] 커버드콜과 헤지 전략 손익
 - [ ] 선물 베이시스와 롤 비용
