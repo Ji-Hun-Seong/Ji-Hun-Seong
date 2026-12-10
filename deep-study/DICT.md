@@ -562,6 +562,8 @@
 - [x] NPL (npl)
 - [x] 신탁 공매 (trust-public-sale)
 - [x] 선박·항공기 잔존가치 (residual-value-ship-aircraft)
+- [x] 정비유보금 (maintenance-reserve)
+- [x] 반환 조건·반환 보상 (return-condition-eol-compensation)
 - [x] 평가 롤포워드 (valuation-roll-forward)
 - [x] 비유동성 할인·지배력 할증 (illiquidity-control-adjustment)
 - [x] 지분 배분 모형(OPM·PWERM) (equity-allocation-opm-pwerm)
