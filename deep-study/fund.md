@@ -99,7 +99,7 @@
 - [x] 도로·항만 등 민자 인프라 펀드와 장기 DCF 평가 1: 실시협약·MRG·재구조화 보전금·해지시지급금을 현금흐름으로 옮기고 층별 DCF를 종료일 스텁까지 (20261208-ppp-infra-concession-mrg-termination-dcf-1)
 - [x] 도로·항만 등 민자 인프라 펀드와 장기 DCF 평가 2: 사회기반시설투융자회사(상장 인프라펀드)의 장부 — 차입·사채 한도, 운용보수 산식, 분배·이익초과분배, 세제, 순자산가치 대비 주가 (20261208-listed-infra-fund-mkif-borrowing-fee-distribution-tax-2)
 - [x] 선박금융 펀드 1: 용선 계약(선체용선·BBCHP·정기용선)의 현금흐름과 중고선가 평가 — 비교거래 보정·감정 평균·용선 포함 시장가치·해체가치 (20261208-ship-finance-fund-charter-secondhand-valuation-1)
-- [ ] 선박금융 펀드 2: 용선자 부도·조기 반선·선박 매각과 선박투자회사 청산·분배 회계
+- [x] 선박금융 펀드 2: 용선자 부도·조기 반선·선박 매각과 선박투자회사 청산·분배 회계 (20261211-ship-fund-charterer-default-redelivery-sale-liquidation-2)
 - [ ] 항공기 리스 펀드: 리스료·잔존가치·임차인 부도
 - [ ] 원자재·금 펀드와 선물 롤오버
 - [ ] 대출채권·NPL 펀드
