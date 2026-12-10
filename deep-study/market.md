@@ -126,7 +126,7 @@
 
 ## 파생과 해외
 - [x] 옵션 그릭스 직접 계산 (20261211-option-greeks-hand-calculation)
-- [ ] 변동성 지수와 스큐
+- [x] 변동성 지수와 스큐 (20261211-volatility-index-vix-skew)
 - [ ] 커버드콜과 헤지 전략 손익
 - [ ] 선물 베이시스와 롤 비용
 - [ ] ETF 구조와 괴리율
