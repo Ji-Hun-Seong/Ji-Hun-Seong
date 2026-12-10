@@ -1,0 +1,1446 @@
+{
+ "date": "2026-12-09",
+ "context": {
+  "n_gainers_list": 250,
+  "n_surge": 18,
+  "asof": "2026-12-09T16:04-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-09",
+   "code": "MBX",
+   "name": "MBX Biosciences, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 3991370240,
+   "chg": 64.07428964989894,
+   "gap": 39.8244491796143,
+   "high_chg": 66.34005934232876,
+   "close_pos": 0.9394434953369327,
+   "upper_wick": 2.2657696924298234,
+   "limit_up": true,
+   "tv": 623475486.6958618,
+   "vol_ratio": 13.642295583657246,
+   "close": 80.37999725341797,
+   "pctb": 0.017059746496858232,
+   "bw": 0.2735456174034381,
+   "bw_pctile": 0.7583333333333333,
+   "squeeze": false,
+   "rsi14": 43.9326883299881,
+   "ma5_gap": -0.16270719866300565,
+   "ma20_gap": -0.13210618981348987,
+   "ma60_gap": -0.11631273682061183,
+   "ma120_gap": -0.16178018282589757,
+   "ma_aligned": true,
+   "ret5": -0.19318180675920116,
+   "ret20": -0.09378467565724313,
+   "ret60": -0.17650024716339208,
+   "from_high": -0.32557816505917925,
+   "from_low": 0.8741393581618471,
+   "vol_ratio_prev": 1.2979591114571076,
+   "tv20_avg": 31855571.414871216,
+   "tv_prev": 35939065.23132324,
+   "prev_chg": -0.1563629768223802,
+   "up_days": 0,
+   "prev_close_pos": 0.026612295194301614,
+   "fr": null,
+   "price": 48.9900016784668,
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "424B5",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526492244/mbx_december_2026_pro_su.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "items": "7.01,8.01,9.01",
+     "items_kr": "IR 자료, 기타 중요사항, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526491549/mbx-20261209.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "MBX Biosciences, Inc. (MBX) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Wed, 09 Dec 2026 14:15:46 GMT"
+    },
+    {
+     "title": "symbol__ Stock Quote Price and Forecast - CNN",
+     "date": "Wed, 09 Dec 2026 08:21:09 GMT"
+    },
+    {
+     "title": "MBX Biosciences Stock Soars 59% as Its Weight-Loss Drug Rivals Zepbound - Barron's",
+     "date": "Wed, 09 Dec 2026 16:52:00 GMT"
+    },
+    {
+     "title": "MBX shares surge as analysts hail ‘best-in-class’ monthly obesity data - Fierce Biotech",
+     "date": "Wed, 09 Dec 2026 14:41:18 GMT"
+    },
+    {
+     "title": "Why Shares in MBX Biosciences Surged More Than 60% on Weight-Loss Drug Trial Results - Nasdaq",
+     "date": "Wed, 09 Dec 2026 19:40:00 GMT"
+    },
+    {
+     "title": "MBX Biosciences shares soar after promising data for once-monthly weight-loss drug - Reuters",
+     "date": "Wed, 09 Dec 2026 15:39:59 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "FDA·Clinical"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "AVAV",
+   "name": "AeroVironment, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 7117440000,
+   "chg": 33.839835501386986,
+   "gap": 18.233946810345824,
+   "high_chg": 35.99006487172716,
+   "close_pos": 0.8941176470588236,
+   "upper_wick": 2.1502293703401745,
+   "limit_up": true,
+   "tv": 1212258821.4157104,
+   "vol_ratio": 7.02803207145032,
+   "close": 140.0500030517578,
+   "pctb": 0.5205152370042905,
+   "bw": 0.416721760908456,
+   "bw_pctile": 0.7583333333333333,
+   "squeeze": false,
+   "rsi14": 50.19587001990489,
+   "ma5_gap": 0.004878425334923886,
+   "ma20_gap": 0.008549145689882298,
+   "ma60_gap": -0.1589156952196621,
+   "ma120_gap": -0.25691801971908645,
+   "ma_aligned": false,
+   "ret5": 0.016613223349875694,
+   "ret20": -0.1758034015105312,
+   "ret60": -0.3178617760554775,
+   "from_high": -0.7436864681208857,
+   "from_low": 0.24172307532965864,
+   "vol_ratio_prev": 1.7946375799258503,
+   "tv20_avg": 126265551.44210815,
+   "tv_prev": 227173438.67492676,
+   "prev_chg": 0.05070793490767955,
+   "up_days": 1,
+   "prev_close_pos": 0.858344818435515,
+   "fr": null,
+   "price": 104.63999938964844,
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926135657/avav-20261031x10q.htm"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": "2.02,7.01,9.01",
+     "items_kr": "실적 발표, IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926135575/avav-20261208x8k.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "AeroVironment (AVAV) Stock Rallies As Q2 Earnings Fuel Backlog Debate - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:18:00 GMT"
+    },
+    {
+     "title": "Buy the Spike in AeroVironment (AVAV) Stock After Earnings? - Zacks Investment Research",
+     "date": "Wed, 09 Dec 2026 22:30:52 GMT"
+    },
+    {
+     "title": "Is AVAV Stock’s Guidance Raise As Strong As It Looks? - Trefis",
+     "date": "Wed, 09 Dec 2026 13:59:41 GMT"
+    },
+    {
+     "title": "AeroVironment, Inc. (AVAV) stock price, news, quote and history - Yahoo Finance Singapore",
+     "date": "Wed, 09 Dec 2026 16:10:36 GMT"
+    },
+    {
+     "title": "AVAV Falls 33.4% in 3 Months: Does the Discount Justify Buying Now? - Nasdaq",
+     "date": "Wed, 09 Dec 2026 13:28:00 GMT"
+    },
+    {
+     "title": "AeroVironment Stock In Focus After Q2 Results, Analysts Highlight Strong Demand Across Key Businesses - TradingView",
+     "date": "Wed, 09 Dec 2026 16:14:56 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "CHWY",
+   "name": "Chewy, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 10602841088,
+   "chg": 28.245014837818804,
+   "gap": 20.07778866984824,
+   "high_chg": 32.47447935965011,
+   "close_pos": 0.6947365884966146,
+   "upper_wick": 4.229464521831307,
+   "limit_up": false,
+   "tv": 1287628863.0363464,
+   "vol_ratio": 6.758902502940788,
+   "close": 26.3799991607666,
+   "pctb": 0.4651553373562653,
+   "bw": 0.22013220830471328,
+   "bw_pctile": 0.4666666666666667,
+   "squeeze": false,
+   "rsi14": 51.37111185886315,
+   "ma5_gap": 0.014199788613630693,
+   "ma20_gap": -0.0076704325353981195,
+   "ma60_gap": 0.003912495060308663,
+   "ma120_gap": -0.027905780141151526,
+   "ma_aligned": false,
+   "ret5": 0.05921728187499253,
+   "ret20": -0.10759217459100401,
+   "ret60": -0.036533989354046725,
+   "from_high": -0.4491162396688263,
+   "from_low": 0.18218391642480425,
+   "vol_ratio_prev": 1.9529423021997858,
+   "tv20_avg": 148535735.44826508,
+   "tv_prev": 277086123.88916016,
+   "prev_chg": 0.008333337229061932,
+   "up_days": 2,
+   "prev_close_pos": 0.5342460742560029,
+   "fr": null,
+   "price": 20.56999969482422,
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1766502/000195917326008716/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1766502/000195917326008697/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "10-Q",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078022/chwy-20261101.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "items": "2.02,8.01,9.01",
+     "items_kr": "실적 발표, 기타 중요사항, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078019/chwy-20261208.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "CHWY Stock Heads For Best Week Since April 2022: Analyst Questions If Chewy’s Earnings Rally Is Justified - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 01:56:00 GMT"
+    },
+    {
+     "title": "Why Is Chewy Stock Skyrocketing Wednesday? - Chewy (NYSE:CHWY) - Benzinga",
+     "date": "Wed, 09 Dec 2026 16:40:10 GMT"
+    },
+    {
+     "title": "Chewy (CHWY) Suddenly Gets 28% Boost. Here’s Why - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:40:00 GMT"
+    },
+    {
+     "title": "2 Stocks Melting Up After Earnings: CHWY, AVAV - Schaeffer's Investment Research",
+     "date": "Wed, 09 Dec 2026 15:41:03 GMT"
+    },
+    {
+     "title": "Chewy jumps 27% amid Q3 results and expanded share repurchase authorization (CHWY:NYSE) - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 15:24:58 GMT"
+    },
+    {
+     "title": "CHWY, WOOF: Chewy Stock Soars 28% as Petco Crashes 21% in Tale of Two Pet Retailers - TradingView",
+     "date": "Thu, 10 Dec 2026 06:34:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Guidance·Buyback"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "MOD",
+   "name": "Modexus Solutions, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 13352426496,
+   "chg": 22.69638315170772,
+   "gap": 23.698486577606715,
+   "high_chg": 23.796251128167256,
+   "close_pos": 0.0,
+   "upper_wick": 0.09776455056054063,
+   "limit_up": false,
+   "tv": 7758209200.0,
+   "vol_ratio": 10.452325880236444,
+   "close": 251.0,
+   "pctb": 1.2087042941359323,
+   "bw": 0.6728144629485202,
+   "bw_pctile": 0.9916666666666667,
+   "squeeze": false,
+   "rsi14": 78.97182499079403,
+   "ma5_gap": 0.23637136812279436,
+   "ma20_gap": 0.47682649904837726,
+   "ma60_gap": 0.339178511136881,
+   "ma120_gap": 0.10675198390208762,
+   "ma_aligned": false,
+   "ret5": 0.40752726351133584,
+   "ret20": 0.9271785622569726,
+   "ret60": 0.1229005134953769,
+   "from_high": -0.3671461490356729,
+   "from_low": 1.3288936230974717,
+   "vol_ratio_prev": 2.5136936482253924,
+   "tv20_avg": 443661801.0259628,
+   "tv_prev": 1385675401.6113281,
+   "prev_chg": 0.08203750114202824,
+   "up_days": 2,
+   "prev_close_pos": 0.8694205479922948,
+   "fr": null,
+   "price": 204.57000732421875,
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "DEFA14A",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135808/tm2631533d2_defa14a.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "DEFA14A",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135807/tm2631533d8_defa14a.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "DEFA14A",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135806/tm2631533d7_defa14a.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "DEFA14A",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135805/tm2631533d4_defa14a.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "DEFA14A",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135802/tm2631533d3_defa14a.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "DEFA14A",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135801/tm2631533d6_defa14a.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "items": "1.01,5.02,8.01,9.01",
+     "items_kr": "계약 체결, 임원 변동, 기타 중요사항, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Modexus Solutions (MOD) Soars 23%. This Tech Giant May Hold The reason - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:38:00 GMT"
+    },
+    {
+     "title": "Here is What to Know Beyond Why Modexus Solutions (MOD) is a Trending Stock - Nasdaq",
+     "date": "Wed, 09 Dec 2026 13:00:00 GMT"
+    },
+    {
+     "title": "MOD Stock Alert: Halper Sadeh LLC is Investigating Whether Modexus Solutions, Inc. is Obtaining a Fair Price for its Shareholders - TMCnet",
+     "date": "Wed, 09 Dec 2026 15:26:09 GMT"
+    },
+    {
+     "title": "Modexus Solutions (NYSE:MOD) Stock Surges 24% Pre-Market Today After Samsung Agrees to Buy It for $267.35 a Share in Cash - kalkine.com",
+     "date": "Wed, 09 Dec 2026 15:46:00 GMT"
+    },
+    {
+     "title": "MOD Stock Alert: Halper Sadeh LLC is Investigating Whether Modexus Solutions, Inc. is Obtaining a Fair Price for its Shareholders - The Joplin Globe",
+     "date": "Wed, 09 Dec 2026 12:32:28 GMT"
+    },
+    {
+     "title": "Why I Own Modexus Solutions (NYSE:MOD) - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 20:40:44 GMT"
+    }
+   ],
+   "catalysts": [
+    "Contract·Partnership"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "DNTH",
+   "name": "Dianthus Therapeutics, Inc.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 5523713536,
+   "chg": 20.964361533774635,
+   "gap": 16.87014542234426,
+   "high_chg": 22.863487178213404,
+   "close_pos": 0.8662031580803348,
+   "upper_wick": 1.8991256444387743,
+   "limit_up": false,
+   "tv": 436735899.6948242,
+   "vol_ratio": 4.132867360057179,
+   "close": 98.08999633789062,
+   "pctb": 0.10723717978359606,
+   "bw": 0.26754193978264923,
+   "bw_pctile": 0.7416666666666667,
+   "squeeze": false,
+   "rsi14": 43.49170385399984,
+   "ma5_gap": -0.05418963185412162,
+   "ma20_gap": -0.10508052679520063,
+   "ma60_gap": -0.06987329544549181,
+   "ma120_gap": -0.15133441710304518,
+   "ma_aligned": false,
+   "ret5": -0.17532802981927031,
+   "ret20": -0.09900004069010415,
+   "ret60": -0.24700534404749963,
+   "from_high": -0.31209706288367434,
+   "from_low": 1.262555691759264,
+   "vol_ratio_prev": 1.1090341496740646,
+   "tv20_avg": 96584898.92333984,
+   "tv_prev": 94777987.71972656,
+   "prev_chg": -0.04397551721709336,
+   "up_days": 0,
+   "prev_close_pos": 0.22798971495688444,
+   "fr": null,
+   "price": 81.08999633789062,
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "424B5",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1690585/000119312526492217/d156858d424b5.htm"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "items": "7.01,8.01,9.01",
+     "items_kr": "IR 자료, 기타 중요사항, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1690585/000169058526000051/dnth-20261209.htm"
+    },
+    {
+     "date": "2026-12-07",
+     "form": "8-K",
+     "items": "5.02,9.01",
+     "items_kr": "임원 변동, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1690585/000169058526000044/dnth-20261206.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Dianthus (DNTH) Commences $300 Mln Public Offering After Positive Phase 2 MoMeNtum Data - Nasdaq",
+     "date": "Thu, 10 Dec 2026 02:48:00 GMT"
+    },
+    {
+     "title": "Dianthus Therapeutics Shares Rise 21% as Phase 2 Claseprubart Trial Meets Key Endpoints - Yahoo Finance",
+     "date": "Wed, 09 Dec 2026 14:33:06 GMT"
+    },
+    {
+     "title": "Dianthus Therapeutics—MMN Data Sets Up (Another?) Battle Royale With argenx - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 20:21:10 GMT"
+    },
+    {
+     "title": "Dianthus Therapeutics (DNTH) Proposes $300M Public Offering - TradingView",
+     "date": "Wed, 09 Dec 2026 21:20:00 GMT"
+    },
+    {
+     "title": "A proposed stock sale could help Dianthus Therapeutics (DNTH) fund operations into 2031. - StockTitan",
+     "date": "Wed, 09 Dec 2026 22:18:39 GMT"
+    },
+    {
+     "title": "Dianthus Therapeutics Announces $300 Million Public Offering of Common Stock and Pre-Funded Warrants - Quiver Quantitative",
+     "date": "Wed, 09 Dec 2026 21:30:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "FDA·Clinical"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "NAVN",
+   "name": "Navan, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 8812291072,
+   "chg": 17.70434835682744,
+   "gap": 15.113047724184781,
+   "high_chg": 21.49565323539402,
+   "close_pos": 0.6050727141550037,
+   "upper_wick": 3.791304878566576,
+   "limit_up": false,
+   "tv": 421910353.9024353,
+   "vol_ratio": 4.416092715349073,
+   "close": 33.84000015258789,
+   "pctb": 0.7171057573134966,
+   "bw": 0.2911491375264486,
+   "bw_pctile": 0.6166666666666667,
+   "squeeze": false,
+   "rsi14": 72.20217070518883,
+   "ma5_gap": -0.025621899346394694,
+   "ma20_gap": 0.06321015399385099,
+   "ma60_gap": 0.1586084597361721,
+   "ma120_gap": 0.12654900460105845,
+   "ma_aligned": true,
+   "ret5": -0.021110004137459226,
+   "ret20": 0.10237730383837085,
+   "ret60": 0.34534388726918475,
+   "from_high": -0.06897665863517222,
+   "from_low": 2.547193291027295,
+   "vol_ratio_prev": 2.349797793696056,
+   "tv20_avg": 77112349.81111526,
+   "tv_prev": 176737750.0,
+   "prev_chg": -0.015748000646709448,
+   "up_days": 0,
+   "prev_close_pos": 0.46153834867769505,
+   "fr": null,
+   "price": 28.75,
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": "2.02,7.01,9.01",
+     "items_kr": "실적 발표, IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1639723/000162828026077939/navn-20261208.htm"
+    },
+    {
+     "date": "2026-12-07",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1639723/000162828026077798/xslF345X06/wk-form4_1796698539.xml"
+    },
+    {
+     "date": "2026-12-07",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1639723/000162828026077793/xslF345X06/wk-form4_1796697717.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "symbol__ Stock Quote Price and Forecast - CNN",
+     "date": "Wed, 09 Dec 2026 01:53:14 GMT"
+    },
+    {
+     "title": "Navan (NAVN) Soars 18% on These 2 Twin Catalysts - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:35:00 GMT"
+    },
+    {
+     "title": "Navan Stock Hits 52-Week High - Here's Why - Navan (NASDAQ:NAVN) - Benzinga",
+     "date": "Wed, 09 Dec 2026 11:55:59 GMT"
+    },
+    {
+     "title": "Navan rallies 19% amid upbeat fiscal third-quarter results (NAVN:NASDAQ) - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 15:38:34 GMT"
+    },
+    {
+     "title": "Navan (NAVN) Q3 2027 Earnings Call Transcript - The Motley Fool",
+     "date": "Wed, 09 Dec 2026 15:08:27 GMT"
+    },
+    {
+     "title": "Navan (NASDAQ:NAVN) Beats Q3 Estimates, Posts First GAAP Operating Profit, and Raises Guidance - ChartMill",
+     "date": "Tue, 08 Dec 2026 23:03:43 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Guidance·Buyback"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "MARA",
+   "name": "MARA Holdings, Inc.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 2138483328,
+   "chg": 16.455701423469637,
+   "gap": 2.3206780343041133,
+   "high_chg": 17.932498365273375,
+   "close_pos": 0.9078945387103817,
+   "upper_wick": 1.4767969418037323,
+   "limit_up": false,
+   "tv": 331954030.8529854,
+   "vol_ratio": 1.491109248152311,
+   "close": 5.519999980926514,
+   "pctb": 0.11071961600964747,
+   "bw": 0.5540641589348644,
+   "bw_pctile": 0.875,
+   "squeeze": false,
+   "rsi14": 32.857138408515965,
+   "ma5_gap": -0.11501123629916676,
+   "ma20_gap": -0.21568630854545567,
+   "ma60_gap": -0.42868624334052674,
+   "ma120_gap": -0.5260592651410522,
+   "ma_aligned": false,
+   "ret5": -0.23176665923717799,
+   "ret20": -0.2861445984294966,
+   "ret60": -0.58782610685929,
+   "from_high": -0.711503366824347,
+   "from_low": 0.0723981197512853,
+   "vol_ratio_prev": 0.7955480806772641,
+   "tv20_avg": 246428746.84247017,
+   "tv_prev": 153999748.56376648,
+   "prev_chg": -0.0021053113435444137,
+   "up_days": 0,
+   "prev_close_pos": 0.8888877115136263,
+   "fr": null,
+   "price": 4.739999771118164,
+   "filings": [],
+   "news": [
+    {
+     "title": "MARA Holdings, Inc. (MARA) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 16:03:46 GMT"
+    },
+    {
+     "title": "MARA Holdings Stock Jumps as Bitcoin, Ethereum Rally - Benzinga",
+     "date": "Wed, 09 Dec 2026 16:53:38 GMT"
+    },
+    {
+     "title": "MARA Holdings, Inc. (MARA) stock price, news, quote and history - Yahoo Finance Australia",
+     "date": "Thu, 10 Dec 2026 00:23:51 GMT"
+    },
+    {
+     "title": "MARA Holdings advances 17% alongside gains in crypto-linked stocks (MARA:NASDAQ) - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 15:22:13 GMT"
+    },
+    {
+     "title": "Why is MARA Holdings stock surging today? - Investing.com",
+     "date": "Wed, 09 Dec 2026 15:19:17 GMT"
+    },
+    {
+     "title": "Why Is MARA Stock Up Today? Shares Jump 14% as Bitcoin Retakes $50K and Crypto Stocks Rally - Around Prague",
+     "date": "Wed, 09 Dec 2026 20:51:07 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-09",
+   "code": "CIFR",
+   "name": "Cipher Digital Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 3445556736,
+   "chg": 14.741645566501393,
+   "gap": -0.45592299876949793,
+   "high_chg": 15.197568565270881,
+   "close_pos": 0.9708740381080948,
+   "upper_wick": 0.4559229987694992,
+   "limit_up": false,
+   "tv": 458688181.58779144,
+   "vol_ratio": 1.2961054371300307,
+   "close": 7.550000190734863,
+   "pctb": 0.5353140573740307,
+   "bw": 0.34741809537622353,
+   "bw_pctile": 0.30833333333333335,
+   "squeeze": false,
+   "rsi14": 51.473295271829706,
+   "ma5_gap": -0.05486929983880817,
+   "ma20_gap": 0.012268742552892453,
+   "ma60_gap": -0.3626244190943435,
+   "ma120_gap": -0.5643333863163216,
+   "ma_aligned": false,
+   "ret5": -0.04221251334554088,
+   "ret20": -0.033773865052282304,
+   "ret60": -0.5791493554601224,
+   "from_high": -0.7816854659271841,
+   "from_low": 0.3456032931213655,
+   "vol_ratio_prev": 0.7717781629791743,
+   "tv20_avg": 305720019.2840195,
+   "tv_prev": 242297969.19059753,
+   "prev_chg": -0.032352979537936366,
+   "up_days": 0,
+   "prev_close_pos": 0.5476190295979806,
+   "fr": null,
+   "price": 6.579999923706055,
+   "filings": [],
+   "news": [
+    {
+     "title": "Cipher Digital Inc. (CIFR) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 05:18:21 GMT"
+    },
+    {
+     "title": "Cipher Digital(CIFR) Stock Price Today | Quotes & News - Moomoo",
+     "date": "Wed, 09 Dec 2026 21:00:00 GMT"
+    },
+    {
+     "title": "Why Is Cipher Digital Stock Surging Wednesday? - Benzinga",
+     "date": "Wed, 09 Dec 2026 18:24:05 GMT"
+    },
+    {
+     "title": "Cipher Digital Inc. (CIFR) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Wed, 09 Dec 2026 03:59:06 GMT"
+    },
+    {
+     "title": "Cipher Digital (CIFR) Stock Chart & Technical Analysis - Stock Titan",
+     "date": "Wed, 09 Dec 2026 07:11:04 GMT"
+    },
+    {
+     "title": "Cipher Mining (NASDAQ:CIFR) Shares Climb 8.2% - Time to Buy? - MarketBeat",
+     "date": "Wed, 09 Dec 2026 20:22:58 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "VKTX",
+   "name": "Viking Therapeutics, Inc.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 4456900608,
+   "chg": 13.070206843969245,
+   "gap": 0.873505205747449,
+   "high_chg": 13.13491230453996,
+   "close_pos": 0.9953541332529928,
+   "upper_wick": 0.0647054605707039,
+   "limit_up": false,
+   "tv": 282133881.15882874,
+   "vol_ratio": 2.205182349253352,
+   "close": 34.95000076293945,
+   "pctb": 0.5916904107896488,
+   "bw": 0.40206584621645325,
+   "bw_pctile": 0.7333333333333333,
+   "squeeze": false,
+   "rsi14": 62.84257663949009,
+   "ma5_gap": -0.07166026152077876,
+   "ma20_gap": 0.036865582604074465,
+   "ma60_gap": 0.05870062415694011,
+   "ma120_gap": -0.038454561245470864,
+   "ma_aligned": true,
+   "ret5": -0.058483151890244556,
+   "ret20": 0.06622973754579964,
+   "ret60": -0.019663838431059677,
+   "from_high": -0.2828306046003304,
+   "from_low": 0.2976490446441298,
+   "vol_ratio_prev": 0.819837470628236,
+   "tv20_avg": 109122207.21319199,
+   "tv_prev": 94096221.53549194,
+   "prev_chg": -0.0349671862182116,
+   "up_days": 0,
+   "prev_close_pos": 0.18909081325071403,
+   "fr": null,
+   "price": 30.90999984741211,
+   "filings": [],
+   "news": [
+    {
+     "title": "VKTX Stock Clocks Best Day In Over Two Months On Unconfirmed AbbVie Buyout Speculation - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:08:00 GMT"
+    },
+    {
+     "title": "Viking Therapeutics gains amid AbbVie takeover speculation - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 20:15:06 GMT"
+    },
+    {
+     "title": "Viking Therapeutics (VKTX) Stock Looks Fully Priced After Phase 3 Obesity Push - Simply Wall St",
+     "date": "Thu, 10 Dec 2026 07:13:58 GMT"
+    },
+    {
+     "title": "Viking Therapeutics, Inc. (VKTX) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 12:42:18 GMT"
+    },
+    {
+     "title": "Viking Therapeutics (VKTX) Wins Big Amid M&A Buzz - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:34:00 GMT"
+    },
+    {
+     "title": "Viking Therapeutics, Inc. (VKTX) stock price, news, quote and history - Yahoo Finance Singapore",
+     "date": "Wed, 09 Dec 2026 09:03:25 GMT"
+    }
+   ],
+   "catalysts": [
+    "FDA·Clinical",
+    "M&A"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "FRVO",
+   "name": "Fervo Energy Company",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 3785117696,
+   "chg": 12.346758651421009,
+   "gap": -0.43783003853612446,
+   "high_chg": 12.872156367847044,
+   "close_pos": 0.9605260516138423,
+   "upper_wick": 0.5253977164260295,
+   "limit_up": false,
+   "tv": 84449625.497818,
+   "vol_ratio": 0.8451183444298289,
+   "close": 12.829999923706055,
+   "pctb": 0.5376887614994839,
+   "bw": 0.35314730272785433,
+   "bw_pctile": 0.275,
+   "squeeze": false,
+   "rsi14": 50.22675718572616,
+   "ma5_gap": -0.06285901697887741,
+   "ma20_gap": 0.013309684466696226,
+   "ma60_gap": -0.030916743408398784,
+   "ma120_gap": -0.34043085182234134,
+   "ma_aligned": false,
+   "ret5": -0.04594821875232791,
+   "ret20": 0.0035149351011225516,
+   "ret60": -0.23663101288945654,
+   "from_high": -0.732239163711059,
+   "from_low": 0.49476443401394343,
+   "vol_ratio_prev": 0.6508959354618574,
+   "tv20_avg": 88698099.8586464,
+   "tv_prev": 64701152.43225098,
+   "prev_chg": -0.03465763736739458,
+   "up_days": 0,
+   "prev_close_pos": 0.20000054495690073,
+   "fr": null,
+   "price": 11.420000076293945,
+   "filings": [
+    {
+     "date": "2026-12-07",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026077740/xslF345X06/wk-form4_1796680850.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Fervo Energy (FRVO) Could Be 55% Undervalued Following Its Google Power Deal - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 08:12:56 GMT"
+    },
+    {
+     "title": "Fervo Energy (FRVO) Stock Looks Fully Priced As Shares Fell 65% YTD - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:20:00 GMT"
+    },
+    {
+     "title": "FRVO Investor Alert: FERVO ENERGY COMPANY Securities Class Action Notice - Contact Levi & Korsinsky - Morningstar",
+     "date": "Wed, 09 Dec 2026 15:11:00 GMT"
+    },
+    {
+     "title": "Fervo Energy Company (NASDAQ: FRVO) Securities Class Action: Hagens Berman Alerts FRVO IPO Investors of Jan. 19, 2027 Lead Plaintiff Deadline Following Q3 2026 Losses and Technology Disclosures - GlobeNewswire",
+     "date": "Wed, 09 Dec 2026 15:28:16 GMT"
+    },
+    {
+     "title": "Fervo Energy Company (FRVO) stock price, news, quote and history - Yahoo Finance Singapore",
+     "date": "Wed, 09 Dec 2026 10:55:03 GMT"
+    },
+    {
+     "title": "A Utah plant using Earth’s heat began commercial operations ahead of schedule - Stock Titan",
+     "date": "Wed, 09 Dec 2026 13:00:00 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-09",
+   "code": "KRMN",
+   "name": "Karman Holdings Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 4516749312,
+   "chg": 11.554836930116362,
+   "gap": 4.746320128153858,
+   "high_chg": 15.220954638316119,
+   "close_pos": 0.650000417232414,
+   "upper_wick": 3.6661177081997516,
+   "limit_up": false,
+   "tv": 109768277.89764404,
+   "vol_ratio": 1.1457323612743955,
+   "close": 34.08000183105469,
+   "pctb": 0.3197346284689795,
+   "bw": 0.562382558448838,
+   "bw_pctile": 0.8333333333333334,
+   "squeeze": false,
+   "rsi14": 37.03319419976036,
+   "ma5_gap": -0.026449978243582528,
+   "ma20_gap": -0.10137810084134569,
+   "ma60_gap": -0.12363742561893154,
+   "ma120_gap": -0.2727359452284781,
+   "ma_aligned": false,
+   "ret5": -0.04111743089124065,
+   "ret20": -0.33442269669999614,
+   "ret60": -0.12061031200247108,
+   "from_high": -0.7419327593692905,
+   "from_low": 0.11781922145420354,
+   "vol_ratio_prev": 0.6965119472672343,
+   "tv20_avg": 95570871.13010406,
+   "tv_prev": 61979838.45214844,
+   "prev_chg": 0.025167785879244953,
+   "up_days": 1,
+   "prev_close_pos": 0.7368413593551625,
+   "fr": null,
+   "price": 30.549999237060547,
+   "filings": [],
+   "news": [
+    {
+     "title": "Karman Holdings gains 11% alongside raised fiscal-year outlook and record backlog (KRMN:NYSE) - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 15:23:11 GMT"
+    },
+    {
+     "title": "KRMN Sep 2027 60.000 call (KRMN270917C00060000) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Wed, 09 Dec 2026 00:49:47 GMT"
+    },
+    {
+     "title": "Does the USD 1.7 Billion Order Book Explain Karman Space & Defense (NYSE:KRMN) Rising 12.77% Today? - kalkine.ca",
+     "date": "Wed, 09 Dec 2026 16:57:00 GMT"
+    },
+    {
+     "title": "Kratos Defense Stock Rises: What's Fueling the Move? - Benzinga",
+     "date": "Wed, 09 Dec 2026 17:25:58 GMT"
+    },
+    {
+     "title": "KRMN270319C00025000 Interactive Stock Chart | KRMN Mar 2027 25.000 call Stock - Yahoo Finance",
+     "date": "Tue, 08 Dec 2026 23:17:31 GMT"
+    },
+    {
+     "title": "Karman (NYSE:KRMN) Sets New 1-Year High - Time to Buy? - MarketBeat",
+     "date": "Wed, 09 Dec 2026 15:21:24 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Contract·Partnership"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "MU",
+   "name": "Micron Technology, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 838807257088,
+   "chg": 11.114784629363417,
+   "gap": -0.07517101129785875,
+   "high_chg": 11.217016103590648,
+   "close_pos": 0.9910231989995875,
+   "upper_wick": 0.10223147422722605,
+   "limit_up": false,
+   "tv": 36924437653.80859,
+   "vol_ratio": 1.4031678001637404,
+   "close": 739.0800170898438,
+   "pctb": 0.3271348101429239,
+   "bw": 0.3244743873862117,
+   "bw_pctile": 0.5916666666666667,
+   "squeeze": false,
+   "rsi14": 46.17241057215338,
+   "ma5_gap": -0.06342225722305761,
+   "ma20_gap": -0.05609032657927593,
+   "ma60_gap": -0.2361600756583767,
+   "ma120_gap": -0.27256837284381563,
+   "ma_aligned": false,
+   "ret5": -0.09080345433713932,
+   "ret20": -0.09275045725374687,
+   "ret60": -0.28016406033882135,
+   "from_high": -0.4699999805465638,
+   "from_low": 2.0003609413548764,
+   "vol_ratio_prev": 0.7045139186390812,
+   "tv20_avg": 24830040803.331604,
+   "tv_prev": 16845256943.29834,
+   "prev_chg": -0.019126365239950815,
+   "up_days": 0,
+   "prev_close_pos": 0.22509248203393803,
+   "fr": null,
+   "price": 665.1500244140625,
+   "filings": [],
+   "news": [
+    {
+     "title": "Micron Stock Is Rallying Today — What Top Analysts See Ahead of December 17 Earnings - Yahoo Finance",
+     "date": "Wed, 09 Dec 2026 22:38:43 GMT"
+    },
+    {
+     "title": "Why Micron Stock Suddenly Popped Today - Nasdaq",
+     "date": "Wed, 09 Dec 2026 15:40:00 GMT"
+    },
+    {
+     "title": "Micron Stock Is Soaring but the Buyback Party Hasn’t Even Begun - Barron's",
+     "date": "Wed, 09 Dec 2026 17:59:00 GMT"
+    },
+    {
+     "title": "MU Stock Warning: Why This Analyst Just Downgraded Micron Stock - Barchart.com",
+     "date": "Wed, 09 Dec 2026 21:32:46 GMT"
+    },
+    {
+     "title": "Why is Micron Technology stock surging today? - Investing.com",
+     "date": "Wed, 09 Dec 2026 14:44:13 GMT"
+    },
+    {
+     "title": "MU Stock Alert: Veteran Bank Just Slashed Micron's Price Target by $500 - TradingView",
+     "date": "Wed, 09 Dec 2026 19:28:57 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Analyst",
+    "Guidance·Buyback"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "USAR",
+   "name": "USA Rare Earth, Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 2653511936,
+   "chg": 10.9019634770412,
+   "gap": 1.3333339317172177,
+   "high_chg": 14.03921538708257,
+   "close_pos": 0.7647060803476312,
+   "upper_wick": 3.13725191004136,
+   "limit_up": false,
+   "tv": 128885396.12936974,
+   "vol_ratio": 0.9233697660336341,
+   "close": 7.070000171661377,
+   "pctb": 0.1943360856211166,
+   "bw": 0.367607168458569,
+   "bw_pctile": 0.31666666666666665,
+   "squeeze": false,
+   "rsi14": 47.627735352616696,
+   "ma5_gap": -0.13206263665328322,
+   "ma20_gap": -0.11236424606478379,
+   "ma60_gap": -0.38854786059442636,
+   "ma120_gap": -0.5512920159242451,
+   "ma_aligned": false,
+   "ret5": -0.12551439871618952,
+   "ret20": -0.272260292987032,
+   "ret60": -0.5942075121247457,
+   "from_high": -0.8056402393815632,
+   "from_low": 0.06073207274836867,
+   "vol_ratio_prev": 0.6317028277542935,
+   "tv20_avg": 142671844.16220188,
+   "tv_prev": 80996287.5,
+   "prev_chg": -0.04850743559958148,
+   "up_days": 0,
+   "prev_close_pos": 0.33653884068044665,
+   "fr": null,
+   "price": 6.375,
+   "filings": [],
+   "news": [
+    {
+     "title": "USA Rare Earth Inc. (USAR) Down 19.5% Since Last Earnings Report: Can It Rebound? - Nasdaq",
+     "date": "Wed, 09 Dec 2026 15:30:00 GMT"
+    },
+    {
+     "title": "USA Rare Earth (NASDAQ:USAR) Stock Price Up 10.8% - Here's What Happened - MarketBeat",
+     "date": "Wed, 09 Dec 2026 22:25:52 GMT"
+    },
+    {
+     "title": "USA Rare Earth (USAR) Stock Could Be Undervalued Against Book Value - Simply Wall St",
+     "date": "Tue, 08 Dec 2026 22:09:20 GMT"
+    },
+    {
+     "title": "USAR Dec 2026 1.000 call (USAR261218C00001000) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 05:49:46 GMT"
+    },
+    {
+     "title": "USA Rare Earth (NASDAQ:USAR) Stock Jumps 11.3% - Here's What Happened - MarketBeat",
+     "date": "Wed, 09 Dec 2026 17:23:59 GMT"
+    },
+    {
+     "title": "A 1,470 ppm Rare Earth Sample Puts Bahia North at the Top of a Brazil Exploration Portfolio - Quantisnow",
+     "date": "Tue, 08 Dec 2026 15:09:41 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "PURR",
+   "name": "Hyperliquid Strategies Inc",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 2180058368,
+   "chg": 10.53370803447855,
+   "gap": 8.005620517178125,
+   "high_chg": 13.904491390879103,
+   "close_pos": 0.5384615384615384,
+   "upper_wick": 3.3707833564005543,
+   "limit_up": false,
+   "tv": 118524559.27648544,
+   "vol_ratio": 1.1899792468908856,
+   "close": 7.869999885559082,
+   "pctb": 0.11027700810276037,
+   "bw": 0.28175214189748893,
+   "bw_pctile": 0.13333333333333333,
+   "squeeze": false,
+   "rsi14": 41.95402487846595,
+   "ma5_gap": -0.043010787697027264,
+   "ma20_gap": -0.10980528771374498,
+   "ma60_gap": -0.28807120312430423,
+   "ma120_gap": -0.23192752075544332,
+   "ma_aligned": false,
+   "ret5": -0.1421687081999099,
+   "ret20": -0.2008978667236374,
+   "ret60": -0.3991561471430092,
+   "from_high": -0.517615191385504,
+   "from_low": 1.3654484744577267,
+   "vol_ratio_prev": 0.7191556743824215,
+   "tv20_avg": 101060416.56206846,
+   "tv_prev": 65852878.94153595,
+   "prev_chg": -0.001402556622906892,
+   "up_days": 0,
+   "prev_close_pos": 0.5624999379118308,
+   "fr": null,
+   "price": 7.119999885559082,
+   "filings": [],
+   "news": [
+    {
+     "title": "Hyperliquid (PURR) Roars Back. Here’s What Fueled Optimism - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 00:32:00 GMT"
+    },
+    {
+     "title": "PURR Jan 2027 7.000 put (PURR270108P00007000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 22:04:56 GMT"
+    },
+    {
+     "title": "Hyperliquid Strategies (NASDAQ:PURR) Shares Gap Up - Here's Why - MarketBeat",
+     "date": "Wed, 09 Dec 2026 16:21:33 GMT"
+    },
+    {
+     "title": "Su-purr League: Villa & England star shares winter cat safety tips after tragedy - Companion Life",
+     "date": "Wed, 09 Dec 2026 09:10:07 GMT"
+    },
+    {
+     "title": "PURR Dec 2026 7.500 put (PURR261231P00007500) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 18:22:10 GMT"
+    },
+    {
+     "title": "PURR Jan 2027 3.000 call (PURR270108C00003000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 10:20:02 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "VAC",
+   "name": "Marriott Vacations Worldwide Co",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 4152991744,
+   "chg": 10.504625848743053,
+   "gap": 5.467534652640715,
+   "high_chg": 11.731841077179084,
+   "close_pos": 0.8222816743786951,
+   "upper_wick": 1.2272152284360431,
+   "limit_up": false,
+   "tv": 139181314.22424316,
+   "vol_ratio": 3.396693119745579,
+   "close": 120.66000366210938,
+   "pctb": 0.2901740628542628,
+   "bw": 0.12174874184774413,
+   "bw_pctile": 0.4,
+   "squeeze": false,
+   "rsi14": 41.44026971342949,
+   "ma5_gap": -0.013337424551786325,
+   "ma20_gap": -0.02554604385451731,
+   "ma60_gap": 0.0008845857772807886,
+   "ma120_gap": 0.02351633840372913,
+   "ma_aligned": false,
+   "ret5": -0.028039825522247486,
+   "ret20": -0.051593806598786984,
+   "ret60": 0.06630860170262154,
+   "from_high": -0.16864621984228167,
+   "from_low": 1.080205733470185,
+   "vol_ratio_prev": 0.8561698427650171,
+   "tv20_avg": 37932127.4048233,
+   "tv_prev": 32254726.721191406,
+   "prev_chg": -0.004013452732235634,
+   "up_days": 0,
+   "prev_close_pos": 0.6057354433114296,
+   "fr": null,
+   "price": 109.19000244140625,
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "items": "7.01,9.01",
+     "items_kr": "IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1524358/000152435826000044/vac-20261209.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Marriott Vacations Worldwide (VAC) Stock Could Be 43% Overvalued After Raised 2026 Guidance - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 03:17:00 GMT"
+    },
+    {
+     "title": "Marriott Vacations Worldwide (VAC) Shares Jumped, What Is Behind The Move? - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 04:29:00 GMT"
+    },
+    {
+     "title": "Marriott Vacations Worldwide Corporation (VAC) Raises Quarterly Dividend 3.8% to $0.83 - TradingView",
+     "date": "Wed, 09 Dec 2026 22:32:00 GMT"
+    },
+    {
+     "title": "Marriott Vacations Worldwide adds 9% as 2026 guidance rises, 2027 outlook unveiled (VAC:NYSE) - Seeking Alpha",
+     "date": "Wed, 09 Dec 2026 15:43:42 GMT"
+    },
+    {
+     "title": "Marriott Vacations Worldwide Corporation Announces Increased Quarterly Cash Dividend - Quantisnow",
+     "date": "Wed, 09 Dec 2026 22:39:46 GMT"
+    },
+    {
+     "title": "Marriott Vacations expects about $1.1B in adjusted earnings before interest, taxes, depreciation and amortization in 2029. - Stock Titan",
+     "date": "Wed, 09 Dec 2026 12:30:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Product·Tech",
+    "Guidance·Buyback"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "CBRS",
+   "name": "Cerebras Systems Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 25763215360,
+   "chg": 10.219351234186803,
+   "gap": -0.7797068104420268,
+   "high_chg": 10.24014785748777,
+   "close_pos": 0.9981681066103265,
+   "upper_wick": 0.02079662330097457,
+   "limit_up": false,
+   "tv": 920624640.8500671,
+   "vol_ratio": 0.6190850146634779,
+   "close": 106.0199966430664,
+   "pctb": 0.4064098368730546,
+   "bw": 0.4472764051245497,
+   "bw_pctile": 0.7416666666666667,
+   "squeeze": false,
+   "rsi14": 46.61927838211134,
+   "ma5_gap": -0.1257838573605684,
+   "ma20_gap": -0.04186067171844032,
+   "ma60_gap": -0.2774143285925773,
+   "ma120_gap": -0.4267224426753493,
+   "ma_aligned": false,
+   "ret5": -0.1762438536721681,
+   "ret20": -0.005273986793494001,
+   "ret60": -0.46917941130430263,
+   "from_high": -0.7510224068095733,
+   "from_low": 0.23574006894683386,
+   "vol_ratio_prev": 0.3340727944879431,
+   "tv20_avg": 1431776854.1540146,
+   "tv_prev": 456873654.59594727,
+   "prev_chg": -0.021265734267905678,
+   "up_days": 0,
+   "prev_close_pos": 0.07329811561928919,
+   "fr": null,
+   "price": 96.19000244140625,
+   "filings": [],
+   "news": [
+    {
+     "title": "Cerebras Stock Soars After Canaccord's $105 Price Target - Benzinga",
+     "date": "Wed, 09 Dec 2026 19:38:17 GMT"
+    },
+    {
+     "title": "CBRS Dec 2026 100.000 put (CBRS261211P00100000) Interactive Stock Chart - Yahoo Finance - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 22:31:24 GMT"
+    },
+    {
+     "title": "CBRS Stock: Will Nvidia Collab Help Cerebras Challenge the Chip Hierarchy? - CMC Markets",
+     "date": "Wed, 09 Dec 2026 08:43:33 GMT"
+    },
+    {
+     "title": "Why Is Cerebras Stock (CBRS) Climbing Today, December 9? - TipRanks",
+     "date": "Wed, 09 Dec 2026 17:47:08 GMT"
+    },
+    {
+     "title": "Cerebras Systems Ord Shs Class A (Proposed) Stock (CBRS) Moved Up by 7.08% on Dec 9: Facts Behind the Movement - TradingKey",
+     "date": "Wed, 09 Dec 2026 18:15:32 GMT"
+    },
+    {
+     "title": "Cerebras Systems gains as Nvidia tie-up and AI infrastructure rebound lift sentiment - Quiver Quantitative",
+     "date": "Wed, 09 Dec 2026 16:18:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Analyst",
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "RIOT",
+   "name": "Riot Platforms, Inc.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 7083472896,
+   "chg": 10.087461112052122,
+   "gap": 0.8746333636544312,
+   "high_chg": 10.43732335476719,
+   "close_pos": 0.9636355229315378,
+   "upper_wick": 0.349862242715068,
+   "limit_up": false,
+   "tv": 338886544.9361801,
+   "vol_ratio": 0.8138146504772736,
+   "close": 18.8799991607666,
+   "pctb": 0.3356532111498772,
+   "bw": 0.2706983625430844,
+   "bw_pctile": 0.2916666666666667,
+   "squeeze": false,
+   "rsi14": 50.38880401071259,
+   "ma5_gap": -0.09201610186809084,
+   "ma20_gap": -0.044488406630942334,
+   "ma60_gap": -0.029332297786216266,
+   "ma120_gap": -0.12866946090160292,
+   "ma_aligned": true,
+   "ret5": -0.13775765988932964,
+   "ret20": -0.028878835407043946,
+   "ret60": -0.18138429623025987,
+   "from_high": -0.4343667615056781,
+   "from_low": 0.4913043146548064,
+   "vol_ratio_prev": 0.48038710911651294,
+   "tv20_avg": 395449577.7370453,
+   "tv_prev": 189056450.79479218,
+   "prev_chg": -0.022234964460681406,
+   "up_days": 0,
+   "prev_close_pos": 0.41052616785089735,
+   "fr": null,
+   "price": 17.149999618530273,
+   "filings": [],
+   "news": [
+    {
+     "title": "Riot Platforms, Inc. (RIOT) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 19:11:59 GMT"
+    },
+    {
+     "title": "Riot Blockchain, Inc. (RIOT) latest stock news and headlines - Yahoo Finance UK",
+     "date": "Wed, 09 Dec 2026 18:26:36 GMT"
+    },
+    {
+     "title": "Riot Platforms (RIOT) Stock Price Prediction 2026, 2027, 2030 – 2040: How High Can RIOT Stock Go? - Coinpedia",
+     "date": "Wed, 09 Dec 2026 05:13:32 GMT"
+    },
+    {
+     "title": "Bitdeer Technologies Group, Sharplink, Hut 8, and Riot Platforms stocks trade up, what you need to know - StockStory",
+     "date": "Thu, 10 Dec 2026 07:38:12 GMT"
+    },
+    {
+     "title": "Riot Platforms Dropped 11% in a Week: Northland Says It Could Double in the Next 12 Months - TIKR.com",
+     "date": "Wed, 09 Dec 2026 18:01:36 GMT"
+    },
+    {
+     "title": "Riot Platforms Jumps as Bitcoin Rebounds and Investors Revisit Its AI Data Center Story - Quiver Quantitative",
+     "date": "Wed, 09 Dec 2026 21:20:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "code": "CNR",
+   "name": "Core Natural Resources, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 3787602432,
+   "chg": 10.014147293723074,
+   "gap": 3.6209410162526545,
+   "high_chg": 10.074966628142,
+   "close_pos": 0.9916797071067939,
+   "upper_wick": 0.06081933441893039,
+   "limit_up": false,
+   "tv": 74116560.83679199,
+   "vol_ratio": 1.3246404815357988,
+   "close": 77.77999877929688,
+   "pctb": -0.06803805412447513,
+   "bw": 0.21560093101476432,
+   "bw_pctile": 0.8,
+   "squeeze": false,
+   "rsi14": 30.311354266347365,
+   "ma5_gap": -0.05440833457074934,
+   "ma20_gap": -0.12246953332105193,
+   "ma60_gap": -0.1758338196911391,
+   "ma120_gap": -0.1893000177946278,
+   "ma_aligned": false,
+   "ret5": -0.051643272245645466,
+   "ret20": -0.14073896454612522,
+   "ret60": -0.2658359843431837,
+   "from_high": -0.38414638441806526,
+   "from_low": 0.005689813358754625,
+   "vol_ratio_prev": 0.9551875236241968,
+   "tv20_avg": 57032039.66152191,
+   "tv_prev": 48238607.917785645,
+   "prev_chg": -0.0305773117729623,
+   "up_days": 0,
+   "prev_close_pos": 0.133331298828125,
+   "fr": null,
+   "price": 70.69999694824219,
+   "filings": [],
+   "news": [
+    {
+     "title": "Canadian National Railway Company (CNR.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Wed, 09 Dec 2026 14:18:21 GMT"
+    },
+    {
+     "title": "Why is Core Natural Resources stock rocketing higher today - StockStory",
+     "date": "Wed, 09 Dec 2026 20:25:56 GMT"
+    },
+    {
+     "title": "Why Did Canadian National Railway (TSX:CNR) Rise 0.528% on December 9, 2026? - kalkine.ca",
+     "date": "Thu, 10 Dec 2026 09:16:00 GMT"
+    },
+    {
+     "title": "Ninepoint Cnr Highshares ETF (CRHI.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Tue, 08 Dec 2026 17:04:35 GMT"
+    },
+    {
+     "title": "Core Natural Resources (NYSE:CNR) Stock Price Up 7.7% - Still a Buy? - MarketBeat",
+     "date": "Wed, 09 Dec 2026 18:44:24 GMT"
+    },
+    {
+     "title": "New Analyst Forecast: $CNR Given $110 Price Target - Quiver Quantitative",
+     "date": "Tue, 08 Dec 2026 16:21:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings",
+    "Analyst"
+   ]
+  }
+ ]
+}
