@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-10",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 423,
+   "top": [
+    "삼성E&A",
+    "대한항공",
+    "한미약품"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-09",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 170,
@@ -9,8 +21,14 @@
     "대한광통신",
     "카카오"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 13,
+   "graded": {
+    "avg": 1.76,
+    "up": 8,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": 0.9
+   }
   },
   {
    "date": "2026-12-08",

@@ -1932,5 +1932,74 @@
   "up": 1,
   "avg": -1.49,
   "market_avg": -0.49
+ },
+ "graded": {
+  "results": [
+   {
+    "code": "005380",
+    "name": "현대차",
+    "score": 46,
+    "next_chg": 1.46
+   },
+   {
+    "code": "010170",
+    "name": "대한광통신",
+    "score": 39.5,
+    "next_chg": 2.15
+   },
+   {
+    "code": "035720",
+    "name": "카카오",
+    "score": 39,
+    "next_chg": 1.29
+   },
+   {
+    "code": "079650",
+    "name": "서산",
+    "score": 39,
+    "next_chg": 1.15
+   },
+   {
+    "code": "028050",
+    "name": "삼성E&A",
+    "score": 38,
+    "next_chg": 0.9
+   },
+   {
+    "code": "092870",
+    "name": "엑시콘",
+    "score": 38,
+    "next_chg": 7.64
+   },
+   {
+    "code": "068270",
+    "name": "셀트리온",
+    "score": 38,
+    "next_chg": -0.68
+   },
+   {
+    "code": "012330",
+    "name": "현대모비스",
+    "score": 38,
+    "next_chg": 1.19
+   },
+   {
+    "code": "003230",
+    "name": "삼양식품",
+    "score": 38,
+    "next_chg": -0.73
+   },
+   {
+    "code": "009150",
+    "name": "삼성전기",
+    "score": 36,
+    "next_chg": 3.28
+   }
+  ],
+  "n": 10,
+  "hit10": 0,
+  "up": 8,
+  "avg": 1.76,
+  "market_avg": 0.9
  }
 }
