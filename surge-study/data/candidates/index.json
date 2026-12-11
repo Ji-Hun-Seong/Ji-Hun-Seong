@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-11",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 699,
+   "top": [
+    "아셈스",
+    "S-Oil",
+    "HJ중공업"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-10",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 423,
@@ -9,8 +21,14 @@
     "대한항공",
     "한미약품"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 32,
+   "graded": {
+    "avg": -2.69,
+    "up": 1,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": -1.89
+   }
   },
   {
    "date": "2026-12-09",
