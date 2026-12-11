@@ -92,6 +92,9 @@
 - [x] S&P 500 편입 요건 (sp500-eligibility)
 - [x] 사이드카 (sidecar)
 - [x] 서킷브레이커 (circuit-breaker)
+- [x] 커버드콜 (covered-call)
+- [x] 보호적 풋 (protective-put)
+- [x] 칼라 전략 (collar-strategy)
 
 ### 산업 분석
 - [x] 재고자산회전일수 (inventory-days)
