@@ -129,7 +129,7 @@
 - [x] 변동성 지수와 스큐 (20261211-volatility-index-vix-skew)
 - [x] 커버드콜과 헤지 전략 손익 (20261211-covered-call-protective-put-collar-pnl)
 - [x] 선물 베이시스와 롤 비용 (20261211-futures-basis-roll-cost)
-- [ ] ETF 구조와 괴리율
+- [x] ETF 구조와 괴리율 (20261211-etf-structure-premium-discount)
 - [ ] 미국 주식 세금과 환전 비용
 
 ## 대가의 투자 연구

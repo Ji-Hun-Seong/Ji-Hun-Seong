@@ -98,6 +98,9 @@
 - [x] 선물 롤오버 (futures-rollover)
 - [x] 암묵 금리 (implied-financing-rate)
 - [x] 레버리지 ETF (leveraged-etf)
+- [x] ETF 괴리율 (etf-premium-discount)
+- [x] 추적오차 (tracking-error)
+- [x] 유동성공급자(LP) (liquidity-provider)
 
 ### 산업 분석
 - [x] 재고자산회전일수 (inventory-days)
