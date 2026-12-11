@@ -504,6 +504,8 @@
 - [x] 채권 차입 매도 (bond-short-sale)
 - [x] RP 증거금·일일정산 (repo-margin)
 - [x] RP 매도(펀드의 환매조건부매도) (repo-sell)
+- [x] 개인채무자보호법 (personal-debtor-protection-act)
+- [x] 개인회생 (individual-rehabilitation)
 
 ### 펀드 기본·구조
 - [x] 전담중개업무(프라임브로커) (prime-brokerage)
