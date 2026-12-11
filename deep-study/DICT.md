@@ -615,6 +615,8 @@
 - [x] 중고선 시장가치(용선 포함 가치·해체가치) (secondhand-ship-value)
 - [x] 선박투자회사 (ship-investment-company)
 - [x] 조기 반선(용선계약 중도 해지) (early-redelivery-charter-termination)
+- [x] 케이프타운 협약·IDERA (cape-town-convention-idera)
+- [x] 운용리스채권 손상·정액 미수 제거 (operating-lease-receivable-ecl)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
