@@ -268,6 +268,9 @@
 - [x] 경기조정 PER (cape-ratio)
 - [x] 영업레버리지 (operating-leverage)
 - [x] 가치함정 (value-trap)
+- [x] 안전마진 (margin-of-safety)
+- [x] 순유동자산가치·넷넷 (net-current-asset-value)
+- [x] 담배꽁초 투자 (cigar-butt-investing)
 - [x] 주식 듀레이션 (equity-duration)
 - [x] 연준 모형 (fed-model)
 
