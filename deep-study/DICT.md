@@ -629,6 +629,8 @@
 - [x] 운용리스채권 손상·정액 미수 제거 (operating-lease-receivable-ecl)
 - [x] KRX 금시장 (krx-gold-market)
 - [x] 금 현물 ETF와 금 선물 ETF (gold-etf-spot-futures)
+- [x] 경매 배당 순위 (auction-distribution-priority)
+- [x] 소액임차인 최우선변제 (small-tenant-priority-repayment)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
