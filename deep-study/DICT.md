@@ -624,6 +624,8 @@
 - [x] 조기 반선(용선계약 중도 해지) (early-redelivery-charter-termination)
 - [x] 케이프타운 협약·IDERA (cape-town-convention-idera)
 - [x] 운용리스채권 손상·정액 미수 제거 (operating-lease-receivable-ecl)
+- [x] KRX 금시장 (krx-gold-market)
+- [x] 금 현물 ETF와 금 선물 ETF (gold-etf-spot-futures)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
