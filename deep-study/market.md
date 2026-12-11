@@ -130,7 +130,7 @@
 - [x] 커버드콜과 헤지 전략 손익 (20261211-covered-call-protective-put-collar-pnl)
 - [x] 선물 베이시스와 롤 비용 (20261211-futures-basis-roll-cost)
 - [x] ETF 구조와 괴리율 (20261211-etf-structure-premium-discount)
-- [ ] 미국 주식 세금과 환전 비용
+- [x] 미국 주식 세금과 환전 비용 (20261212-us-stock-tax-fx-cost)
 
 ## 대가의 투자 연구
 - [ ] 그레이엄의 안전마진
