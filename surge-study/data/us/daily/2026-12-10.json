@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-10",
+ "context": {
+  "n_gainers_list": 16,
+  "n_surge": 1,
+  "asof": "2026-12-10T16:02-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-10",
+   "code": "VKTX",
+   "name": "Viking Therapeutics, Inc.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 5150621184,
+   "chg": 15.565088720906385,
+   "gap": -0.28612957549459805,
+   "high_chg": 18.25465215691928,
+   "close_pos": 0.8683470560861758,
+   "upper_wick": 2.6895634360129024,
+   "limit_up": false,
+   "tv": 704534876.3534546,
+   "vol_ratio": 4.527176085252607,
+   "close": 40.38999938964844,
+   "pctb": 0.878874507587894,
+   "bw": 0.42269073593985046,
+   "bw_pctile": 0.8,
+   "squeeze": false,
+   "rsi14": 73.08096633770757,
+   "ma5_gap": 0.04766189816546662,
+   "ma20_gap": 0.16014674444117527,
+   "ma60_gap": 0.19366795169924944,
+   "ma120_gap": 0.0859349167284762,
+   "ma_aligned": true,
+   "ret5": 0.00924053378441414,
+   "ret20": 0.2194696772161815,
+   "ret60": 0.1669449039275841,
+   "from_high": -0.18909508119994978,
+   "from_low": 0.4672544588879084,
+   "vol_ratio_prev": 2.21436093419419,
+   "tv20_avg": 117183610.50491333,
+   "tv_prev": 283308201.1844635,
+   "prev_chg": 0.13070206843969245,
+   "up_days": 1,
+   "prev_close_pos": 0.9953541332529928,
+   "fr": null,
+   "price": 34.95000076293945,
+   "filings": [
+    {
+     "date": "2026-12-10",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607678/000196858226001249/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "VKTX Stock Cools Overnight After AbbVie Buyout Buzz Fuels Rally: Retail Bulls Brush Off Director’s $3M Sale Plan - Yahoo Finance",
+     "date": "Fri, 11 Dec 2026 01:26:00 GMT"
+    },
+    {
+     "title": "Viking Therapeutics: Don't Chase Buyout Rumors (NASDAQ:VKTX) - Seeking Alpha",
+     "date": "Thu, 10 Dec 2026 22:10:30 GMT"
+    },
+    {
+     "title": "VKTX Stock Jumps 13% on Rumors of Buyout Interest From AbbVie - Yahoo Finance",
+     "date": "Thu, 10 Dec 2026 12:41:00 GMT"
+    },
+    {
+     "title": "VKTX Stock Jumps 13% on Rumors of Buyout Interest From AbbVie - Nasdaq",
+     "date": "Thu, 10 Dec 2026 12:41:00 GMT"
+    },
+    {
+     "title": "VKTX Stock Jumps 13% on Rumors of Buyout Interest From AbbVie - Zacks Investment Research",
+     "date": "Thu, 10 Dec 2026 13:01:18 GMT"
+    },
+    {
+     "title": "Viking Therapeutics Director Rowland Proposes Sale of 86K Shares | VKTX SEC Filing - Form 144 - StockTitan",
+     "date": "Thu, 10 Dec 2026 23:11:23 GMT"
+    }
+   ],
+   "catalysts": [
+    "M&A"
+   ]
+  }
+ ]
+}
