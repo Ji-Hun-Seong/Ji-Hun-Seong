@@ -128,7 +128,7 @@
 - [x] 옵션 그릭스 직접 계산 (20261211-option-greeks-hand-calculation)
 - [x] 변동성 지수와 스큐 (20261211-volatility-index-vix-skew)
 - [x] 커버드콜과 헤지 전략 손익 (20261211-covered-call-protective-put-collar-pnl)
-- [ ] 선물 베이시스와 롤 비용
+- [x] 선물 베이시스와 롤 비용 (20261211-futures-basis-roll-cost)
 - [ ] ETF 구조와 괴리율
 - [ ] 미국 주식 세금과 환전 비용
 

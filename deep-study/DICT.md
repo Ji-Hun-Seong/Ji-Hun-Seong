@@ -95,6 +95,9 @@
 - [x] 커버드콜 (covered-call)
 - [x] 보호적 풋 (protective-put)
 - [x] 칼라 전략 (collar-strategy)
+- [x] 선물 롤오버 (futures-rollover)
+- [x] 암묵 금리 (implied-financing-rate)
+- [x] 레버리지 ETF (leveraged-etf)
 
 ### 산업 분석
 - [x] 재고자산회전일수 (inventory-days)
