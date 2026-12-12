@@ -539,6 +539,7 @@
 - [x] 환매대금 지급일(15일 원칙과 예외) (redemption-payment-period)
 - [x] 시장성 없는 자산 (non-marketable-asset)
 - [x] 평가위원회 (valuation-committee)
+- [x] 집합투자재산평가기준 (valuation-policy)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
@@ -657,4 +658,4 @@
 - [ ] 외국납부세액
 - [ ] 자산운용보고서
 - [ ] 수탁 대사
-- [ ] 메이커·체커
+- [x] 메이커·체커 (maker-checker)
