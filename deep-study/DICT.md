@@ -534,6 +534,7 @@
 - [x] 환매수수료 (redemption-fee)
 - [x] 기준가 오류와 투자자 보전 (nav-error-correction)
 - [x] 환매대금 지급일(15일 원칙과 예외) (redemption-payment-period)
+- [x] 시장성 없는 자산 (non-marketable-asset)
 - [x] 평가위원회 (valuation-committee)
 
 ### 주식 기업행위(펀드 처리)
@@ -642,6 +643,7 @@
 - [x] 금 현물 ETF와 금 선물 ETF (gold-etf-spot-futures)
 - [x] 경매 배당 순위 (auction-distribution-priority)
 - [x] 소액임차인 최우선변제 (small-tenant-priority-repayment)
+- [x] 부동산·특별자산투자목적회사 (re-special-asset-spc)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
