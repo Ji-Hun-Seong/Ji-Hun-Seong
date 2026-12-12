@@ -532,7 +532,8 @@
 - [x] 성과보수와 하이워터마크 (performance-fee-hwm)
 - [x] 판매수수료(선취·후취) (sales-charge)
 - [x] 환매수수료 (redemption-fee)
-- [ ] 기준가 오류와 투자자 보전
+- [x] 기준가 오류와 투자자 보전 (nav-error-correction)
+- [x] 환매대금 지급일(15일 원칙과 예외) (redemption-payment-period)
 - [x] 평가위원회 (valuation-committee)
 
 ### 주식 기업행위(펀드 처리)
