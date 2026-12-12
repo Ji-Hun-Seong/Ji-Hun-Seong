@@ -36,7 +36,8 @@
 - [x] 경기민감주의 정상 이익 (20261116-cyclical-normalized-earnings)
 - [x] 적자 성장주의 평가 ①: 생존·단위경제·확률 가중·역산 (20261116-loss-making-growth-stock-valuation)
 - [x] 적자 성장주의 평가 ②: 기술특례 상장사의 추정 실적과 실제 — DART로 괴리 직접 계산 (20261116-tech-special-listing-forecast-vs-actual)
-- [ ] 적자 성장주의 평가 ③: DART 원문 대조 — 증권신고서 추정치·사업보고서 괴리율 공시 전수 표본과 상장 후 초과수익
+- [x] 적자 성장주의 평가 ③: 전수 연구 재계산 — 추정손익 괴리 86곳과 상장 후 5년 초과수익 분포 124곳 (20261212-tech-listing-forecast-bias-long-run-bhar)
+- [ ] 적자 성장주의 평가 ④: DART 원문 대조 — 증권신고서 추정치·사업보고서 괴리율 공시로 2018년 이후 전수 표본을 만들고 첫해 달성률 구간별 상장 후 초과수익 검증
 - [x] 금융주 평가 ①: 은행 — 자본비율이 정하는 환원 여력과 PBR-ROE (20261120-bank-valuation-capital-pbr-roe)
 - [x] 금융주 평가 ②: 보험사 — K-ICS·CSM과 내재가치 (20261120-insurer-valuation-kics-csm)
 - [x] 금융주 평가 ③: 증권사·카드·캐피탈 — 순자본비율과 이익 변동성 (20261120-securities-card-capital-ncr-earnings-volatility)

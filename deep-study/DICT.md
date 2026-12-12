@@ -157,9 +157,9 @@
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
-- [ ] 신주배정기준일
+- [x] 신주배정기준일 (rights-record-date)
 - [x] 제3자배정 유상증자 (third-party-allotment)
-- [ ] 단수주
+- [x] 단수주 (fractional-shares)
 - [ ] 신주 상장일
 
 ### 배당
@@ -390,6 +390,7 @@
 - [x] 규모 팩터(SMB) (size-factor-smb)
 - [x] 아미후드 비유동성(ILLIQ) (amihud-illiquidity)
 - [x] 누적초과수익률(CAR) (cumulative-abnormal-return)
+- [x] 보유기간 초과수익률(BHAR) (buy-and-hold-abnormal-return)
 - [x] 투자자 주의력 한계 (investor-inattention)
 - [x] 차익거래의 한계 (limits-to-arbitrage)
 - [x] 1월 효과 (january-effect)
