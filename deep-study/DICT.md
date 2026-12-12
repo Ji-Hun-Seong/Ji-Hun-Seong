@@ -160,11 +160,11 @@
 - [x] 신주배정기준일 (rights-record-date)
 - [x] 제3자배정 유상증자 (third-party-allotment)
 - [x] 단수주 (fractional-shares)
-- [ ] 신주 상장일
+- [x] 신주 상장일 (new-share-listing-date)
 
 ### 배당
-- [ ] 주식배당
-- [ ] 분기배당·중간배당
+- [x] 주식배당 (stock-dividend)
+- [x] 분기배당·중간배당 (quarterly-interim-dividend)
 - [x] 배당가능이익 (distributable-profit)
 - [x] 배당소득세와 금융소득종합과세
 - [ ] 우선주
