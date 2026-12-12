@@ -1,0 +1,586 @@
+{
+ "date": "2026-12-11",
+ "context": {
+  "n_gainers_list": 220,
+  "n_surge": 8,
+  "asof": "2026-12-11T16:03-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-11",
+   "code": "TRLN",
+   "name": "Treeline Biosciences, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 2035620480,
+   "chg": 16.930617245912316,
+   "gap": -1.9230777529362197,
+   "high_chg": 17.0814430660039,
+   "close_pos": 0.9922781813609268,
+   "upper_wick": 0.15082582009157286,
+   "limit_up": false,
+   "tv": 7181916.053009033,
+   "vol_ratio": 2.7328159154667824,
+   "close": 31.010000228881836,
+   "pctb": 0.9485003016429875,
+   "bw": 0.43124151188909976,
+   "bw_pctile": 0.9083333333333333,
+   "squeeze": false,
+   "rsi14": 61.950992522189125,
+   "ma5_gap": 0.11297633746257607,
+   "ma20_gap": 0.19341194816323926,
+   "ma60_gap": 0.14607568751820277,
+   "ma120_gap": 0.057173910131904426,
+   "ma_aligned": false,
+   "ret5": 0.33266336513238204,
+   "ret20": 0.1839286120266337,
+   "ret60": 0.06720322135444468,
+   "from_high": -0.5594684365171967,
+   "from_low": 0.9428572306890028,
+   "vol_ratio_prev": 1.5181337546448717,
+   "tv20_avg": 1885966.0654341697,
+   "tv_prev": 3193008.055114746,
+   "prev_chg": -0.10405405013556024,
+   "up_days": 0,
+   "prev_close_pos": 0.0,
+   "fr": null,
+   "price": 26.520000457763672,
+   "filings": [],
+   "news": [
+    {
+     "title": "symbol__ Stock Quote Price and Forecast - CNN",
+     "date": "Fri, 11 Dec 2026 09:28:26 GMT"
+    },
+    {
+     "title": "Treeline Biosciences (TRLN) Stock Price, News & Analysis - StockTitan",
+     "date": "Sat, 12 Dec 2026 11:05:52 GMT"
+    },
+    {
+     "title": "Treeline Biosciences, Inc. (TRLN) stock price, news, quote and history - Yahoo Finance Australia",
+     "date": "Sat, 12 Dec 2026 02:04:22 GMT"
+    },
+    {
+     "title": "TREELINE BIOSCI (TRLN) - Zacks Investment Research",
+     "date": "Fri, 11 Dec 2026 11:45:16 GMT"
+    },
+    {
+     "title": "Treeline to Trade on Nasdaq as TRLN After Merger - Briefs Finance",
+     "date": "Thu, 10 Dec 2026 16:00:00 GMT"
+    },
+    {
+     "title": "Treeline Biosciences (TRLN) Stock Chart & Technical Analysis - StockTitan",
+     "date": "Sat, 12 Dec 2026 01:59:23 GMT"
+    }
+   ],
+   "catalysts": [
+    "M&A"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "code": "AGLT",
+   "name": "Agility Robotics, Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 2521366272,
+   "chg": 14.129243654801659,
+   "gap": -0.328584146715849,
+   "high_chg": 16.538885103555145,
+   "close_pos": 0.882352791180501,
+   "upper_wick": 2.4096414487534807,
+   "limit_up": false,
+   "tv": 51954120.38040161,
+   "vol_ratio": 1.6181376812534887,
+   "close": 10.420000076293945,
+   "pctb": 0.8121230912047822,
+   "bw": 0.642963831844094,
+   "bw_pctile": 0.7833333333333333,
+   "squeeze": false,
+   "rsi14": 68.23204474470839,
+   "ma5_gap": 0.011970737187910974,
+   "ma20_gap": 0.2006838587280504,
+   "ma60_gap": -0.0763004678000474,
+   "ma120_gap": -0.2562824899410031,
+   "ma_aligned": false,
+   "ret5": 0.0410489894967514,
+   "ret20": 0.0,
+   "ret60": -0.2448304384440705,
+   "from_high": -0.5363128559265989,
+   "from_low": 0.7762646598439369,
+   "vol_ratio_prev": 0.9941798976555366,
+   "tv20_avg": 23871347.998814583,
+   "tv_prev": 27635597.346401215,
+   "prev_chg": -0.06069960250816342,
+   "up_days": 0,
+   "prev_close_pos": 0.031249720603238718,
+   "fr": null,
+   "price": 9.130000114440918,
+   "filings": [],
+   "news": [
+    {
+     "title": "Agility Robotics (AGLT) Shares Suddenly Explode. Here’s Why - Yahoo Finance",
+     "date": "Sat, 12 Dec 2026 02:06:00 GMT"
+    },
+    {
+     "title": "Agility Robotics gains 14% as recent upswing continues (AGLT:NASDAQ) - Seeking Alpha",
+     "date": "Fri, 11 Dec 2026 19:41:49 GMT"
+    },
+    {
+     "title": "Agility Robotics (AGLT) Jumps 14% on Digit v5 Buzz as Shares Rebound - GuruFocus",
+     "date": "Fri, 11 Dec 2026 20:12:54 GMT"
+    },
+    {
+     "title": "Agility Robotics: Project Hail Mary (NASDAQ:AGLT) - Seeking Alpha",
+     "date": "Fri, 11 Dec 2026 17:13:53 GMT"
+    },
+    {
+     "title": "Agility Robotics (AGLT) Stock Chart & Technical Analysis - StockTitan",
+     "date": "Thu, 10 Dec 2026 18:48:51 GMT"
+    },
+    {
+     "title": "Agility Robotics, Inc. (AGLT) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Thu, 10 Dec 2026 11:21:41 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-11",
+   "code": "ULCC",
+   "name": "Frontier Group Holdings, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 2112929024,
+   "chg": 13.913041726982133,
+   "gap": 7.4534088643374075,
+   "high_chg": 19.20496261300597,
+   "close_pos": 0.5802956674032983,
+   "upper_wick": 5.2919208860238385,
+   "limit_up": false,
+   "tv": 74643800.62103271,
+   "vol_ratio": 2.24199807750042,
+   "close": 9.170000076293945,
+   "pctb": 0.47313964667157277,
+   "bw": 0.1531405353190643,
+   "bw_pctile": 0.19166666666666668,
+   "squeeze": false,
+   "rsi14": 51.13871809348795,
+   "ma5_gap": -0.018771295946463318,
+   "ma20_gap": -0.00411340888757461,
+   "ma60_gap": 0.19445066117422072,
+   "ma120_gap": 0.2116575326791308,
+   "ma_aligned": true,
+   "ret5": -0.06177153119859968,
+   "ret20": -0.0037128382740666543,
+   "ret60": 0.4349376112566885,
+   "from_high": -0.08730153409656116,
+   "from_low": 1.6655629938994845,
+   "vol_ratio_prev": 0.6827483516453712,
+   "tv20_avg": 29369162.516405582,
+   "tv_prev": 20264265.48013687,
+   "prev_chg": -0.04166660043928061,
+   "up_days": 0,
+   "prev_close_pos": 0.032258808799031556,
+   "fr": null,
+   "price": 8.050000190734863,
+   "filings": [],
+   "news": [
+    {
+     "title": "Frontier Group Holdings gains 16% to a new 52-week high (ULCC:NASDAQ) - Seeking Alpha",
+     "date": "Fri, 11 Dec 2026 16:10:41 GMT"
+    },
+    {
+     "title": "Low-Cost Airline Frontier Group Stock Hits 52-Week High - Here's Why - Benzinga",
+     "date": "Fri, 11 Dec 2026 17:23:36 GMT"
+    },
+    {
+     "title": "Why Are Frontier Group (NASDAQ:ULCC) Shares Climbing 10.06% Today Amid Strong Quarterly Momentum? - kalkine.ca",
+     "date": "Fri, 11 Dec 2026 18:32:00 GMT"
+    },
+    {
+     "title": "Five Airline Shares Trading Higher as Crude Slumps: JetBlue (NASDAQ:JBLU) Up 7.81%, Alaska Air (NYSE:ALK) Up 7.13%, Southwest (NYSE:LUV) Up 5.25%, American Airlines (NASDAQ:AAL) Up 4.70%, Frontier (NASDAQ:ULCC) Up 10.06%, All on Decem - kalkine.ca",
+     "date": "Fri, 11 Dec 2026 18:32:00 GMT"
+    },
+    {
+     "title": "Crude Oil Falls Sharply; RH Posts Weak Q3 Results - Benzinga",
+     "date": "Fri, 11 Dec 2026 17:02:27 GMT"
+    },
+    {
+     "title": "Air Canada (TSX:AC): What Could Drive the Next Big Market Move as Canadian Stocks Reprice Risk? - kalkine.ca",
+     "date": "Thu, 10 Dec 2026 16:49:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "code": "MMYT",
+   "name": "MakeMyTrip Limited",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 5662331392,
+   "chg": 13.17917337322594,
+   "gap": 1.6920502897455947,
+   "high_chg": 13.310776487780384,
+   "close_pos": 0.9887097280305767,
+   "upper_wick": 0.13160311455445103,
+   "limit_up": false,
+   "tv": 108275721.3722229,
+   "vol_ratio": 3.0504392659679116,
+   "close": 60.20000076293945,
+   "pctb": 0.798171608024101,
+   "bw": 0.13011349333040753,
+   "bw_pctile": 0.15,
+   "squeeze": false,
+   "rsi14": 73.64795878178819,
+   "ma5_gap": 0.01453419452493887,
+   "ma20_gap": 0.038796149531960866,
+   "ma60_gap": 0.11193567308158703,
+   "ma120_gap": 0.022363576093124005,
+   "ma_aligned": true,
+   "ret5": 0.019160759270229866,
+   "ret20": 0.006052576154512268,
+   "ret60": 0.11136644271593688,
+   "from_high": -0.3881987907401232,
+   "from_low": 0.6280992227685245,
+   "vol_ratio_prev": 1.1348284247500675,
+   "tv20_avg": 30124753.376808167,
+   "tv_prev": 35743679.07714844,
+   "prev_chg": 0.003206302668381511,
+   "up_days": 4,
+   "prev_close_pos": 0.8482751000370946,
+   "fr": null,
+   "price": 53.189998626708984,
+   "filings": [],
+   "news": [
+    {
+     "title": "MakeMyTrip (MMYT) Stock: A Hidden Value Trap? Unpacking the Risks and Rewards - GuruFocus",
+     "date": "Fri, 11 Dec 2026 23:06:14 GMT"
+    },
+    {
+     "title": "MakeMyTrip advances 11% as travel peers also gain (MMYT:NASDAQ) - Seeking Alpha",
+     "date": "Fri, 11 Dec 2026 20:15:21 GMT"
+    },
+    {
+     "title": "MakeMyTrip (MMYT) Stock Is Up 7.4% Today: Travel Stocks Rally - GuruFocus",
+     "date": "Fri, 11 Dec 2026 16:19:55 GMT"
+    },
+    {
+     "title": "MakeMyTrip (NASDAQ:MMYT) Shares Up 7.8% - Time to Buy? - MarketBeat",
+     "date": "Fri, 11 Dec 2026 18:26:17 GMT"
+    },
+    {
+     "title": "Trading Higher by 5.30%: Does MakeMyTrip (NASDAQ:MMYT) Have a Clear Trigger? - Kalkine",
+     "date": "Fri, 11 Dec 2026 18:31:00 GMT"
+    },
+    {
+     "title": "MakeMyTrip (NASDAQ:MMYT) Climbs 5.30% Today: Where Does the Momentum Come From? - kalkine.ca",
+     "date": "Fri, 11 Dec 2026 18:32:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Earnings"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "code": "ALK",
+   "name": "Alaska Air Group, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 4408429568,
+   "chg": 11.49457678677377,
+   "gap": 5.5618849739341725,
+   "high_chg": 14.57500455076175,
+   "close_pos": 0.6717328364560156,
+   "upper_wick": 3.0804277639879754,
+   "limit_up": false,
+   "tv": 186111399.7264862,
+   "vol_ratio": 1.6608555965053347,
+   "close": 39.09000015258789,
+   "pctb": 0.22190227869736615,
+   "bw": 0.1568916701060385,
+   "bw_pctile": 0.25833333333333336,
+   "squeeze": false,
+   "rsi14": 47.675806940752125,
+   "ma5_gap": -0.007305018885657044,
+   "ma20_gap": -0.04363121594785391,
+   "ma60_gap": -0.07055654624222296,
+   "ma120_gap": -0.1626929167713811,
+   "ma_aligned": false,
+   "ret5": -0.07420115230655222,
+   "ret20": -0.14550323138245447,
+   "ret60": -0.11643142379921156,
+   "from_high": -0.4217384008635825,
+   "from_low": 0.08444167607853381,
+   "vol_ratio_prev": 0.8183008284007011,
+   "tv20_avg": 104975105.74623108,
+   "tv_prev": 81525021.1933136,
+   "prev_chg": -0.019574859650389853,
+   "up_days": 0,
+   "prev_close_pos": 0.033559057335603375,
+   "fr": null,
+   "price": 35.060001373291016,
+   "filings": [
+    {
+     "date": "2026-12-10",
+     "form": "8-K",
+     "items": "5.02,7.01,9.01",
+     "items_kr": "임원 변동, IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000052/alk-20261210.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Alaska Air Group, Inc. (ALK) stock price, news, quote and history - Yahoo Finance Singapore",
+     "date": "Fri, 11 Dec 2026 01:07:50 GMT"
+    },
+    {
+     "title": "Alaska Air Group (ALK) Stock Moves -1.96%: What You Should Know - Nasdaq",
+     "date": "Thu, 10 Dec 2026 22:00:00 GMT"
+    },
+    {
+     "title": "Alaska Air Stock Soars as Energy Prices Retreat Amid Fed Tightening - Benzinga",
+     "date": "Fri, 11 Dec 2026 19:01:09 GMT"
+    },
+    {
+     "title": "Alaska Air Group, Inc. (ALK) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Fri, 11 Dec 2026 10:05:21 GMT"
+    },
+    {
+     "title": "Alaska Air Group advances 14% as airline peers also climb (ALK:NYSE) - Seeking Alpha",
+     "date": "Fri, 11 Dec 2026 16:27:31 GMT"
+    },
+    {
+     "title": "Alkane Resources Ltd (ALK.AX) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Fri, 11 Dec 2026 17:46:24 GMT"
+    }
+   ],
+   "catalysts": [
+    "Policy·Macro"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "code": "UAL",
+   "name": "United Airlines Holdings, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 36774793216,
+   "chg": 10.807636564479584,
+   "gap": 5.012232051597554,
+   "high_chg": 11.385214958094348,
+   "close_pos": 0.9133632086040779,
+   "upper_wick": 0.5775783936147608,
+   "limit_up": false,
+   "tv": 1010639574.798584,
+   "vol_ratio": 2.0401159356710115,
+   "close": 113.19000244140625,
+   "pctb": 0.12917973281283918,
+   "bw": 0.10939471124029349,
+   "bw_pctile": 0.11666666666666667,
+   "squeeze": false,
+   "rsi14": 45.88808104756231,
+   "ma5_gap": -0.014927945121920416,
+   "ma20_gap": -0.04056577605098799,
+   "ma60_gap": -0.049709963862423656,
+   "ma120_gap": -0.10330563868632392,
+   "ma_aligned": false,
+   "ret5": -0.06241391108614436,
+   "ret20": -0.1370279702994387,
+   "ret60": -0.03904046478585943,
+   "from_high": -0.2638899014132935,
+   "from_low": 0.20687620820531283,
+   "vol_ratio_prev": 0.6501563552632902,
+   "tv20_avg": 466216464.4280243,
+   "tv_prev": 297225859.43984985,
+   "prev_chg": -0.03922120185209432,
+   "up_days": 0,
+   "prev_close_pos": 0.02419410659927367,
+   "fr": null,
+   "price": 102.1500015258789,
+   "filings": [],
+   "news": [
+    {
+     "title": "United Airlines Holdings, Inc. Common Stock (UAL) Stock Price and Data - Business Insider",
+     "date": "Sat, 12 Dec 2026 02:36:55 GMT"
+    },
+    {
+     "title": "UAL Stock Quote Price and Forecast - CNN",
+     "date": "Fri, 11 Dec 2026 01:23:01 GMT"
+    },
+    {
+     "title": "United Airlines (UAL) Shares Are Flying High. Here’s Why - Yahoo Finance",
+     "date": "Sat, 12 Dec 2026 02:14:00 GMT"
+    },
+    {
+     "title": "Airline Stocks To Watch And Industry News - Investor's Business Daily",
+     "date": "Fri, 11 Dec 2026 17:24:00 GMT"
+    },
+    {
+     "title": "United Airlines (UAL) Stock Could Be 45% Overvalued Following NOL Plan Extension - Yahoo Finance",
+     "date": "Fri, 11 Dec 2026 19:11:08 GMT"
+    },
+    {
+     "title": "United Airlines Holdings advances 11% amid easing oil prices and market stabilization (UAL:NASDAQ) - Seeking Alpha",
+     "date": "Fri, 11 Dec 2026 15:58:53 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-11",
+   "code": "ALGT",
+   "name": "Allegiant Travel Company",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 2603492864,
+   "chg": 10.577586393025484,
+   "gap": 5.532355109641363,
+   "high_chg": 13.825096265578662,
+   "close_pos": 0.6368348399162844,
+   "upper_wick": 3.247509872553187,
+   "limit_up": false,
+   "tv": 63239019.57092285,
+   "vol_ratio": 1.3296848688958383,
+   "close": 95.33999633789062,
+   "pctb": 0.06207228114100045,
+   "bw": 0.16308738819597252,
+   "bw_pctile": 0.25,
+   "squeeze": false,
+   "rsi14": 37.92028564618735,
+   "ma5_gap": -0.018308513883998567,
+   "ma20_gap": -0.07142048788733435,
+   "ma60_gap": 0.049869420201565706,
+   "ma120_gap": -0.02165586488787874,
+   "ma_aligned": false,
+   "ret5": -0.10578715144103135,
+   "ret20": -0.10420777952516236,
+   "ret60": 0.09638863033933931,
+   "from_high": -0.30259643180312845,
+   "from_low": 0.3240171619192471,
+   "vol_ratio_prev": 0.7775292464221382,
+   "tv20_avg": 46283433.606681824,
+   "tv_prev": 33867216.47949219,
+   "prev_chg": -0.035246743080125764,
+   "up_days": 0,
+   "prev_close_pos": 0.01385125853287402,
+   "fr": null,
+   "price": 86.22000122070312,
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "items": "7.01,9.01",
+     "items_kr": "IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000071/algt-20261207.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Allegiant Travel climbs 13% as airline peers rally (ALGT:NASDAQ) - Seeking Alpha",
+     "date": "Fri, 11 Dec 2026 16:51:43 GMT"
+    },
+    {
+     "title": "Allegiant Travel (ALGT) Stock Jumps 13% as Airline Stocks Rally - GuruFocus",
+     "date": "Fri, 11 Dec 2026 18:16:18 GMT"
+    },
+    {
+     "title": "Why Allegiant Travel (ALGT) Stock Is Up 10.7% Today: Airline Rally as Oil Falls - GuruFocus",
+     "date": "Fri, 11 Dec 2026 15:51:48 GMT"
+    },
+    {
+     "title": "Allegiant Travel Company (ALGT) Analyst/Investor Day - Slideshow (NASDAQ:ALGT) 2026-12-10 - Seeking Alpha",
+     "date": "Thu, 10 Dec 2026 23:17:40 GMT"
+    },
+    {
+     "title": "Chiron Real Estate, Corcept Therapeutics, Allegiant Travel And Other Big Stocks Moving Higher On Friday - Benzinga",
+     "date": "Fri, 11 Dec 2026 15:15:08 GMT"
+    },
+    {
+     "title": "Dell, Chevron among market cap stock movers on Friday By Investing.com - Investing.com Nigeria",
+     "date": "Sat, 12 Dec 2026 01:42:35 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-11",
+   "code": "SHOP",
+   "name": "Shopify Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 207490269184,
+   "chg": 10.314638950637821,
+   "gap": 0.3693628975334651,
+   "high_chg": 11.491110398384862,
+   "close_pos": 0.8954406358788461,
+   "upper_wick": 1.1764714477470481,
+   "limit_up": false,
+   "tv": 14168722068.759155,
+   "vol_ratio": 11.437139585732298,
+   "close": 161.27999877929688,
+   "pctb": 0.6784674303904796,
+   "bw": 0.2035151773114704,
+   "bw_pctile": 0.375,
+   "squeeze": false,
+   "rsi14": 61.18886077407326,
+   "ma5_gap": -0.011921849227771175,
+   "ma20_gap": 0.03632083074024095,
+   "ma60_gap": -0.03734408825370583,
+   "ma120_gap": 0.02817336026032846,
+   "ma_aligned": false,
+   "ret5": 0.03746805881282245,
+   "ret20": -0.02050112334992482,
+   "ret60": 0.12496144502462636,
+   "from_high": -0.19172936199906998,
+   "from_low": 0.5553191164706617,
+   "vol_ratio_prev": 1.294154402254793,
+   "tv20_avg": 1078814850.9241486,
+   "tv_prev": 1408052170.6085205,
+   "prev_chg": -0.051142294841434066,
+   "up_days": 0,
+   "prev_close_pos": 0.11781565516314038,
+   "fr": null,
+   "price": 146.1999969482422,
+   "filings": [
+    {
+     "date": "2026-12-11",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1594805/000195004726012178/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Shopify (SHOP) Just Scored a Major Win From These Twin Catalysts - Yahoo Finance",
+     "date": "Sat, 12 Dec 2026 02:19:00 GMT"
+    },
+    {
+     "title": "Shopify Stock Just Rallied More Than 20% in Under 3 Weeks. History Says What Its Other Fast Rallies Led To. - The Motley Fool",
+     "date": "Sat, 12 Dec 2026 09:43:02 GMT"
+    },
+    {
+     "title": "Shopify (NASDAQ:SHOP): High-Growth Leadership and Momentum Fit CANSLIM Criteria - ChartMill",
+     "date": "Sat, 12 Dec 2026 09:10:56 GMT"
+    },
+    {
+     "title": "Shopify Stock Just Rallied More Than 20% in Under 3 Weeks. History Says What Its Other Fast Rallies Led To. - The Globe and Mail",
+     "date": "Sat, 12 Dec 2026 10:06:30 GMT"
+    },
+    {
+     "title": "Shopify (SHOP) Stock Looks Expensive As Its 110% Three Year Run Continues - Simply Wall St",
+     "date": "Sat, 12 Dec 2026 07:08:32 GMT"
+    },
+    {
+     "title": "Hollywood smoke shop braces for financial hit as customers stock up on hemp-derived THC products - WPLG Local 10",
+     "date": "Fri, 11 Dec 2026 18:13:31 GMT"
+    }
+   ],
+   "catalysts": []
+  }
+ ]
+}
