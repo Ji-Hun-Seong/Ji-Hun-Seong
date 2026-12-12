@@ -530,8 +530,8 @@
 - [x] MMF와 장부가 평가 (mmf-book-value)
 - [x] 기업성장집합투자기구(BDC) (bdc)
 - [x] 성과보수와 하이워터마크 (performance-fee-hwm)
-- [ ] 판매수수료(선취·후취)
-- [ ] 환매수수료
+- [x] 판매수수료(선취·후취) (sales-charge)
+- [x] 환매수수료 (redemption-fee)
 - [ ] 기준가 오류와 투자자 보전
 - [x] 평가위원회 (valuation-committee)
 
