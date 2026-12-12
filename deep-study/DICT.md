@@ -509,6 +509,8 @@
 - [x] RP 매도(펀드의 환매조건부매도) (repo-sell)
 - [x] 개인채무자보호법 (personal-debtor-protection-act)
 - [x] 개인회생 (individual-rehabilitation)
+- [x] 파산배당(파산채권·재단채권·별제권) (bankruptcy-dividend)
+- [x] 채무인수(면책적·병존적) (debt-assumption)
 
 ### 펀드 기본·구조
 - [x] 전담중개업무(프라임브로커) (prime-brokerage)
