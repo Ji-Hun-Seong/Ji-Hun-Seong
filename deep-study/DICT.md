@@ -167,12 +167,12 @@
 - [x] 분기배당·중간배당 (quarterly-interim-dividend)
 - [x] 배당가능이익 (distributable-profit)
 - [x] 배당소득세와 금융소득종합과세
-- [ ] 우선주
+- [x] 우선주 (preferred-stock)
 
 ### 메자닌·자금조달
 - [x] 콜옵션(매도청구권)과 풋옵션(조기상환청구권) (cb-call-put-option)
-- [ ] 상환전환우선주(RCPS)
-- [ ] 회사채와 신용등급
+- [x] 상환전환우선주(RCPS) (rcps)
+- [x] 회사채와 신용등급 (corporate-bond-credit-rating)
 
 ### 공시·지배구조
 - [x] 자기주식 취득 신탁계약 (buyback-trust)
