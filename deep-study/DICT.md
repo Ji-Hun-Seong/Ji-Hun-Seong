@@ -143,6 +143,7 @@
 - [x] 소비자심리지수 (consumer-sentiment-index)
 
 ### 위험관리·심리
+- [x] 미스터 마켓 (mr-market)
 - [x] 확증편향 (confirmation-bias)
 - [x] 군집행동 (herding)
 - [x] 처분효과 (disposition-effect)
@@ -273,6 +274,8 @@
 - [x] 담배꽁초 투자 (cigar-butt-investing)
 - [x] 주식 듀레이션 (equity-duration)
 - [x] 연준 모형 (fed-model)
+- [x] 유보이익 1달러 테스트 (retained-earnings-dollar-test)
+- [x] 유형자산 수익률 (return-on-tangible-capital)
 
 ### 거시·금리
 - [x] 기간 프리미엄 (term-premium)
