@@ -569,8 +569,8 @@
 - [x] 차액결제거래(CFD) (contract-for-difference)
 - [x] 선물 일일정산 (futures-daily-settlement)
 - [x] 선물 롤오버와 롤 수익 (futures-roll-yield)
-- [ ] 옵션 프리미엄과 행사
-- [ ] 이자율스왑(IRS)
+- [x] 옵션 프리미엄과 행사 (option-premium-exercise)
+- [x] 이자율스왑(IRS) (interest-rate-swap)
 - [ ] 통화스왑(CRS)
 - [x] 선물환·NDF (fx-forward-ndf)
 - [ ] 위험평가액
