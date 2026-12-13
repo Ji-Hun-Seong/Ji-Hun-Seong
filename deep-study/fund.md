@@ -120,7 +120,7 @@
 - [x] 투자합자조합·투자익명조합 (20261110-investment-lp-undisclosed-association)
 - [x] 집합투자기구 종류 1: 단기금융집합투자기구(MMF)의 종류 요건 — 편입 적격·동일인 한도·가중평균 잔존만기·유동성 일별 점검과 제재 사례 (20261213-fund-types-mmf-short-term-requirements-1)
 - [x] 집합투자기구 종류 2: 증권·부동산 집합투자기구의 투자 대상 범위(시행령 제240조 제1~5항)와 금융감독원·협회 분류(주식형·채권형·혼합형)의 관계 (20261213-fund-types-securities-real-estate-scope-industry-class-2)
-- [ ] 개방형과 폐쇄형, 환매금지형 요건
+- [x] 개방형과 폐쇄형, 환매금지형 요건 (20261213-open-closed-end-redemption-prohibited)
 - [ ] 추가형과 단위형
 - [ ] 공모펀드 설정 절차: 증권신고서부터 최초 기준가까지
 - [ ] 사모펀드 체계: 일반 사모와 기관전용 사모, 투자자 수 계산

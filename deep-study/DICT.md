@@ -558,8 +558,8 @@
 - [x] 미수배당금 (dividend-receivable)
 - [x] 단수주(펀드 처리) (fractional-shares-fund)
 - [x] 신주인수권 평가(펀드) (rights-offering-fund)
-- [ ] 권리 통지(예탁결제원)
-- [ ] 합병·분할 장부 승계
+- [x] 권리 통지(예탁결제원) (ksd-rights-notice)
+- [x] 합병·분할 장부 승계 (merger-split-carryover)
 
 ### 파생·외화
 - [x] 공매도 순보유잔고 보고·공시 (short-position-report)
