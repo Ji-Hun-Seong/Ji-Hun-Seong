@@ -155,6 +155,11 @@
 - [x] 최대 역행폭·최대 순행폭(MAE·MFE) (mae-mfe)
 - [x] 결과 편향 (outcome-bias)
 - [x] 사후확신 편향 (hindsight-bias)
+- [x] 능력 범위 (circle-of-competence)
+- [x] 집중투자 (concentrated-investing)
+- [x] 수익률 왜도 (return-skewness)
+- [ ] 역산 사고(인버전)
+- [ ] 롤라팔루자 효과
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
