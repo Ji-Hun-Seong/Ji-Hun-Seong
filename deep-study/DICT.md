@@ -534,6 +534,8 @@
 - [x] ETF와 PDF (etf-pdf)
 - [x] TDF (tdf)
 - [x] MMF와 장부가 평가 (mmf-book-value)
+- [x] 가중평균 잔존만기 (weighted-average-maturity)
+- [x] MMF 동일인 한도·유동성 기준 (mmf-issuer-liquidity-limit)
 - [x] 기업성장집합투자기구(BDC) (bdc)
 - [x] 성과보수와 하이워터마크 (performance-fee-hwm)
 - [x] 판매수수료(선취·후취) (sales-charge)
