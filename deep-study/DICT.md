@@ -158,7 +158,7 @@
 - [x] 능력 범위 (circle-of-competence)
 - [x] 집중투자 (concentrated-investing)
 - [x] 수익률 왜도 (return-skewness)
-- [ ] 역산 사고(인버전)
+- [x] 역산 사고(인버전) (inversion-thinking)
 - [x] 롤라팔루자 효과 (lollapalooza-effect)
 - [x] 인센티브 유발 편향 (incentive-caused-bias)
 - [x] 정보 폭포 (information-cascade)
@@ -222,6 +222,7 @@
 - [x] 안분비례 (tender-offer-proration)
 - [x] 대항공개매수 (competing-tender-offer)
 - [x] 의무공개매수 (mandatory-tender-offer)
+- [x] 13F 보고서 (form-13f)
 
 ### 재무제표
 - [x] 영업이익 (operating-profit)
@@ -252,6 +253,7 @@
 - [x] 런웨이 (cash-runway)
 - [x] 계약자산·계약부채 (contract-asset-liability)
 - [x] 진행기준 수익인식 (percentage-of-completion)
+- [x] 이연법인세부채 (deferred-tax-liability)
 
 ### 가치 지표
 - [x] 가치 팩터(HML) (value-factor-hml)
