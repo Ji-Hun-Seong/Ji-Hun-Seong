@@ -159,7 +159,9 @@
 - [x] 집중투자 (concentrated-investing)
 - [x] 수익률 왜도 (return-skewness)
 - [ ] 역산 사고(인버전)
-- [ ] 롤라팔루자 효과
+- [x] 롤라팔루자 효과 (lollapalooza-effect)
+- [x] 인센티브 유발 편향 (incentive-caused-bias)
+- [x] 정보 폭포 (information-cascade)
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
