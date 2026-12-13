@@ -122,7 +122,7 @@
 - [x] 집합투자기구 종류 2: 증권·부동산 집합투자기구의 투자 대상 범위(시행령 제240조 제1~5항)와 금융감독원·협회 분류(주식형·채권형·혼합형)의 관계 (20261213-fund-types-securities-real-estate-scope-industry-class-2)
 - [x] 개방형과 폐쇄형, 환매금지형 요건 (20261213-open-closed-end-redemption-prohibited)
 - [x] 추가형과 단위형 (20261214-unit-type-additional-type-fund)
-- [ ] 공모펀드 설정 절차: 증권신고서부터 최초 기준가까지
+- [x] 공모펀드 설정 절차: 증권신고서부터 최초 기준가까지 (20261214-public-fund-launch-registration-to-first-nav)
 - [ ] 사모펀드 체계: 일반 사모와 기관전용 사모, 투자자 수 계산
 - [ ] 모자형 펀드 1: 법적 요건과 설립 절차
 - [ ] 모자형 펀드 2: 자펀드·모펀드 설정·환매 흐름과 분개

@@ -557,6 +557,8 @@
 - [x] 시장성 없는 자산 (non-marketable-asset)
 - [x] 평가위원회 (valuation-committee)
 - [x] 집합투자재산평가기준 (valuation-policy)
+- [x] 일괄신고서 (shelf-registration)
+- [x] 투자설명서·간이투자설명서 (fund-prospectus)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
