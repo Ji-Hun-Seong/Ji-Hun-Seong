@@ -521,6 +521,8 @@
 - [x] 채무인수(면책적·병존적) (debt-assumption)
 
 ### 펀드 기본·구조
+- [x] 증권집합투자기구 (securities-fund)
+- [x] 펀드 유형 분류(주식형·채권형·혼합형) (fund-style-classification)
 - [x] 전담중개업무(프라임브로커) (prime-brokerage)
 - [x] 설정조정금·환매조정금 (adjustment-account)
 - [x] 원본 (fund-principal)
