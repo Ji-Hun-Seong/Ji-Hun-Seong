@@ -197,7 +197,7 @@
 - [x] 5% 룰(대량보유 보고) (five-percent-rule)
 - [x] 임원·주요주주 소유상황 보고 (insider-ownership-report)
 - [x] 내부자거래 사전공시 (insider-trading-plan-disclosure)
-- [ ] 단기매매차익 반환
+- [x] 단기매매차익 반환 (short-swing-profit-return)
 - [x] 지주회사 (holding-company)
 - [x] 상장폐지·관리종목 (delisting-administrative-issue)
 - [x] 투자주의·경고·위험 종목 (market-warning-designation)
@@ -252,7 +252,8 @@
 - [x] PEG (peg)
 - [x] 이익수익률 (earnings-yield)
 - [x] PSR (psr)
-- [ ] BPS
+- [x] BPS (bps)
+- [x] 내재가치 (intrinsic-value)
 - [x] 컨센서스 (consensus)
 - [x] 자기자본비용 (cost-of-equity)
 - [x] 현금흐름할인법 (dcf)
