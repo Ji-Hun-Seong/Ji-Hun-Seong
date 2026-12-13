@@ -276,6 +276,7 @@
 - [x] 연준 모형 (fed-model)
 - [x] 유보이익 1달러 테스트 (retained-earnings-dollar-test)
 - [x] 유형자산 수익률 (return-on-tangible-capital)
+- [x] 투시 이익 (look-through-earnings)
 
 ### 거시·금리
 - [x] 기간 프리미엄 (term-premium)
@@ -314,6 +315,8 @@
 - [x] 블랙-숄즈 모형 (black-scholes-model)
 - [x] 옵션 그릭스 (option-greeks)
 - [x] 내재변동성 (implied-volatility)
+- [x] 보험 플로트 (insurance-float)
+- [x] 합산비율 (combined-ratio)
 - [ ] 신종자본증권(조건부자본증권)
 
 ### 거래 제도
