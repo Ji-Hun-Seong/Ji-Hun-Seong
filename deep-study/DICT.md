@@ -287,6 +287,10 @@
 - [x] 유보이익 1달러 테스트 (retained-earnings-dollar-test)
 - [x] 유형자산 수익률 (return-on-tangible-capital)
 - [x] 투시 이익 (look-through-earnings)
+- [x] 경기순환주 (cyclical-stock)
+- [x] 회생주 (turnaround-stock)
+- [x] 자산주 (asset-play)
+- [ ] 텐배거
 
 ### 거시·금리
 - [x] 기간 프리미엄 (term-premium)
