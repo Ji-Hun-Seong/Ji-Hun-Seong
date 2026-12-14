@@ -162,6 +162,7 @@
 - [x] 롤라팔루자 효과 (lollapalooza-effect)
 - [x] 인센티브 유발 편향 (incentive-caused-bias)
 - [x] 정보 폭포 (information-cascade)
+- [x] 사실 수집·스커틀벗 (scuttlebutt)
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
@@ -212,6 +213,7 @@
 - [x] 기업가치 제고 계획 (corporate-value-up-plan)
 - [x] 조회공시 (inquiry-disclosure)
 - [x] 공정공시 (fair-disclosure)
+- [x] 미공개중요정보 이용행위 (insider-information-misuse)
 - [x] 불성실공시법인 (unfaithful-disclosure-corporation)
 - [x] 합병가액 (merger-valuation)
 - [x] 합병 차익거래 (merger-arbitrage)
@@ -340,7 +342,7 @@
 ### 거래 제도
 - [x] 호가단위 (tick-size)
 - [x] 동시호가(단일가매매) (call-auction)
-- [ ] 시간외 거래
+- [x] 시간외 거래 (off-hours-trading)
 - [x] 서킷브레이커·사이드카 (circuit-breaker, sidecar)
 - [x] 대체거래소(NXT) (alternative-trading-system)
 - [x] 프로그램매매 (program-trading)
