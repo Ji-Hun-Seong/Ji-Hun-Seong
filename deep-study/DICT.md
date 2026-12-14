@@ -290,6 +290,9 @@
 - [x] 경기순환주 (cyclical-stock)
 - [x] 회생주 (turnaround-stock)
 - [x] 자산주 (asset-play)
+- [x] 매출총이익 대 자산(GP/A) (gross-profitability)
+- [x] 퀄리티 팩터(QMJ) (quality-minus-junk)
+- [x] 수익성 팩터(RMW) (robust-minus-weak)
 - [ ] 텐배거
 
 ### 거시·금리

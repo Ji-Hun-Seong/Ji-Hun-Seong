@@ -98,7 +98,8 @@
 - [x] 가치 팩터의 장기 성과와 침체기 (20261204-value-factor-long-run-performance-winters)
 - [x] 모멘텀 팩터와 급락 위험 (20261204-momentum-factor-crash-risk)
 - [x] 퀄리티·저변동성 팩터 ①: 저변동성·저베타 이상현상 — BAB·복권주 원문과 한국·미국 직접 검증 (20261204-low-volatility-anomaly-bab-lottery)
-- [ ] 퀄리티·저변동성 팩터 ②: 퀄리티(수익성·GP/A·QMJ·발생액)와 DART 재무로 한국 검증, 저변동성과의 겹침
+- [x] 퀄리티·저변동성 팩터 ②: 퀄리티(수익성·GP/A·QMJ·발생액)와 DART 재무로 한국 검증, 저변동성과의 겹침 (20261214-quality-factor-profitability-accruals-qmj)
+- [ ] 퀄리티·저변동성 팩터 ③: 매출총이익·영업현금흐름(발생액)까지 받은 DART 전체 재무제표와 상장폐지 포함 코스피·코스닥 표본으로 GP/A·현금 기준 영업수익성·QMJ 재검증, 저PBR과의 결합
 - [x] 소형주 효과의 실체 (20261204-small-cap-effect-reality)
 - [x] 실적 발표 후 드리프트(PEAD): 원인 분해 — 다음 발표·주의력·유동성·비대칭 검증 (20261205-pead-mechanisms-attention-liquidity)
 - [x] 페어트레이딩과 공적분 (20261205-pairs-trading-cointegration)
