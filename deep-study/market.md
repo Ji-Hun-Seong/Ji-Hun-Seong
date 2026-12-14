@@ -147,6 +147,6 @@
 - [ ] 피터 린치의 분류법 ③: 상장폐지·관리종목 포함 코스피·코스닥 표본으로 ①·②의 갈래 성과와 매도 규칙(가격 상승 매도·고성장 둔화·이익 정점·2배 매도) 재검증, 코스피 대비 초과수익
 - [x] 필립 피셔의 사실 수집 (20261214-philip-fisher-scuttlebutt-fact-gathering)
 - [x] 드러켄밀러와 소로스의 포지션 운용 (20261215-druckenmiller-soros-position-management)
-- [ ] 애크먼의 집중투자와 13F 해석
+- [x] 애크먼의 집중투자와 13F 해석 (20261215-ackman-concentration-13f-reading)
 - [ ] 제시 리버모어와 추세 매매
 - [ ] 르네상스 테크놀로지의 공개 정보

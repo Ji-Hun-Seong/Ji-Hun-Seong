@@ -103,6 +103,8 @@
 - [x] ETF 괴리율 (etf-premium-discount)
 - [x] 추적오차 (tracking-error)
 - [x] 유동성공급자(LP) (liquidity-provider)
+- [x] 폐쇄형 펀드 할인 (closed-end-fund-discount)
+- [x] 총수익스와프 (total-return-swap)
 
 ### 산업 분석
 - [x] 재고자산회전일수 (inventory-days)
@@ -227,6 +229,7 @@
 - [x] 대항공개매수 (competing-tender-offer)
 - [x] 의무공개매수 (mandatory-tender-offer)
 - [x] 13F 보고서 (form-13f)
+- [x] 행동주의 투자 (activist-investing)
 
 ### 재무제표
 - [x] 영업이익 (operating-profit)
