@@ -572,6 +572,7 @@
 - [x] 투자설명서·간이투자설명서 (fund-prospectus)
 - [x] 사모펀드 투자자 수 산정 (private-fund-investor-count)
 - [x] 시리즈펀드 합산(펀드 쪼개기) (series-fund-aggregation)
+- [x] 기준가 연쇄 산정(모자형 산정 순서·오류 전파) (nav-calculation-sequence)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
@@ -685,7 +686,7 @@
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
 - [x] 기업회계기준서 제5003호(집합투자기구) (fund-accounting-5003)
 - [x] 분배 가능 이익과 유보 (distributable-income-retention)
-- [ ] 비과세 손익 범위
+- [x] 비과세 손익 범위 (non-taxable-fund-gain-scope)
 - [x] 배당소득 원천징수(펀드 환매·분배) (fund-income-withholding)
 - [ ] 외국납부세액
 - [ ] 자산운용보고서
