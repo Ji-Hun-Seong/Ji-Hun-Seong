@@ -163,6 +163,8 @@
 - [x] 인센티브 유발 편향 (incentive-caused-bias)
 - [x] 정보 폭포 (information-cascade)
 - [x] 사실 수집·스커틀벗 (scuttlebutt)
+- [x] 재귀성 (reflexivity)
+- [x] 비대칭 손익 구조 (asymmetric-payoff)
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
@@ -318,6 +320,7 @@
 - [x] 선행종합지수 순환변동치 (composite-leading-index)
 - [x] 장단기 금리차 (yield-curve-spread)
 - [x] 구매관리자지수(PMI) (purchasing-managers-index)
+- [x] 글로벌 매크로 전략 (global-macro)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)
