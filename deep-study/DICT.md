@@ -576,6 +576,7 @@
 - [x] 사모펀드 투자자 수 산정 (private-fund-investor-count)
 - [x] 시리즈펀드 합산(펀드 쪼개기) (series-fund-aggregation)
 - [x] 기준가 연쇄 산정(모자형 산정 순서·오류 전파) (nav-calculation-sequence)
+- [x] 리밸런싱(자산군별 모펀드 비중 재조정) (rebalancing)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
@@ -692,6 +693,6 @@
 - [x] 비과세 손익 범위 (non-taxable-fund-gain-scope)
 - [x] 배당소득 원천징수(펀드 환매·분배) (fund-income-withholding)
 - [ ] 외국납부세액
-- [ ] 자산운용보고서
+- [x] 자산운용보고서 (asset-management-report)
 - [ ] 수탁 대사
 - [x] 메이커·체커 (maker-checker)

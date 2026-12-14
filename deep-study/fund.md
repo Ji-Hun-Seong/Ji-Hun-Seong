@@ -127,7 +127,7 @@
 - [x] 모자형 펀드 1: 법적 요건과 설립 절차 (20261214-master-feeder-legal-requirements-setup-1)
 - [x] 모자형 펀드 2: 자펀드·모펀드 설정·환매 흐름과 분개 (20261214-master-feeder-subscription-redemption-flow-2)
 - [x] 모자형 펀드 3: 기준가 산정 순서와 오류 전파 (20261215-master-feeder-nav-sequence-error-propagation-3)
-- [ ] 모자형 펀드 4: 여러 모펀드에 투자하는 자펀드의 배분과 리밸런싱
+- [x] 모자형 펀드 4: 여러 모펀드에 투자하는 자펀드의 배분과 리밸런싱 (20261215-master-feeder-multi-master-allocation-rebalancing-4)
 - [ ] 재간접펀드: 투자 한도와 구조, 모자형과의 차이
 - [ ] 꾸러미펀드: 용어 정의를 원문으로 확인하고 구조·회계 정리
 - [ ] 종류형 펀드: 클래스 체계 전체와 법적 요건
