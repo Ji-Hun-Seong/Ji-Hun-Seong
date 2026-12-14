@@ -549,6 +549,7 @@
 - [x] 수탁회사·일반사무관리회사
 - [x] 개방형·폐쇄형·환매금지형
 - [x] 단위형·추가형 (unit-additional-fund)
+- [x] 모자형 전환 (master-feeder-conversion)
 - [x] 공모펀드·사모펀드 (public-private-fund)
 - [x] ETF와 PDF (etf-pdf)
 - [x] TDF (tdf)
@@ -584,7 +585,7 @@
 - [x] 선물 롤오버와 롤 수익 (futures-roll-yield)
 - [x] 옵션 프리미엄과 행사 (option-premium-exercise)
 - [x] 이자율스왑(IRS) (interest-rate-swap)
-- [ ] 통화스왑(CRS)
+- [x] 통화스왑(CRS) (currency-swap-crs)
 - [x] 선물환·NDF (fx-forward-ndf)
 - [ ] 위험평가액
 - [x] 적용 환율과 외화환산 (fx-translation-rate)
