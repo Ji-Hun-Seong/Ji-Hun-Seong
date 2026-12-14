@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-14",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 846,
+   "top": [
+    "HJ중공업",
+    "STX엔진",
+    "페니트리움바이오"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-11",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 920,
@@ -10,7 +22,13 @@
     "케이아이엔엑스"
    ],
    "n_surge": 17,
-   "graded": null
+   "graded": {
+    "avg": -0.09,
+    "up": 4,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": 1.4
+   }
   },
   {
    "date": "2026-12-10",
