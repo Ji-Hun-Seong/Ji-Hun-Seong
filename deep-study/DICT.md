@@ -563,6 +563,8 @@
 - [x] 집합투자재산평가기준 (valuation-policy)
 - [x] 일괄신고서 (shelf-registration)
 - [x] 투자설명서·간이투자설명서 (fund-prospectus)
+- [x] 사모펀드 투자자 수 산정 (private-fund-investor-count)
+- [x] 시리즈펀드 합산(펀드 쪼개기) (series-fund-aggregation)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
