@@ -125,7 +125,7 @@
 - [x] 공모펀드 설정 절차: 증권신고서부터 최초 기준가까지 (20261214-public-fund-launch-registration-to-first-nav)
 - [x] 사모펀드 체계: 일반 사모와 기관전용 사모, 투자자 수 계산 (20261214-private-fund-general-institutional-investor-count)
 - [x] 모자형 펀드 1: 법적 요건과 설립 절차 (20261214-master-feeder-legal-requirements-setup-1)
-- [ ] 모자형 펀드 2: 자펀드·모펀드 설정·환매 흐름과 분개
+- [x] 모자형 펀드 2: 자펀드·모펀드 설정·환매 흐름과 분개 (20261214-master-feeder-subscription-redemption-flow-2)
 - [ ] 모자형 펀드 3: 기준가 산정 순서와 오류 전파
 - [ ] 모자형 펀드 4: 여러 모펀드에 투자하는 자펀드의 배분과 리밸런싱
 - [ ] 재간접펀드: 투자 한도와 구조, 모자형과의 차이

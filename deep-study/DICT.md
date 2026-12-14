@@ -588,9 +588,9 @@
 - [x] 이자율스왑(IRS) (interest-rate-swap)
 - [x] 통화스왑(CRS) (currency-swap-crs)
 - [x] 선물환·NDF (fx-forward-ndf)
-- [ ] 위험평가액
+- [x] 위험평가액 (derivatives-risk-exposure)
 - [x] 적용 환율과 외화환산 (fx-translation-rate)
-- [ ] 환헤지 클래스
+- [x] 환헤지 클래스 (fx-hedged-feeder)
 - [x] 간접투자 외국납부세액 (fund-foreign-tax-credit)
 
 ### 대체자산
