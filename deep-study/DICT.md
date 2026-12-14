@@ -293,7 +293,8 @@
 - [x] 매출총이익 대 자산(GP/A) (gross-profitability)
 - [x] 퀄리티 팩터(QMJ) (quality-minus-junk)
 - [x] 수익성 팩터(RMW) (robust-minus-weak)
-- [ ] 텐배거
+- [x] 텐배거 (tenbagger)
+- [x] 투자 논지(2분 이야기) (investment-thesis)
 
 ### 거시·금리
 - [x] 기간 프리미엄 (term-premium)
@@ -334,17 +335,17 @@
 - [x] 내재변동성 (implied-volatility)
 - [x] 보험 플로트 (insurance-float)
 - [x] 합산비율 (combined-ratio)
-- [ ] 신종자본증권(조건부자본증권)
+- [x] 신종자본증권(조건부자본증권) (contingent-capital-securities)
 
 ### 거래 제도
-- [ ] 호가단위
-- [ ] 동시호가(단일가매매)
+- [x] 호가단위 (tick-size)
+- [x] 동시호가(단일가매매) (call-auction)
 - [ ] 시간외 거래
-- [ ] 서킷브레이커·사이드카
-- [ ] 대체거래소(NXT)
-- [ ] 프로그램매매
-- [ ] 선물옵션 만기일
-- [ ] 수급(외국인·기관·개인)
+- [x] 서킷브레이커·사이드카 (circuit-breaker, sidecar)
+- [x] 대체거래소(NXT) (alternative-trading-system)
+- [x] 프로그램매매 (program-trading)
+- [x] 선물옵션 만기일 (expiry-day)
+- [x] 수급(외국인·기관·개인) (investor-flow)
 - [ ] 거래대금과 회전율
 - [x] 스톱 주문 (stop-order)
 
