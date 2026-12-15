@@ -128,7 +128,8 @@
 - [x] 모자형 펀드 2: 자펀드·모펀드 설정·환매 흐름과 분개 (20261214-master-feeder-subscription-redemption-flow-2)
 - [x] 모자형 펀드 3: 기준가 산정 순서와 오류 전파 (20261215-master-feeder-nav-sequence-error-propagation-3)
 - [x] 모자형 펀드 4: 여러 모펀드에 투자하는 자펀드의 배분과 리밸런싱 (20261215-master-feeder-multi-master-allocation-rebalancing-4)
-- [ ] 재간접펀드: 투자 한도와 구조, 모자형과의 차이
+- [x] 재간접펀드 1: 투자 한도와 시행령 특례, 초과 해소 계산, 모자형과의 차이 (20261215-fund-of-funds-limits-structure-vs-master-feeder-1)
+- [ ] 재간접펀드 2: 해외 공모펀드 편입의 매일 장부 — 미확정 좌수·외화 환산·환헤지·분배금 재투자·현지 휴일, 피투자펀드 환매연기 전파
 - [ ] 꾸러미펀드: 용어 정의를 원문으로 확인하고 구조·회계 정리
 - [ ] 종류형 펀드: 클래스 체계 전체와 법적 요건
 - [ ] 전환형·엄브렐러형 펀드
