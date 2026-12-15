@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-15",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 911,
+   "top": [
+    "미래산업",
+    "코오롱",
+    "계룡건설"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-14",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 846,
@@ -9,8 +21,14 @@
     "STX엔진",
     "페니트리움바이오"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 86,
+   "graded": {
+    "avg": -1.04,
+    "up": 4,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": -0.11
+   }
   },
   {
    "date": "2026-12-11",
