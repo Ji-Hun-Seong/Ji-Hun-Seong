@@ -54,6 +54,7 @@
 ## 써야 할 항목
 
 ### 시장 구조·파생
+- [x] 버킷숍 (bucket-shop)
 - [x] 해외주식 양도소득세
 - [x] 환전 스프레드
 - [x] 프로그램매매 (program-trading)
@@ -354,7 +355,7 @@
 - [x] 프로그램매매 (program-trading)
 - [x] 선물옵션 만기일 (expiry-day)
 - [x] 수급(외국인·기관·개인) (investor-flow)
-- [ ] 거래대금과 회전율
+- [x] 거래대금과 회전율 (trading-value-turnover)
 - [x] 스톱 주문 (stop-order)
 
 ### 백테스트
@@ -405,7 +406,7 @@
 - [x] 거래량 (trading-volume)
 - [x] 거래량 배수(상대거래량) (relative-volume)
 - [x] 고거래량 수익 프리미엄 (high-volume-return-premium)
-- [ ] OBV(누적 균형 거래량)
+- [x] OBV(누적 균형 거래량) (on-balance-volume)
 - [x] 지지선·저항선 (support-resistance)
 - [x] 박스권 돌파 (breakout)
 - [x] 거짓 돌파 (false-breakout)
@@ -437,7 +438,7 @@
 - [x] 실적 발표 프리미엄 (earnings-announcement-premium)
 - [x] 시장 폭 (market-breadth)
 - [x] 분할 매수 (scaling-in)
-- [ ] 갭
+- [x] 갭 (price-gap)
 - [ ] 캔들
 
 ---

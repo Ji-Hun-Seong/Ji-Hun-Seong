@@ -148,5 +148,5 @@
 - [x] 필립 피셔의 사실 수집 (20261214-philip-fisher-scuttlebutt-fact-gathering)
 - [x] 드러켄밀러와 소로스의 포지션 운용 (20261215-druckenmiller-soros-position-management)
 - [x] 애크먼의 집중투자와 13F 해석 (20261215-ackman-concentration-13f-reading)
-- [ ] 제시 리버모어와 추세 매매
+- [x] 제시 리버모어와 추세 매매 (20261215-livermore-trend-trading)
 - [ ] 르네상스 테크놀로지의 공개 정보
