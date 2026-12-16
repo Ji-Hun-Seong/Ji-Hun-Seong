@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-16",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 772,
+   "top": [
+    "HD건설기계",
+    "빅텍",
+    "다원넥스뷰"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-15",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 911,
@@ -9,8 +21,14 @@
     "코오롱",
     "계룡건설"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 52,
+   "graded": {
+    "avg": 0.79,
+    "up": 3,
+    "n": 10,
+    "hit10": 1,
+    "market_avg": -0.51
+   }
   },
   {
    "date": "2026-12-14",

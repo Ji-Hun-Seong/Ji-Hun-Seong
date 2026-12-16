@@ -1,0 +1,3277 @@
+{
+ "date": "2026-12-16",
+ "context": {
+  "n_stocks": 2693,
+  "n_up": 768,
+  "n_down": 1739,
+  "n_surge": 32,
+  "n_limit_up": 3,
+  "median_chg": -0.7220216606498187
+ },
+ "surgers": [
+  {
+   "date": "2026-12-16",
+   "code": "424960",
+   "name": "스마트레이더시스템",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 31.150442477876105,
+   "gap": 3.1858407079645934,
+   "tv": 1165307715.0,
+   "vol_ratio": 3.8952363319093126,
+   "close": 3705.0,
+   "pctb": 0.7494304313940747,
+   "bw": 0.47988840269009236,
+   "bw_pctile": 0.9416666666666667,
+   "squeeze": false,
+   "rsi14": 81.3953488372093,
+   "ma5_gap": 0.008928571428571397,
+   "ma20_gap": 0.1196987713040032,
+   "ma60_gap": -0.06632147185193338,
+   "ma120_gap": -0.17207019086346487,
+   "ma_aligned": false,
+   "ret5": -0.03583617747440271,
+   "ret20": 0.15778688524590168,
+   "ret60": -0.27564102564102566,
+   "from_high": -0.6888766519823788,
+   "from_low": 0.5042598509052183,
+   "vol_ratio_prev": 0.3477592349521845,
+   "tv20_avg": 208775989.75,
+   "tv_prev": 78588675.0,
+   "prev_chg": -0.0017667844522968323,
+   "up_days": 0,
+   "prev_close_pos": 0.5588235294117647,
+   "fr": 3.08,
+   "price": 2825.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 31.150442477876105,
+   "close_pos": 1.0,
+   "upper_wick": 0.0,
+   "limit_up": true,
+   "filings": [],
+   "news": [
+    {
+     "title": "오후 이슈 [자율주행] : 스마트레이더시스템, 퓨런티어, 넥스트칩, 텔레칩스, 스트라드비젼 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "date": "Wed, 16 Dec 2026 02:20:17 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56eC1SSTh1NENGMEZydDZrYkItTU1QZnVLZTEwSnJCSFNxZkprNG1seWlLVi1nY2FmdGVuNVlvQmo4SGw3aC1Oa002YVpqZGRtbHVfMzMzeEk2QQ?oc=5",
+     "tier": "A",
+     "score": 4
+    },
+    {
+     "title": "[특징주] 테슬라 자율주행 EU 승인 기대감…스마트레이더시스템 '上' - 이투데이",
+     "source": "이투데이",
+     "date": "Wed, 16 Dec 2026 04:24:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SLWRIbk9SbndkNHVmVHZ6UkkxMWlsNVpBOXhrblYtRkE4WHc0b0drSF9vTVdvbUhDOWpMcVZnbXhHWkY0ZGs5NnVqUjQ2U2tFb09CSA?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "스마트레이더시스템 주가, 상한가... 무슨 회사길래? - 금강일보",
+     "source": "금강일보",
+     "date": "Wed, 16 Dec 2026 00:09:28 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aRlNoVUpidGFOOUh4dHk1cDJtdVVSaF9vd0tJOE96TE5iR09Ib1VXU0l1NUhKYWxtbE5wTTBWYkVtNlR1TUlRQ3gzajJUa3RHMFhPbkYzVE9Xc0phbmU4dDZBSzJkSTZZbUE?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[상승주] 스마트레이더시스템·코츠테크놀로지 상한가…자율주행주 강세 - 뉴스티앤티",
+     "source": "뉴스티앤티",
+     "date": "Wed, 16 Dec 2026 01:40:54 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBLZzAtS2w2Y29UTG5hakFpeFNBblB3UWRScDhnbm44MmdiZjVLZVN5cUhkc0FENEFKUnQwMGJjZzFOc1pUNGZpUHpvQ1M5dmNLNFh5SlBNR2dzRWZNdUhwT1I2S25oZGRISFE?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "자율주행차 관련주 일부 두자릿수 급등…스마트레이더시스템 상한가·텔레칩스 20%↑ - CBC뉴스",
+     "source": "CBC뉴스",
+     "date": "Wed, 16 Dec 2026 00:23:58 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9zNzBET0t5RDFubGNzOEY0M2UyTDNWSUFCLVVXa2otM1Rsem4wQ0d2ZElwWUp6TEhZMFVzTjZNdkRETUppOEtRZ25YdmFmVWg1YUl3c2pvbXIxZUVPNThvX0h4QWdNaEti?oc=5",
+     "tier": "B",
+     "score": 0
+    },
+    {
+     "title": "[특징주]테슬라 FSD 유럽 승인에 자율주행 강세…스마트레이더 30%·팅크웨어 25% 급등 - 아주경제",
+     "source": "아주경제",
+     "date": "Wed, 16 Dec 2026 00:54:52 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50VkNaOERxWFVfcjc4cUFNS0dHUWVENHFOVk5JbEhVemN0T1hTRVZIU3k2OThXa2NObjhCVTRZWjV1STE5bDJ2WFdlSWwtMGY0VGQ2Vms0UER1QdIBWEFVX3lxTE1fQmZzd3lSbDhSSmlWU05XOVJtNGNxSjZ3UmdfVk1FdC14RXNlakRoV19jMDFaQU5VblhDRVI0WGE0cDhYby1PSGlWUDNaLXJVRmJlemtLN1Y?oc=5",
+     "tier": "A",
+     "score": 0
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "임상·허가",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "임상·허가"
+   ],
+   "themes": [
+    "자율주행"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "088340",
+   "name": "유라클",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 30.6020066889632,
+   "gap": 1.8394648829431537,
+   "tv": 10079593810.0,
+   "vol_ratio": 19.45374012409927,
+   "close": 7810.0,
+   "pctb": 1.19408298298524,
+   "bw": 0.2803216977586189,
+   "bw_pctile": 0.7916666666666666,
+   "squeeze": false,
+   "rsi14": 73.4375,
+   "ma5_gap": 0.10291405385466623,
+   "ma20_gap": 0.19456652017578913,
+   "ma60_gap": 0.08171663727219292,
+   "ma120_gap": -0.027451192985071593,
+   "ma_aligned": false,
+   "ret5": 0.1589147286821706,
+   "ret20": 0.2229038854805725,
+   "ret60": -0.15056818181818177,
+   "from_high": -0.6397590361445783,
+   "from_low": 0.5081967213114753,
+   "vol_ratio_prev": 13.969647260204185,
+   "tv20_avg": 372329558.25,
+   "tv_prev": 3279587480.0,
+   "prev_chg": 0.11567164179104483,
+   "up_days": 2,
+   "prev_close_pos": 0.4224137931034483,
+   "fr": 2.79,
+   "price": 5980.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 30.6020066889632,
+   "close_pos": 1.0,
+   "upper_wick": 0.0,
+   "limit_up": true,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "[기재정정]주식매수선택권부여에관한신고",
+     "rcept_no": "20261215000083",
+     "filer": "유라클"
+    },
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215900330",
+     "filer": "유라클"
+    },
+    {
+     "date": "20261215",
+     "title": "기업설명회(IR)개최",
+     "rcept_no": "20261215900326",
+     "filer": "유라클"
+    }
+   ],
+   "news": [
+    {
+     "title": "유라클, 업스테이지 AI 모델 탑재 코딩 에이전트로 금융·공공 공략 - 지디넷코리아",
+     "source": "지디넷코리아",
+     "date": "Mon, 14 Dec 2026 06:47:27 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9XZzZkWldoX055U0ZXRFJMd1ZUdWFHMnVzX3RKREgwTGRpTXZMTXJwNVVHSUdiZkZQUmZzOG1XaFpCU2hSNERHOUEwZExUa3A3S3VPSHRn?oc=5",
+     "tier": "A",
+     "score": 5
+    },
+    {
+     "title": "[리포트 브리핑]유라클, '외형보다 중요한 변화된 내면' Not Rated - 키움증권 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Mon, 14 Dec 2026 23:30:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81NS1KbFZGWXRxVjFBSlZhdzRYanptd1RwVkpDM0Fnald0YUo0MHUzb2VMaU4ydVh5TTZRWmJGZW9Rd0Q1SzVZdDZ2SE9yLWhRM1JyUVJLanlsVVpR?oc=5",
+     "tier": "A",
+     "score": 5
+    },
+    {
+     "title": "특징주, 유라클-지역화폐 테마 상승세에 11.15% ↑ - 매일경제",
+     "source": "매일경제",
+     "date": "Wed, 16 Dec 2026 00:33:26 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5wMEl5SW5pOFBpNGRYMVA5Ml95Ty1KWlIwRGVGSFYwakI0d1ZZR2JPczlHSHZFSlFrTVdMQ1FKTWgxdXdieUE?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "유라클, 업스테이지 ‘솔라 미니 4.5’ 탑재 AI 코딩 에이전트로 금융·공공 공략 - 아이티데일리",
+     "source": "아이티데일리",
+     "date": "Mon, 14 Dec 2026 07:51:09 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1tLVEzVE9LYklINDNGcC1Qa3VmckxEYnB0eHNHeUpfdlR3cG0xZVhZVUliaGVFcFZDbkh3cHBjWWRGWjNFRHc5UXl6YkdIbXl5aGdfQ2txV1FIT2pqeHE5cnFHNklqdFRH?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "유라클, 스톡옵션 부여 대상 14명서 12명으로 정정…부여 주식 27,000주 - 파이낸스투데이",
+     "source": "파이낸스투데이",
+     "date": "Tue, 15 Dec 2026 02:20:03 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtODQwWGt6aU92S2ZCTVltU20zS293Z2Z2cWVEblN6ZXU3SFhNaFQ4V3Nwa1NZZmRPSlRTWko5VHlNTERhYkVHLW5QU1ROXzlxREZmOGNpS3dwdlBsMGNVcER5R1FLZjRtV2NEWQ?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "[모닝 리포트] \"유라클, AI 매출 확대·비용 효율화…내년 흑자전환 전망\" - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Mon, 14 Dec 2026 23:25:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4tNjQtUlFOam9pUFdtaUpoN29vMjhQTjNHZndBblp3dFZCY2RRRW5sTGpoaDV5SUE1SDhiT1psMjR1MEx0N2NmSlBGWGQyNnhJaFdsZ0FFQVRYd2Jk?oc=5",
+     "tier": "A",
+     "score": 1
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "실적"
+   ],
+   "catalysts": [
+    "실적"
+   ],
+   "themes": [
+    "AI",
+    "금융"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "396270",
+   "name": "넥스트칩",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 29.305740987983974,
+   "gap": -0.8010680907877155,
+   "tv": 10246071420.0,
+   "vol_ratio": 40.345390948322546,
+   "close": 1937.0,
+   "pctb": 0.605931308004313,
+   "bw": 0.2619815632906709,
+   "bw_pctile": 0.24166666666666667,
+   "squeeze": false,
+   "rsi14": 67.01492537313433,
+   "ma5_gap": -0.013695022386094213,
+   "ma20_gap": 0.02775204967239553,
+   "ma60_gap": -0.15385556800316325,
+   "ma120_gap": -0.240349060789824,
+   "ma_aligned": false,
+   "ret5": -0.04281150159744407,
+   "ret20": 0.05196629213483139,
+   "ret60": -0.30648148148148147,
+   "from_high": -0.802113606340819,
+   "from_low": 0.2483333333333333,
+   "vol_ratio_prev": 0.6148949796009023,
+   "tv20_avg": 193898297.65,
+   "tv_prev": 120890098.0,
+   "prev_chg": 0.009433962264151052,
+   "up_days": 1,
+   "prev_close_pos": 0.8842105263157894,
+   "fr": 2.0,
+   "price": 1498.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 29.305740987983974,
+   "close_pos": 1.0,
+   "upper_wick": 0.0,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "오후 이슈 [자율주행] : 스마트레이더시스템, 퓨런티어, 넥스트칩, 텔레칩스, 스트라드비젼 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "date": "Wed, 16 Dec 2026 02:20:17 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56eC1SSTh1NENGMEZydDZrYkItTU1QZnVLZTEwSnJCSFNxZkprNG1seWlLVi1nY2FmdGVuNVlvQmo4SGw3aC1Oa002YVpqZGRtbHVfMzMzeEk2QQ?oc=5",
+     "tier": "A",
+     "score": 4
+    },
+    {
+     "title": "넥스트칩 주가, 급등세... 무슨 회사길래? - 금강일보",
+     "source": "금강일보",
+     "date": "Wed, 16 Dec 2026 00:33:42 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1vaEY0R3M1QmJ4NUNOcHlyZ2dUdTZnN3NBSEV0cE5fMk84SEF0SzNLYnpLNnhOWGNuWjdJZDJtZTY5RWM5cXFSMmdKclJKelp5Y0FUVnBhdkt6T1ZUTVlreGpNMm5XaXdx?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[특징주] 넥스트칩, 자율주행 테마 수급 집중에 급등...차량용 영상인식 반도체 전문기업 부각 - 와이드경제",
+     "source": "와이드경제",
+     "date": "Wed, 16 Dec 2026 01:53:59 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wczQ4N2ZuWV82UXc4cGtpdERZMTJNMVZSMWd4N2JGRldwSGpUSFQ1SGtadTQwRDA3dXNLWGNpT1FDeFJLaTBzdVFwa1pOU1V0S2Z4UU9LWWl0aGF6TUtocS13S3VLT0hSYTMwaQ?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[특징주] 테슬라 자율주행 EU 전역 허용 기대에 관련株 급등 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 00:48:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE04WThMVUhqUDhRdkRmam8wZm5xYXVTLWZucExoYUtObHY0aWQ2cDdhVlJnSl9KM0ptYjQwai1vWmtORGJ1bm00MzlieHdXamNHVUgySTBvZ3BxZVhC?oc=5",
+     "tier": "A",
+     "score": 0
+    },
+    {
+     "title": "[특징주]테슬라 FSD 유럽 승인에 자율주행 강세…스마트레이더 30%·팅크웨어 25% 급등 - 아주경제",
+     "source": "아주경제",
+     "date": "Wed, 16 Dec 2026 00:54:52 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50VkNaOERxWFVfcjc4cUFNS0dHUWVENHFOVk5JbEhVemN0T1hTRVZIU3k2OThXa2NObjhCVTRZWjV1STE5bDJ2WFdlSWwtMGY0VGQ2Vms0UER1QdIBWEFVX3lxTE1fQmZzd3lSbDhSSmlWU05XOVJtNGNxSjZ3UmdfVk1FdC14RXNlakRoV19jMDFaQU5VblhDRVI0WGE0cDhYby1PSGlWUDNaLXJVRmJlemtLN1Y?oc=5",
+     "tier": "A",
+     "score": 0
+    },
+    {
+     "title": "[특징주] 테슬라 자율주행 EU 승인 기대감…스마트레이더시스템 '上' - 이투데이",
+     "source": "이투데이",
+     "date": "Wed, 16 Dec 2026 04:24:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SLWRIbk9SbndkNHVmVHZ6UkkxMWlsNVpBOXhrblYtRkE4WHc0b0drSF9vTVdvbUhDOWpMcVZnbXhHWkY0ZGs5NnVqUjQ2U2tFb09CSA?oc=5",
+     "tier": "A",
+     "score": 0
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "임상·허가",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "임상·허가"
+   ],
+   "themes": [
+    "반도체",
+    "자율주행"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "448710",
+   "name": "코츠테크놀로지",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 27.845303867403317,
+   "gap": -1.3259668508287303,
+   "tv": 5711403230.0,
+   "vol_ratio": 36.61331355460783,
+   "close": 11570.0,
+   "pctb": 0.6402085870428309,
+   "bw": 0.19096964645630962,
+   "bw_pctile": 0.425,
+   "squeeze": false,
+   "rsi14": 69.04761904761905,
+   "ma5_gap": -0.003962139555359845,
+   "ma20_gap": 0.02677558429770821,
+   "ma60_gap": -0.08806932688432079,
+   "ma120_gap": -0.1368072997806251,
+   "ma_aligned": false,
+   "ret5": -0.01950162513542797,
+   "ret20": -0.005494505494505475,
+   "ret60": -0.16972477064220182,
+   "from_high": -0.6519230769230769,
+   "from_low": 0.1647361647361647,
+   "vol_ratio_prev": 0.7922436248342144,
+   "tv20_avg": 118013079.5,
+   "tv_prev": 97577100.0,
+   "prev_chg": 0.0011061946902655162,
+   "up_days": 1,
+   "prev_close_pos": 0.660377358490566,
+   "fr": 4.1,
+   "price": 9050.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 27.845303867403317,
+   "close_pos": 1.0,
+   "upper_wick": 0.0,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "코츠테크놀로지, 美 국방부 사이버 보안 인증 통과…CMMC 레벨 1 '전 항목 완벽 충족' - 프라임경제",
+     "source": "프라임경제",
+     "date": "Wed, 16 Dec 2026 00:38:37 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54U1ExMFRpOUhmM1VPaDkxZzFHaXc1MzRqLWVZQ3U0Y19MSGpmOFVIT2F2OXA4c2s1R1c5Q3ltZDN1Q2YyZ045c09DOTZ5SnA3cmM1b082dTVDV1BjdTlvTFdSWVpaa3huZXRwcg?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "[상승주] 스마트레이더시스템·코츠테크놀로지 상한가…자율주행주 강세 - 뉴스티앤티",
+     "source": "뉴스티앤티",
+     "date": "Wed, 16 Dec 2026 01:40:54 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBLZzAtS2w2Y29UTG5hakFpeFNBblB3UWRScDhnbm44MmdiZjVLZVN5cUhkc0FENEFKUnQwMGJjZzFOc1pUNGZpUHpvQ1M5dmNLNFh5SlBNR2dzRWZNdUhwT1I2S25oZGRISFE?oc=5",
+     "tier": "C",
+     "score": -3
+    },
+    {
+     "title": "[1216시황레이더] 세미파이브, 美 나이오븀향 완전동형암호 가속기 칩 개발 순항 소식 등 - 인포스탁데일리",
+     "source": "인포스탁데일리",
+     "date": "Wed, 16 Dec 2026 02:40:49 GMT",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBVYU5QMmxuaGlNaFllMWs5aEw4M3BkMUtXOTg0MHdWVXoyLTIwMi1DZVpHRFNwY0YyMVpWaktaVVh3VTZSR2xVV09HanV3am9GOWRTQmRFY1JZRWtsWHlMbnloZmhiMUdheVFaa3V3VFJ0MzhCZGc?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "요코하마 이에케 라멘 '잇신야 우메다' 12월 21일 오사카 도야마초 오픈, 새벽 3시까지 심야 영업 - www.haveagood-holiday.com",
+     "source": "www.haveagood-holiday.com",
+     "date": "Tue, 15 Dec 2026 23:59:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOTEQ5SGRLNTJHUEtfV0ViSl81QlpjbmhabkVrZVJDaVBjaS1vVkd3cEcyY1dwQ2g4SEI1djQ4ZkJscmp1MTVyZFgzWHkzYmc2Q09ITGVvVXFGZmM5U04tVDZQSGtLWnRIZ0xSYmhtZkZrZ2N1M3JUb0c4TXZSY0ZSREhBTkk3WVQzMTVubXVsT2tnY085Zk9kd1hR?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "방산주 랠리 숨 고르기… 수주 잔고보다 실적 확인할 때 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 06:38:53 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9qTGw3WEdSTUVBRlRrbjlvZWx1TjBGbzA0M09lNl9sSHVUMG9Fb213UVN1TnhJLXgwek5QSnBTMm1SdWJDNDZvbWRIR0dVTkprd0gxNUowNEJGQ3RsTTlBMUpOQ01tRlZDTy1nM3g2bEROZVHSAXdBVV95cUxPTXZULV9YaHlCRGI5QWttRFlHMlNpSUlad0ctTHdyNnVDWTZxd0RKZWdFbEFQYVR3VFpJa1dsaVZhdXE4MnpjMkRSejJXbnV0R1JsckxJRG1hMWFOaFVIX1hUa1RuRE1RYmRLbWx2SzRTUnpfVVhDOA?oc=5",
+     "tier": "C",
+     "score": -6
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "실적",
+    "수주·계약",
+    "신기술·신제품",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "실적",
+    "수주·계약",
+    "신기술·신제품"
+   ],
+   "themes": [
+    "방산",
+    "자율주행",
+    "보안"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "0015M0",
+   "name": "디티에스",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 25.274725274725274,
+   "gap": 1.8681318681318615,
+   "tv": 18920032800.0,
+   "vol_ratio": 10.037284841066182,
+   "close": 11400.0,
+   "pctb": 0.7377710255421938,
+   "bw": 0.28393405307001246,
+   "bw_pctile": null,
+   "squeeze": false,
+   "rsi14": 67.96714579055441,
+   "ma5_gap": 0.058139534883721034,
+   "ma20_gap": 0.06751129098480857,
+   "ma60_gap": null,
+   "ma120_gap": null,
+   "ma_aligned": false,
+   "ret5": 0.06933019976498245,
+   "ret20": 0.011111111111111072,
+   "ret60": null,
+   "from_high": -0.7766871165644171,
+   "from_low": 0.25,
+   "vol_ratio_prev": 1.349434857499485,
+   "tv20_avg": 1439879739.5,
+   "tv_prev": 2000079900.0,
+   "prev_chg": 0.07184923439340407,
+   "up_days": 2,
+   "prev_close_pos": 0.8541666666666666,
+   "fr": 2.15,
+   "price": 9100.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 28.131868131868142,
+   "close_pos": 0.891213389121339,
+   "upper_wick": 2.857142857142857,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215901299",
+     "filer": "디티에스"
+    }
+   ],
+   "news": [
+    {
+     "title": "[MK 골든크로스 돌파종목 : 디티에스(0015M0) & 오비고(352910)] - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 00:40:20 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8tWlZRdjh1ZXg0OFR4ZUZYVjBIcE01WGFYakhMeWRYbFNsV1NIRnJtQmtqZWtRTjlZNHI3VVdSRG54VVliRTlTUzg2c0tKMHA0WlE?oc=5",
+     "tier": "B",
+     "score": 1
+    },
+    {
+     "title": "디티에스 주가, 급등세... 무슨 회사길래? - 금강일보",
+     "source": "금강일보",
+     "date": "Wed, 16 Dec 2026 00:55:40 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1sNm9xSUdvYXBfZVBvN1MtNzlwQThxcWltNHdzZUR0Z0s2Y1JoNjJlbnJjUkdtOEZ0RkYxWGs5clB5c19sRDZUTS0wQ2VvT2l5SjFvcTVHeFEta3ZsZjl1aUFESnNnNEN5T2c?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "삼일PwC “중복상장 규제, 투자 단계부터 선제 대비해야” [시그널] - 서울경제",
+     "source": "서울경제",
+     "date": "Tue, 15 Dec 2026 08:59:38 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5qSVAyQzh2NkkzR1NVSnRlQmVmME5QUDNXWEVlaDJGUGIyM2ZPUG45d2NfVkhkVkk0aWJscVZ6V3NyNGZSNFpmYnk1WjNpaHhuQ0HSAVNBVV95cUxPM3B5NERuZ0NWZGszVGxkZVlYbFRwQnRtN1o1Z3EwTElHVUR6VnFTdll2aDlzWDB0VmRKM2JTUUItOHM4bXBkQlFyYktmSFotaVJ1RQ?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "서울공대/디티에스, '다산 혁신 창업 펠로우십' 운영 협약 체결 - 베리타스알파",
+     "source": "베리타스알파",
+     "date": "Tue, 15 Dec 2026 01:05:41 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAzVWFtLXdGY2Q3ZVQ5SmV6UVk3ZEd3Z0JTcms0c1E0MUFVM2NQbnRYQlg4UVhiXzRHNV9EVW84UnB0VUVUUmVCbEdtUk9CdTFxZkdVX3llbF80UlZJdVJQRTc1SERIaDdMUjljTA?oc=5",
+     "tier": "B",
+     "score": -2
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "정책·정부",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "정책·정부"
+   ],
+   "themes": []
+  },
+  {
+   "date": "2026-12-16",
+   "code": "370090",
+   "name": "퓨런티어",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 22.874493927125506,
+   "gap": -4.858299595141702,
+   "tv": 8423284370.0,
+   "vol_ratio": 28.631548758748185,
+   "close": 6070.0,
+   "pctb": 0.9671191569821496,
+   "bw": 0.2945577162586422,
+   "bw_pctile": 0.48333333333333334,
+   "squeeze": false,
+   "rsi14": 80.44554455445544,
+   "ma5_gap": 0.05917667238421953,
+   "ma20_gap": 0.13759355210132407,
+   "ma60_gap": -0.010449704537108251,
+   "ma120_gap": -0.13739413870376294,
+   "ma_aligned": false,
+   "ret5": 0.11136107986501687,
+   "ret20": 0.17479191438763375,
+   "ret60": -0.15843270868824533,
+   "from_high": -0.7390385631273111,
+   "from_low": 0.37222222222222223,
+   "vol_ratio_prev": 0.5452867694584124,
+   "tv20_avg": 216030362.0,
+   "tv_prev": 132530320.0,
+   "prev_chg": 0.06926406926406936,
+   "up_days": 2,
+   "prev_close_pos": 0.8764044943820225,
+   "fr": 7.19,
+   "price": 4940.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 22.874493927125506,
+   "close_pos": 1.0,
+   "upper_wick": 0.0,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "오후 이슈 [자율주행] : 스마트레이더시스템, 퓨런티어, 넥스트칩, 텔레칩스, 스트라드비젼 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "date": "Wed, 16 Dec 2026 02:20:17 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56eC1SSTh1NENGMEZydDZrYkItTU1QZnVLZTEwSnJCSFNxZkprNG1seWlLVi1nY2FmdGVuNVlvQmo4SGw3aC1Oa002YVpqZGRtbHVfMzMzeEk2QQ?oc=5",
+     "tier": "A",
+     "score": 4
+    },
+    {
+     "title": "[특징주] 퓨런티어, 자율주행 테마 매수세 유입에 상한가...전장용 카메라 자동화장비 부각 - 와이드경제",
+     "source": "와이드경제",
+     "date": "Wed, 16 Dec 2026 01:28:10 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54YWRKTkFtZmF5TWxCNWRQM1d6RjZlNDl6ZUhiaVdzWFpWVzMyaDhTdENDM0NmNzRiT3N3ak9vNTg3TUdtM2lRMGJ2bC1VZ2FmWkdnalBSYUdyVkZYb2ZSYnEwYlNNRWJDcVBJUA?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "퓨런티어·스마트레이더시스템 주가 상한가…테슬라 자율주행 호재, 수혜는 다르다 - 톱스타뉴스",
+     "source": "톱스타뉴스",
+     "date": "Wed, 16 Dec 2026 01:59:40 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1tUkt1czZ3Z0szVnZLdFMwN0FBMUVhY0hySG9DMHp3OFNyeW45aWNZUXc2Q2NSbHRWUzFvQUZZYWpmU1VZNXc2RnBrWmtYTkRSUXc0cVUyLXFMb1JGT05OY0gwSWZuVkNvY1NOR0JjdS1RUQ?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[특징주] 테슬라 자율주행 EU 전역 허용 기대에 관련株 급등 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 00:48:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE04WThMVUhqUDhRdkRmam8wZm5xYXVTLWZucExoYUtObHY0aWQ2cDdhVlJnSl9KM0ptYjQwai1vWmtORGJ1bm00MzlieHdXamNHVUgySTBvZ3BxZVhC?oc=5",
+     "tier": "A",
+     "score": 0
+    },
+    {
+     "title": "[특징주] 테슬라 자율주행 EU 승인 기대감…스마트레이더시스템 '上' - 이투데이",
+     "source": "이투데이",
+     "date": "Wed, 16 Dec 2026 04:24:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SLWRIbk9SbndkNHVmVHZ6UkkxMWlsNVpBOXhrblYtRkE4WHc0b0drSF9vTVdvbUhDOWpMcVZnbXhHWkY0ZGs5NnVqUjQ2U2tFb09CSA?oc=5",
+     "tier": "A",
+     "score": 0
+    },
+    {
+     "title": "[특징주]테슬라 FSD 유럽 승인에 자율주행 강세…스마트레이더 30%·팅크웨어 25% 급등 - 아주경제",
+     "source": "아주경제",
+     "date": "Wed, 16 Dec 2026 00:54:52 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50VkNaOERxWFVfcjc4cUFNS0dHUWVENHFOVk5JbEhVemN0T1hTRVZIU3k2OThXa2NObjhCVTRZWjV1STE5bDJ2WFdlSWwtMGY0VGQ2Vms0UER1QdIBWEFVX3lxTE1fQmZzd3lSbDhSSmlWU05XOVJtNGNxSjZ3UmdfVk1FdC14RXNlakRoV19jMDFaQU5VblhDRVI0WGE0cDhYby1PSGlWUDNaLXJVRmJlemtLN1Y?oc=5",
+     "tier": "A",
+     "score": 0
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "임상·허가",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "임상·허가"
+   ],
+   "themes": [
+    "자율주행"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "008970",
+   "name": "KBI동양철관",
+   "market": "KOSPI",
+   "pref": false,
+   "chg": 20.87033747779752,
+   "gap": 1.6873889875666181,
+   "tv": 37245603711.0,
+   "vol_ratio": 28.4989446590626,
+   "close": 1361.0,
+   "pctb": 0.7960840835874949,
+   "bw": 0.23620109847683265,
+   "bw_pctile": 0.5,
+   "squeeze": false,
+   "rsi14": 75.82938388625593,
+   "ma5_gap": 0.015329125338142457,
+   "ma20_gap": 0.06993538578487257,
+   "ma60_gap": -0.04442652862052865,
+   "ma120_gap": -0.024157729390098526,
+   "ma_aligned": false,
+   "ret5": 0.002671415850400649,
+   "ret20": 0.11928429423459241,
+   "ret60": -0.03678357570573143,
+   "from_high": -0.5188034188034187,
+   "from_low": 0.2651685393258427,
+   "vol_ratio_prev": 0.7534146347281219,
+   "tv20_avg": 1005621780.9,
+   "tv_prev": 818007472.0,
+   "prev_chg": -0.0035398230088495852,
+   "up_days": 0,
+   "prev_close_pos": 0.8484848484848485,
+   "fr": 1.14,
+   "price": 1126.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 22.912966252220258,
+   "close_pos": 0.9094488188976378,
+   "upper_wick": 2.0426287744227354,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "트럼프 '알래스카 LNG' 재언급에 KBI동양철관 19% 급등[핫종목] - 뉴스1",
+     "source": "뉴스1",
+     "date": "Wed, 16 Dec 2026 02:57:13 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HSllXR2JHYk9pMjVXVmliMGdXWFhHbWZ3TGx4UF9xX080dmVNbEdkNGduZWFvaERINGk2NU1BbWJBSmdyU3Y4RUJsTmxSaU5wZDNHRU5KcXU4R1k?oc=5",
+     "tier": "A",
+     "score": 5
+    },
+    {
+     "title": "KBI동양철관, 현재 11%대 상승하며 강세 흐름 - 재경일보",
+     "source": "재경일보",
+     "date": "Wed, 16 Dec 2026 01:23:56 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBZLWZRY0NVZkpqYTAzU2ZpeUY1UXV1MGdBWFA2TC1UNXM4TUx2STFsZDBhSHdWc0Nrb09xQ05IS2hqX2Rab3lPb1FtRQ?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "\"알래스카 LNG\" 재언급한 트럼프…KBI동양철관·금강철강 강세 - 뉴시스",
+     "source": "뉴시스",
+     "date": "Wed, 16 Dec 2026 01:00:27 GMT",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4zeVRINnBsZGlUT3BFVVM2S3B0TTlmX0tQN0JrUHRhcGtlNGJOOWNyb2VHTkhDV2R4cHpMNTZYdWtQcWxOWUlWQi1GdHZiQkdEM044T2JCR3ZBT1g0cFZGSF9sOXhJQU9pR3NyaFREb1VYLVJ1YjlKTNIBeEFVX3lxTE4zeVRINnBsZGlUT3BFVVM2S3B0TTlmX0tQN0JrUHRhcGtlNGJOOWNyb2VHTkhDV2R4cHpMNTZYdWtQcWxOWUlWQi1GdHZiQkdEM044T2JCR3ZBT1g0cFZGSF9sOXhJQU9pR3NyaFREb1VYLVJ1YjlKTA?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "KBI동양철관 주가 급등세... 왜? - 금강일보",
+     "source": "금강일보",
+     "date": "Wed, 16 Dec 2026 01:29:41 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBwbHloOHVIWVYwT0dkRWpfOVBpTlNITXZXVG1QdzNrdk41SnB4b19pb2JRYnhUN1FId2I1aDBZbGlxeDUzT21sRGNDLUc2YzFlcEZ0eFVDRzZCTXlvUy00R054X0lJdjdSQnc?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "특징주, KBI동양철관-강관업체 테마 상승세에 16.37% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 00:53:07 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA5ak1oUmVaY09kMWpoVHNEUTNuYU5vYVN0LTkybGt2NjN3UGFPZDBGdllNQkNvUmpCbUxCQWtESkpVZG9HaTRiNnFId1hmUDN3NVE?oc=5",
+     "tier": "B",
+     "score": 0
+    },
+    {
+     "title": "강관업체 관련주 대체로 강세…KBI동양철관 17% 급등, 이렘·하이스틸도 상승 - CBC뉴스",
+     "source": "CBC뉴스",
+     "date": "Wed, 16 Dec 2026 01:37:40 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9fa3Q0RTNNb3k0Zklkd3d5aWZuSlJBeVVUT2VpbXBMOEpqeVdwV0ZaejBmb1AtQTVxMHhYTjNiMDFBbEZnMlpUc01Hd2FQcl9Bb1hQOXFrcXFWTE5jSG16ZXNBbzVxX2JV?oc=5",
+     "tier": "B",
+     "score": 0
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "상한가·급등"
+   ],
+   "catalysts": [],
+   "themes": [
+    "철강"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "000700",
+   "name": "유수홀딩스",
+   "market": "KOSPI",
+   "pref": false,
+   "chg": 20.629699248120303,
+   "gap": 20.676691729323316,
+   "tv": 42691699990.0,
+   "vol_ratio": 78.97818728800782,
+   "close": 12835.0,
+   "pctb": 1.4890819013355385,
+   "bw": 0.5767770131338366,
+   "bw_pctile": 0.9916666666666667,
+   "squeeze": false,
+   "rsi14": 88.5665529010239,
+   "ma5_gap": 0.39742579458891525,
+   "ma20_gap": 0.570479704797048,
+   "ma60_gap": 0.6438356164383561,
+   "ma120_gap": 0.6861232898420582,
+   "ma_aligned": true,
+   "ret5": 0.6344086021505377,
+   "ret20": 0.6996805111821087,
+   "ret60": 0.607250755287009,
+   "from_high": 0.0,
+   "from_low": 1.1280000000000001,
+   "vol_ratio_prev": 0.9360626323266965,
+   "tv20_avg": 289885755.5,
+   "tv_prev": 413257600.0,
+   "prev_chg": 0.2991452991452992,
+   "up_days": 3,
+   "prev_close_pos": null,
+   "fr": 21.89,
+   "price": 10640.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 20.770676691729317,
+   "close_pos": 0.25,
+   "upper_wick": 0.09398496240601503,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "주식등의대량보유상황보고서(일반)",
+     "rcept_no": "20261215000258",
+     "filer": "최은영"
+    }
+   ],
+   "news": [
+    {
+     "title": "[특징주] 유수홀딩스, 사흘째 급등세… 장 초반 20%대 강세 - Chosunbiz",
+     "source": "Chosunbiz",
+     "date": "Wed, 16 Dec 2026 00:44:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZWc1bTNSVFZIS2dfS3psNVlHMERzUkFIY183NWJTV1hQTXk1eWlKeFJNanBYUjdJWjBCbXZIbjd1cDMxN0xaUjk0c1dkWFVwYkJ6dGJPb1hhVXQxeERUaTBIRDNFQk5FeFd0MTAzWUJ3UkxGRkM1UXl2cjRTOUlJSjg4OEtWNzlN0gGcAUFVX3lxTE1XR2MwOVo4RHVQTTVTRGRERVRET2puWmNmTmtQSGlRTFJwVEtvT1QtVUtqclYxQmQzenRNcWgyOHVCTnNSRHpuQklqUWVvOGlIZ2dER0tjOWI3MFNqSlZsZk1XQ3NEalRMY2Zuekh2MVRxNld5LWx0Q1hOaEhRWlRxdm8xaExraWg5b3M3REtuMUpFOGlDZkxJTVM2cg?oc=5",
+     "tier": "A",
+     "score": 7
+    },
+    {
+     "title": "유수홀딩스, 3연속 급등출발…공개매수가 근접 - 머니투데이",
+     "source": "머니투데이",
+     "date": "Wed, 16 Dec 2026 00:19:59 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBlRWtPMzdzajgzUkEwTXVIeXBFUnZkLWtKS3cxQ1FMeGFXcmlwVVpFa0NFSzlpZzNaY25oWHd2N2d5N3l2LTBmTXVlU3Jyb3kwd0c2Tks3VHV0VnVqaWRVNkV0NXhFOWZT0gFuQVVfeXFMUFZaLVhvdmtKSWxob0h2YVoyQzRDbW41MFZlTVBMVXU5Y0VqU0d3SUxUSmRWYjh3ZDRPV2tjT3lKZi14SXkxcmhUcENrWEVoTEhzMEx0ZFBKZGRRdmIwZGNfMGxsYzZOTlBDcV9SeVE?oc=5",
+     "tier": "A",
+     "score": 7
+    },
+    {
+     "title": "[ET특징주] 유수홀딩스, 경영권 매각에 주가 사흘째 강세…20%↑ - 전자신문",
+     "source": "전자신문",
+     "date": "Wed, 16 Dec 2026 02:21:51 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5YRUVYMlQ3b0pPWm1XeVhxMEx4b0VBblVKREMxOVRTZ0FXc3Zka0F0c1F6VzVNUjRUN190bmZQYk80dHBfVml1ODNkakNjdw?oc=5",
+     "tier": "A",
+     "score": 7
+    },
+    {
+     "title": "[특징주] 유수홀딩스, 이틀 연속 상한가 이어 20% 급등…공개매수가 근접 - 아주경제",
+     "source": "아주경제",
+     "date": "Wed, 16 Dec 2026 00:14:43 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9YZkJIZTEtWmNaRDFZbFhkMjgzSW9qekhLZ0JsNFNQb3JfNWdIdlkwTFpXWXFrbnFuRkZOeURWd0o2NXBTdVhZOGc3T1czLWV0b0gtdV9DMTY4Z9IBWEFVX3lxTE8zNFhaM1M4cGtOWTVUNHlTb3lES0NNNHFTLTg2amhmUjN0S0lSSDhqeHdCZVAzdmk4R05ZbUJ2VlhSeFBxamZVOE5CYU1BRlc1OWQ5Vm9mbmE?oc=5",
+     "tier": "A",
+     "score": 7
+    },
+    {
+     "title": "[특징주] 유수홀딩스, 스틱인베 경영권 인수에 이틀째 상한가(종합) - 연합뉴스",
+     "source": "연합뉴스",
+     "date": "Tue, 15 Dec 2026 06:42:27 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBreFk0WTd0WnNpc0VXcndIb0JnYlVqeTJaRkI5Wjg1blRveDNqY19zMlZBZHJpazNpbjVCYUxwNGF0TW56enZzQmZMelM1QVVkQ3hFODlpLTJVOWPSAWBBVV95cUxPTGFUODhINnVxQVpZWlRkVDlzSWpQdXk5U2d3QUZ2V1FnQWZHX1liS3lnUkowWlo4RGRJbHZDWWhLNzdUM2cwTWJhN1NhbWtyV1o2NmdERENpTUFkWWU5SjA?oc=5",
+     "tier": "A",
+     "score": 7
+    },
+    {
+     "title": "유수홀딩스, 공개매수에 이틀 연속 상한가 - 머니투데이",
+     "source": "머니투데이",
+     "date": "Tue, 15 Dec 2026 16:54:57 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGZi1wWUxFcnU4VjlRY0JyNnY3S0loMDZldll2dExNWTRNbFBQUVNyM1FlT2l4UEJORHBla3VuMFdsNTl4cU1SeEl0ZnhaQjNCUUhIUkJmclNfSHVvZ1pSNHUwS1RVeWJk0gFuQVVfeXFMTk5IWFNkTjNrdkpZUFZ4UE02Tzk1RElQOWJrLVMtaW01ZmJLY2lkYmZFRlZMbjA1bXdnbmxLbzc1LTZyS0xKMlpmZi1QVWhmSWY3eEdFa0hCWnpsbEJvcHlRSHRpN216SUV3amphQmc?oc=5",
+     "tier": "A",
+     "score": 7
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "M&A·지배구조",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "M&A·지배구조"
+   ],
+   "themes": []
+  },
+  {
+   "date": "2026-12-16",
+   "code": "149980",
+   "name": "하이로닉",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 18.60795454545454,
+   "gap": -0.14204545454545858,
+   "tv": 1244985000.0,
+   "vol_ratio": 35.46833184656557,
+   "close": 4175.0,
+   "pctb": 0.354820614383268,
+   "bw": 0.15119599607013098,
+   "bw_pctile": 0.275,
+   "squeeze": false,
+   "rsi14": 52.14285714285714,
+   "ma5_gap": 0.014409221902017322,
+   "ma20_gap": -0.021950541817171487,
+   "ma60_gap": -0.12155557866278466,
+   "ma120_gap": -0.20043158522388482,
+   "ma_aligned": false,
+   "ret5": -0.0014184397163120588,
+   "ret20": -0.08571428571428574,
+   "ret60": -0.2589473684210526,
+   "from_high": -0.6298633017875921,
+   "from_low": 0.07317073170731714,
+   "vol_ratio_prev": 1.7568903451234448,
+   "tv20_avg": 29990646.5,
+   "tv_prev": 49734080.0,
+   "prev_chg": 0.01734104046242768,
+   "up_days": 2,
+   "prev_close_pos": 0.9354838709677419,
+   "fr": 1.33,
+   "price": 3520.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 27.840909090909083,
+   "close_pos": 0.6844660194174758,
+   "upper_wick": 9.232954545454545,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "하이로닉, 극초단파 의료기기 ‘미글로우’ 美 FDA 510(k) 승인 획득 - 이투데이",
+     "source": "이투데이",
+     "date": "Wed, 16 Dec 2026 04:26:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tNnJoUzVYRUQ2VVZfQVZGTHptLUpPRjlNbVRyQ1lmQlQ2dXBXVm5oX2lvVTFZNjNqend5R3BqTjNia2tGYlN3ZUZOdWJiMUhQUnkweQ?oc=5",
+     "tier": "A",
+     "score": 7
+    },
+    {
+     "title": "하이로닉, '코리아더마 2026' 참가 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Tue, 15 Dec 2026 00:01:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5lb0NTMDFqSVNnY2tTcWJrVnctVzk3YVRlTDN4UmhKTzAwLWFlOGZ0QXF2d0VmdWgyYTFyWmw0NFlRNmZjeUF6ZG9lQ1pGS1cyUTlOUlJlT2JMQkV0?oc=5",
+     "tier": "A",
+     "score": 5
+    },
+    {
+     "title": "하이로닉, '코리아더마' 참가…미글로우 등 주요 제품 전시 - 뉴시스",
+     "source": "뉴시스",
+     "date": "Mon, 14 Dec 2026 23:29:14 GMT",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vOWp3WXlLbUhaY0YtYV9KRF9MVVRLcnA4dTBvUGlhVUxEeWsybkljcmU1R2xGZGU4ZklMTjVGbXhEc3J6RmpVZ3pTam4zbnlrTm9ETjM0ajNWVlZtc1ZTSmk4NXlwVE9PcUdNVklOV3FITVd3blJCQtIBeEFVX3lxTE9vOWp3WXlLbUhaY0YtYV9KRF9MVVRLcnA4dTBvUGlhVUxEeWsybkljcmU1R2xGZGU4ZklMTjVGbXhEc3J6RmpVZ3pTam4zbnlrTm9ETjM0ajNWVlZtc1ZTSmk4NXlwVE9PcUdNVklOV3FITVd3blJCQg?oc=5",
+     "tier": "A",
+     "score": 5
+    },
+    {
+     "title": "하이로닉, '코리아더마 2026'서 주요 의료기기 전시 - 아시아경제",
+     "source": "아시아경제",
+     "date": "Mon, 14 Dec 2026 23:16:55 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBFTHZJaG51d2dUaWYzQTN4ZkF0YUE4bTRsZ1VUUG91UG1PSEk2MndfbWZIcGZsZ2VkWUhzMzNfblFMUVRFY0NtcG9xRkRwN2drRklKMGpfZ0gyTnlMeWdvag?oc=5",
+     "tier": "A",
+     "score": 5
+    },
+    {
+     "title": "하이로닉, ‘코리아더마 2026’서 미용 의료기기 기술력 선봬 - 팝콘뉴스",
+     "source": "팝콘뉴스",
+     "date": "Mon, 14 Dec 2026 23:29:28 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5EclBHVDNMZnRQSV91MkFIMU5DckpQQWdUYTI2Q055ak45ZE5maEtvWFVNSjVtS3ppcTBBeld3NjBmbjdKUU15TGo2Z3JIYlhOaVRQTnU1RS1LbkxHOVowOWQ0TDlKYVh6NUp6WWFn0gFyQVVfeXFMTVFMTy1QSENJWHRvNGpHb3p2bzZjaHFmZVpGVk5tTEN6c0V6cXNzNWZGMFBMRlgzbXBlZldlMlBETDI4YkhYRXh2QzZEY2pObWQ3SWN2VGNZMHl1S1lWRmVEWFBiRnR2aWRWT05FTk8xVlV3?oc=5",
+     "tier": "B",
+     "score": 0
+    },
+    {
+     "title": "하이로닉, '코리아더마 2026'서 의료기기 3종 전시 - 데일리바이트",
+     "source": "데일리바이트",
+     "date": "Tue, 15 Dec 2026 00:01:58 GMT",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRkFIQ0t3ZkdCOWphQ0w1SWlRMjRJMzQtOHViYXhHbnp4NUNZTEZBU2RwRGZBVndGQUNZdjg3VmhmVFpNOXI3RWdyanYzbWEzZUp4cDRIYTBqWDFYNUlfY2Z0YS0wR3BTUURYdkpZU3dlbU5ZSGlubUo3WjNGalFvYWhFUm9udw?oc=5",
+     "tier": "B",
+     "score": 0
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "임상·허가"
+   ],
+   "catalysts": [
+    "임상·허가"
+   ],
+   "themes": [
+    "의료기기"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "950200",
+   "name": "소마젠",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 18.16283924843425,
+   "gap": 0.20876826722338038,
+   "tv": 7117447170.0,
+   "vol_ratio": 109.97199320490873,
+   "close": 2830.0,
+   "pctb": 0.12203348197005238,
+   "bw": 0.11744169209163746,
+   "bw_pctile": 0.15,
+   "squeeze": false,
+   "rsi14": 47.76119402985074,
+   "ma5_gap": -0.022448979591836782,
+   "ma20_gap": -0.04438902743142148,
+   "ma60_gap": -0.13595093500090194,
+   "ma120_gap": -0.17148334462429915,
+   "ma_aligned": false,
+   "ret5": -0.022448979591836782,
+   "ret20": -0.09962406015037595,
+   "ret60": -0.22866344605475042,
+   "from_high": -0.4893390191897654,
+   "from_low": 0.05506607929515428,
+   "vol_ratio_prev": 1.8925980347139315,
+   "tv20_avg": 57247184.5,
+   "tv_prev": 98714715.0,
+   "prev_chg": -0.026422764227642226,
+   "up_days": 0,
+   "prev_close_pos": 0.36,
+   "fr": 0.0,
+   "price": 2395.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 29.018789144050096,
+   "close_pos": 0.6708860759493671,
+   "upper_wick": 10.855949895615867,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "메타·구글 美18억달러 바이오 AI 프로젝트에..소마젠, 빌리언 셀 프로젝트 합류 - 데이터투자",
+     "source": "데이터투자",
+     "date": "Wed, 16 Dec 2026 02:38:24 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1hcm5ZRXB0Z3lEYkZoTjFMWEtHYnJkcVhkbzVoSGlHV0ZTakJ4dVh1TjUxb3Y1VS1kQk5WbVJjSG1CS043RjJ3Q192WkJ3SUhiMU5GUkhPeFQtbGZmX1BBT3lqUlpLWG54VmNZT1RZSVJYeHc?oc=5",
+     "tier": "C",
+     "score": -4
+    },
+    {
+     "title": "김우택 회장, NEW 주식 14만4271주 ↑…지분율 37.02% - 데이터투자",
+     "source": "데이터투자",
+     "date": "Wed, 16 Dec 2026 04:32:07 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBRNzNyaVBaN2tlLXRYWlRlZlNTdFV4MFVPbm50NXRCbDJCSHNfLU1tanhUQUtfbEZ5X3hMQlg1azIwS1V0OVNocUJsR0thV2dZUlZjTnVRbXM2MXlTS3FxRnlIbG9xZi1BdkhtRzJHOWwwM2M?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "갤럭시 디지털, 4억 4500만 달러 규모 만기 교환사채 전액 상환 - 데이터투자",
+     "source": "데이터투자",
+     "date": "Tue, 15 Dec 2026 22:16:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1HWlRQVUNheTBfWFc4VW9qQWRwd3EtclBGSGZ0NkJCZ01pTlVrNXl0Z0tGeUFDY1o2QzZ5UXQ2YmpxNGFMTDVJcVZiN3JiWFhTS1dkanJLQ1pXTG1HdmY3RG1KU184MjVHNUk4TUF0UDZadGM?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "펄 다이버 크레딧, 11월 말 기준 주당 순자산가치 9.04달러 - 데이터투자",
+     "source": "데이터투자",
+     "date": "Tue, 15 Dec 2026 22:01:29 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1WRnZhTDRkMzhzOTRWbkRSRml2X1BDRm5QUEVDVlpjcDJ3WE50VEVVLXNKSWNpQm44UV9BQ0xXZVd0VlN0UlpzMHFxSEo1NUdhMzZaN1duNUVaTzFCWV9zbG1hQlpNclA1cEZCV3ZELXRqMFE?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "제이피모간 체이스, 30억 달러 규모 후순위채 공모 종결 - 데이터투자",
+     "source": "데이터투자",
+     "date": "Tue, 15 Dec 2026 21:18:19 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE52amVGWFViM2dXTmRTMHRacHdjN0NMc19fVXpFQjU2Sm5JczhuNXhwZ1hGdDZzaWtlQ2twSEhKV0xYc3VudURRaVlkTWoyVVY3NU53RjN3RDI1WnRNWExPajNNVUYwZHMwX2JUQ3NyeWlGY0k?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "호라이즌 뱅코프, 주당 0.16달러 배당 결의…내년 1월 15일 지급 - 데이터투자",
+     "source": "데이터투자",
+     "date": "Tue, 15 Dec 2026 21:15:11 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1kVjIySUtzRVFpRTJhX3ZydFdYVEd3eVNNRkVRdTJBLUVZeGo2cnF1eFJ4RUg3OUV2RWZLT0JTSkpDZV9RZHZvZGh5NmV1dUdrcmthSXF6Tmk3Y3NEUkZsMEl6dHRCTDdENll4elVRN3pZYlk?oc=5",
+     "tier": "C",
+     "score": -7
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [],
+   "catalysts": [],
+   "themes": [
+    "AI",
+    "바이오"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "053580",
+   "name": "웹케시",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 17.966903073286055,
+   "gap": 9.92907801418439,
+   "tv": 93517071040.0,
+   "vol_ratio": 55.26708147435143,
+   "close": 9980.0,
+   "pctb": 1.4522197379662076,
+   "bw": 0.3655666219975813,
+   "bw_pctile": 0.9916666666666667,
+   "squeeze": false,
+   "rsi14": 80.0453514739229,
+   "ma5_gap": 0.2466843501326259,
+   "ma20_gap": 0.34809975300772855,
+   "ma60_gap": 0.2794273327620105,
+   "ma120_gap": 0.2758256673201629,
+   "ma_aligned": false,
+   "ret5": 0.2798789712556733,
+   "ret20": 0.4006622516556291,
+   "ret60": 0.23503649635036505,
+   "from_high": -0.24933451641526172,
+   "from_low": 0.5522935779816514,
+   "vol_ratio_prev": 56.8216011985601,
+   "tv20_avg": 1346109542.0,
+   "tv_prev": 21272940720.0,
+   "prev_chg": 0.31981279251170047,
+   "up_days": 2,
+   "prev_close_pos": 1.0,
+   "fr": 2.12,
+   "price": 8460.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 23.758865248226947,
+   "close_pos": 0.6370370370370371,
+   "upper_wick": 5.791962174940898,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "웹케시 주가, 14%대↑... 지역화폐 확대 기대감 - 머니투데이",
+     "source": "머니투데이",
+     "date": "Wed, 16 Dec 2026 00:32:12 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VQUJQRWZxVGQycTlMRWU0dV80QzE4RVE4QW9jVUF3T0R2dHNIME5MYklHVW9NTzBIajYxYV9wSXJWSndPYnliQU9XaTFmWVU5RV9SVnM5QVpWQWRyUGY2ZXptMTB6UVNk0gFuQVVfeXFMT0U0NG9DZW1yWGU3aVZxSjRETnFzLTBGS2JfSV8yc1lvc09IS0kzem94eTNVVFJDakJoQjFhTm9Ud2dLT2Y0djRjYmMwUThSZVJrNHBVcVhrbnlwdlNibWFNb192M01oVk95SDNuR3c?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "[특징주] 웹케시, 현재 14%대 급등세 기록 - 재경일보",
+     "source": "재경일보",
+     "date": "Wed, 16 Dec 2026 01:22:31 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1yTVFWRlNtUUxpU05UTDBjLUZOR0dCQVh2NjRFT29FZTNuYktSZlVVc09iZzlBT0NuNF9haFpuSm5jV1AzRXBQSUNiWQ?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "[마감분석] 웹케시 29.95% 급등하며 8460원 상한가 마감 - 재경일보",
+     "source": "재경일보",
+     "date": "Tue, 15 Dec 2026 06:47:36 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBmQ1JOdHZkNGxCdjRhSGhTOVZXaHFyVnNRamJJYUNhYzM5WjNycDhRUlBwbDAxZlFKQWlnTjBfTzdGYWtIalJfSDVyUQ?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "웹케시, PFCT와 업무 협약 체결… 신용 분석·여신 전략 영역으로 금융 AI 사업 확대 - 미디어픽",
+     "source": "미디어픽",
+     "date": "Tue, 15 Dec 2026 08:16:06 GMT",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE52djFfMWdWQWRrVHVXQ29WLXhOMnM1UlRIV2dJWHhqLXY2LTMtNFBZLVUxWERRU2xyRW9td21wQ1R2bHBkMmdWWFc1am1xVWhtLVhGZmxqNWMwMDNlS1ZnVHczci1OMjgtSjFj?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "[특징주] 웹케시 장중 23%대 급등 8000원선 돌파 - 재경일보",
+     "source": "재경일보",
+     "date": "Tue, 15 Dec 2026 01:22:44 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBHZmczdGpCNjBJTDFLbi1jbGRESTF3VDgwckRWalJ2RUR1QkFTMXV1aGdqNFRkSWRfWGNYUTlOV0dmOU9jZGJyY3Vtdw?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "[고래사냥] '웹케시·더즌·한컴'! 내일장 고래 종목은?! - MTN 머니투데이방송",
+     "source": "MTN 머니투데이방송",
+     "date": "Tue, 15 Dec 2026 14:35:14 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1MdUg5RG5CZXFzRy1BblRzc2JEekhsLWJmTlVCRUxzeEUteWhIWWJac1hRT1BndWFkTnE3enJoUmhyVEgzVTU3ZU1lTmlGVXFKRG5MdVVCVWZvZWlub19j?oc=5",
+     "tier": "A",
+     "score": 2
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "상한가·급등"
+   ],
+   "catalysts": [],
+   "themes": [
+    "AI",
+    "금융"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "036540",
+   "name": "SFA반도체",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 17.942583732057415,
+   "gap": -2.631578947368418,
+   "tv": 99108105520.0,
+   "vol_ratio": 2.9511431389707714,
+   "close": 9860.0,
+   "pctb": 0.4030098933569993,
+   "bw": 0.21199260778360318,
+   "bw_pctile": 0.03333333333333333,
+   "squeeze": true,
+   "rsi14": 52.668213457076554,
+   "ma5_gap": 0.011371884829421752,
+   "ma20_gap": -0.020561185636459478,
+   "ma60_gap": -0.07296518074961189,
+   "ma120_gap": 0.13404625714996277,
+   "ma_aligned": false,
+   "ret5": 0.025766871165644245,
+   "ret20": 0.020757020757020683,
+   "ret60": -0.06278026905829592,
+   "from_high": -0.32417138237671783,
+   "from_low": 1.2382864792503345,
+   "vol_ratio_prev": 0.42235922152097244,
+   "tv20_avg": 29593967080.0,
+   "tv_prev": 12600133480.0,
+   "prev_chg": 0.018270401948842885,
+   "up_days": 1,
+   "prev_close_pos": 0.8541666666666666,
+   "fr": 8.48,
+   "price": 8360.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 20.693779904306233,
+   "close_pos": 0.8866995073891626,
+   "upper_wick": 2.751196172248804,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215900025",
+     "filer": "SFA반도체"
+    }
+   ],
+   "news": [
+    {
+     "title": "[장중수급포착] SFA반도체, 외국인/기관 동시 순매수… 주가 +4.19% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 01:15:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Cb3R2THllQU5IZGlIeU1jMnlSYlNUbFkxUUNNeXF6VUtsM0dFYXd6cy05TWpaTUo5T2NTaGNGeUxMM2xhYkJrVkxTZkRyTko4TmlXVGp4U2dLbXpV?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "SFA반도체 주가 17% 급등…기관 315만주 순매수 이후 외국인 가세 - 톱스타뉴스",
+     "source": "톱스타뉴스",
+     "date": "Wed, 16 Dec 2026 03:49:02 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1tOWlpOFZuMlVJNFZqQ0FTQzItU1VrUi1zeXZXV2FOejl5OVNLSFhKeHI5YzhXOE00cTZidkNmNndDNlVGdExPVjFQS0VaRXVsOE0tM0xtM19mRkEtaHdwUzVtd25IYXczT0R3V1g3cjIzZw?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[특징주]동원파츠, 반도체주 반등 타고 14.88% 올라…3분기 누적 영업익 224억 원 - 남도일보",
+     "source": "남도일보",
+     "date": "Wed, 16 Dec 2026 03:47:48 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE13VGx6dVowUUdCYldjYmI0VEQ3X1V4Y3JqRU5YWlhrQTctdnM1RjJpcVc3a1E5eHhnTDhvVlZsanh5VXd2SXpGRk5wbHpKbnUxOGQzSGxLd0hPWjFDX1pPTGhkUi1MZ0RFdEQwR9IBcEFVX3lxTE1INmM3SmdDSUNDNFE0ckxKZDNaeWQxb2tIWmkwWS1IemZjb1pwM1BQVVdZSlN4d0pSSXNmX2VkcGUtcE9LQnZxV2NGa0JYQW5HVTAyeWVwOVVfV2taSWxROFdvQXhxcWlVMW1Ca3JNYk8?oc=5",
+     "tier": "B",
+     "score": -3
+    },
+    {
+     "title": "코스피, 기타법인 매수에 힘입어 외국인 매도세에도 '상승 탄력' - 베이비타임즈",
+     "source": "베이비타임즈",
+     "date": "Wed, 16 Dec 2026 04:23:04 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaRnhqbS0yU3NkbVhRY04yX2g0OElfeVVyVGV1TGtEQnVkUWFKblhYdy1VSlFkb1c4allJb1IwaDhSRHZpbGlUMkFjYnBtWmZ1NHFzVE93MUtvUS1nYTRva1dtYmpWUFAyaDRuaQ?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "[특징주] 외국인 '카카오페이·더즌' 매도…기관 '제주항공·엔키AX' 매수 - 뉴스티앤티",
+     "source": "뉴스티앤티",
+     "date": "Wed, 16 Dec 2026 02:32:27 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE96aTlTR2xGR0Nsbk03S3dQSUp5MVBGSVMzRk5mTGtjZVRIdWQyempRS3l3X1NfNkdwVXY3ZTR1eDVGMDdwSzVYdFA2cm9NM3BKTEQtaklSYUFEU1dKQ3QwaEhFRHh1Yl85SUE?oc=5",
+     "tier": "C",
+     "score": -6
+    },
+    {
+     "title": "고금리·AI 투자 신중론에 반도체 매도 우위… 원익홀딩스·케이씨텍은 무슨 호재 있나 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 06:56:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9MZkVmNVF2YUM3YTRRZHZiZDNCRl85UG04WXAxVTk5bzlRTWd4eHFvajNNWnhaZnFWRG1rUWJScEJ4VVZoZkdVY2g5eTRkUHNncDVhcDBlbVdXNGNGY2FWMC15VTc0dmtJb2VnSjBUQm1NQ1XSAXdBVV95cUxOUkdoX2FwLWhLYl9wUkhPbXFRd2Q3T21qb25aQjk5N1VpbUU5VkU2SUNVcFN1WHpraXJ3Yl9pN1BxZzV6dEhsa1FvNkJKZ05MWGZUMU9GNWJvZmRsdnRWWEN4eFVZLWRJU25vcUF1MENocnRkOXVWVQ?oc=5",
+     "tier": "C",
+     "score": -7
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "수급",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "수급"
+   ],
+   "themes": [
+    "AI",
+    "반도체",
+    "항공"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "0162D0",
+   "name": "동원파츠",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 17.821782178217816,
+   "gap": -0.990099009900991,
+   "tv": 27966737400.0,
+   "vol_ratio": 2.5838409807343194,
+   "close": 23800.0,
+   "pctb": 0.6807245333540489,
+   "bw": 0.4645338926562218,
+   "bw_pctile": null,
+   "squeeze": false,
+   "rsi14": 65.38192011212334,
+   "ma5_gap": 0.05925537493445199,
+   "ma20_gap": 0.08395267097743564,
+   "ma60_gap": null,
+   "ma120_gap": null,
+   "ma_aligned": false,
+   "ret5": 0.22054380664652573,
+   "ret20": -0.1652892561983471,
+   "ret60": null,
+   "from_high": -0.6474694589877836,
+   "from_low": 0.34219269102990024,
+   "vol_ratio_prev": 1.1614806644224411,
+   "tv20_avg": 8558295201.5,
+   "tv_prev": 10737310000.0,
+   "prev_chg": 0.060924369747899165,
+   "up_days": 1,
+   "prev_close_pos": 0.696969696969697,
+   "fr": 3.29,
+   "price": 20200.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 20.79207920792079,
+   "close_pos": 0.8717948717948718,
+   "upper_wick": 2.9702970297029703,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "[특징주]동원파츠, 반도체주 반등 타고 14.88% 올라…3분기 누적 영업익 224억 원 - 남도일보",
+     "source": "남도일보",
+     "date": "Wed, 16 Dec 2026 03:47:48 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE13VGx6dVowUUdCYldjYmI0VEQ3X1V4Y3JqRU5YWlhrQTctdnM1RjJpcVc3a1E5eHhnTDhvVlZsanh5VXd2SXpGRk5wbHpKbnUxOGQzSGxLd0hPWjFDX1pPTGhkUi1MZ0RFdEQwR9IBcEFVX3lxTE1INmM3SmdDSUNDNFE0ckxKZDNaeWQxb2tIWmkwWS1IemZjb1pwM1BQVVdZSlN4d0pSSXNmX2VkcGUtcE9LQnZxV2NGa0JYQW5HVTAyeWVwOVVfV2taSWxROFdvQXhxcWlVMW1Ca3JNYk8?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "한진그룹 80주년 캠페인 영상, 대한민국 공공브랜드 대상 수상 - 뉴스투데이",
+     "source": "뉴스투데이",
+     "date": "Wed, 16 Dec 2026 00:40:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5qWmo3ZVdWblVybHhrOVlpc3NYVER3eG1zZ2RfT2lFWldERU12RF85ejlSeGJGck13anpUQmI3a2RuMFFkbTdnRmRSN293cFhQaS1VUXNDbFpiMFc2S1E?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "브릴스, ‘700만불 수출의 탑’ 수상…로봇 모듈화 플랫폼 기반 - 더스탁(The Stock)",
+     "source": "더스탁(The Stock)",
+     "date": "Tue, 15 Dec 2026 05:26:44 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE01OU9GWE9SdTAwbUo5LVk5MENxM0RZdmtiQXdJdUEtLVpoeUZQYUp1bUdjT00wM0ZNbl9ta1dvVU5Kb0FHb3MtWjB5STI3cjdaWXRXWTI5ZkdSQ1NycmVXQlp5bnFHMk5jcEE?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "고금리·AI 투자 신중론에 반도체 매도 우위… 원익홀딩스·케이씨텍은 무슨 호재 있나 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 06:56:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9MZkVmNVF2YUM3YTRRZHZiZDNCRl85UG04WXAxVTk5bzlRTWd4eHFvajNNWnhaZnFWRG1rUWJScEJ4VVZoZkdVY2g5eTRkUHNncDVhcDBlbVdXNGNGY2FWMC15VTc0dmtJb2VnSjBUQm1NQ1XSAXdBVV95cUxOUkdoX2FwLWhLYl9wUkhPbXFRd2Q3T21qb25aQjk5N1VpbUU5VkU2SUNVcFN1WHpraXJ3Yl9pN1BxZzV6dEhsa1FvNkJKZ05MWGZUMU9GNWJvZmRsdnRWWEN4eFVZLWRJU25vcUF1MENocnRkOXVWVQ?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "AI·HBM 훈풍 이제 여기로 분다… 케이씨텍 등 반도체 소재주 '불기둥' - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 10:51:22 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBMRmVWaHNteS1yMzNnQnNrVlowQ2xNeEwtbFRhbzNWeVBlM0hlb05uMTJ3U2NaMGV3Umlzc3VQZkhfc0V5NUFUbHo3WHl5QXBNcUcwaWk5NEVKd2RDaTlMOWk0Zi01VmtKeWFScXVKR3JqTmfSAXdBVV95cUxQUEVlemJXQXQ5dmtPYVBEM0lldF9QNnFUYTlNS3ZYdFRINWdRQTlDbDBOeDRGN01ITW5ZZ3ZXTEZaZ2N3bHhSaTJyTEt0eXVGOHkyaU1uVFpUYUEzWS0wZkN0REJOM0d0dGNfZjk2V3RBMlBwWmpMZw?oc=5",
+     "tier": "C",
+     "score": -7
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [],
+   "catalysts": [],
+   "themes": [
+    "AI",
+    "반도체",
+    "HBM",
+    "로봇"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "032620",
+   "name": "GC메디아이",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 16.874999999999996,
+   "gap": -1.2499999999999956,
+   "tv": 12582590460.0,
+   "vol_ratio": 64.22203302797126,
+   "close": 3740.0,
+   "pctb": 0.9970390042833984,
+   "bw": 0.17513481139626877,
+   "bw_pctile": 0.875,
+   "squeeze": false,
+   "rsi14": 78.32167832167832,
+   "ma5_gap": 0.028277634961439535,
+   "ma20_gap": 0.08704883227176219,
+   "ma60_gap": 0.06803137342159427,
+   "ma120_gap": 0.07138373114964502,
+   "ma_aligned": false,
+   "ret5": 0.0596026490066226,
+   "ret20": 0.10344827586206895,
+   "ret60": 0.03896103896103886,
+   "from_high": -0.2710706150341685,
+   "from_low": 0.21673003802281365,
+   "vol_ratio_prev": 1.7522149176916706,
+   "tv20_avg": 154561129.5,
+   "tv_prev": 280649600.0,
+   "prev_chg": 0.037277147487844386,
+   "up_days": 2,
+   "prev_close_pos": 0.8717948717948718,
+   "fr": 2.59,
+   "price": 3200.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 18.75,
+   "close_pos": 0.90625,
+   "upper_wick": 1.875,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261216",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261216900115",
+     "filer": "GC메디아이"
+    }
+   ],
+   "news": [
+    {
+     "title": "[장중수급포착] GC메디아이, 외국인/기관 동시 순매수… 주가 +12.74% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 01:15:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE56RVAtT1FFVGRwaTZkeEk4c1U5a2FmMHJrQWhrSi1nYkp6ckdoQXViUlgzZXZNOG02cWwyeHJ0WkI2M3VNa1dVUVc0Z0NHUElYSnBOOU1mMnJLUkJn?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "GC메디아이 주가, 급등세... 무슨 회사길래? - 금강일보",
+     "source": "금강일보",
+     "date": "Wed, 16 Dec 2026 01:38:04 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1PZDRFb3llODh3X1ljMGVob0EtTFkxM2dDemZ6UFU2QV9Ha0FJbWhFQzM5X0hTcXdtOERHak5FU05JTU52ZW9qSjJ4VndNMnVGUjRJcm52Mms0cXg2YjYwczVRSzBESFd2Rmc?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "오후 이슈 [자율주행] : 스마트레이더시스템, 퓨런티어, 넥스트칩, 텔레칩스, 스트라드비젼 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "date": "Wed, 16 Dec 2026 02:20:17 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56eC1SSTh1NENGMEZydDZrYkItTU1QZnVLZTEwSnJCSFNxZkprNG1seWlLVi1nY2FmdGVuNVlvQmo4SGw3aC1Oa002YVpqZGRtbHVfMzMzeEk2QQ?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "GC녹십자의료재단, 진단검사 업무 표준화... ISO 9001 확보 - 시장경제신문",
+     "source": "시장경제신문",
+     "date": "Tue, 15 Dec 2026 05:58:59 GMT",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5WSmVPTnNNYjRfLUdQWXRrejBUTWhCQ2FmTDQwcWtCMXZTZHpaeFlSM2toa204ZVZaN3FYRU4wYUdNckFaZnpfYVZDcDJiTzBUb1YxU2JMd0pRaUF0S2FDbV82RTVwNTcwemJtUEZsdjE?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "루닛·씨어스 나란히 플러스… 의료AI·원격진료로 옮겨간 단기 돈줄 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 04:37:31 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9uZzhCTHczRlJScklsTVJJUTNJa1o4UllQNFZwa3YtT3pBVHNNRm9laFo5TTZKTUR6dGhQN1lmVjI2SWFjcXluNDV4VUNYTWNyZ2dGajJtb09zcUxvSU13ZEEyR0hzMHRKeF9vc3FfZ1RVWTjSAXdBVV95cUxOSk93aGVGdzQ3bVhoaVdwSEtpUDdhdUNaeWF5emgzeFh1bkFWVWotaDRwVlNDOWdqVnVkVDZFakNfYktXYnBiSEhkT0YtX29xdkh4aTFuTXF0aU9EUDFibVVHSEJFZDJoZDVHdWNsQWVHZUNHYW0zRQ?oc=5",
+     "tier": "C",
+     "score": -8
+    },
+    {
+     "title": "단기 매물 소화 구간 진입…씨어스·다이나믹솔루션 반등 탄력 이어질까 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 02:07:40 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4zUFE0UzZZb2JLalFuSlY4YmhPR1FqLUFFb0lMaEhFSGxGeFk1bmdac0xiZDVvekRSR0dXeUFma0ttdHd0TFdlX25Nd2F3a0tRX3kyZWVqdXcyQWdYR2pzaGg0VlZwUE5nSGdmaTFySks3RXfSAXdBVV95cUxNZFQ2R2pVR3pma0NaVWNIdUFjNUJDNC1vcDdYa0FuS1BFc1QtTnVUT3hlX0I4WlB5Zzc5d3QwTG9rdjBDUGpVaWdTUkJnMlZJbEdzVUxEME5MX2ZwUUlxSEpDU3BMVllSTkxjV0ZyUXRDU0xwclhTRQ?oc=5",
+     "tier": "C",
+     "score": -8
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "수급",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "수급"
+   ],
+   "themes": [
+    "AI",
+    "자율주행"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "054450",
+   "name": "텔레칩스",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 16.645649432534682,
+   "gap": -0.7566204287515754,
+   "tv": 27686535750.0,
+   "vol_ratio": 52.40938002039896,
+   "close": 9250.0,
+   "pctb": 0.7662159869550075,
+   "bw": 0.18384244876349398,
+   "bw_pctile": 0.25833333333333336,
+   "squeeze": false,
+   "rsi14": 70.74074074074073,
+   "ma5_gap": 0.009162636803257795,
+   "ma20_gap": 0.04894179894179884,
+   "ma60_gap": -0.054639380091396794,
+   "ma120_gap": -0.1197609775500198,
+   "ma_aligned": false,
+   "ret5": 0.023225806451612874,
+   "ret20": 0.044795783926218746,
+   "ret60": -0.14084507042253525,
+   "from_high": -0.593958013312852,
+   "from_low": 0.1696165191740413,
+   "vol_ratio_prev": 0.21261393314941437,
+   "tv20_avg": 432890470.0,
+   "tv_prev": 137569640.0,
+   "prev_chg": 0.007623888182973326,
+   "up_days": 2,
+   "prev_close_pos": 0.8181818181818182,
+   "fr": 2.06,
+   "price": 7930.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 24.84237074401008,
+   "close_pos": 0.7136563876651982,
+   "upper_wick": 8.19672131147541,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "[특징주] 텔레칩스, 10%대 강세 나타내며 장중 8720원 기록 - 재경일보",
+     "source": "재경일보",
+     "date": "Wed, 16 Dec 2026 01:23:02 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBJSGd0bWpZOHpWbzdINHd1N2J4ZGxtMllpbTFaTTF0cnVCaHhkRmVtbnhFSmRhQWYzdUtGQzl6VlZ3MUhnWW1VLUZzOA?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "오후 이슈 [자율주행] : 스마트레이더시스템, 퓨런티어, 넥스트칩, 텔레칩스, 스트라드비젼 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "date": "Wed, 16 Dec 2026 02:20:17 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56eC1SSTh1NENGMEZydDZrYkItTU1QZnVLZTEwSnJCSFNxZkprNG1seWlLVi1nY2FmdGVuNVlvQmo4SGw3aC1Oa002YVpqZGRtbHVfMzMzeEk2QQ?oc=5",
+     "tier": "A",
+     "score": 4
+    },
+    {
+     "title": "텔레칩스 주가, 급등세... 왜? - 금강일보",
+     "source": "금강일보",
+     "date": "Wed, 16 Dec 2026 00:28:58 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5WODc4Y3Rzc0Y2LU9wS0Zna0NtSjB3NjAxTGN0UmpxX3hKSjF5S2xMeklMVy14YVQ0S1JMWW9BcTQyN2tOZEl4WkE2ZlMza1dtN1NoQTB2dUVVWmk4dlpaMmtldEdTY1pHQVE?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "텔레칩스 주가 장중 25% 급등·거래량 167배…자율주행 기대 속 실적은? - 톱스타뉴스",
+     "source": "톱스타뉴스",
+     "date": "Wed, 16 Dec 2026 04:18:30 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9vRm51VlZmd0dtTlA2YmlqRVkybGxLbTQxc0MxMnAtV3hmcTVTalVoaVE0S21Ya21KcnU2Zm5mOUsxdzdMYU1SS3RmdFNJNVBoWVU2bDdIdFJUeU8xY3NzRFJLMXBfaU00WWtlbEhrei1EZw?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[특징주] 테슬라 자율주행 EU 전역 허용 기대에 관련株 급등 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 00:48:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE04WThMVUhqUDhRdkRmam8wZm5xYXVTLWZucExoYUtObHY0aWQ2cDdhVlJnSl9KM0ptYjQwai1vWmtORGJ1bm00MzlieHdXamNHVUgySTBvZ3BxZVhC?oc=5",
+     "tier": "A",
+     "score": 0
+    },
+    {
+     "title": "자율주행차 관련주 일부 두자릿수 급등…스마트레이더시스템 상한가·텔레칩스 20%↑ - CBC뉴스",
+     "source": "CBC뉴스",
+     "date": "Wed, 16 Dec 2026 00:23:58 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB0QTI1VmlmNUJNd1lsQjY0TGRkbHFIZzhPZU1tQXdUOXViY1liQm9FUzRrTlBVa2JkajlOS1FYSFRuVDhtUGdkazZ4bGprRmdVVnRkenljWERHSGd4VGE3cFV0WUZ5Y28?oc=5",
+     "tier": "B",
+     "score": 0
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "실적",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "실적"
+   ],
+   "themes": [
+    "자율주행"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "318020",
+   "name": "포인트모바일",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 15.934959349593502,
+   "gap": 3.2520325203251987,
+   "tv": 1233867890.0,
+   "vol_ratio": 6.456647377277323,
+   "close": 3565.0,
+   "pctb": 0.7301948755372778,
+   "bw": 0.6379514162093736,
+   "bw_pctile": 0.9,
+   "squeeze": false,
+   "rsi14": 74.77744807121661,
+   "ma5_gap": -0.0051763183435781235,
+   "ma20_gap": 0.14685314685314688,
+   "ma60_gap": 0.2407949157671745,
+   "ma120_gap": 0.27879010514496416,
+   "ma_aligned": true,
+   "ret5": -0.0112540192926045,
+   "ret20": 0.5036674816625917,
+   "ret60": 0.16698292220113853,
+   "from_high": -0.3105381165919282,
+   "from_low": 0.7083333333333333,
+   "vol_ratio_prev": 0.3722244733140533,
+   "tv20_avg": 148262264.0,
+   "tv_prev": 61721400.0,
+   "prev_chg": -0.012841091492776902,
+   "up_days": 0,
+   "prev_close_pos": 0.32608695652173914,
+   "fr": 3.07,
+   "price": 3075.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 22.926829268292682,
+   "close_pos": 0.6884057971014492,
+   "upper_wick": 6.991869918699186,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261216",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261216900642",
+     "filer": "포인트모바일"
+    }
+   ],
+   "news": [
+    {
+     "title": "포인트모바일 주가, 급등세... 어떤 회사길래? - 금강일보",
+     "source": "금강일보",
+     "date": "Wed, 16 Dec 2026 01:17:34 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90TXJTUE1ielhQWFVpUHlPQnRXdk9RVVpKLXBYazloTDFfLUEwNGRRM01UVXVVQTNYcnJ3cVppTGJ6bzFySTcyRmpWa0NsZ1N6V3RWTFgtWXZlYnlUOFZWM1JSa2lsSTZkb0E?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[오늘의 IR] 샘표식품ㆍ지노믹트리ㆍ브릴스 등 - 이투데이",
+     "source": "이투데이",
+     "date": "Mon, 14 Dec 2026 22:57:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RM3dENzBKMmdUYXpBdWpkSU9nRlZXdENRTlNlVV93OEIwSGE5S3UxMElqWXlsMjlwOEhpdFM3cTJCcmswRi1Nck1GR2poa3NSVHlmZw?oc=5",
+     "tier": "A",
+     "score": -2
+    },
+    {
+     "title": "AMD는 MLIR-AIE 1.5.0 컴파일러를 출시하면서 Zen 6 프로세서에 대한 준비를 이미 시작했습니다. - GameGPU",
+     "source": "GameGPU",
+     "date": "Mon, 14 Dec 2026 05:48:22 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPWlJXMTQ0a2laa19aTVA0NlFrc2NieXlVbDB4c3ExT3VwakplbGNkU1c4VjllVWxpcUZiQ2hqbjhUSTVLVTRIa21VWlBaT3YtVTZoNzR2aTZVMWF4VS1yUjlHbVBYTWlpenphZUZZcUVOcDYxQnBPakRtcEN5V29lTXBpYUlLUkxmVWcwRnpHamdOdVZQeDdwZC1JZjliQ2psWVhndWZFX0tDU25wYldoNDBUNVpRTHYxOTVXcUlvRFg4YkE?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "삼성전기 밀리자 전자장비 흔들…액스비스·지에프아이 나홀로 '고공행진' - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 05:53:19 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9fbDZnRWFUc3dFYXI2SFJPdC16MUhFZkZFMWI1ci1aMnNwSFdlNUY5R2kxalJ4UloyX3J6T2txVzl6aGVjbDFHSnQyeDgzLXY1WE5Ba3RwcGpYa2cxaTBkX2NMREJxdS16d1c2ZHFKMXkxajjSAXdBVV95cUxPWjdzUlFUZVpJR1FjUy1pdG42M1pPZXlLYnFBOVpyUjNtTGlMSFJUYkNHdkdOcVRFOU9PemJza2pfT2U1QUdIMWRCWGpIUW9TUjlHZ0hrMkVIQzFXajZoV0pVMWN2bTQwRm0yTkVMQ2NCRmtXUEphbw?oc=5",
+     "tier": "C",
+     "score": -7
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "신기술·신제품",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "신기술·신제품"
+   ],
+   "themes": [
+    "AI",
+    "식품"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "078350",
+   "name": "한양디지텍",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 13.749999999999996,
+   "gap": -2.6000000000000023,
+   "tv": 5042583000.0,
+   "vol_ratio": 0.8597852786615943,
+   "close": 22750.0,
+   "pctb": 0.29818989942829915,
+   "bw": 0.294111727648659,
+   "bw_pctile": 0.125,
+   "squeeze": false,
+   "rsi14": 55.83173996175909,
+   "ma5_gap": 0.0007004903432403786,
+   "ma20_gap": -0.059354717336092544,
+   "ma60_gap": -0.3024026415686639,
+   "ma120_gap": -0.18667778207031172,
+   "ma_aligned": false,
+   "ret5": -0.014778325123152691,
+   "ret20": -0.08883826879271073,
+   "ret60": 0.1013215859030836,
+   "from_high": -0.5485327313769752,
+   "from_low": 0.4577259475218658,
+   "vol_ratio_prev": 0.26926500298719935,
+   "tv20_avg": 5617986623.5,
+   "tv_prev": 1549500000.0,
+   "prev_chg": -0.007444168734491274,
+   "up_days": 0,
+   "prev_close_pos": 0.7549019607843137,
+   "fr": 3.6,
+   "price": 20000.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 15.500000000000004,
+   "close_pos": 0.9078947368421053,
+   "upper_wick": 1.7500000000000002,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215900824",
+     "filer": "한양디지텍"
+    }
+   ],
+   "news": [
+    {
+     "title": "[장중수급포착] 한양디지텍, 외국인 7일 연속 순매수행진... 주가 +2.01% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 01:15:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE83eVV0ekpVMGdWSjJxcWp2X1poaXpmYk55WlhHN2VIZUh4OWRqZFZuVHJaWkh5OEt1Q0lScU9TQzdwM2Q3WTZLLTlPSm4wTF9TM3pzZkVuTDlzLUxS?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "[장중수급포착] 한양디지텍, 외국인/기관 동시 순매수… 주가 +13.03% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 02:30:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBETVFRaXE0X2h1WldDOHF0aEJkZ3A5SjRrT1RzSGlnNmlETFdhRE9UY1ppVjNNdTJzbWt2djZ0MmZ3U09DSzBnYXh1d2hITHU1SVc0d0hkSFJBUnFj?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "[특징주]동원파츠, 반도체주 반등 타고 14.88% 올라…3분기 누적 영업익 224억 원 - 남도일보",
+     "source": "남도일보",
+     "date": "Wed, 16 Dec 2026 03:47:48 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE13VGx6dVowUUdCYldjYmI0VEQ3X1V4Y3JqRU5YWlhrQTctdnM1RjJpcVc3a1E5eHhnTDhvVlZsanh5VXd2SXpGRk5wbHpKbnUxOGQzSGxLd0hPWjFDX1pPTGhkUi1MZ0RFdEQwR9IBcEFVX3lxTE1INmM3SmdDSUNDNFE0ckxKZDNaeWQxb2tIWmkwWS1IemZjb1pwM1BQVVdZSlN4d0pSSXNmX2VkcGUtcE9LQnZxV2NGa0JYQW5HVTAyeWVwOVVfV2taSWxROFdvQXhxcWlVMW1Ca3JNYk8?oc=5",
+     "tier": "B",
+     "score": -3
+    },
+    {
+     "title": "반도체·반도체장비 | 중국 메모리 증설 제약, AI 투자 지속성은 자금조달이 관건 - 네이버 프리미엄콘텐츠",
+     "source": "네이버 프리미엄콘텐츠",
+     "date": "Tue, 15 Dec 2026 07:31:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNnlzanlrQWVEQklxRlkxWUxienk3WGVEaXYtSUZsdGVyLVRaR0VHeEtwQkVuS0ctNWkyTC00b2xicktJMFRTSDZHaVo2eEhLdWo5dWlmdl9uTGdYR0NpUEV3elF3bEFBbjlkRmd0RlpxVFYxeVFlZHYyWVFiNWtrQWVKVDE1dENG?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "AI·HBM 훈풍 이제 여기로 분다… 케이씨텍 등 반도체 소재주 '불기둥' - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 10:51:22 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBMRmVWaHNteS1yMzNnQnNrVlowQ2xNeEwtbFRhbzNWeVBlM0hlb05uMTJ3U2NaMGV3Umlzc3VQZkhfc0V5NUFUbHo3WHl5QXBNcUcwaWk5NEVKd2RDaTlMOWk0Zi01VmtKeWFScXVKR3JqTmfSAXdBVV95cUxQUEVlemJXQXQ5dmtPYVBEM0lldF9QNnFUYTlNS3ZYdFRINWdRQTlDbDBOeDRGN01ITW5ZZ3ZXTEZaZ2N3bHhSaTJyTEt0eXVGOHkyaU1uVFpUYUEzWS0wZkN0REJOM0d0dGNfZjk2V3RBMlBwWmpMZw?oc=5",
+     "tier": "C",
+     "score": -7
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "수급"
+   ],
+   "catalysts": [
+    "수급"
+   ],
+   "themes": [
+    "AI",
+    "반도체",
+    "HBM",
+    "제약"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "025560",
+   "name": "미래산업",
+   "market": "KOSPI",
+   "pref": false,
+   "chg": 11.864406779661007,
+   "gap": -2.4482109227871973,
+   "tv": 4899127860.0,
+   "vol_ratio": 2.0611897470449256,
+   "close": 5940.0,
+   "pctb": 0.5204535325347676,
+   "bw": 0.3991506228442222,
+   "bw_pctile": 0.20833333333333334,
+   "squeeze": false,
+   "rsi14": 64.8468708388815,
+   "ma5_gap": -0.03208166241341592,
+   "ma20_gap": 0.008164040250617122,
+   "ma60_gap": -0.17621202327084673,
+   "ma120_gap": -0.25169988138996857,
+   "ma_aligned": false,
+   "ret5": -0.029250457038391242,
+   "ret20": 0.04527559055118102,
+   "ret60": -0.09075342465753422,
+   "from_high": -0.603731343283582,
+   "from_low": 1.24809483488569,
+   "vol_ratio_prev": 0.45441131116333977,
+   "tv20_avg": 2175207667.0,
+   "tv_prev": 1089070380.0,
+   "prev_chg": 0.007590132827324458,
+   "up_days": 1,
+   "prev_close_pos": 0.967741935483871,
+   "fr": 5.74,
+   "price": 5310.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 15.819209039548031,
+   "close_pos": 0.8018867924528302,
+   "upper_wick": 3.954802259887006,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "[기재정정]단일판매ㆍ공급계약체결",
+     "rcept_no": "20261215800861",
+     "filer": "미래산업"
+    }
+   ],
+   "news": [
+    {
+     "title": "[장중수급포착] 미래산업, 외국인/기관 동시 순매수… 주가 +9.66% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 01:15:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1DRFpaaFFVdkF1MVFGZVB6U1Y5cnV6VTdmR29nLTZ0azZHT1ZOdlFPSmROREtRTDBPb1JoZm5icVRlRGszZ3NIbEcycDBBN2tQaTltRW83UkFxLWhF?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "미래산업, 공급계약 종료일 2027-04-10서 2027-02-05로 정정…납품일자 변경 - 파이낸스투데이",
+     "source": "파이낸스투데이",
+     "date": "Tue, 15 Dec 2026 06:13:28 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4R1AxRkpIQ1NNaG8wZ3daVWRJNTdIN3dRMnQ2ZEVJSE5oN2xsbXJXMFNmRFVzcGJ6VWc4dVZZaEpOQkstNlZzdFpLQ29XMWtwbHdudHJlQmh6R3Q0dk9vM0N2NXRzQ3ZnNlhqbA?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "김장호 시장 \"미래산업 투자 모이는 지금이 경제자유구역 지정 적기\" - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "date": "Tue, 15 Dec 2026 06:32:28 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAyLV90WVFPZWZRMWV2dC1rOEU5eEllNjNXSllNWEJZZ0h2TVloYVdXSWhWamJpb19seEg4dTZtNkJRLTVBVm5BNUZxRVM4VnN0Wm1oS2NMdldBUQ?oc=5",
+     "tier": "A",
+     "score": 4
+    },
+    {
+     "title": "[의원칼럼] 미래산업 투자, 맡기고 끝나면 안 된다- 김성갑(경남도의원) - 경남신문",
+     "source": "경남신문",
+     "date": "Tue, 15 Dec 2026 10:09:41 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnSVFRdGF1UFJzSjdSWnA5am5ESm4tVnI4N2c4NzVMSEI2bF93WWo5SEhvdnVXaE1pMDhCOURaS0VOWnhQa3g0cnBodTUzcXpSdU5kNXdGQVRyUQ?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "경북도 \"피지컬 AI 거점으로 미래산업 지형 바꾼다\" - 머니투데이",
+     "source": "머니투데이",
+     "date": "Tue, 15 Dec 2026 00:47:18 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9EYzFnYTd3ZkVqLTk4c3pzbzI4Q2xYX1lJTXNMOU0tcHdfajhmVWg2dGdHMEowcE5Rci1IOXdfcGVBRFBOWDlpNWdjTUNtS29LWkhmUHZYUFFkSjdQRGdidmM0NXppSHhtdUHSAW9BVV95cUxQTGFpZ0ZxQUlFUUR5NW1OYTRtTS1ybWpwb2pLN00tV3dhUnRXY2FsYVJpR0dyRmJ6ZjVYSU10TVJwWmp0c0s1YXExcnRNMWFwenBTV09qR1FCZWxkLTlkXzNVc3VtRm9BcV9RZGFOZ0E?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "노동부·산업인력공단, HRD 미래산업 인재혁신 박람회 개최 - 연합인포맥스",
+     "source": "연합인포맥스",
+     "date": "Tue, 15 Dec 2026 23:35:16 GMT",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBJM2E5bUJERWJianl6YVJIbXFCZ3NIOW9leV9hRnVYTkQ3dXU2c3puOFNJaHozR0p5RndYbUlXNEktZVBkOHl1eWVfQzV3UEJXQ3Zjc0I0TVRJbFdpc09hbVZZdTBwb2J6eE9IRmxDLTc?oc=5",
+     "tier": "A",
+     "score": 2
+    }
+   ],
+   "catalysts_dart": [
+    "수주·계약"
+   ],
+   "catalysts_news": [
+    "수주·계약",
+    "수급"
+   ],
+   "catalysts": [
+    "수주·계약",
+    "수급"
+   ],
+   "themes": [
+    "AI"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "003160",
+   "name": "디아이",
+   "market": "KOSPI",
+   "pref": false,
+   "chg": 11.565836298932375,
+   "gap": -2.8469750889679735,
+   "tv": 25876227300.0,
+   "vol_ratio": 1.4829015858677377,
+   "close": 31350.0,
+   "pctb": 0.7647692868444632,
+   "bw": 0.26772042628608883,
+   "bw_pctile": 0.06666666666666667,
+   "squeeze": true,
+   "rsi14": 71.86311787072243,
+   "ma5_gap": 0.03157121879588831,
+   "ma20_gap": 0.07088414634146334,
+   "ma60_gap": -0.14383648597181675,
+   "ma120_gap": -0.017800187002455448,
+   "ma_aligned": false,
+   "ret5": 0.06439393939393945,
+   "ret20": 0.042671614100185495,
+   "ret60": -0.10651828298887123,
+   "from_high": -0.3871319520174482,
+   "from_low": 0.8070739549839228,
+   "vol_ratio_prev": 1.0120481927710843,
+   "tv20_avg": 14606623467.5,
+   "tv_prev": 16074914100.0,
+   "prev_chg": 0.040740740740740744,
+   "up_days": 2,
+   "prev_close_pos": 0.4666666666666667,
+   "fr": 18.62,
+   "price": 28100.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 13.345195729537362,
+   "close_pos": 0.8958333333333334,
+   "upper_wick": 1.7793594306049825,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "[장중수급포착] 디아이, 외국인/기관 동시 순매수… 주가 +9.46% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 02:30:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9tSWxFN3RwcjdFem82dnA1MWJrQUZpRzRTYlpHdDFsZkdDOXc2eHJDcVMzRlV3NUxiMEpacWNmME4zWmh5dGxWYjhWMEtSSmJWRkRmUExuRnZVNDRr?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "[장중수급포착] 디아이, 기관 6일 연속 순매수행진... 주가 +4.11% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 01:15:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XZEZ1Q1p5dkE0WUFBY0hTLXRIOHo1dTF0Vm9qY21SY2Y4dmRWbExfRHJoTHJ3c3ExLURHQVhHSjQyc3hsZ0YxVTVQdnloTnY5dGRYVEVZbGZ3czU1?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "태양광 인버터 제조사-한전기술지주, 국산화위해 합작 - 연합뉴스",
+     "source": "연합뉴스",
+     "date": "Wed, 16 Dec 2026 02:00:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1IaVVQNjRlQ25IRmliazdyNWQyZXJ5djFhN2Frd2Y4M210MVczdW9XdnFNNmoxelZPeERBTl9pYVhQRlEtR0ZBN1gyVHVWVVFGOXJDOGdFU21FWEnSAWBBVV95cUxQMWo1RDZ6QXBWdFctS3VLczRKdkdVcWNoTVo1YjVzcUhfdHJiaU83MkY0THNILXp0N29XQlg5TTE0b2lyaWk3RlZIcEgzbFZPdWJPeFZxZ1JnS0ttZmNCb2Y?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "광주대 시각영상디자인학과, AI로 남도의 쪽빛을 되살리다 - 톡톡뉴스",
+     "source": "톡톡뉴스",
+     "date": "Wed, 16 Dec 2026 01:05:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1fWDR1Vjh3c00tZkU4OTBGdFhHSnljS0twbWkzREJhazIyZnp5c2F3RjhyazY0UU9hdVM4R1lYZXRYOGgydXFLOEU4M0V3THZvM2tIUkNMb1piSGMza0YwUg?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "이수페타시스·케이씨텍·디아이 신바람 났다…반도체 소부장 다시 움직이나 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Mon, 14 Dec 2026 07:43:19 GMT",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBpSTl5QUxBSHBTT0prS3p4ZmdvVzA1WE5vajhGaWRGR3ZPb2xUcmlaUFo3dWlKYy1COXE5VHdoQ1lmc1Y2QVl3Z1RMdGRoRDdOUGJOYm1ORlpnNXFXSXRiNm4tWGt2OXN0NEJ4YzNyaXN6a090U2Fz0gF3QVVfeXFMUGlJOXlBTEFIcFNPSmtLenhmZ29XMDVYTm9qOEZpZEZHdk9vbFRyaVpQWjd1aUpjLUI5cTlUd2hDWWZzVjZBWXdnVEx0ZGhEN05QYk5ibU5GWmc1cVdJdGI2bi1Ya3Y5c3Q0QnhjM3Jpc3prT3RTYXM?oc=5",
+     "tier": "C",
+     "score": -5
+    },
+    {
+     "title": "삼성전자 하락 마감에 반도체 소부장주 상승폭 축소…이수페타시스 1.35%↑ - 스페셜타임스",
+     "source": "스페셜타임스",
+     "date": "Mon, 14 Dec 2026 07:35:35 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5UWWVUWEp5eG0zd29SVjZBWGVkcnV0cnozNmhwYldqTXZtemsxcVNCSmI5VTQzT2FtWmQyWGtqR05GMlNwVnVua3VfcFJESklWQXItWlNJWFA5S3cwSUxNZ2tEMUFRbHE5TGdEQlp5TDA5Mzg?oc=5",
+     "tier": "B",
+     "score": -5
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "신기술·신제품",
+    "수급"
+   ],
+   "catalysts": [
+    "신기술·신제품",
+    "수급"
+   ],
+   "themes": [
+    "AI",
+    "반도체",
+    "태양광"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "060900",
+   "name": "에이전트AI",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 11.338289962825288,
+   "gap": 3.3457249070631967,
+   "tv": 4357054120.0,
+   "vol_ratio": 2.1204690587588635,
+   "close": 2995.0,
+   "pctb": 0.7150872494117482,
+   "bw": 1.6093200481938665,
+   "bw_pctile": 0.9333333333333333,
+   "squeeze": false,
+   "rsi14": 65.77467519875896,
+   "ma5_gap": 0.04669260700389111,
+   "ma20_gap": 0.34614422258920086,
+   "ma60_gap": 0.35010790825288995,
+   "ma120_gap": -0.11570365662564785,
+   "ma_aligned": true,
+   "ret5": 0.13263157894736843,
+   "ret20": 1.0885093167701863,
+   "ret60": -0.17103235747303547,
+   "from_high": -0.8309664446399396,
+   "from_low": 1.6819541375872382,
+   "vol_ratio_prev": 3.522159371084228,
+   "tv20_avg": 1948027726.95,
+   "tv_prev": 5560547420.0,
+   "prev_chg": -0.03063063063063065,
+   "up_days": 0,
+   "prev_close_pos": 0.08542713567839195,
+   "fr": 0.0,
+   "price": 2690.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 22.676579925650554,
+   "close_pos": 0.4649122807017544,
+   "upper_wick": 11.338289962825279,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "[기재정정]주주총회소집공고",
+     "rcept_no": "20261215000309",
+     "filer": "에이전트AI"
+    },
+    {
+     "date": "20261215",
+     "title": "[기재정정]주주총회소집결의 (임시주주총회)",
+     "rcept_no": "20261215900978",
+     "filer": "에이전트AI"
+    }
+   ],
+   "news": [
+    {
+     "title": "에이전트AI, 임시주총 12월16일에서 2027년1월19일로 변경…장소도 섬유센터빌딩으로 정정 - 파이낸스투데이",
+     "source": "파이낸스투데이",
+     "date": "Tue, 15 Dec 2026 07:12:45 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE11a1liLW1hdHZaSThZcFdIam96VGswRWNWMGYxQmxJUmJpY2VWX1VXb2JhanA0VTJlRWJuUGhvdTZTclo3TmQ3QlFKYnVnV2ZacUdydmFiZDRxS3JqVk9EY1lmTXVtWDhwQnJrUw?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "에이전트AI 2,775원 상한가…120억원 전환사채 정정 공시 이후 - 잡포스트",
+     "source": "잡포스트",
+     "date": "Mon, 14 Dec 2026 06:50:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GN1hRbWRTU2xKaG9tanFIdl9VUUlkWHRXckl5ZTFhRTF2eS1nWVV3QVV0UmtBLUIyZlF6SjJGTWUwSnVWeWtHMW5OQlBvNFFTZDlfUklYS3h4MjNBTFdFVXlRZWZGX0w5ZnVXWmlrQzIxd9IBckFVX3lxTE9GN1hRbWRTU2xKaG9tanFIdl9VUUlkWHRXckl5ZTFhRTF2eS1nWVV3QVV0UmtBLUIyZlF6SjJGTWUwSnVWeWtHMW5OQlBvNFFTZDlfUklYS3h4MjNBTFdFVXlRZWZGX0w5ZnVXWmlrQzIxdw?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "[상한가 종목] 유수홀딩스-엔키화이트햇 이어 에이전트AI 등 마감 - 이코노뉴스",
+     "source": "이코노뉴스",
+     "date": "Mon, 14 Dec 2026 12:30:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1sWjFCSi0tZmV2RU41V01fWlBGb0NkM2JheWRQMkdUOWpRUkNVdEdORVV0TW1uTDM4SU9oR3dBcmFlOE53bzJYRjV3VEtJWFRBUFVkYW9pSUtSMFVxVHIwRUVpTm8wX2oyQ1IwSkZlZw?oc=5",
+     "tier": "B",
+     "score": 1
+    },
+    {
+     "title": "에이전트AI 상한가 불씨에 전력·에너지주까지…수급 어디로 번지나 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Mon, 14 Dec 2026 08:25:52 GMT",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1HQWJFWTNvdHBrNm0tQjhWdVZ3UUxsbzdQQU1wd0lfZEZ6YTBOeXRFbDdHN1kxM0ZSZWZvNFdQbnQtYlVwZXpmeTFmMWZKeHZKcmw0N0VIb1lrTGNYYzJHZXpULW1NNjNqUDdHMEZsY19VME9WUWdz0gF3QVVfeXFMTUdBYkVZM290cGs2bS1COFZ1VndRTGxvN1BBTXB3SV9kRnphME55dEVsN0c3WTEzRlJlZm80V1BudC1iVXBlemZ5MWYxZkp4dkpybDQ3RUhvWWtMY1hjMkdlelQtbU02M2pQN0cwRmxjX1UwT1ZRZ3M?oc=5",
+     "tier": "C",
+     "score": 0
+    },
+    {
+     "title": "에이전트AI, 주가 급등 시 매매거래정지 예고 - 톱스타뉴스",
+     "source": "톱스타뉴스",
+     "date": "Mon, 14 Dec 2026 11:12:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE40SnRhajhMX3ExU3laWVdGSUtDNjlYYnR0RXNlODh6aUwteDNmZ216MEFwTFdrMllxNnAwUS1Ganl6LWZwQjF3UEdNSURLSExjS29RSS15aEZWanFJeFl6VHZ2blk1czd6ZmVhSkVaMm1VZw?oc=5",
+     "tier": "C",
+     "score": 0
+    },
+    {
+     "title": "배경훈 \"모두의AI·피클 연동 검토…양자내성암호 조기 도입\" - 이데일리",
+     "source": "이데일리",
+     "date": "Wed, 16 Dec 2026 01:45:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSjZ5Xy1mOThRc2FCTGREWHpCWk1Eb3NsOERCZmx0VFkyZnhDVlZSS0Z6dGNnems3TXBpMHV6WFhTTHA1aHI4cmpmeF9LSWVPU3Z5N2dQZ0NmQUhBal8td21sUFRIbjFHVjNUR2R6WFdPM0tRVFd0MF94ZndOUFRpMQ?oc=5",
+     "tier": "A",
+     "score": -1
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "상한가·급등"
+   ],
+   "catalysts": [],
+   "themes": [
+    "AI",
+    "양자",
+    "전력"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "092870",
+   "name": "엑시콘",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 10.405643738977076,
+   "gap": -1.4109347442680775,
+   "tv": 28469854000.0,
+   "vol_ratio": 0.9637520191186497,
+   "close": 62600.0,
+   "pctb": 0.5270435172642255,
+   "bw": 0.3439225968513116,
+   "bw_pctile": 0.016666666666666666,
+   "squeeze": true,
+   "rsi14": 61.2590799031477,
+   "ma5_gap": 0.006389776357827559,
+   "ma20_gap": 0.009300876685505832,
+   "ma60_gap": 0.06960950764006801,
+   "ma120_gap": 0.5438373570520967,
+   "ma_aligned": true,
+   "ret5": -0.03242320819112632,
+   "ret20": 0.12277227722772288,
+   "ret60": 0.7718750000000001,
+   "from_high": -0.24096385542168675,
+   "from_low": 4.6083086053412465,
+   "vol_ratio_prev": 0.7144126936965096,
+   "tv20_avg": 26937734860.0,
+   "tv_prev": 19413796500.0,
+   "prev_chg": 0.008896797153024938,
+   "up_days": 2,
+   "prev_close_pos": 0.7272727272727273,
+   "fr": 5.08,
+   "price": 56700.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 12.698412698412698,
+   "close_pos": 0.8617021276595744,
+   "upper_wick": 2.2927689594356258,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "던졌던 삼전·닉스 다시 담았다… 급등한 엔키화이트햇도 ‘픽’ [주식 초고수는 지금] - 서울경제",
+     "source": "서울경제",
+     "date": "Wed, 16 Dec 2026 02:30:13 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1vZUExbEJwR1ZCWXlGMmRXSEdtcFpDeHdpV3c2VWhjTFVFNHVMODRNTjRWdUlUdzE3UDBvVURPZ29mVmhvX1lkZllKOXlqWkREaERv0gFTQVVfeXFMTW9lQTFsQnBHVkJZeUYyZFdIR21wWkN4d2lXdzZVaGNMVUU0dUw4NE1ONFZ1SVR3MTdQMG9VRE9nb2ZWaG9fWWRmWUo5eWpaRERoRG8?oc=5",
+     "tier": "A",
+     "score": 0
+    },
+    {
+     "title": "오후 이슈 [자율주행] : 스마트레이더시스템, 퓨런티어, 넥스트칩, 텔레칩스, 스트라드비젼 - 파이낸셜뉴스",
+     "source": "파이낸셜뉴스",
+     "date": "Wed, 16 Dec 2026 02:20:17 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56eC1SSTh1NENGMEZydDZrYkItTU1QZnVLZTEwSnJCSFNxZkprNG1seWlLVi1nY2FmdGVuNVlvQmo4SGw3aC1Oa002YVpqZGRtbHVfMzMzeEk2QQ?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "고금리·AI 투자 신중론에 반도체 매도 우위… 원익홀딩스·케이씨텍은 무슨 호재 있나 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 06:56:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9MZkVmNVF2YUM3YTRRZHZiZDNCRl85UG04WXAxVTk5bzlRTWd4eHFvajNNWnhaZnFWRG1rUWJScEJ4VVZoZkdVY2g5eTRkUHNncDVhcDBlbVdXNGNGY2FWMC15VTc0dmtJb2VnSjBUQm1NQ1XSAXdBVV95cUxOUkdoX2FwLWhLYl9wUkhPbXFRd2Q3T21qb25aQjk5N1VpbUU5VkU2SUNVcFN1WHpraXJ3Yl9pN1BxZzV6dEhsa1FvNkJKZ05MWGZUMU9GNWJvZmRsdnRWWEN4eFVZLWRJU25vcUF1MENocnRkOXVWVQ?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "[코스닥 기관] 매수 상위에 올릭스·리가켐바이오…로봇주도 선택 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 07:01:06 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5acTlSYUNiSlg5WVE5aWhnR0VzVDU2VThUUnoyY09GVC1oSTRMR2JZQXI4LWNDWlhVei1pSkZySVV5Z0drcXhxc01KREltS2k3UE9JMWNEblFZN1U0OHNDTTR5bDItYXI5Y0pfc2VJZnZabUHSAXdBVV95cUxObVNxb1J0bGRsMlZnUEJaamhOMkhQY3VEYnA0Zjc0aElndXlxVWdST3dWMTVuNjNGeUVrQkhrTk5JaEVEdTdMUUhMcVFzVV9qUFFNYldjMk9rMkMwbzhKY2REU3BDQUd6Ymc0LW5uRF8zTU1iSll2bw?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "[테마시황] 엇갈린 AI 밸류체인...AI 챗봇↑ 반도체·전력반도체↓ By 인포스탁데일리 - Investing.com 한국어",
+     "source": "Investing.com 한국어",
+     "date": "Tue, 15 Dec 2026 02:36:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9DNTNqSVJNamhZcnduWGNKd3kwU3poTldxem5vNnI2STJ5QjhrTG8taF9uRkVNbUJnOHN0MWYxYUpnd0FYOE4weWFYclJuVEtjUjdBeXM4dzJQMnJUOU1BUzJsQnJTRllIQmRUdGlNUFk?oc=5",
+     "tier": "C",
+     "score": -8
+    },
+    {
+     "title": "AI 데이터센터 확장에 기판 수요도 증가… 이수페타시스·대덕전자 주목을 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Mon, 14 Dec 2026 22:32:15 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1XX0JrdDFDWjdMeTlwMm5SUTZ2ZFRraEVuRWxXQXdKNmg2WWtfMWhiRURQOGhRQ3YzeWU0aldocjRJcElxSThKMUhROG9xaXJpclo5VzZ3Rnp4cmlteU4yWXJyb3F2MV9tZC15X0ltcmswOXPSAXdBVV95cUxNRlBKWFNJQVU0RXdEU0pJX3FwbXNoSEFoS0lta251Nl9POXF4TFNJR0h6NERjbWtZenQ2dm9fOS12U004TzFtOF9PRWtrcUhkZzRWWEZEY3dlaVR6SVNneG5lcG43SlJwNDN4b2ZPemlrWXUtWXNQcw?oc=5",
+     "tier": "C",
+     "score": -8
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "수급",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "수급"
+   ],
+   "themes": [
+    "AI",
+    "반도체",
+    "로봇",
+    "바이오",
+    "자율주행",
+    "데이터센터",
+    "전력"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "310200",
+   "name": "애니플러스",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 10.178571428571438,
+   "gap": -1.6071428571428625,
+   "tv": 8267368100.0,
+   "vol_ratio": 1.6467747292043196,
+   "close": 3085.0,
+   "pctb": 0.8627031243269606,
+   "bw": 0.5931009265066816,
+   "bw_pctile": 0.9416666666666667,
+   "squeeze": false,
+   "rsi14": 73.11212814645309,
+   "ma5_gap": 0.05660377358490565,
+   "ma20_gap": 0.21511955908518843,
+   "ma60_gap": 0.30845197669709323,
+   "ma120_gap": 0.23573934726482348,
+   "ma_aligned": true,
+   "ret5": 0.16910229645093944,
+   "ret20": 0.4035087719298245,
+   "ret60": 0.42930066360387964,
+   "from_high": -0.2200557103064067,
+   "from_low": 0.7073170731707317,
+   "vol_ratio_prev": 0.45640042905498485,
+   "tv20_avg": 4334654244.55,
+   "tv_prev": 2035714800.0,
+   "prev_chg": -0.01581722319859402,
+   "up_days": 0,
+   "prev_close_pos": 0.5,
+   "fr": 4.97,
+   "price": 2800.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 11.428571428571432,
+   "close_pos": 0.9186046511627907,
+   "upper_wick": 1.25,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215900737",
+     "filer": "애니플러스"
+    }
+   ],
+   "news": [
+    {
+     "title": "[오늘의 IR] 샘표식품ㆍ지노믹트리ㆍ브릴스 등 - 이투데이",
+     "source": "이투데이",
+     "date": "Mon, 14 Dec 2026 22:57:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RM3dENzBKMmdUYXpBdWpkSU9nRlZXdENRTlNlVV93OEIwSGE5S3UxMElqWXlsMjlwOEhpdFM3cTJCcmswRi1Nck1GR2poa3NSVHlmZw?oc=5",
+     "tier": "A",
+     "score": -2
+    },
+    {
+     "title": "코스텍시스, 창사 첫 현금배당 추진…주당 50원 수준 - 이투데이",
+     "source": "이투데이",
+     "date": "Mon, 14 Dec 2026 07:58:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ha0JIZzNSWFdvYlViQXJPTkQ0Z3NIOFJKUThVSXlRVk9ueXI3THJ4UFNpbG5UOUhndzBKMThBbFRJQXE5ZVIzaFBmampRZzRpcVlMZA?oc=5",
+     "tier": "A",
+     "score": -2
+    },
+    {
+     "title": "섀도우버스 WGP 2026 대회 최초 한국 선수 'Beita' 우승 기염 - 게임와이",
+     "source": "게임와이",
+     "date": "Tue, 15 Dec 2026 08:53:48 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBKWWtMMVRuNC0zeExNTGQzMHdBOWdMS2hwbnRBcVdEQldNYnV3NXQ4bjV3M2FzcGdLM2xEd3FVQVI4TVdqcHc4ZjdUdHVXY0hkdHloZlJleWp2MjNKc0RnanZxZXY3c0HSAWtBVV95cUxOVGpGdUtLZXpBaFBoODNqU1ZGZmNrWTZQMjFIbTU1UnBXUW44dS1hVUg4ZnlaRnJsYmVjU3NTQjFhUjdmWFg1WEVSeGdOUG1ScTFjU21DYXdxNDRNaEhmQkowQklHcktva0dMSQ?oc=5",
+     "tier": "B",
+     "score": -4
+    },
+    {
+     "title": "풍성한 전시와 제작 자료로 애니메이션의 스토리를 되돌아본다! 《TV 애니메이션 『닥터 스톤』전 과학왕국 뮤지엄》 리포트 - 애니플러스",
+     "source": "애니플러스",
+     "date": "Mon, 14 Dec 2026 06:14:01 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9pM1Jodm5JTnNzLWhfbk4xbkJHNk9QMWFJeDRXQVVQMy1pdGktWjd1YTdUNWZJUFlnMUM4dVFENnRXbmxCeDFCcHl6blA?oc=5",
+     "tier": "B",
+     "score": -5
+    },
+    {
+     "title": "트레이너들! 3월에 꼭 시간 내서 우리 목소리 들어 - 게임톡",
+     "source": "게임톡",
+     "date": "Mon, 14 Dec 2026 12:47:02 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5aSFFqaWtlOGFiRS1neVJzbmpDbVRrQ21TdlQ2eU9ya2Frc0JnUmtxaGRzZGIzb1haa05WeGFIRXQyNTVPOGwzaDRDdkJZQkV5VFk0aTZCRXRCSnJRZlU2WU44Zkh3eEVBVUdUNw?oc=5",
+     "tier": "B",
+     "score": -5
+    },
+    {
+     "title": "토카이 테이오 “트레이너들! GS25에서 만나자” - 게임톡",
+     "source": "게임톡",
+     "date": "Mon, 14 Dec 2026 08:55:18 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5sbUVKS0pJSWI0RkxsaFdTakdmVXZRN1ZrU29EaU5NdF9NNHd3Ui1YWWhwQmoyMC16Q1hrdG1DeHpWaTFlQ2NzaXp1QU4xejlNOHpmQ0p0eXpYQ2d4T2VkVDlsbnlJVVpiQ2xVdg?oc=5",
+     "tier": "B",
+     "score": -5
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [],
+   "catalysts": [],
+   "themes": [
+    "게임",
+    "식품"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "032790",
+   "name": "엠젠솔루션",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 10.128913443830578,
+   "gap": 0.0,
+   "tv": 2030995772.0,
+   "vol_ratio": 1.2257274891651702,
+   "close": 1196.0,
+   "pctb": 0.4731146566410933,
+   "bw": 0.4934097873691069,
+   "bw_pctile": 0.85,
+   "squeeze": false,
+   "rsi14": 58.90243902439025,
+   "ma5_gap": -0.033979718911225754,
+   "ma20_gap": -0.013265491550063513,
+   "ma60_gap": -0.059047784083524735,
+   "ma120_gap": -0.02101159130689545,
+   "ma_aligned": false,
+   "ret5": -0.13050440352281822,
+   "ret20": 0.06784660766961648,
+   "ret60": -0.14150197628458494,
+   "from_high": -0.5741176470588235,
+   "from_low": Infinity,
+   "vol_ratio_prev": 0.10076012237880604,
+   "tv20_avg": 1779045274.85,
+   "tv_prev": 151276542.0,
+   "prev_chg": 0.0,
+   "up_days": 0,
+   "prev_close_pos": 0.4852941176470588,
+   "fr": 0.41,
+   "price": 1086.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 25.04604051565378,
+   "close_pos": 0.543661971830986,
+   "upper_wick": 14.917127071823206,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정",
+     "rcept_no": "20261215900692",
+     "filer": "엠젠솔루션"
+    },
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215900685",
+     "filer": "엠젠솔루션"
+    }
+   ],
+   "news": [
+    {
+     "title": "IT서비스 차익 매물 출회와 핀테크 매수 교차…더즌·쿠콘 수급 집중 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 04:46:50 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ubTJ3b0xaT1ZWLTBCbkE3S3ZrdkVzOVF4X0VZWHAzRGFRRG02amkyRHBVa1FBZFl3SjBRM3Z6WlFlcTNGczR0S253N2lrbm5rWndJeE5WYXowaVdVSE4xNXZQcndaUktQNDRyaDF4Qnl6dTDSAXdBVV95cUxOczBHOFYtYXk1NTgzbG13RDdZNnBqSUptal9KZE9oZUQ0Tk5jNzJlaXVUMWVodUswYWhCMWx0X1FPU2FZUHVQOF9MdDRLeU1iRDMtZ0xiM0kzZjFJdkJWOW5wdzZYSnFkZktzbjlLRUJ6cGlnUnhHUQ?oc=5",
+     "tier": "C",
+     "score": -7
+    },
+    {
+     "title": "정부·완성차 동시에 빗장 걸었다…서연이화·그리드위즈 몸값 뛰는 이유 - 핀포인트뉴스",
+     "source": "핀포인트뉴스",
+     "date": "Tue, 15 Dec 2026 00:43:37 GMT",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE02TzFDM3RwUmZxVjFqZmJMSkNOeGxXWkxta2dUV2k2ZFB5TkU2VHhjRDdzOHhwb2lramQ2ZkhaUnZnT1N6RGx5VFhydnQxbHhfaDlTOFFMNlV2dzVjNzVOWVo5a2VyckNmOFI3cktPejhFUmfSAXdBVV95cUxQWUNsZHI2QW1RUHVqZG1WRnMzTk02M2IxSnNVNGVIcVp1b0h2OS0wMXY3c3JCWG5DTkRmQmYzQlhFTjJpZjhfVzM4NG15YXdhN0ZGWlV0bjhoVllvT2xKODBMMEI4c0ZXZGtqQWxCX1JaTEg3bjZaRQ?oc=5",
+     "tier": "C",
+     "score": -8
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "정책·정부"
+   ],
+   "catalysts": [
+    "정책·정부"
+   ],
+   "themes": []
+  },
+  {
+   "date": "2026-12-16",
+   "code": "356860",
+   "name": "티엘비",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 8.128078817733986,
+   "gap": -3.2019704433497553,
+   "tv": 30052052300.0,
+   "vol_ratio": 0.7072105815101062,
+   "close": 43900.0,
+   "pctb": 0.34892209786723355,
+   "bw": 0.2494518064758069,
+   "bw_pctile": 0.03333333333333333,
+   "squeeze": true,
+   "rsi14": 58.37651122625216,
+   "ma5_gap": -0.03814262023217252,
+   "ma20_gap": -0.0376866556055937,
+   "ma60_gap": -0.013725252034495372,
+   "ma120_gap": 0.07199672592132966,
+   "ma_aligned": true,
+   "ret5": -0.06880733944954132,
+   "ret20": 0.012468827930174564,
+   "ret60": 0.0712401055408971,
+   "from_high": -0.39947935155602887,
+   "from_low": 1.0714285714285716,
+   "vol_ratio_prev": 0.36465146085891287,
+   "tv20_avg": 41120771307.5,
+   "tv_prev": 14942383400.0,
+   "prev_chg": 0.016270337922402955,
+   "up_days": 1,
+   "prev_close_pos": 0.8947368421052632,
+   "fr": 5.36,
+   "price": 40600.0,
+   "big": true,
+   "surge": true,
+   "high_chg": 9.605911330049267,
+   "close_pos": 0.8947368421052632,
+   "upper_wick": 1.477832512315271,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "특징주, 인텍플러스-반도체 기판(FC-BGA/PCB/MLB 등) 테마 상승세에 5.88% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 03:13:09 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2MFVKVXpPdnpoalpQclE3UEltR19FSThmbUhOOGdnaDFncVRTUFdiTzA3a1MyMkJPQWh4YnA4bnk3bHJ5R2VTMy1fa3JOekVPdEE?oc=5",
+     "tier": "B",
+     "score": -3
+    },
+    {
+     "title": "특징주, 기가비스-반도체 기판(FC-BGA/PCB/MLB 등) 테마 상승세에 10.33% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 03:13:18 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE82OGNhSHpYNmh5VW1jdWVnaEJfaWd6akRPV3hpZURySVhjbGhWbmFpRFF0c1ZwX1lodHlzZ3FZLU8yNmg4ZENwMnd4UEM2X1V1NFE?oc=5",
+     "tier": "B",
+     "score": -3
+    },
+    {
+     "title": "특징주, 심텍-소캠(SOCAMM) 테마 상승세에 6.89% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 03:13:12 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1OYm43RC05a0o0dFR5VkgzaEdoTXRCN3ctV1U2cDYzWHhXMEpKVV9OWThRSDA2RnFhREVQd2ZIdnVORjNmSVdqeVVwMWF1UDhzeWc?oc=5",
+     "tier": "B",
+     "score": -3
+    },
+    {
+     "title": "특징주, 티에프이-소캠(SOCAMM) 테마 상승세에 7.93% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 03:13:21 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBZU29UbzBUbjFLa2RpYUM3WlR1SzNDRHg1eXpuRXJpZFhNSXhEcWhIeUlUdV9mQ3BRNnZ3cy1MZGFnRlFQVUZIcWdocVlsMGE2QlE?oc=5",
+     "tier": "B",
+     "score": -3
+    },
+    {
+     "title": "특징주, 삼성전기-반도체 기판(FC-BGA/PCB/MLB 등) 테마 상승세에 5.06% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 03:33:04 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1WUWZPaGR2azBSLVZjcTFRd3FhRVBHX1dNTHZYYmhPd3NwcnZDR1JOOWVjNGVqT3lvRWEwZHpCbjB2UnVnRWViX1lSVVBHT0V2Wmc?oc=5",
+     "tier": "B",
+     "score": -3
+    },
+    {
+     "title": "코스피 2%대 하락에도 반도체기판주 강보합…이수페타시스 1%대 - CBC뉴스",
+     "source": "CBC뉴스",
+     "date": "Tue, 15 Dec 2026 15:55:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4teDdyTml0NTJRSEI0RmVmcEhCSEx2WHFmLWZNb056c1ZLMTlMRjZhckJFQUdOTld1X1RqNHdnT0p3X3FRcGtBV21tMGtEd2hlMTROdTFfbnV1QTZJUDgxZUtjTWVheHNI?oc=5",
+     "tier": "B",
+     "score": -4
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [],
+   "catalysts": [],
+   "themes": [
+    "반도체"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "222800",
+   "name": "심텍",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 7.778915046059365,
+   "gap": -3.7871033776867957,
+   "tv": 73399680900.0,
+   "vol_ratio": 0.739777833059378,
+   "close": 105300.0,
+   "pctb": 0.16808019081655992,
+   "bw": 0.2576094706402135,
+   "bw_pctile": 0.05,
+   "squeeze": true,
+   "rsi14": 48.69281045751634,
+   "ma5_gap": -0.030753968253968256,
+   "ma20_gap": -0.08550568633874667,
+   "ma60_gap": -0.20390037211070966,
+   "ma120_gap": -0.17005280967280656,
+   "ma_aligned": false,
+   "ret5": -0.08861940298507465,
+   "ret20": -0.09620721554116562,
+   "ret60": -0.24380804953560375,
+   "from_high": -0.4649507119386638,
+   "from_low": 1.2988235294117647,
+   "vol_ratio_prev": 0.5060699340114198,
+   "tv20_avg": 101462403265.0,
+   "tv_prev": 47720783400.0,
+   "prev_chg": 0.004110996916752319,
+   "up_days": 1,
+   "prev_close_pos": 0.8545454545454545,
+   "fr": 9.25,
+   "price": 97700.0,
+   "big": true,
+   "surge": true,
+   "high_chg": 9.007164790174006,
+   "close_pos": 0.9111111111111111,
+   "upper_wick": 1.2282497441146365,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "특징주, 심텍-소캠(SOCAMM) 테마 상승세에 6.89% ↑ - 매일경제 마켓",
+     "source": "매일경제 마켓",
+     "date": "Wed, 16 Dec 2026 03:13:12 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1OYm43RC05a0o0dFR5VkgzaEdoTXRCN3ctV1U2cDYzWHhXMEpKVV9OWThRSDA2RnFhREVQd2ZIdnVORjNmSVdqeVVwMWF1UDhzeWc?oc=5",
+     "tier": "B",
+     "score": 0
+    },
+    {
+     "title": "심텍, 15일 기관 순매도 1위…외국인 83억원 매수 - 비건뉴스",
+     "source": "비건뉴스",
+     "date": "Tue, 15 Dec 2026 18:02:40 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0tM3R2N0JFVG9lcnRpaHF0NU5uVnA2aVRqZE9FWnVOaDhiUkVxUTh3NEMwM0gwYjhCc2dvckV2OW9VNHpBdm04U1l2QUgyQ28wcmdnX0RKd19XV19fWnM5RnlGbTd1dw?oc=5",
+     "tier": "C",
+     "score": 0
+    },
+    {
+     "title": "코스피, 장중 강보합 전환 5,000선 회복…코스닥 1%대↓(종합) - 연합뉴스",
+     "source": "연합뉴스",
+     "date": "Wed, 16 Dec 2026 03:04:48 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBIcXlIWXpfVXhRQUQ4QmRFdGM3eTVFTElGRk1uNjBNYkF3TURiUE9QSmdDbnVEdm5qUzFzb094VjlIWmFMNU5lY1Job2JCYTVJSFVPdmh5UHltTU9ReXQwSdIBYEFVX3lxTFBIcXlIWXpfVXhRQUQ4QmRFdGM3eTVFTElGRk1uNjBNYkF3TURiUE9QSmdDbnVEdm5qUzFzb094VjlIWmFMNU5lY1Job2JCYTVJSFVPdmh5UHltTU9ReXQwSQ?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "코스피, 장중 1% 이내로 낙폭 축소해 4,900대…코스닥 1%대↓ - 연합뉴스",
+     "source": "연합뉴스",
+     "date": "Wed, 16 Dec 2026 02:11:34 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBBOWtuUkpuWWk4TGxIV2R0WUJaQ1RHaWlRZm5GV01FMnpVbERyTlVwSEZKY1ZNcWMxZkcwNV92c3VNQ3dMMTVsNEl0VVBWUndmNG10dVZmWWVtcEMxS2RRcNIBYEFVX3lxTFBBOWtuUkpuWWk4TGxIV2R0WUJaQ1RHaWlRZm5GV01FMnpVbERyTlVwSEZKY1ZNcWMxZkcwNV92c3VNQ3dMMTVsNEl0VVBWUndmNG10dVZmWWVtcEMxS2RRcA?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "코스피, 外人 2.8조 투매에 2.36% 하락…장 막판 5000선 회복 - 뉴시스",
+     "source": "뉴시스",
+     "date": "Tue, 15 Dec 2026 06:56:12 GMT",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBtWkdSNU45RjR2amg1V2FoN3dqNW1wZ3RkQ3c4T0VLR0FUR0haZWR4WTIwWTVIbTl3STJhdlpVRUZsQWdyMXMzMDBvVkpaLXlCQ3FYclNoQW56dFV5YVRlZjhQMEJYN25qa1hrYXJWWDAyVzdkNVRVbtIBeEFVX3lxTFBtWkdSNU45RjR2amg1V2FoN3dqNW1wZ3RkQ3c4T0VLR0FUR0haZWR4WTIwWTVIbTl3STJhdlpVRUZsQWdyMXMzMDBvVkpaLXlCQ3FYclNoQW56dFV5YVRlZjhQMEJYN25qa1hrYXJWWDAyVzdkNVRVbg?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "[종목 브리핑] 심텍 기관 순매도액 14일 76억원 - 비건뉴스",
+     "source": "비건뉴스",
+     "date": "Mon, 14 Dec 2026 20:44:41 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9KY3d1cC1XdHh5M1d0alhVa2lWZ2t2V2ZVUndRaF9zTk9INmpqVFhOWjd4VDNwbUg1b01GOVRXVGktcURzYVJMSDB3WmpTLS1uSEo5YkVqeFlpa2dMNGpVODNxdkNUQQ?oc=5",
+     "tier": "C",
+     "score": -1
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "수급"
+   ],
+   "catalysts": [
+    "수급"
+   ],
+   "themes": []
+  },
+  {
+   "date": "2026-12-16",
+   "code": "100790",
+   "name": "미래에셋벤처투자",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 6.650246305418728,
+   "gap": -2.118226600985218,
+   "tv": 162509533100.0,
+   "vol_ratio": 2.3177269780020757,
+   "close": 21650.0,
+   "pctb": 0.7350427625426735,
+   "bw": 0.6129987985442124,
+   "bw_pctile": 0.75,
+   "squeeze": false,
+   "rsi14": 64.3458731049972,
+   "ma5_gap": 0.05972019210691171,
+   "ma20_gap": 0.1440809310451714,
+   "ma60_gap": 0.2879076259357949,
+   "ma120_gap": 0.2913965212873675,
+   "ma_aligned": true,
+   "ret5": 0.11050328227571127,
+   "ret20": 0.44176136363636354,
+   "ret60": 0.2325440194292654,
+   "from_high": -0.7128712871287128,
+   "from_low": 1.0884773662551441,
+   "vol_ratio_prev": 0.4422295354186516,
+   "tv20_avg": 60534301814.5,
+   "tv_prev": 29505075600.0,
+   "prev_chg": 0.01754385964912286,
+   "up_days": 2,
+   "prev_close_pos": 0.75,
+   "fr": 1.28,
+   "price": 20300.0,
+   "big": true,
+   "surge": true,
+   "high_chg": 17.98029556650247,
+   "close_pos": 0.4772727272727273,
+   "upper_wick": 11.330049261083744,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "[장중수급포착] 미래에셋벤처투자, 외국인/기관 동시 순매수… 주가 +9.41% - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 02:30:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xYjVkMGZ0NXppVldkUnpDYnBMSllGeEtaUmVIeHk4MjI3M0lXMjNJT1RrNlBRX2lUS0g1S095M081R2UyZ3czMWx1VlV6djhRNWFxUjF5dVBGQkly?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "미래에셋벤처투자, 장중 12%대 급등세 기록 - 재경일보",
+     "source": "재경일보",
+     "date": "Wed, 16 Dec 2026 01:22:38 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE43bEZvOUdNWV81dnFyajhiTnlHM1JoTkwxVnloUnBUYmstSWNsbTV4NnQ0NW9RMnZLUkZncFhoX0x6Z1BXQlhUSGs0Yw?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "미래에셋벤처투자에 860억원 거래…장중 2만1,800원 찍고 1만9,860원 - 잡포스트",
+     "source": "잡포스트",
+     "date": "Mon, 14 Dec 2026 05:29:52 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1zZHBaeWxzTHNxbWhWQm5EdTVUZk9WX0lZeDR6YllBdXV5OWctV1VTdFV4dkhFSlNYcFhFNUdZTzZJNEtlUWFoRVM3UWQwV19saEFSVnNWbzVHdEpJWkY2OFdUTHhfWFV1UnA1ZVNpU2RCZ9IBckFVX3lxTE1zZHBaeWxzTHNxbWhWQm5EdTVUZk9WX0lZeDR6YllBdXV5OWctV1VTdFV4dkhFSlNYcFhFNUdZTzZJNEtlUWFoRVM3UWQwV19saEFSVnNWbzVHdEpJWkY2OFdUTHhfWFV1UnA1ZVNpU2RCZw?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "미래에셋벤처투자 주가 10% 급등…리벨리온 투자 1140억, 실제 수혜는? - 톱스타뉴스",
+     "source": "톱스타뉴스",
+     "date": "Wed, 16 Dec 2026 03:12:30 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1XUV92YVkwanR2ZzlvSHl1Ri1NbVlOMk5GdjZVSlVBMWpqNnBNNWplVmhieEtGQ3VCS3FmMmdxYlhjQWhSNXkwb2RXVkRBWWRkTklZMWQyTXdEb3JfV1FWNk5KUTRMeDVxa2tEU3VsS1R5dw?oc=5",
+     "tier": "C",
+     "score": 1
+    },
+    {
+     "title": "[특징주] 삼성전자 '리벨리온 투자' 검토 소식에 관련주 급등(종합) - 연합뉴스",
+     "source": "연합뉴스",
+     "date": "Mon, 14 Dec 2026 06:42:47 GMT",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE14a1EycEtYYnViblhCOXB4S01CZGdzd29LYzMyQXpOY1BpRXdoN0hFRnhSSHZfTkxnalgwYzJ5aVZPQjBzajlYc0NHUUVodzl2ZkMxR01KWFVrU0w4b19yLXl6UDBySTZQY0lWZXFvektuZmVDNWxMTndUSQ?oc=5",
+     "tier": "A",
+     "score": -1
+    },
+    {
+     "title": "[종목 브리핑] 미래에셋벤처투자 8.85% 상승 마감 - 비건뉴스",
+     "source": "비건뉴스",
+     "date": "Mon, 14 Dec 2026 20:56:29 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBMNXVDQWxSSHJ3TE9sMWw0R1N1UDRaTmUtcUlPZGlQdXQ2d0N3RUZCZHp2M3RraWRkX1N1V3ZMYzB4T1BmeWV3UGE1WjdGSzdqRWVfdUxOdkRQaEVXZy1Ra2dIWEl4dw?oc=5",
+     "tier": "C",
+     "score": -1
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "수급",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "수급"
+   ],
+   "themes": []
+  },
+  {
+   "date": "2026-12-16",
+   "code": "0035S0",
+   "name": "빅웨이브로보틱스",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 6.47840531561461,
+   "gap": -1.661129568106312,
+   "tv": 231115306300.0,
+   "vol_ratio": 2.0529522409317837,
+   "close": 32050.0,
+   "pctb": 1.0001720888864385,
+   "bw": 0.6840889002329519,
+   "bw_pctile": 0.17142857142857143,
+   "squeeze": false,
+   "rsi14": 73.81590705987489,
+   "ma5_gap": 0.07346647646219684,
+   "ma20_gap": 0.3421621742135421,
+   "ma60_gap": null,
+   "ma120_gap": null,
+   "ma_aligned": false,
+   "ret5": 0.22357723577235777,
+   "ret20": 1.3243243243243241,
+   "ret60": null,
+   "from_high": -0.4983333333333333,
+   "from_low": 1.3424124513618678,
+   "vol_ratio_prev": 1.1026200325929607,
+   "tv20_avg": 81483381400.0,
+   "tv_prev": 111523389600.0,
+   "prev_chg": 0.029059829059828957,
+   "up_days": 6,
+   "prev_close_pos": 0.5930232558139535,
+   "fr": 0.32,
+   "price": 30100.0,
+   "big": true,
+   "surge": true,
+   "high_chg": 18.60465116279071,
+   "close_pos": 0.44696969696969696,
+   "upper_wick": 12.12624584717608,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "[리포트 브리핑]빅웨이브로보틱스, '국내 유일 산업용 Physical AI 통합 플랫폼 기업' NR - 유진투자증권 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Tue, 15 Dec 2026 01:16:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1xVFBVMFlQMUNTbkppbnI4bFRKdmMwanZGak81SVF5cTJQVEdDWGJ1SXRpbldnNk1EcVZPYTdiVE9JMHdIczFRYWJnTW5jT2t1d2hXTVlvVlVLeV80?oc=5",
+     "tier": "A",
+     "score": 5
+    },
+    {
+     "title": "[특징주] 빅웨이브로보틱스, 피지컬 AI 성장 기대.. 9%대 '급등' - 글로벌이코노믹",
+     "source": "글로벌이코노믹",
+     "date": "Wed, 16 Dec 2026 01:24:17 GMT",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWnZ0UHZreDBKcHdHQnFLeXd1U0FXX3dsTTNBN2lxUVRKX2M1a3ZZallwZ3dZRU51bk8wckdkRnJNV1Y5aFVtU3ZwR1hIblRnRFR6eFdxOS1IbWQ2ZHd1N013QlZDRDhEMk8zbWtBaUVfSk1hTm4xeFpkd0NVSmZLWFpUVlc?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "빅웨이브로보틱스, 삼성전자 도입·레인보우로보틱스 등 400개사 공급망 확보…14조 美 로봇 시장 정조준 - 파이낸셜포스트",
+     "source": "파이낸셜포스트",
+     "date": "Tue, 15 Dec 2026 01:08:54 GMT",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBKNVhUYkNtWVI0cVFtNFl0SGdHLWFZZFNvWUQtakFMd1RMZm8xR1VQZ3V1alVKME5zRjV3WkNROUdwMW40Qm5CUXVpZW5rTE1DN3licFk0MzRuVktsM2NrS3RBRGVWczItMnNORGNRbHJqdXR6?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "빅웨이브로보틱스, 로봇 자동화 사업 성장 본격화…2027년 매출 458억원 전망 - 로봇신문",
+     "source": "로봇신문",
+     "date": "Tue, 15 Dec 2026 02:13:23 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0SkRtQnJVMllsd1FDWmlKZTJFZUpsYjI3WVo1Z2ozYmlHRlV2ZGtwdFZaOWE1RlRUWHMyalJUSW8tNzhTSHhELV81NC1FaHpwZHFXUk0taTJoeWN4ajJ3M2JLVkg1OWVkYXFpRw?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "빅웨이브로보틱스 305만주 거래…장중 3만1,200원까지 올라 - 잡포스트",
+     "source": "잡포스트",
+     "date": "Mon, 14 Dec 2026 05:15:19 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xUWdOUE8tNFF3Q2hmNTBvWGgwbmFJM2NGYlZleXpHeGRUVnl0aTFuOVNmOXNQTTdqdktCVVpfRXdsMzF6VUdodUFyeEk2LWZHM3N4RV8wNV9UOXRrOEtnRV9iY0Z6dzBScEZpSld30gFyQVVfeXFMTlQzeDZtdl90NVQta0dQeTQ5b3QzZzNsakZ3ZWlJcHVVTERxQ0F6cXBIdjA0OXpDZzJvWFVNLU5nTTF0bml2Rlo0anBmek9PM2U1aVpXZkh6UElXNGdCbzR6ZDZfZ1RVMmkzdlY1c2N4TTlB?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "[특징주] 빅웨이브로보틱스, 피지컬 AI·실적 성장 전망 부각에 17%대 급등 - 와이드경제",
+     "source": "와이드경제",
+     "date": "Wed, 16 Dec 2026 00:57:03 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBxOFdPN016anBodjQ2ZG45SWJwSVByRVVwZS1qR21HQVEwaXE2S1ZjY3BqdDRGSE9lM3lqdFNVV2d1SjQwdEZiTnNZR244c2NRekg0UDJ3dmZNdTlMcnppUW16OXhJYmotV3JFbA?oc=5",
+     "tier": "C",
+     "score": 1
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "실적",
+    "상한가·급등"
+   ],
+   "catalysts": [
+    "실적"
+   ],
+   "themes": [
+    "AI",
+    "로봇"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "051910",
+   "name": "LG화학",
+   "market": "KOSPI",
+   "pref": false,
+   "chg": 5.47945205479452,
+   "gap": -1.9569471624266144,
+   "tv": 57825267500.0,
+   "vol_ratio": 1.0247090194595139,
+   "close": 269500.0,
+   "pctb": 0.8526396899457906,
+   "bw": 0.3597614476314732,
+   "bw_pctile": 0.9,
+   "squeeze": false,
+   "rsi14": 75.64766839378238,
+   "ma5_gap": -0.0031213421771362215,
+   "ma20_gap": 0.1268661653472114,
+   "ma60_gap": 0.05868703470946546,
+   "ma120_gap": 0.0015123947775015356,
+   "ma_aligned": false,
+   "ret5": 0.03861788617886175,
+   "ret20": 0.1911421911421911,
+   "ret60": -0.06066176470588236,
+   "from_high": -0.41600000000000004,
+   "from_low": 0.3604898828541001,
+   "vol_ratio_prev": 1.256503234992685,
+   "tv20_avg": 47996716330.0,
+   "tv_prev": 65656346000.0,
+   "prev_chg": -0.017307692307692357,
+   "up_days": 0,
+   "prev_close_pos": 0.4230769230769231,
+   "fr": 36.05,
+   "price": 255500.0,
+   "big": true,
+   "surge": true,
+   "high_chg": 5.870841487279854,
+   "close_pos": 0.9615384615384616,
+   "upper_wick": 0.3913894324853229,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "LG화학, 리듬 인수 전 약정한 3억 5,000만 달러 어떻게 받나 - 한국M&A경제신문",
+     "source": "한국M&A경제신문",
+     "date": "Wed, 16 Dec 2026 02:53:29 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VTWtuLTg0Q1hQRWhsci1rY0FBeXFuQ1dzcXJ0UjVCTlZ4LTdWVkFacGxJMTlxeVp5dmxrakJrX0prTXJhZEd1OFJfV2VkSkstemJFYnF2Q0J6NmVZbU5YQ04wSFJVcVNVN3c?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "LG화학 비만신약, AZ 인수계약 뜯어보니…개발 우선순위 변수 부상 - 메디코파마",
+     "source": "메디코파마",
+     "date": "Tue, 15 Dec 2026 22:20:38 GMT",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8teHdkVHcyb2hOYmZ4d3lUOTRhSkxMSmZnWWlYWEx3M3J4dmNnZklkS1hsQlpQUENpNHBhdFNuNlJibVBTRkwyZGdlNGhWejZEZ0hUS1ZmT2N0cWZOeHNFMTBfZE5YYnBBLUE2ajVscUc4QQ?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "AZ, 리듬파마 인수 초읽기…LG화학 희귀비만약 품나 - 데일리팜",
+     "source": "데일리팜",
+     "date": "Wed, 16 Dec 2026 00:06:08 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4ZjlkaXFNQm5SeW9BdGtwZTg0LWtKaWdPaTZHOFdFTWdEYjZFNUY0MFdlU1pGQmpCVklaak5yRmRFcGgxYmFGSkE2X0RjLWpwR0c5ZHFB?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "아스트라제네카, 美 리듬 최대 15조원에 인수…LG화학 비만약 ‘주목’ - 이데일리",
+     "source": "이데일리",
+     "date": "Wed, 16 Dec 2026 01:04:03 GMT",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQ1lmNENsZnFKWHl6bVhsNmU5SE0wRnJoaTJCY2FzS2xjTnhUMllWbFNvNWVZNndoNDhYX21NWWh1cTdVeHlCcWk0TGFFQkJic1pyYm1QeXUyWVEzc0NtWkFjN3cyMGh3djRlV296U1lIZTVjdmZBZDl3ZlpyS3FjeA?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "AZ, LG화학 파트너 ‘美 리듬’ 15조원에 인수…희귀 비만약 ‘이므시브리’ 확보 - 더바이오",
+     "source": "더바이오",
+     "date": "Tue, 15 Dec 2026 21:00:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1XV2ZfRFNEMEVRYnJmVlI0MGdEMTdrUWtBTU1pQ1RNZC1hVUJqdTQyVWVvYmx4RTJqc2xhU3BRcktQQXZpYWhtbE43dmtlc0VqLUphMzI3M1pkdmxHdE1zNjdpNEhYRkV1MmduVNIBcEFVX3lxTE5VZVlWVkpGMHBLQXpMRGhWUHRYRWlxUzFMV1lzU1FaWGlfLUVxVDVvVTFnVnA4bDFiaVprTy1XUWpBaW5Eal9RRUFaTi1jUW5IT2FhTXN3Y1Q3YkdKbl9tWDVrcC1GeVdZWW9BOTVjUUI?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "LG화학 분리막 사업 이끌었던 김성현, SFA넥셀 신임 대표로 - 뉴스탭",
+     "source": "뉴스탭",
+     "date": "Tue, 15 Dec 2026 08:13:02 GMT",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5SZTVGSGtTTHVzbEZUY3podGxvbTFEdC1hMkNZaThWZm9hcXBKY2M2dEZ2akFUcTZGZzdRQzVwaGcwOUpCTU5sM0NZTVVLY09GSTZVb2tVckwyaDRFWUdRaS1wVk5MaU9tVEs3SQ?oc=5",
+     "tier": "B",
+     "score": 3
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "M&A·지배구조",
+    "신기술·신제품"
+   ],
+   "catalysts": [
+    "M&A·지배구조",
+    "신기술·신제품"
+   ],
+   "themes": [
+    "바이오"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "042700",
+   "name": "한미반도체",
+   "market": "KOSPI",
+   "pref": false,
+   "chg": 5.1819864281307915,
+   "gap": -3.0228254164096247,
+   "tv": 90590060000.0,
+   "vol_ratio": 0.771711988696508,
+   "close": 170500.0,
+   "pctb": 0.4409382960291202,
+   "bw": 0.23382843853814644,
+   "bw_pctile": 0.19166666666666668,
+   "squeeze": false,
+   "rsi14": 62.29086229086229,
+   "ma5_gap": -0.018170805572380377,
+   "ma20_gap": -0.013810306016913021,
+   "ma60_gap": -0.16976106942559344,
+   "ma120_gap": -0.22368688864145203,
+   "ma_aligned": false,
+   "ret5": -0.04759106933019974,
+   "ret20": -0.013990267639902632,
+   "ret60": -0.2843267108167771,
+   "from_high": -0.6194835680751174,
+   "from_low": 0.4132519616390584,
+   "vol_ratio_prev": 0.631637329888323,
+   "tv20_avg": 113157696560.0,
+   "tv_prev": 70759243600.0,
+   "prev_chg": -0.003687768899815591,
+   "up_days": 0,
+   "prev_close_pos": 0.6292134831460674,
+   "fr": 7.45,
+   "price": 162100.0,
+   "big": true,
+   "surge": true,
+   "high_chg": 5.860579888957429,
+   "close_pos": 0.9236111111111112,
+   "upper_wick": 0.6785934608266502,
+   "limit_up": false,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215800156",
+     "filer": "한미반도체"
+    }
+   ],
+   "news": [
+    {
+     "title": "한미반도체 주가 16만4000원…전일 하락 딛고 반등, 상승세 이어갈까? - CBC뉴스",
+     "source": "CBC뉴스",
+     "date": "Wed, 16 Dec 2026 01:48:35 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBxdmk3MTg3aVpYSTMyeDZFekEwSXZubWpNWDVWMWZZS1ZiVFVwd1RmSVZTbldYWGxKOGprbGZ1RlJieXFTd3dCUlJzY3BxN0cxQnVzTUxmX2lDWEZaSzRyU295Tm9JdDQ1?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "[IB토마토]한미반도체, HBM 호황에도 현금 반토막…매출채권의 역습 - 뉴스토마토",
+     "source": "뉴스토마토",
+     "date": "Mon, 14 Dec 2026 08:29:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14NUJkLVpmdUZobXkxbFJ4MUU0QWtSNU5GTEpRaVZuYTdBeUlPS2tXWnQyMWc3cG5Ja2ozRHpSU2JjaXFyUGFOQmZoOWVYaHZJeW5QaTdxRmotc09BUFBUZw?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "한미반도체 주가 방어 안간힘 … 공매도 세력 vs 곽동신 회장 누가 웃을까 - 뉴데일리 경제",
+     "source": "뉴데일리 경제",
+     "date": "Tue, 15 Dec 2026 00:59:43 GMT",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1nNGMxQ0pGWGF3NlZuNlQyTjdjNDNhR0M1M1IyQXY5U1NmaXgxbVdYVGhjdVoxNVQwWFJYV3hiZHdFWVNfOWNQOWw0UDUtZ0E4aGgyRzdCRUNuaWtHWjk3M3R4TXRqcExuam1SOWFVWGRFbWlSd3hOdk1zQdIBgAFBVV95cUxObkFGcnM5TTJrUDVwSTBXRUZMakYtdFVac1psNGJDUkRramlZTHlIRW9EdHQ2dWZwTGczWkFiZGlJM3pjN0pWMnRvZ2hfSXJkQkRkejM1dUdvN1ZLeHRDLVdGLVF4cUUyN1NrcXhYc3JmUEljT0FEb1NybjItTVNzVQ?oc=5",
+     "tier": "B",
+     "score": 2
+    },
+    {
+     "title": "한미반도체 주가 하락 중 - 아시아뉴스통신",
+     "source": "아시아뉴스통신",
+     "date": "Wed, 16 Dec 2026 00:26:04 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8zT21DZGtsVzBnSm9nVWZIb25faW04Unp0cThJa2g4TXZiV05nNzhfYXhzZ2t3aE5mNllCOGhDTzZIYjM4M3h3VmpfVmc4M3Z4MkQxZ1kxMWRMVGlv?oc=5",
+     "tier": "C",
+     "score": 0
+    },
+    {
+     "title": "한미반도체 주가 2,000원 하락 후 장마감 - 아시아뉴스통신",
+     "source": "아시아뉴스통신",
+     "date": "Tue, 15 Dec 2026 06:41:50 GMT",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5TT2hubGxlVWhqWnQ0RnRBaWFacjNlb05hMktsUElQQkxtbDdLc0h4aXY0WjktLWRVanhfZU13ZWRXb0xCZF9yZWY5bUk1cElzN0RiMl80Qk5YQmd1OElpWEVFNzM2QXRmLXA1ZGc3WHl0YXQt?oc=5",
+     "tier": "C",
+     "score": 0
+    },
+    {
+     "title": "[속보] “미중, 반도체 협력과 호혜·윈윈 실현에 동의” - 이투데이",
+     "source": "이투데이",
+     "date": "Wed, 16 Dec 2026 04:30:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wVHdDVnVzMFZxV1ZyQWVhMVcxZVBQck5BWjQzMUlDaTdjYV9mcHkxSnlxQ2dvaVFhMWUtWFBlSGhFeWRLa0xhTllpRjFqRmdLMWtSNQ?oc=5",
+     "tier": "A",
+     "score": -1
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "수급"
+   ],
+   "catalysts": [
+    "수급"
+   ],
+   "themes": [
+    "반도체",
+    "HBM"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "402340",
+   "name": "SK스퀘어",
+   "market": "KOSPI",
+   "pref": false,
+   "chg": 5.052005943536408,
+   "gap": -2.377414561664193,
+   "tv": 228689048000.0,
+   "vol_ratio": 0.5558198929373461,
+   "close": 707000.0,
+   "pctb": 0.26600785549556694,
+   "bw": 0.33207595857157407,
+   "bw_pctile": 0.275,
+   "squeeze": false,
+   "rsi14": 56.02836879432625,
+   "ma5_gap": -0.04674220963172804,
+   "ma20_gap": -0.07770316568452784,
+   "ma60_gap": -0.20961459413963868,
+   "ma120_gap": -0.3422435067314975,
+   "ma_aligned": false,
+   "ret5": -0.12140992167101827,
+   "ret20": -0.002962962962962945,
+   "ret60": -0.33824975417895775,
+   "from_high": -0.6925536774783005,
+   "from_low": 1.4606946983546618,
+   "vol_ratio_prev": 1.1739999460146908,
+   "tv20_avg": 428415461450.0,
+   "tv_prev": 455164033000.0,
+   "prev_chg": -0.017518248175182438,
+   "up_days": 0,
+   "prev_close_pos": 0.5952380952380952,
+   "fr": 45.98,
+   "price": 673000.0,
+   "big": true,
+   "surge": true,
+   "high_chg": 5.794947994056465,
+   "close_pos": 0.927536231884058,
+   "upper_wick": 0.7429420505200593,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "[리포트 브리핑]SK스퀘어, '지분의 주식가치에 더해질 주주환원 가치' 목표가 1,000,000원 - BNK투자증권 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 01:36:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAzcXkxZTNDX0lPSkJLZUVER05tbFVMeG9ONkJwWFM1SVU2cmpPVVlNdnY0OUJJTzRaNGdwM1A2WnVsa0VxeUdYUWFZa3ZOVXA2Q0R2XzBGZGRsOS01?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "[특징주] SK스퀘어, 장중 약보합세… 67만5000원에 거래 - 재경일보",
+     "source": "재경일보",
+     "date": "Wed, 16 Dec 2026 01:20:50 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBKM3EtWEpMU0s2UmhzeU1EQmYySWVJeVlOYUlyRW5YREQ5S2tMejB5blBTOE0ydTBIMU9EZU4tcmJWQ0JlTFpOdDhhRQ?oc=5",
+     "tier": "B",
+     "score": 4
+    },
+    {
+     "title": "SK스퀘어, 주주환원 확대 전망에도 목표가↓-BNK證 - PRESS9",
+     "source": "PRESS9",
+     "date": "Tue, 15 Dec 2026 23:31:36 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5BNHVHUU1IbFZ1eldWSnFqY1l5b0ZsTXVyOFBiVTcyOEVwNkRER2g0cDBRSUxRc0VSa1FFM2NJZUpuTFhRNWxfVGktZ3FXMHQ4dGVIS3U5R3pqOXU2NVhlQzRqaGQ3dw?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "[서울데이터랩]코스피 시총상위 혼조…SK스퀘어·삼성전기 급등, 자동차·바이오 약세 - 서울신문",
+     "source": "서울신문",
+     "date": "Wed, 16 Dec 2026 03:32:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE52WkxkV0RDRmxWUmpUV2tld1FCTHMzWERLT2FhMGJTR0p5alNxZGNfSkZ2TkkxMlU5NTIxSEdSaEkyLVpUMF9tTExTNHctcmI1VDBSVnJxeW5LNWVlbnI5dzFwOXZZdXg1TzF2bm9qbEtGQU83YTNOTG9MX2tiUQ?oc=5",
+     "tier": "A",
+     "score": 3
+    },
+    {
+     "title": "[마감분석] SK스퀘어, 1.31% 내린 67만8000원에 하락 마감 - 재경일보",
+     "source": "재경일보",
+     "date": "Tue, 15 Dec 2026 06:45:44 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA3QjRtcXB0MjR6MHZsTmdIWkFKNXFDMzltNzhMVkxvVWxoN0RvYmNEbnhvdExudHZXaDNrWkdOVXhsdHBJdEMyc0llSQ?oc=5",
+     "tier": "B",
+     "score": 3
+    },
+    {
+     "title": "[특징주] SK스퀘어, 자기주식 처분 결정 공시 후 하락세 - 재경일보",
+     "source": "재경일보",
+     "date": "Tue, 15 Dec 2026 01:20:45 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5CUE9keXFsTTB0WXhlZlNIb1Y5aXNGRjJvWFZINm1XNW1WbEYzSE5vMjh5MXZkazlQdFh4NmNWYmtrb2pYVi01ZXBEaw?oc=5",
+     "tier": "B",
+     "score": 3
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "상한가·급등"
+   ],
+   "catalysts": [],
+   "themes": [
+    "바이오"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "038060",
+   "name": "루멘스바이오스",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 683.8063439065108,
+   "gap": 503.50584307178633,
+   "tv": 693043035.0,
+   "vol_ratio": 7.8703637056764535,
+   "close": 4695.0,
+   "pctb": 0.3951056849478155,
+   "bw": 0.10701082008005938,
+   "bw_pctile": 0.0,
+   "squeeze": true,
+   "rsi14": 100.0,
+   "ma5_gap": 0.0,
+   "ma20_gap": -0.011224826675470423,
+   "ma60_gap": -0.33915601728417755,
+   "ma120_gap": -0.5188207493489889,
+   "ma_aligned": false,
+   "ret5": 0.0,
+   "ret20": -0.038523274478330705,
+   "ret60": -0.5653120464441219,
+   "from_high": -0.8573809523809524,
+   "from_low": Infinity,
+   "vol_ratio_prev": 0.0,
+   "tv20_avg": 11727545.4,
+   "tv_prev": 0.0,
+   "prev_chg": 0.0,
+   "up_days": 0,
+   "prev_close_pos": null,
+   "fr": 6.08,
+   "price": 599.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 683.8063439065108,
+   "close_pos": 1.0,
+   "upper_wick": 0.0,
+   "limit_up": true,
+   "filings": [
+    {
+     "date": "20261215",
+     "title": "주주명부폐쇄기간또는기준일설정",
+     "rcept_no": "20261215900318",
+     "filer": "루멘스바이오스"
+    }
+   ],
+   "news": [
+    {
+     "title": "[특징주] 루멘스바이오스, 마이크로LED 기술 확보 소식에 거래재개 첫날 상한가 - Chosunbiz",
+     "source": "Chosunbiz",
+     "date": "Wed, 16 Dec 2026 00:31:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbWg3cnk3VzFpR1dhMnQzeXFaUlNDUk9TNmcyd2NFZE11dFRaR2l3NXoxUnQwaEs0SjcxU2l1ZjVkVTBxclVGUHk3SVJKejJudll6Und4VUVoNkVfeFdfN3g1VldtZ0g3OFIzY0hhd1RFQU1sT19LOURCZFVBOWtxRVZpSXFBVUtB0gGcAUFVX3lxTE5hUk4zVVprZE1zaXFKMXV1dDdUdEVGOUNLdmowREM3Z3hjV2ZETnYwbEVfY05pQ242MHI5YkRubm5mOVhmLWJiY29XLWNGOFdzX2dIUW52N2pkT3FIVEdEYTJ5dnhveElSbE12cnpaWUFDZEtCNWJZQUJuTHNHSXpwWEZHTUhBbGM3RldxUXlLcnE5c3pKZ19NQ3JzTg?oc=5",
+     "tier": "A",
+     "score": 7
+    },
+    {
+     "title": "루멘스바이오스, InGaN 적색 마이크로LED 외부양자효율 20%대 기술 확보 - 이투데이",
+     "source": "이투데이",
+     "date": "Wed, 16 Dec 2026 01:01:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9POGpKZTVhUVFaMWYxcnRpa05mWmozWm5TYWd5anU5cVZrX2dRcUM2UlIwR25QNzY3ejhxUnZ1RDA1M0JweVFCVWV6UHVHWWFjdzZnbw?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "루멘스바이오스, InGaN Red 마이크로LED EQE 20%대 구현 기술 확보 - 머니투데이",
+     "source": "머니투데이",
+     "date": "Wed, 16 Dec 2026 00:36:09 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81d3N2SVlYUzBzdmxRbC1zOVhyNFpCaDZfTmQ3TXJ6M3lETTdEMndqZGQ3R2ZjUkZVb2VQLVFoTmFzZU0tVjlGV0JOUm5STXl0RHZSWWx3OTZrMlpndjNkeVplLXFSS3FK0gFuQVVfeXFMTzJlbXR2WGNxZzBURWVVczk4ZXJPX2NrSEVtbFl0MEJ2cHM2djBOcmVBT0J6Ym5XOFNEQVpPRXRCYXI0Q3VDWWZZUE5BVDNucndKaFMwT2g3T1NtSG54dFgzZlEtM01VcmJaUXYzTnc?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "루멘스바이오스, '적색 마이크로LED' EQE 20%대 구현 - 뉴스핌",
+     "source": "뉴스핌",
+     "date": "Wed, 16 Dec 2026 00:27:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1MZlUwbGtjVkJ1TGlLS1ZuWnRwNWZwTnN6bF8xWVJhRnl4X1Jrb2hHQzJ2NnE3bTdPa0F5U1k0TVhjYTdKZnl3WlVtN0ZOOVRwOUEyY1hLOXpUYTIt?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "루멘스바이오스, 무상감자 거래재개 첫날 '上' - 뉴시스",
+     "source": "뉴시스",
+     "date": "Wed, 16 Dec 2026 00:20:10 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9FazVoQUxpeVNFVWlCcHUtWG5NaXJMWFpwRHR4c1Bndk9UT3VMQ0gtbFBpUmRMRGcxMlByazF2UDJqVDhUbHJ2d2xGelpHM3pjMlJFbWZLNFZtRWxscE5fT9IBeEFVX3lxTE9yb2c5LVkyVGVlR2FtUGZ3dlJTMmM2RklqQ0hDeGpvTjV6TVR4cXBuWUhsanctVVdFdldiV0dKMDlBTjJ2Y3BveVVXdHRtUFZnVWx4NGJsZXVJNmZUN3JTX1lNMFIwanoyX2lhb0pyd1R3MUZUUk9fdA?oc=5",
+     "tier": "A",
+     "score": 6
+    },
+    {
+     "title": "[특징주] 루멘스바이오스, 적색 마이크로LED 기술 확보에 거래재개 첫날 上 - 아주경제",
+     "source": "아주경제",
+     "date": "Wed, 16 Dec 2026 04:29:30 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9raDRoMXZwYVo0UHRYdEJzajl2SkVETHM0YjBKN0tVTWQyYmFkdXI4VmljdFRfU1BkRjFWeUJDVXJIbHB0U3poVkozcmtJbDRGcm1uZElZSHJjQdIBWEFVX3lxTE9XbU1zWnRDODdCLXJkbTdlczlLZzYtcmpTdzVQRG9qdWxOSHdpY2Z4TVJKb2ZQSEhjRF93VFI0VndPTlAwci00UHB5amlVVXRycEkzQ0F6cGo?oc=5",
+     "tier": "A",
+     "score": 5
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [
+    "상한가·급등"
+   ],
+   "catalysts": [],
+   "themes": [
+    "바이오",
+    "양자"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "code": "196700",
+   "name": "웹스",
+   "market": "KOSDAQ",
+   "pref": false,
+   "chg": 12.044105173876174,
+   "gap": 0.0,
+   "tv": 719065214.0,
+   "vol_ratio": 2.4071739296749346,
+   "close": 1321.0,
+   "pctb": 0.9013362608114281,
+   "bw": 0.5800927492992676,
+   "bw_pctile": 0.8916666666666667,
+   "squeeze": false,
+   "rsi14": 80.09118541033435,
+   "ma5_gap": 0.0830424398309757,
+   "ma20_gap": 0.23281225492758928,
+   "ma60_gap": 0.07965385143694381,
+   "ma120_gap": 0.010419865591589916,
+   "ma_aligned": false,
+   "ret5": 0.14354995150339467,
+   "ret20": 0.46824408468244094,
+   "ret60": -0.11552888222055513,
+   "from_high": -0.6621776504297994,
+   "from_low": 0.5574636723910171,
+   "vol_ratio_prev": 0.3233074599922858,
+   "tv20_avg": 244770346.4,
+   "tv_prev": 85730985.0,
+   "prev_chg": 0.009417808219178037,
+   "up_days": 4,
+   "prev_close_pos": 0.6095238095238096,
+   "fr": 1.71,
+   "price": 1179.0,
+   "big": false,
+   "surge": true,
+   "high_chg": 21.20441051738762,
+   "close_pos": 0.6614420062695925,
+   "upper_wick": 9.16030534351145,
+   "limit_up": false,
+   "filings": [],
+   "news": [
+    {
+     "title": "씨네21 - 씨네21",
+     "source": "씨네21",
+     "date": "Mon, 14 Dec 2026 09:16:00 GMT",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5tZU15ZkgzRFd2d1h0TV83RzFITWh1dFA1WVJOc3p1UHA4TnRGWFdJekRHNWExLTNsNUNCQVliczV6M012NS1FUzBSMGRHRmtab1BHZWVvNXBMUDhnQmNLa1dWT1g?oc=5",
+     "tier": "B",
+     "score": -5
+    }
+   ],
+   "catalysts_dart": [],
+   "catalysts_news": [],
+   "catalysts": [],
+   "themes": []
+  }
+ ]
+}
