@@ -106,6 +106,7 @@
 - [x] 유동성공급자(LP) (liquidity-provider)
 - [x] 폐쇄형 펀드 할인 (closed-end-fund-discount)
 - [x] 총수익스와프 (total-return-swap)
+- [x] 바스켓 옵션 (basket-option)
 
 ### 산업 분석
 - [x] 재고자산회전일수 (inventory-days)
@@ -388,6 +389,8 @@
 - [x] 런 검정 (runs-test)
 - [x] 마틴게일 베팅 (martingale-betting)
 - [x] 도박사의 오류 (gamblers-fallacy)
+- [x] 운용의 기본 법칙·정보계수 (fundamental-law-active-management)
+- [ ] 정보비율(IR)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
@@ -439,7 +442,7 @@
 - [x] 시장 폭 (market-breadth)
 - [x] 분할 매수 (scaling-in)
 - [x] 갭 (price-gap)
-- [ ] 캔들
+- [x] 캔들 (candlestick)
 
 ---
 
