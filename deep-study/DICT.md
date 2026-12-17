@@ -582,6 +582,8 @@
 - [x] 기준가 연쇄 산정(모자형 산정 순서·오류 전파) (nav-calculation-sequence)
 - [x] 리밸런싱(자산군별 모펀드 비중 재조정) (rebalancing)
 - [x] 합성 총보수·비용 (synthetic-ter)
+- [x] 미확정 좌수(펀드 매수 확정 전) (unconfirmed-fund-units)
+- [x] 스윙 프라이싱 (swing-pricing)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
