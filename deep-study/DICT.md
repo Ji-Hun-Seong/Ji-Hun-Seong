@@ -390,7 +390,9 @@
 - [x] 마틴게일 베팅 (martingale-betting)
 - [x] 도박사의 오류 (gamblers-fallacy)
 - [x] 운용의 기본 법칙·정보계수 (fundamental-law-active-management)
-- [ ] 정보비율(IR)
+- [x] 정보비율(IR) (information-ratio)
+- [x] 젠센의 알파 (jensens-alpha)
+- [x] 트레이너 비율 (treynor-ratio)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
