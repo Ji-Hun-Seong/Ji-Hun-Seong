@@ -587,6 +587,9 @@
 - [x] 합성 총보수·비용 (synthetic-ter)
 - [x] 미확정 좌수(펀드 매수 확정 전) (unconfirmed-fund-units)
 - [x] 스윙 프라이싱 (swing-pricing)
+- [x] 보수체감 클래스(C1~C4 자동전환) (step-down-fee-class)
+- [ ] 종류 수익자총회
+- [ ] 클래스별 손익 배분
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
@@ -702,7 +705,7 @@
 - [x] 분배 가능 이익과 유보 (distributable-income-retention)
 - [x] 비과세 손익 범위 (non-taxable-fund-gain-scope)
 - [x] 배당소득 원천징수(펀드 환매·분배) (fund-income-withholding)
-- [ ] 외국납부세액
+- [x] 외국납부세액(대장·좌당 세액) (foreign-tax-paid-ledger)
 - [x] 자산운용보고서 (asset-management-report)
 - [x] 수탁 대사 (custodian-reconciliation)
 - [x] 메이커·체커 (maker-checker)
