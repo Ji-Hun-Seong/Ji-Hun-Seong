@@ -325,6 +325,8 @@
 - [x] 디폴트 스프레드(Baa−Aaa) (default-spread)
 - [x] 채권시장안정펀드 (bond-market-stabilization-fund)
 - [x] 선행종합지수 순환변동치 (composite-leading-index)
+- [x] OECD 경기선행지수 (oecd-composite-leading-indicator)
+- [x] HP 필터 (hodrick-prescott-filter)
 - [x] 장단기 금리차 (yield-curve-spread)
 - [x] 구매관리자지수(PMI) (purchasing-managers-index)
 - [x] 글로벌 매크로 전략 (global-macro)
@@ -395,6 +397,7 @@
 - [x] 정보비율(IR) (information-ratio)
 - [x] 젠센의 알파 (jensens-alpha)
 - [x] 트레이너 비율 (treynor-ratio)
+- [x] 실시간 자료(빈티지) (real-time-data-vintage)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
