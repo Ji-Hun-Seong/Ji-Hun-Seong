@@ -595,6 +595,8 @@
 - [x] 보수체감 클래스(C1~C4 자동전환) (step-down-fee-class)
 - [x] 종류 수익자총회 (class-beneficiaries-meeting)
 - [x] 클래스별 손익 배분 (class-pnl-allocation)
+- [x] 전환형 집합투자기구(엄브렐러 펀드) (switching-fund)
+- [x] 전환 기준가 적용일(펀드 간 전환의 시차) (switch-pricing-date)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
