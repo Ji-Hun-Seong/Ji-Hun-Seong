@@ -605,6 +605,8 @@
 - [x] 전환 기준가 적용일(펀드 간 전환의 시차) (switch-pricing-date)
 - [x] SICAV와 하위펀드(구획) (sicav-sub-fund)
 - [x] 환매 게이트 (redemption-gate)
+- [x] 미구성자산 대납금전(ETF 설정) (etf-cash-in-lieu)
+- [x] 추적오차율 (tracking-error-rate)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
