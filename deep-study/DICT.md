@@ -235,6 +235,9 @@
 - [x] 의무공개매수 (mandatory-tender-offer)
 - [x] 13F 보고서 (form-13f)
 - [x] 행동주의 투자 (activist-investing)
+- [x] Schedule 13D·13G (schedule-13d-13g)
+- [x] Form 8-K (form-8-k)
+- [x] Form 4(미국 내부자 거래 보고) (sec-form-4)
 
 ### 재무제표
 - [x] 영업이익 (operating-profit)
