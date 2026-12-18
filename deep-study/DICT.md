@@ -590,8 +590,8 @@
 - [x] 미확정 좌수(펀드 매수 확정 전) (unconfirmed-fund-units)
 - [x] 스윙 프라이싱 (swing-pricing)
 - [x] 보수체감 클래스(C1~C4 자동전환) (step-down-fee-class)
-- [ ] 종류 수익자총회
-- [ ] 클래스별 손익 배분
+- [x] 종류 수익자총회 (class-beneficiaries-meeting)
+- [x] 클래스별 손익 배분 (class-pnl-allocation)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
