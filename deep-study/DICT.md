@@ -600,6 +600,8 @@
 - [x] 클래스별 손익 배분 (class-pnl-allocation)
 - [x] 전환형 집합투자기구(엄브렐러 펀드) (switching-fund)
 - [x] 전환 기준가 적용일(펀드 간 전환의 시차) (switch-pricing-date)
+- [x] SICAV와 하위펀드(구획) (sicav-sub-fund)
+- [x] 환매 게이트 (redemption-gate)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
