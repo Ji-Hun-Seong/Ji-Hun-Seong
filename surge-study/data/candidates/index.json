@@ -1,6 +1,18 @@
 {
  "dates": [
   {
+   "date": "2026-12-18",
+   "method": "v2-rules-news-2026-11-04",
+   "n_scored": 884,
+   "top": [
+    "데이타솔루션",
+    "동아제약",
+    "SNT에너지"
+   ],
+   "n_surge": null,
+   "graded": null
+  },
+  {
    "date": "2026-12-16",
    "method": "v2-rules-news-2026-11-04",
    "n_scored": 772,
@@ -9,8 +21,14 @@
     "빅텍",
     "다원넥스뷰"
    ],
-   "n_surge": null,
-   "graded": null
+   "n_surge": 32,
+   "graded": {
+    "avg": -0.18,
+    "up": 3,
+    "n": 10,
+    "hit10": 0,
+    "market_avg": 0.08
+   }
   },
   {
    "date": "2026-12-15",
