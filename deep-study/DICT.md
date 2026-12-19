@@ -238,6 +238,9 @@
 - [x] Schedule 13D·13G (schedule-13d-13g)
 - [x] Form 8-K (form-8-k)
 - [x] Form 4(미국 내부자 거래 보고) (sec-form-4)
+- [x] Form 10-K (form-10-k)
+- [x] Form 10-Q (form-10-q)
+- [x] Form S-1 (form-s-1)
 
 ### 재무제표
 - [x] 영업이익 (operating-profit)
