@@ -728,6 +728,7 @@
 - [x] 소액임차인 최우선변제 (small-tenant-priority-repayment)
 - [x] 부동산·특별자산투자목적회사 (re-special-asset-spc)
 - [x] 부동산펀드 매입·매각보수 (re-acquisition-disposition-fee)
+- [x] 영구폐쇄형 인프라펀드 (perpetual-closed-end-infra-fund)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
@@ -739,3 +740,4 @@
 - [x] 자산운용보고서 (asset-management-report)
 - [x] 수탁 대사 (custodian-reconciliation)
 - [x] 메이커·체커 (maker-checker)
+- [x] 공모부동산집합투자기구 배당소득 분리과세(조특법 제87조의7) (public-re-fund-dividend-separate-tax)
