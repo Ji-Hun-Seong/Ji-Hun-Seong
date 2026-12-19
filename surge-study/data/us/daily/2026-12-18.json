@@ -1,0 +1,575 @@
+{
+ "date": "2026-12-18",
+ "context": {
+  "n_gainers_list": 240,
+  "n_surge": 7,
+  "asof": "2026-12-18T16:05-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-18",
+   "code": "LBTYB",
+   "name": "Liberty Global Ltd.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 5650659328,
+   "chg": 22.302161629825346,
+   "gap": -3.9208639658334876,
+   "high_chg": 22.302161629825346,
+   "close_pos": 1.0,
+   "upper_wick": 0.0,
+   "limit_up": false,
+   "tv": 554710.0,
+   "vol_ratio": 4.448534423994547,
+   "close": 17.0,
+   "pctb": 1.1724105133221556,
+   "bw": 0.12396599951602172,
+   "bw_pctile": 0.39166666666666666,
+   "squeeze": false,
+   "rsi14": 57.09779075417007,
+   "ma5_gap": 0.0662779807322964,
+   "ma20_gap": 0.08335604136906216,
+   "ma60_gap": 0.1297444891904067,
+   "ma120_gap": 0.12138974347966291,
+   "ma_aligned": true,
+   "ret5": 0.09019604851217822,
+   "ret20": 0.0659508941098983,
+   "ret60": 0.12006444717474163,
+   "from_high": -0.5208548945583364,
+   "from_low": 0.3627450861228698,
+   "vol_ratio_prev": 0.2604523646333105,
+   "tv20_avg": 93100.79872608185,
+   "tv_prev": 26409.99927520752,
+   "prev_chg": 0.05303028934695919,
+   "up_days": 2,
+   "prev_close_pos": 1.0,
+   "fr": null,
+   "price": 13.899999618530273,
+   "filings": [
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "items": "7.01,9.01",
+     "items_kr": "IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1570585/000157058526000169/lbtya-20261215.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "LBTYB Holds $12.62 Support, Eyes $15.84 Resistance - Stock Traders Daily",
+     "date": "Fri, 18 Dec 2026 04:18:03 GMT"
+    },
+    {
+     "title": "EchoStar Corporation (ECHO03.BK) interactive stock chart - Yahoo Finance UK",
+     "date": "Thu, 17 Dec 2026 05:51:08 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-18",
+   "code": "RGTI",
+   "name": "Rigetti Computing, Inc.",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 4528163328,
+   "chg": 17.422222561306434,
+   "gap": -1.9555579291449687,
+   "high_chg": 18.08888753255209,
+   "close_pos": 0.9674621261017936,
+   "upper_wick": 0.6666649712456597,
+   "limit_up": false,
+   "tv": 479255247.8939619,
+   "vol_ratio": 1.5659380483035905,
+   "close": 13.210000038146973,
+   "pctb": 0.7633023932252607,
+   "bw": 0.5715223690232745,
+   "bw_pctile": 0.8416666666666667,
+   "squeeze": false,
+   "rsi14": 65.79558870783106,
+   "ma5_gap": 0.06918837420788249,
+   "ma20_gap": 0.15048320754559885,
+   "ma60_gap": -0.03132062929103785,
+   "ma120_gap": -0.19059653173628055,
+   "ma_aligned": false,
+   "ret5": 0.05534710703876078,
+   "ret20": 0.35054022845594757,
+   "ret60": -0.29709462106206375,
+   "from_high": -0.5990734064818994,
+   "from_low": 0.6375546124313323,
+   "vol_ratio_prev": 0.8670345983599372,
+   "tv20_avg": 233461331.80613756,
+   "tv_prev": 223105500.0,
+   "prev_chg": 0.07965450265152585,
+   "up_days": 1,
+   "prev_close_pos": 0.7443607728634467,
+   "fr": null,
+   "price": 11.25,
+   "filings": [
+    {
+     "date": "2026-12-17",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1838359/000112329226001705/xslF345X06/form4.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Rigetti Computing (RGTI) Stock Looks Overvalued Against Industry Book Value - Yahoo Finance",
+     "date": "Sat, 19 Dec 2026 00:12:00 GMT"
+    },
+    {
+     "title": "RGTI Stock Quote Price and Forecast - CNN",
+     "date": "Thu, 17 Dec 2026 19:12:36 GMT"
+    },
+    {
+     "title": "Rigetti Computing Stock Is Skyrocketing Today - Nasdaq",
+     "date": "Fri, 18 Dec 2026 20:53:00 GMT"
+    },
+    {
+     "title": "Rigetti Computing gains 12% as quantum-computing peers advance (RGTI) - Seeking Alpha",
+     "date": "Fri, 18 Dec 2026 15:42:57 GMT"
+    },
+    {
+     "title": "Rigetti Computing (RGTI) Up 17.4% and Still Undervalued - GuruFocus",
+     "date": "Sat, 19 Dec 2026 00:04:57 GMT"
+    },
+    {
+     "title": "Rigetti Computing Stock Is Skyrocketing Today - Yahoo Finance",
+     "date": "Fri, 18 Dec 2026 20:53:01 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-18",
+   "code": "QNT",
+   "name": "Quantinuum Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 18136438784,
+   "chg": 16.24312327805626,
+   "gap": 0.2918924520020516,
+   "high_chg": 17.290514405754486,
+   "close_pos": 0.9383837624868749,
+   "upper_wick": 1.0473911276982317,
+   "limit_up": false,
+   "tv": 435549148.9664612,
+   "vol_ratio": 1.610166785131496,
+   "close": 67.69999694824219,
+   "pctb": 0.8306161335585377,
+   "bw": 0.9447428314554608,
+   "bw_pctile": 0.9491525423728814,
+   "squeeze": false,
+   "rsi14": 76.87527111772121,
+   "ma5_gap": 0.08632398306533995,
+   "ma20_gap": 0.31234722214294974,
+   "ma60_gap": 0.42536653502723576,
+   "ma120_gap": 0.18183220599419436,
+   "ma_aligned": true,
+   "ret5": 0.1254106604534646,
+   "ret20": 0.8205689932842128,
+   "ret60": 0.1622430845956877,
+   "from_high": -0.32895493646610563,
+   "from_low": 1.1482847793160391,
+   "vol_ratio_prev": 0.720220277114673,
+   "tv20_avg": 187303990.8221531,
+   "tv_prev": 166048068.78547668,
+   "prev_chg": 0.07831889443416507,
+   "up_days": 1,
+   "prev_close_pos": 0.9391536020102835,
+   "fr": null,
+   "price": 58.2400016784668,
+   "filings": [
+    {
+     "date": "2026-12-18",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2110105/000195004726012495/xsl144X01/primary_doc.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Why Quantinuum Stock Popped on Friday - Nasdaq",
+     "date": "Sat, 19 Dec 2026 00:01:00 GMT"
+    },
+    {
+     "title": "Quantinuum extends recent gains, surges another 13% (QNT) - Seeking Alpha",
+     "date": "Fri, 18 Dec 2026 15:16:38 GMT"
+    },
+    {
+     "title": "Quantinuum Stock Extends Rally As Quantum-Safe Security Concerns Gain Attention - Benzinga",
+     "date": "Fri, 18 Dec 2026 18:33:22 GMT"
+    },
+    {
+     "title": "Why Quantinuum (QNT) Stock Is Up Today: Jefferies Raises Price Target - GuruFocus",
+     "date": "Fri, 18 Dec 2026 15:50:45 GMT"
+    },
+    {
+     "title": "Quantinuum (QNT) Stock Looks Stretched Following A Quantum Manufacturing Deal - Yahoo Finance",
+     "date": "Thu, 17 Dec 2026 03:18:00 GMT"
+    },
+    {
+     "title": "Quantum Stocks’ Sharp Rebound Looks Narrow and Speculative - ChartMill",
+     "date": "Fri, 18 Dec 2026 13:06:01 GMT"
+    }
+   ],
+   "catalysts": [
+    "Analyst"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "code": "FLY",
+   "name": "Firefly Aerospace Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 3653246720,
+   "chg": 12.242741959997417,
+   "gap": -3.799478584250149,
+   "high_chg": 12.664905128784776,
+   "close_pos": 0.9749216582091613,
+   "upper_wick": 0.42216316878736315,
+   "limit_up": false,
+   "tv": 98977883.94015884,
+   "vol_ratio": 1.567607273094771,
+   "close": 21.270000457763672,
+   "pctb": 0.3294563824100563,
+   "bw": 0.3026951149103366,
+   "bw_pctile": 0.21666666666666667,
+   "squeeze": false,
+   "rsi14": 47.65998183737621,
+   "ma5_gap": 0.00021115132277227389,
+   "ma20_gap": -0.05162271992361256,
+   "ma60_gap": -0.06677443093874558,
+   "ma120_gap": -0.12199243458526432,
+   "ma_aligned": false,
+   "ret5": -0.07153351765741323,
+   "ret20": -0.0733496305153385,
+   "ret60": -0.1347031464372599,
+   "from_high": -0.6951905851526112,
+   "from_low": 0.3118727008162845,
+   "vol_ratio_prev": 0.9173846333421863,
+   "tv20_avg": 58825851.19375229,
+   "tv_prev": 51382927.06871033,
+   "prev_chg": 0.0616246699138252,
+   "up_days": 1,
+   "prev_close_pos": 0.8306022433779494,
+   "fr": null,
+   "price": 18.950000762939453,
+   "filings": [],
+   "news": [
+    {
+     "title": "Firefly Aerospace (FLY) Stock Looks Rich After a 25% YTD Fall - Yahoo Finance",
+     "date": "Thu, 17 Dec 2026 18:09:25 GMT"
+    },
+    {
+     "title": "FLY Jan 2029 18.000 call (FLY290119C00018000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+     "date": "Fri, 18 Dec 2026 18:01:22 GMT"
+    },
+    {
+     "title": "(CN: FLY) Share Price, FLY Stock News, FLY Share Price & Updates - Kalkine",
+     "date": "Fri, 18 Dec 2026 18:34:59 GMT"
+    },
+    {
+     "title": "Rocket Lab's Neutron Is Set to Fly in 2027. Here's What $5,000 Invested Before Launch Could Be Worth by 2030 - The Motley Fool",
+     "date": "Thu, 17 Dec 2026 18:45:02 GMT"
+    },
+    {
+     "title": "Klevo Group Enables Apple Pay for Fly Wallet Mastercard Holders; Shares Up 5% - www.marketscreener.com",
+     "date": "Fri, 18 Dec 2026 04:42:32 GMT"
+    },
+    {
+     "title": "FLY.CN Price History for Lunr Aerospace Corporation Stock - Barchart.com",
+     "date": "Thu, 17 Dec 2026 04:26:03 GMT"
+    }
+   ],
+   "catalysts": [
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "code": "QBTS",
+   "name": "D-Wave Quantum Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 3960256512,
+   "chg": 11.802579586784766,
+   "gap": -2.414157029644126,
+   "high_chg": 12.445286515699605,
+   "close_pos": 0.9572110399740582,
+   "upper_wick": 0.6427069289148332,
+   "limit_up": false,
+   "tv": 326989970.2941799,
+   "vol_ratio": 1.4166654252051007,
+   "close": 10.420000076293945,
+   "pctb": 0.6599060650874796,
+   "bw": 0.5338231289279375,
+   "bw_pctile": 0.8,
+   "squeeze": false,
+   "rsi14": 62.18487013335677,
+   "ma5_gap": 0.058128939929280365,
+   "ma20_gap": 0.08536155599955286,
+   "ma60_gap": -0.16781382844517645,
+   "ma120_gap": -0.3772083167639799,
+   "ma_aligned": false,
+   "ret5": 0.00865800061555344,
+   "ret20": 0.2119635403738762,
+   "ret60": -0.4455681147577162,
+   "from_high": -0.7122568734038689,
+   "from_low": 0.5341563765335515,
+   "vol_ratio_prev": 0.8204191804035798,
+   "tv20_avg": 195751799.92807388,
+   "tv_prev": 168212014.4920349,
+   "prev_chg": 0.07249713979999184,
+   "up_days": 1,
+   "prev_close_pos": 0.5894726486425712,
+   "fr": null,
+   "price": 9.319999694824219,
+   "filings": [
+    {
+     "date": "2026-12-18",
+     "form": "144",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000196858226001292/xsl144X01/primary_doc.xml"
+    },
+    {
+     "date": "2026-12-17",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000205/xslF345X06/wk-form4_1797548103.xml"
+    },
+    {
+     "date": "2026-12-17",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000203/xslF345X06/wk-form4_1797548030.xml"
+    },
+    {
+     "date": "2026-12-17",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000201/xslF345X06/wk-form4_1797547996.xml"
+    },
+    {
+     "date": "2026-12-17",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000199/xslF345X06/wk-form4_1797547964.xml"
+    },
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "items": "7.01,9.01",
+     "items_kr": "IR 자료, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000196/qbts-20261216.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "D-Wave Quantum Jumps 8% as Quantum Stocks Rally for Another Session, but QBTS Stock Is Still Down 61% in 2026 - 24/7 Wall St.",
+     "date": "Fri, 18 Dec 2026 19:51:00 GMT"
+    },
+    {
+     "title": "symbol__ Stock Quote Price and Forecast - CNN",
+     "date": "Thu, 17 Dec 2026 21:33:37 GMT"
+    },
+    {
+     "title": "D-Wave Quantum climbs 9% alongside quantum-computing peers (QBTS) - Seeking Alpha",
+     "date": "Fri, 18 Dec 2026 15:38:41 GMT"
+    },
+    {
+     "title": "QBTS Stock Jumps 9% as Quantum Rally Lifts D-Wave - GuruFocus",
+     "date": "Fri, 18 Dec 2026 16:08:50 GMT"
+    },
+    {
+     "title": "D-Wave Quantum Rises as First Gate-Model System Sale and Sector Rally Boost Shares - Quiver Quantitative",
+     "date": "Fri, 18 Dec 2026 21:21:00 GMT"
+    },
+    {
+     "title": "How First Gate Model Sale Will Impact D Wave Quantum Stock - Yahoo Finance",
+     "date": "Thu, 17 Dec 2026 07:09:00 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-18",
+   "code": "DAN",
+   "name": "Dana Incorporated",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 2043191040,
+   "chg": 11.673776691569637,
+   "gap": -0.31982657361597777,
+   "high_chg": 11.833684894825879,
+   "close_pos": 0.9862390939920276,
+   "upper_wick": 0.15990820325625887,
+   "limit_up": false,
+   "tv": 158461385.32071304,
+   "vol_ratio": 3.938929783128891,
+   "close": 20.950000762939453,
+   "pctb": 0.18158572794197825,
+   "bw": 0.32789469029127094,
+   "bw_pctile": 0.8416666666666667,
+   "squeeze": false,
+   "rsi14": 30.421999143097636,
+   "ma5_gap": -0.014395301152445805,
+   "ma20_gap": -0.1044063491207855,
+   "ma60_gap": -0.23287147428677046,
+   "ma120_gap": -0.29587287643479754,
+   "ma_aligned": false,
+   "ret5": -0.032989659908917224,
+   "ret20": -0.2153910351901438,
+   "ret60": -0.3683501768696543,
+   "from_high": -0.5257836304943186,
+   "from_low": 0.032471114480492114,
+   "vol_ratio_prev": 0.8512841431462683,
+   "tv20_avg": 39917454.089164734,
+   "tv_prev": 30537528.372573853,
+   "prev_chg": -0.03149202808066087,
+   "up_days": 0,
+   "prev_close_pos": 0.17171728848173087,
+   "fr": null,
+   "price": 18.760000228881836,
+   "filings": [
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "items": "1.01,2.03,8.01,9.01",
+     "items_kr": "계약 체결, 2.03, 기타 중요사항, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/26780/000119312526497628/d190302d8k.htm"
+    },
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "items": "7.01,8.01,9.01",
+     "items_kr": "IR 자료, 기타 중요사항, 재무제표·첨부",
+     "url": "https://www.sec.gov/Archives/edgar/data/26780/000095014226003289/eh260867745_8k.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "Gifting stocks to kids | Finance with Dan Roccato (Video) - Macon Telegraph",
+     "date": "Fri, 18 Dec 2026 21:07:05 GMT"
+    },
+    {
+     "title": "Dana (DAN) Stock Is Up 4.5% Today: Oppenheimer Initiates at Outperform - GuruFocus",
+     "date": "Fri, 18 Dec 2026 15:24:36 GMT"
+    },
+    {
+     "title": "Ex-Trump FBI chief says Americans must stock up on food, cash right now. Here’s why - SILive.com",
+     "date": "Fri, 18 Dec 2026 22:00:00 GMT"
+    },
+    {
+     "title": "'A Win for Jensen and NVIDIA,' Says Dan Ives of the Lutnick Hearing. NVDA Has Jumped 8% in a Week, but Social Capital's Chamath Palihapitiya Warns of a 'Downward Spiral' - 24/7 Wall St.",
+     "date": "Fri, 18 Dec 2026 14:49:00 GMT"
+    },
+    {
+     "title": "Congressman Sells Nvidia Stock in November, Loads Up on Dan Ives-Recommended Cybersecurity Stock - Yahoo Finance",
+     "date": "Thu, 17 Dec 2026 11:07:18 GMT"
+    },
+    {
+     "title": "Rep. Dan Crenshaw Is Breaking the Law During His Final Days Making Laws - NOTUS",
+     "date": "Fri, 18 Dec 2026 10:48:51 GMT"
+    }
+   ],
+   "catalysts": [
+    "Analyst",
+    "Policy·Macro",
+    "Contract·Partnership"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "code": "IONQ",
+   "name": "IonQ, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 16997023744,
+   "chg": 11.10439355026438,
+   "gap": -2.6928877766824177,
+   "high_chg": 11.512860493228239,
+   "close_pos": 0.9721939579275388,
+   "upper_wick": 0.40846694296386865,
+   "limit_up": false,
+   "tv": 1531818143.80307,
+   "vol_ratio": 1.3402353530054125,
+   "close": 36.720001220703125,
+   "pctb": 0.8261380728623651,
+   "bw": 0.5473301265299133,
+   "bw_pctile": 0.7,
+   "squeeze": false,
+   "rsi14": 67.38382385878526,
+   "ma5_gap": 0.1003462375033135,
+   "ma20_gap": 0.17850519268598042,
+   "ma60_gap": 0.01862598527334325,
+   "ma120_gap": -0.09266654256082507,
+   "ma_aligned": false,
+   "ret5": 0.1009326693235697,
+   "ret20": 0.40758091488074766,
+   "ret60": -0.22308419074346775,
+   "from_high": -0.5512559599140328,
+   "from_low": 0.6296843253473927,
+   "vol_ratio_prev": 0.9025278036791133,
+   "tv20_avg": 906847083.7139893,
+   "tv_prev": 924656353.6548615,
+   "prev_chg": 0.10276943591165244,
+   "up_days": 3,
+   "prev_close_pos": 0.9193547990145771,
+   "fr": null,
+   "price": 33.04999923706055,
+   "filings": [
+    {
+     "date": "2026-12-15",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526498120/xslF345X06/ownership.xml"
+    },
+    {
+     "date": "2026-12-15",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526498118/xslF345X06/ownership.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Why IonQ Quantum Stock Popped Today - Yahoo Finance",
+     "date": "Fri, 18 Dec 2026 21:39:06 GMT"
+    },
+    {
+     "title": "IonQ Is Down 20% in 2026 Despite Today's 8% Jump as Quantum Stocks Rally. What Will It Take to Get IONQ Stock Back to $45? - 24/7 Wall St.",
+     "date": "Fri, 18 Dec 2026 15:50:00 GMT"
+    },
+    {
+     "title": "Why IonQ Quantum Stock Popped Today - The Motley Fool",
+     "date": "Fri, 18 Dec 2026 21:19:06 GMT"
+    },
+    {
+     "title": "Should I Buy IonQ Stock Now? - Trefis",
+     "date": "Fri, 18 Dec 2026 09:34:30 GMT"
+    },
+    {
+     "title": "IonQ Stock Faces Major Growth Test Heading Into 2027 - TradingView",
+     "date": "Fri, 18 Dec 2026 13:45:20 GMT"
+    },
+    {
+     "title": "IonQ stock jumps about 11% after JPMorgan sets post-quantum encryption target - Crypto Briefing",
+     "date": "Fri, 18 Dec 2026 21:23:14 GMT"
+    }
+   ],
+   "catalysts": []
+  }
+ ]
+}
