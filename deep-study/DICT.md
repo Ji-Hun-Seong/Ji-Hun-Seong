@@ -630,6 +630,8 @@
 - [x] 환매금지형 추가 발행 (closed-end-additional-issue)
 - [x] 목표전환형 펀드 (target-conversion-fund)
 - [x] 누적기준가격 (cumulative-nav)
+- [x] 분할매수형 펀드 (split-buy-fund)
+- [x] 투자신탁의 해지 (investment-trust-termination)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
