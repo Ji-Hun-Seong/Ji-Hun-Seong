@@ -246,6 +246,9 @@
 - [x] 위임장 설명서(DEF 14A) (proxy-statement-def-14a)
 - [x] Rule 144·Form 144 (rule-144-form-144)
 - [x] Form 20-F·6-K (form-20-f-6-k)
+- [x] Form S-3·쉘프 등록 (form-s-3-shelf-registration)
+- [x] Schedule TO·14D-9(미국 공개매수 서류) (schedule-to-14d-9)
+- [x] Form 12b-25(NT 10-K·NT 10-Q) (form-12b-25-late-filing)
 
 ### 재무제표
 - [x] 영업이익 (operating-profit)
