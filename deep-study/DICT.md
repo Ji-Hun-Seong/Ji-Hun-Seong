@@ -107,6 +107,7 @@
 - [x] 폐쇄형 펀드 할인 (closed-end-fund-discount)
 - [x] 총수익스와프 (total-return-swap)
 - [x] 바스켓 옵션 (basket-option)
+- [x] 신용부도스와프(CDS) (credit-default-swap)
 
 ### 산업 분석
 - [x] 재고자산회전일수 (inventory-days)
@@ -169,6 +170,7 @@
 - [x] 사실 수집·스커틀벗 (scuttlebutt)
 - [x] 재귀성 (reflexivity)
 - [x] 비대칭 손익 구조 (asymmetric-payoff)
+- [x] 부도거리(머튼 모형) (distance-to-default)
 
 ### 증자·감자
 - [x] 1차 발행가액·2차 발행가액·확정 발행가액 (issue-price-stages)
@@ -362,6 +364,7 @@
 - [x] 보험 플로트 (insurance-float)
 - [x] 합산비율 (combined-ratio)
 - [x] 신종자본증권(조건부자본증권) (contingent-capital-securities)
+- [x] 부도시손실률(LGD) (loss-given-default)
 
 ### 거래 제도
 - [x] 호가단위 (tick-size)
