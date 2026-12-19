@@ -243,6 +243,9 @@
 - [x] Form 10-K (form-10-k)
 - [x] Form 10-Q (form-10-q)
 - [x] Form S-1 (form-s-1)
+- [x] 위임장 설명서(DEF 14A) (proxy-statement-def-14a)
+- [x] Rule 144·Form 144 (rule-144-form-144)
+- [x] Form 20-F·6-K (form-20-f-6-k)
 
 ### 재무제표
 - [x] 영업이익 (operating-profit)
