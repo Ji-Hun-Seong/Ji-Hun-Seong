@@ -249,6 +249,9 @@
 - [x] Form S-3·쉘프 등록 (form-s-3-shelf-registration)
 - [x] Schedule TO·14D-9(미국 공개매수 서류) (schedule-to-14d-9)
 - [x] Form 12b-25(NT 10-K·NT 10-Q) (form-12b-25-late-filing)
+- [x] Rule 10b5-1 매매계획 (rule-10b5-1-trading-plan)
+- [x] Schedule 13E-3(미국 비공개화 거래) (schedule-13e-3-going-private)
+- [x] Form 25·Form 15(미국 상장폐지·등록 해지) (form-25-form-15-deregistration)
 
 ### 재무제표
 - [x] 영업이익 (operating-profit)
