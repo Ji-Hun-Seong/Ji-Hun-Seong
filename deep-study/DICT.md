@@ -615,6 +615,7 @@
 - [x] 추적오차율 (tracking-error-rate)
 - [x] 유동성공급자 괴리율 관리의무 (etf-lp-disparity-duty)
 - [x] 합성 ETF 거래상대방 요건 (synthetic-etf-counterparty)
+- [x] 환매금지형 추가 발행 (closed-end-additional-issue)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
@@ -723,6 +724,7 @@
 - [x] 경매 배당 순위 (auction-distribution-priority)
 - [x] 소액임차인 최우선변제 (small-tenant-priority-repayment)
 - [x] 부동산·특별자산투자목적회사 (re-special-asset-spc)
+- [x] 부동산펀드 매입·매각보수 (re-acquisition-disposition-fee)
 
 ### 결산·세무·통제
 - [x] 상증세법 비상장주식 평가(보충적 평가방법) (inheritance-tax-share-valuation)
