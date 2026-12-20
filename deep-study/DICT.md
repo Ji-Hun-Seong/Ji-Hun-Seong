@@ -355,6 +355,8 @@
 - [x] 장단기 금리차 (yield-curve-spread)
 - [x] 구매관리자지수(PMI) (purchasing-managers-index)
 - [x] 글로벌 매크로 전략 (global-macro)
+- [x] Baa−국채 스프레드 (baa-treasury-spread)
+- [x] 안전자산 선호(질로의 도피) (flight-to-quality)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)
@@ -431,6 +433,7 @@
 - [x] 디플레이티드 샤프 비율(DSR)·확률적 샤프 비율 (deflated-sharpe-ratio)
 - [x] 파마-맥베스 회귀 (fama-macbeth-regression)
 - [x] 뉴이-웨스트 표준오차 (newey-west-standard-error)
+- [x] 확장 창 추정(롤링 창과 비교) (expanding-window)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
