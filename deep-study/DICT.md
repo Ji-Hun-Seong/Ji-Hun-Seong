@@ -654,6 +654,8 @@
 - [x] 역외펀드 과세(외국 집합투자증권 환매 이익) (offshore-fund-taxation)
 - [x] 교차판매 집합투자기구(아시아 펀드 패스포트) (cross-sale-fund-passport)
 - [x] 분배형 클래스·누적형 클래스 (distributing-accumulating-class)
+- [x] 특정금전신탁 (specified-money-trust)
+- [x] 주가연계신탁(ELT) (equity-linked-trust)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
