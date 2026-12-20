@@ -598,6 +598,8 @@
 - [x] 공모펀드·사모펀드 (public-private-fund)
 - [x] ETF와 PDF (etf-pdf)
 - [x] TDF (tdf)
+- [x] 디폴트옵션(사전지정운용제도) (default-option)
+- [x] 연금 전용 클래스 (pension-share-class)
 - [x] MMF와 장부가 평가 (mmf-book-value)
 - [x] 가중평균 잔존만기 (weighted-average-maturity)
 - [x] MMF 동일인 한도·유동성 기준 (mmf-issuer-liquidity-limit)
