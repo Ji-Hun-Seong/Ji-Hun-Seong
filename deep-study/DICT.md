@@ -640,6 +640,7 @@
 - [x] 누적기준가격 (cumulative-nav)
 - [x] 분할매수형 펀드 (split-buy-fund)
 - [x] 투자신탁의 해지 (investment-trust-termination)
+- [x] TIF(타깃인컴펀드) (tif)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
@@ -762,3 +763,4 @@
 - [x] 수탁 대사 (custodian-reconciliation)
 - [x] 메이커·체커 (maker-checker)
 - [x] 공모부동산집합투자기구 배당소득 분리과세(조특법 제87조의7) (public-re-fund-dividend-separate-tax)
+- [x] 연금수령한도 (pension-withdrawal-limit)
