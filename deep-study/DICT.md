@@ -649,6 +649,8 @@
 - [x] TIF(타깃인컴펀드) (tif)
 - [x] 외국 집합투자기구 등록(역외펀드 국내 판매 요건) (foreign-fund-registration)
 - [x] 역외펀드 과세(외국 집합투자증권 환매 이익) (offshore-fund-taxation)
+- [x] 교차판매 집합투자기구(아시아 펀드 패스포트) (cross-sale-fund-passport)
+- [x] 분배형 클래스·누적형 클래스 (distributing-accumulating-class)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
