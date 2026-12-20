@@ -428,6 +428,9 @@
 - [x] 연평균 복리수익률(CAGR) (cagr)
 - [x] 금액가중 수익률(IRR)·시간가중 수익률 (money-weighted-return)
 - [x] 부트스트랩 (bootstrap)
+- [x] 디플레이티드 샤프 비율(DSR)·확률적 샤프 비율 (deflated-sharpe-ratio)
+- [x] 파마-맥베스 회귀 (fama-macbeth-regression)
+- [x] 뉴이-웨스트 표준오차 (newey-west-standard-error)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
