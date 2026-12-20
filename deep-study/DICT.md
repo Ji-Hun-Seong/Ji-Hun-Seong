@@ -357,6 +357,8 @@
 - [x] 글로벌 매크로 전략 (global-macro)
 - [x] Baa−국채 스프레드 (baa-treasury-spread)
 - [x] 안전자산 선호(질로의 도피) (flight-to-quality)
+- [x] 기업어음(CP) (commercial-paper)
+- [x] 추락천사(폴른 엔젤) (fallen-angel)
 
 ### 금융주
 - [x] 보통주자본비율 (cet1-ratio)
@@ -390,6 +392,7 @@
 - [x] 수급(외국인·기관·개인) (investor-flow)
 - [x] 거래대금과 회전율 (trading-value-turnover)
 - [x] 스톱 주문 (stop-order)
+- [x] 신규상장 장기 저성과 (ipo-long-run-underperformance)
 
 ### 백테스트
 - [x] 백테스트 (backtest)
