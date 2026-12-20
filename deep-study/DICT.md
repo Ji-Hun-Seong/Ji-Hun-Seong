@@ -283,6 +283,7 @@
 - [x] 계약자산·계약부채 (contract-asset-liability)
 - [x] 진행기준 수익인식 (percentage-of-completion)
 - [x] 이연법인세부채 (deferred-tax-liability)
+- [x] 자본적지출(CAPEX) (capital-expenditure)
 
 ### 가치 지표
 - [x] 가치 팩터(HML) (value-factor-hml)
@@ -324,6 +325,7 @@
 - [x] 수익성 팩터(RMW) (robust-minus-weak)
 - [x] 텐배거 (tenbagger)
 - [x] 투자 논지(2분 이야기) (investment-thesis)
+- [x] ROIC(투하자본이익률) (roic)
 
 ### 거시·금리
 - [x] 기간 프리미엄 (term-premium)
@@ -422,6 +424,7 @@
 - [x] 젠센의 알파 (jensens-alpha)
 - [x] 트레이너 비율 (treynor-ratio)
 - [x] 실시간 자료(빈티지) (real-time-data-vintage)
+- [x] VWAP(거래량가중평균가격) (vwap)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
