@@ -425,6 +425,9 @@
 - [x] 트레이너 비율 (treynor-ratio)
 - [x] 실시간 자료(빈티지) (real-time-data-vintage)
 - [x] VWAP(거래량가중평균가격) (vwap)
+- [x] 연평균 복리수익률(CAGR) (cagr)
+- [x] 금액가중 수익률(IRR)·시간가중 수익률 (money-weighted-return)
+- [x] 부트스트랩 (bootstrap)
 
 ### 차트·지표 (기초 레슨과 연결)
 - [x] 이동평균선 (moving-average)
