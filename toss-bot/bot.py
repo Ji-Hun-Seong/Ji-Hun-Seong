@@ -57,7 +57,8 @@ def load_env():
 load_env()
 CFG = dict(
     kr_capital=float(os.environ.get("KR_CAPITAL") or os.environ.get("BOT_CAPITAL") or 3_000_000),
-    kr_slots=int(os.environ.get("KR_SLOTS") or os.environ.get("MAX_POSITIONS") or 5),
+    # 최대 5종목(한 종목 1/5) — 2026-12-21 변경. 서버 .env 에 예전 값(7)이 남아 있어도 5를 넘지 않음
+    kr_slots=min(int(os.environ.get("KR_SLOTS") or os.environ.get("MAX_POSITIONS") or 5), 5),
     kr_stop=float(os.environ.get("KR_STOP") or 0.10),
     kr_hold=int(os.environ.get("KR_HOLD_DAYS") or 10),
     kr_min_tv=float(os.environ.get("KR_MIN_TV") or 3e8),
