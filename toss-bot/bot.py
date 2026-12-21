@@ -59,6 +59,10 @@ CFG = dict(
     # 최대 5종목(한 종목 1/5) — 2026-12-21 변경. 서버 .env 에 예전 값(7)이 남아 있어도 5를 넘지 않음
     kr_slots=min(int(os.environ.get("KR_SLOTS") or os.environ.get("MAX_POSITIONS") or 5), 5),
     kr_stop=float(os.environ.get("KR_STOP") or 0.10),
+    # 매입 규모 시총 2%↑ 공시는 한 종목 비중 ×1.5 (20% → 30%). 2026-12-22 백테스트: 연 27.3→30.1%, Sharpe 1.79→1.85, MDD -21→-22%.
+    # 끄려면 .env 에 KR_BIG_MULT=1
+    kr_big_pct=float(os.environ.get("KR_BIG_PCT") or 0.02),
+    kr_big_mult=float(os.environ.get("KR_BIG_MULT") or 1.5),
     kr_hold=int(os.environ.get("KR_HOLD_DAYS") or 10),
     kr_min_tv=float(os.environ.get("KR_MIN_TV") or 3e8),
     kr_chase=float(os.environ.get("KR_MAX_CHASE") or 0.05),
@@ -248,10 +252,18 @@ def kr_buy_now(a, s, f, sess, t):
         if not qv["good"]:
             return (f"{f['name']} 약한 공시 → 안 삼 (첫 매입+고점 근처, 매입 규모 시총 1% 미만, 또는 시총 5조↑: 백테스트 초과수익 0%) "
                     f"[{' / '.join(qv['notes']) or '정보 없음'}]")
+        f["size_pct"] = qv.get("pct")                      # 매입 규모(시총 대비) — 비중 결정용, 모르면 None
         f["quality"] = ("⭐" * qv.get("stars", 0) + " 확실 등급 · " if qv.get("stars") else "") + " / ".join(qv["reasons"])
     last = float(a.prices([code])[0]["lastPrice"])
     cap = prev_close * (1 + CFG["kr_chase"])
-    slot = min(CFG["kr_capital"] / CFG["kr_slots"], k["cash"])
+    base = CFG["kr_capital"] / CFG["kr_slots"]
+    big = f.get("size_pct") is not None and f["size_pct"] >= CFG["kr_big_pct"]
+    want = base * (CFG["kr_big_mult"] if big else 1.0)
+    slot = min(want, k["cash"])
+    if slot < base * 0.3:                                 # 백테스트와 동일: 남은 현금이 한 종목분의 30% 미만이면 안 삼
+        return f"{f['name']} 남은 현금 부족({won(k['cash'])}, 한 종목분 {won(base)}의 30% 미만)"
+    if big and "비중 ×" not in (f.get("quality") or ""):
+        f["quality"] = (f.get("quality") or "") + f" · 규모 시총 {f['size_pct']:.1%} → 비중 ×{CFG['kr_big_mult']:g}"
     qty = math.floor(slot / (cap * (1 + KR_FEE_BUY)))
     if qty < 1:
         return f"{f['name']} 예산 부족(1주 {won(cap)})"
@@ -262,7 +274,8 @@ def kr_buy_now(a, s, f, sess, t):
         info = (a.stock_info([code]) or [{}])[0]
         nxt = bool((info.get("koreanMarketDetail") or {}).get("nxtSupported"))
     rec = {"code": code, "name": f["name"], "rcept_no": f["rcept_no"], "detected": t.isoformat(timespec="seconds"),
-           "prev_close": prev_close, "last": last, "qty": qty, "quality": f.get("quality", "")}
+           "prev_close": prev_close, "last": last, "qty": qty, "quality": f.get("quality", ""),
+           "size_pct": f.get("size_pct")}
     why = f"\n  ⭐ {f['quality']}" if f.get("quality") else ""
     if (in_regular or (in_after and nxt)):
         if last > cap:
@@ -350,7 +363,7 @@ def process_late(a, sess):
         for p in late:
             s["kr"]["pending"].remove(p)
             m = kr_buy_now(a, s, {"code": p["code"], "name": p["name"], "rcept_no": p["rcept_no"], "kind": "자사주",
-                                  "quality": p.get("quality") or "이미 판별됨"}, sess, t)
+                                  "quality": p.get("quality") or "이미 판별됨", "size_pct": p.get("size_pct")}, sess, t)
             msgs.append(f"⏩ {p['name']} 시가 예약을 놓쳐 장중 매수로 전환: {m}")
     if msgs:
         tg("\n".join(msgs))
