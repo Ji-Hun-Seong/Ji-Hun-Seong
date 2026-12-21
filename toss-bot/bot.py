@@ -17,7 +17,7 @@
   (2026-11-27 변경: RSI>70 익절 제거·손절 추가·시총 5조↑ 제외·최대 5종목 — backtest/research/README.md 12차)
   최대 10종목, 남는 돈은 현금. 백테스트 연 13.6%(다음 날 시가 진입) ~ 25.4%(공시일 종가 진입 상한), 손실 연도 없음.
   + 좋은 공시만 매수(2026-11-12, README 8차, signal-bot/buyback_quality.py): (52주 고점 -30%↓ 또는 1년 안 재매입)
-    그리고 매입 규모 시총 1%↑ 그리고 시총 5조 미만. 최대 5종목(한 종목 20%). 백테스트(12차) 연 27.9%·MDD -19%·Sharpe 1.75, 손실 연도 없음.
+    그리고 매입 규모 시총 1%↑ 그리고 시총 5조 미만. 최대 4종목(한 종목 1/4, 2026-12-22 변경 · 규모 2%↑는 ×1.5). 5종목 기준 백테스트(12차) 연 27.9%·MDD -19%·Sharpe 1.75, 손실 연도 없음.
 - 미국: 나스닥100(QQQ)이 200일선 위면 레버리지 = min(2, 45% / 최근 20일 변동성), 아래면 현금.
   TQQQ 비중 = 레버리지/3, 주 1회 조정(차이 5%p 이상일 때만). 10년 연 24.0% vs 나스닥100 17.9%.
 
@@ -56,8 +56,8 @@ def load_env():
 load_env()
 CFG = dict(
     kr_capital=float(os.environ.get("KR_CAPITAL") or os.environ.get("BOT_CAPITAL") or 3_000_000),
-    # 최대 5종목(한 종목 1/5) — 2026-12-21 변경. 서버 .env 에 예전 값(7)이 남아 있어도 5를 넘지 않음
-    kr_slots=min(int(os.environ.get("KR_SLOTS") or os.environ.get("MAX_POSITIONS") or 5), 5),
+    # 최대 4종목(한 종목 1/4) — 2026-12-22 변경(5→4, 백테스트 13차: 연 30.1→33.5%, MDD -22→-25%). 서버 .env 에 예전 값(5·7)이 남아 있어도 4를 넘지 않음
+    kr_slots=min(int(os.environ.get("KR_SLOTS") or os.environ.get("MAX_POSITIONS") or 4), 4),
     kr_stop=float(os.environ.get("KR_STOP") or 0.10),
     # 매입 규모 시총 2%↑ 공시는 한 종목 비중 ×1.5 (20% → 30%). 2026-12-22 백테스트: 연 27.3→30.1%, Sharpe 1.79→1.85, MDD -21→-22%.
     # 끄려면 .env 에 KR_BIG_MULT=1
