@@ -659,6 +659,8 @@
 - [x] 분배형 클래스·누적형 클래스 (distributing-accumulating-class)
 - [x] 특정금전신탁 (specified-money-trust)
 - [x] 주가연계신탁(ELT) (equity-linked-trust)
+- [x] 랩어카운트(투자일임) (discretionary-wrap-account)
+- [x] 만기 미스매치 운용(신탁·랩) (maturity-mismatch-wrap-trust)
 
 ### 주식 기업행위(펀드 처리)
 - [x] 미수배당금 (dividend-receivable)
