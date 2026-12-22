@@ -1,0 +1,417 @@
+{
+ "date": "2026-12-21",
+ "context": {
+  "n_gainers_list": 141,
+  "n_surge": 6,
+  "asof": "2026-12-21T16:03-05:00"
+ },
+ "surgers": [
+  {
+   "date": "2026-12-21",
+   "code": "AGLT",
+   "name": "Agility Robotics, Inc.",
+   "market": "NasdaqGM",
+   "sector": "",
+   "mcap": 3914593536,
+   "chg": 19.86657042732951,
+   "gap": 6.745736566729987,
+   "high_chg": 20.459601747295398,
+   "close_pos": 0.96078435039117,
+   "upper_wick": 0.5930313199658686,
+   "limit_up": false,
+   "tv": 148286985.69965363,
+   "vol_ratio": 2.11029789936706,
+   "close": 16.170000076293945,
+   "pctb": 1.0412938368281774,
+   "bw": 0.954977412889562,
+   "bw_pctile": 0.975,
+   "squeeze": false,
+   "rsi14": 80.82662850802339,
+   "ma5_gap": 0.16313155926557177,
+   "ma20_gap": 0.5169233879072375,
+   "ma60_gap": 0.3840392383957978,
+   "ma120_gap": 0.10953465799756179,
+   "ma_aligned": false,
+   "ret5": 0.29462568832495806,
+   "ret20": 1.0785824725528408,
+   "ret60": 0.10302537007711421,
+   "from_high": -0.3148806802831401,
+   "from_low": 1.6245136423207276,
+   "vol_ratio_prev": 3.9263342283422498,
+   "tv20_avg": 43135343.62592697,
+   "tv_prev": 195785762.67814636,
+   "prev_chg": 0.059701512663866474,
+   "up_days": 2,
+   "prev_close_pos": 0.9084506285519329,
+   "fr": null,
+   "price": 13.489999771118164,
+   "filings": [
+    {
+     "date": "2026-12-21",
+     "form": "4",
+     "items": "",
+     "items_kr": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/2074973/000110465926139762/xslF345X06/tm2632494-1_4seq1.xml"
+    }
+   ],
+   "news": [
+    {
+     "title": "Agility Robotics picks up 9%, extending its two-day advance (AGLT) - Seeking Alpha",
+     "date": "Mon, 21 Dec 2026 15:41:21 GMT"
+    },
+    {
+     "title": "Agility Robotics, Inc. (AGLT) stock price, news, quote and history - Yahoo Finance UK",
+     "date": "Sun, 20 Dec 2026 16:02:15 GMT"
+    },
+    {
+     "title": "Is a Short Squeeze Brewing in Agility Robotics Stock? - Barchart.com",
+     "date": "Mon, 21 Dec 2026 20:34:13 GMT"
+    },
+    {
+     "title": "Agility Robotics Stock Hits New High as Morgan Stanley Puts Humanoids in Focus: What's Going On? - Benzinga",
+     "date": "Mon, 21 Dec 2026 17:55:44 GMT"
+    },
+    {
+     "title": "AGLT Stock Jumps 9% on Digit 5 CES 2027 Plans - GuruFocus",
+     "date": "Mon, 21 Dec 2026 16:19:14 GMT"
+    },
+    {
+     "title": "Agility Robotics 10% Owner DCVC VI, L.P. Sells 400K Shares - StockTitan",
+     "date": "Tue, 22 Dec 2026 00:40:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Short squeeze·Meme"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "code": "ASTS",
+   "name": "AST SpaceMobile, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 13155901440,
+   "chg": 16.749647408437607,
+   "gap": 15.753905638745058,
+   "high_chg": 26.10241118840364,
+   "close_pos": 0.28532652216075743,
+   "upper_wick": 9.352763779966043,
+   "limit_up": false,
+   "tv": 1794497749.0859985,
+   "vol_ratio": 3.472574373100847,
+   "close": 32.83000183105469,
+   "pctb": 0.6977810258869722,
+   "bw": 0.35657840863374524,
+   "bw_pctile": 0.35,
+   "squeeze": false,
+   "rsi14": 48.425990476544534,
+   "ma5_gap": 0.13836939466937848,
+   "ma20_gap": 0.07052444346872622,
+   "ma60_gap": -0.253830994055133,
+   "ma120_gap": -0.4508715017305299,
+   "ma_aligned": false,
+   "ret5": 0.17607699785397357,
+   "ret20": 0.10058714985967732,
+   "ret60": -0.5394693709991676,
+   "from_high": -0.7899297720677072,
+   "from_low": 0.29334928200283006,
+   "vol_ratio_prev": 1.1882221389209768,
+   "tv20_avg": 414327630.051136,
+   "tv_prev": 524114635.6420517,
+   "prev_chg": 0.08320500119172558,
+   "up_days": 3,
+   "prev_close_pos": 0.9931861826051073,
+   "fr": null,
+   "price": 28.1200008392334,
+   "filings": [
+    {
+     "date": "2026-12-18",
+     "form": "8-K",
+     "items": "5.02",
+     "items_kr": "임원 변동",
+     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226057290/form8-k.htm"
+    }
+   ],
+   "news": [
+    {
+     "title": "AST SpaceMobile stock soars on deal with big 3 telecom giants - Yahoo Finance",
+     "date": "Mon, 21 Dec 2026 16:36:24 GMT"
+    },
+    {
+     "title": "AST SpaceMobile Soars 21% as the Big Three Wireless Carriers' Joint Venture Picks It as Its First Satellite Partner. The Stock Is Still Down 52% This Year - 24/7 Wall St.",
+     "date": "Mon, 21 Dec 2026 14:55:00 GMT"
+    },
+    {
+     "title": "AST SpaceMobile Jumps On Wireless Partnership As T-Mobile Dumps SpaceX - Investor's Business Daily",
+     "date": "Mon, 21 Dec 2026 19:13:00 GMT"
+    },
+    {
+     "title": "AST SpaceMobile Just Scored a Major Wireless Deal. What Could Come Next for ASTS Stock, According to Barchart Options Data - Barchart.com",
+     "date": "Mon, 21 Dec 2026 18:53:26 GMT"
+    },
+    {
+     "title": "Biggest stock movers Monday: ASTS, VKTX, RCAT, GOOG, and more - Seeking Alpha",
+     "date": "Mon, 21 Dec 2026 15:23:00 GMT"
+    },
+    {
+     "title": "AST SpaceMobile Stock Soars Monday: Here's Why - Benzinga",
+     "date": "Mon, 21 Dec 2026 15:24:39 GMT"
+    }
+   ],
+   "catalysts": [
+    "Contract·Partnership"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "code": "LYNX",
+   "name": "Lyntris Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 2027954688,
+   "chg": 15.674602536357419,
+   "gap": 0.7275109623665177,
+   "high_chg": 16.071424404059197,
+   "close_pos": 0.9757087114891146,
+   "upper_wick": 0.39682186770178174,
+   "limit_up": false,
+   "tv": 27749633.63685608,
+   "vol_ratio": 2.829248285884965,
+   "close": 17.489999771118164,
+   "pctb": 0.8721898449895903,
+   "bw": 0.2712527097981014,
+   "bw_pctile": 0.6119402985074627,
+   "squeeze": false,
+   "rsi14": 67.48466173915469,
+   "ma5_gap": 0.05072966821690339,
+   "ma20_gap": 0.10095750401276171,
+   "ma60_gap": 0.18961446719085107,
+   "ma120_gap": null,
+   "ma_aligned": true,
+   "ret5": 0.09485875641839714,
+   "ret20": 0.1914893920825791,
+   "ret60": 0.16666665440233652,
+   "from_high": -0.05500000715255737,
+   "from_low": 0.7279999869210378,
+   "vol_ratio_prev": 4.028192815778085,
+   "tv20_avg": 7819612.996602058,
+   "tv_prev": 29553551.77631378,
+   "prev_chg": 0.021621600722988132,
+   "up_days": 2,
+   "prev_close_pos": 0.6081080384459744,
+   "fr": null,
+   "price": 15.119999885559082,
+   "filings": [],
+   "news": [
+    {
+     "title": "Lyntris (NYSE:LYNX) - Stock Analysis - Simply Wall St",
+     "date": "Mon, 21 Dec 2026 06:30:22 GMT"
+    },
+    {
+     "title": "Lyntris (LYNX) Stock Jumps 10.6% Today - GuruFocus",
+     "date": "Mon, 21 Dec 2026 19:21:36 GMT"
+    },
+    {
+     "title": "INV,MEDP,ALK,ELAN,LYNX,DXST,INVVQ,FRHC,CZR,PRTA,MRCY | Stock Prices | Quote Comparison - Yahoo Finance - Yahoo! Finance Canada",
+     "date": "Sun, 20 Dec 2026 14:46:14 GMT"
+    },
+    {
+     "title": "ForwardX Robotics picks Lynx as Benelux distributor - The Robot Report",
+     "date": "Sun, 20 Dec 2026 16:13:47 GMT"
+    },
+    {
+     "title": "Department of War Launches LYNX for Defense Industry Risk Reporting - Mirage News",
+     "date": "Mon, 21 Dec 2026 17:06:00 GMT"
+    },
+    {
+     "title": "Team Lynx vs. Team Synapse: Total Maps - Coinbase",
+     "date": "Sun, 20 Dec 2026 14:55:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Product·Tech"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "code": "HAWK",
+   "name": "HawkEye 360, Inc.",
+   "market": "NYSE",
+   "sector": "",
+   "mcap": 2284298496,
+   "chg": 12.68985875527231,
+   "gap": 2.6457663868910464,
+   "high_chg": 14.110735373084315,
+   "close_pos": 0.8760679928987948,
+   "upper_wick": 1.420876617812001,
+   "limit_up": false,
+   "tv": 104866200.0,
+   "vol_ratio": 2.816426374115118,
+   "close": 23.0,
+   "pctb": 0.8589725423273907,
+   "bw": 0.2606023102320505,
+   "bw_pctile": 0.25833333333333336,
+   "squeeze": false,
+   "rsi14": 59.926468869530744,
+   "ma5_gap": 0.05510752648413342,
+   "ma20_gap": 0.09354907384039057,
+   "ma60_gap": 0.2926175209510333,
+   "ma120_gap": 0.14552443656349356,
+   "ma_aligned": true,
+   "ret5": 0.08621601133324375,
+   "ret20": 0.12887167773994368,
+   "ret60": 0.27562499046325684,
+   "from_high": -0.42877133756227714,
+   "from_low": 0.8142222086588542,
+   "vol_ratio_prev": 1.5362833841050743,
+   "tv20_avg": 30444168.30271721,
+   "tv_prev": 50384125.62332153,
+   "prev_chg": 0.06025973233309667,
+   "up_days": 2,
+   "prev_close_pos": 0.9370628437895141,
+   "fr": null,
+   "price": 20.40999984741211,
+   "filings": [],
+   "news": [
+    {
+     "title": "HawkEye 360 (NYSE:HAWK) - Stock Analysis - Simply Wall St",
+     "date": "Mon, 21 Dec 2026 21:26:06 GMT"
+    },
+    {
+     "title": "HawkEye 360 (HAWK) Stock Jumps 13.0% Today - GuruFocus",
+     "date": "Mon, 21 Dec 2026 21:17:59 GMT"
+    },
+    {
+     "title": "US approves possible sale of 16 Black Hawk helicopters to Canada for $1.3 billion - Reuters",
+     "date": "Tue, 22 Dec 2026 00:13:54 GMT"
+    },
+    {
+     "title": "Hawk Ridge urges Array Digital Infrastructure to explore sale of remaining assets - Data Center Dynamics",
+     "date": "Mon, 21 Dec 2026 16:54:03 GMT"
+    },
+    {
+     "title": "U.S. approves sale of 16 Black Hawk helicopters to Canada in $1.8 billion package - Howl.link",
+     "date": "Mon, 21 Dec 2026 20:44:19 GMT"
+    },
+    {
+     "title": "Weekly Recap: AD agrees to $1.5 billion C-band sale and Hawk Ridge urges asset sale - TradingView",
+     "date": "Mon, 21 Dec 2026 11:00:00 GMT"
+    }
+   ],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-21",
+   "code": "RIVN",
+   "name": "Rivian Automotive, Inc.",
+   "market": "NasdaqGS",
+   "sector": "",
+   "mcap": 20511299584,
+   "chg": 10.262529778614017,
+   "gap": 1.3524270518792791,
+   "high_chg": 11.018299622171979,
+   "close_pos": 0.9243025829753572,
+   "upper_wick": 0.7557698435579564,
+   "limit_up": false,
+   "tv": 630620282.379055,
+   "vol_ratio": 1.3811661289142623,
+   "close": 13.859999656677246,
+   "pctb": 0.854204012878569,
+   "bw": 0.19266203589224512,
+   "bw_pctile": 0.44166666666666665,
+   "squeeze": false,
+   "rsi14": 53.61050268865223,
+   "ma5_gap": 0.0550612691335417,
+   "ma20_gap": 0.06824166624238814,
+   "ma60_gap": -0.010236248218220112,
+   "ma120_gap": -0.13292407162248077,
+   "ma_aligned": false,
+   "ret5": 0.049248762531902024,
+   "ret20": 0.11337464457892743,
+   "ret60": -0.17789406630575078,
+   "from_high": -0.4460114852815147,
+   "from_low": 0.2222869710140143,
+   "vol_ratio_prev": 1.3948149516215158,
+   "tv20_avg": 384808426.91257954,
+   "tv_prev": 567216208.229065,
+   "prev_chg": 0.06345177828798199,
+   "up_days": 3,
+   "prev_close_pos": 0.9473682097120204,
+   "fr": null,
+   "price": 12.569999694824219,
+   "filings": [],
+   "news": [],
+   "catalysts": []
+  },
+  {
+   "date": "2026-12-21",
+   "code": "ONDS",
+   "name": "Ondas Inc",
+   "market": "NasdaqCM",
+   "sector": "",
+   "mcap": 3081045248,
+   "chg": 10.042741116844356,
+   "gap": 10.470091152316762,
+   "high_chg": 15.384621654663722,
+   "close_pos": 0.28571409108682116,
+   "upper_wick": 4.914530502346945,
+   "limit_up": false,
+   "tv": 350709856.4944267,
+   "vol_ratio": 1.8216208437144064,
+   "close": 5.150000095367432,
+   "pctb": 1.0805865053301538,
+   "bw": 0.2569319527078236,
+   "bw_pctile": 0.2916666666666667,
+   "squeeze": false,
+   "rsi14": 61.62790977054512,
+   "ma5_gap": 0.1711711410702581,
+   "ma20_gap": 0.14917122453028764,
+   "ma60_gap": -0.14685466353116283,
+   "ma120_gap": -0.3001302534060336,
+   "ma_aligned": false,
+   "ret5": 0.16999995708465576,
+   "ret20": 0.10638293315272884,
+   "ret60": -0.38421054117567344,
+   "from_high": -0.6937172833687872,
+   "from_low": 0.34482752950806717,
+   "vol_ratio_prev": 1.564207356302431,
+   "tv20_avg": 152484664.56795573,
+   "tv_prev": 266200730.23581505,
+   "prev_chg": 0.10900475379551655,
+   "up_days": 3,
+   "prev_close_pos": 0.9215686641166775,
+   "fr": null,
+   "price": 4.679999828338623,
+   "filings": [],
+   "news": [
+    {
+     "title": "ONDS Stock On Track To Hit Over 1 Month High: Army’s DZYNE Contract Selection A ‘Massive Win,’ Says Oppenheimer - Stocktwits",
+     "date": "Mon, 21 Dec 2026 23:47:41 GMT"
+    },
+    {
+     "title": "What Next For Ondas Stock After The Jump? - Yahoo Finance",
+     "date": "Mon, 21 Dec 2026 20:20:07 GMT"
+    },
+    {
+     "title": "What's Going On With Ondas Stock Monday? - Benzinga",
+     "date": "Mon, 21 Dec 2026 11:38:25 GMT"
+    },
+    {
+     "title": "Ondas advances 10% as its three-day rally continues (ONDS) - Seeking Alpha",
+     "date": "Mon, 21 Dec 2026 15:53:12 GMT"
+    },
+    {
+     "title": "Why Is Ondas (ONDS) Stock Up Today? Army Counter-Drone Deal Extends Rally - GuruFocus",
+     "date": "Mon, 21 Dec 2026 18:01:27 GMT"
+    },
+    {
+     "title": "Ondas Holdings (NASDAQ: ONDS) Stock Jumps 10.9% on $500M Army Counter-Drone Contract - kalkine.com",
+     "date": "Mon, 21 Dec 2026 19:31:00 GMT"
+    }
+   ],
+   "catalysts": [
+    "Contract·Partnership"
+   ]
+  }
+ ]
+}
