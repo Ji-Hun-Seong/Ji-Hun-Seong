@@ -314,9 +314,70 @@ def _mcap() -> dict:
     return out
 
 
+_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+
+
+def _cho(s: str) -> str:
+    return "".join(_CHO[(ord(c) - 0xAC00) // 588] if "가" <= c <= "힣" else c for c in s.lower().replace(" ", ""))
+
+
+def _jamo(s: str) -> str:
+    """글자를 자음·모음으로 풀어서 — 치는 중간의 '삼서', '현ㄷ'도 '삼성', '현대'의 앞부분이 되게"""
+    import unicodedata
+    J = {c: chr(0x1100 + i) for i, c in enumerate(_CHO)}
+    return unicodedata.normalize("NFD", "".join(J.get(c, c) for c in s.lower().replace(" ", "")))
+
+
+def _typing(ql: str, limit: int) -> list[dict]:
+    M, p, best = _mcap(), _jamo(ql), {}
+    for c in load_corps():
+        if c["name"][:1] == ql[:1] or len(ql) == 1 or _jamo(c["name"][:1]).startswith(_jamo(ql[:1])):
+            if _jamo(c["name"]).startswith(p):
+                best[c["code"]] = c
+    return sorted(best.values(), key=lambda c: -(M.get(c["code"]) or 0))[:limit]
+
+
+EN_KO = {"apple": "AAPL", "google": "GOOGL", "alphabet": "GOOGL", "microsoft": "MSFT", "nvidia": "NVDA", "amazon": "AMZN", "facebook": "META", "tesla": "TSLA", "broadcom": "AVGO", "berkshire": "BRK-B", "lilly": "LLY",
+         "elililly": "LLY", "walmart": "WMT", "visa": "V", "jpmorgan": "JPM", "exxon": "XOM", "exxonmobil": "XOM", "mastercard": "MA", "costco": "COST", "chevron": "CVX", "cocacola": "KO", "coca-cola": "KO", "oracle": "ORCL",
+         "merck": "MRK", "homedepot": "HD", "abbvie": "ABBV", "pepsi": "PEP", "pepsico": "PEP", "verizon": "VZ", "qualcomm": "QCOM", "mcdonalds": "MCD", "pfizer": "PFE", "uber": "UBER", "adobe": "ADBE", "nike": "NKE", "caterpillar": "CAT", "spacex": "SPCX"}
+
+
+def _us_by_name(q: str) -> list[dict]:
+    """영어 회사 이름 → 미국 종목 (micron → 마이크론). 티커와 똑같으면 티커가 먼저라 여기 안 옴"""
+    try:
+        import hero_db
+        c = hero_db.db()
+        if c.execute("SELECT 1 FROM stocks WHERE market='us' AND code=?", (q.upper(),)).fetchone():
+            return []
+        like = q.replace("%", "").replace("_", "")
+        return [_g(r[0]) if r[0] in US_KO else _g(r[0], r[1]) for r in c.execute(
+            "SELECT code,name FROM stocks WHERE market='us' AND active=1 AND (name LIKE ? OR name LIKE ?) ORDER BY mcap_eok DESC LIMIT 4", (like + "%", "The " + like + "%"))]
+    except Exception as e:
+        print("영어 이름 찾기 실패:", type(e).__name__)
+        return []
+
+
+def _cho_list() -> list:
+    """[(초성, 종목)] — 회사 이름과 흔히 부르는 이름. 하루 캐시"""
+    hit = _MEM.get("cho")
+    if hit and time.time() - hit[0] < 86400:
+        return hit[1]
+    corps = load_corps()
+    by = {c["code"]: c for c in corps}
+    out = [(_cho(c["name"]), c) for c in corps] + [(_cho(a), by[k]) for a, k in KR_ALIAS.items() if k in by]
+    _MEM["cho"] = (time.time(), out)
+    return out
+
+
 def search(q: str, limit: int = 8) -> list[dict]:
     """흔히 부르는 이름까지 찾기 — '현대차'·'네이버'·'삼전'은 맨 앞에, '엘지전자'처럼 글자로 읽은 이름은 LG전자로 다시 찾음"""
     ql = q.strip().lower().replace(" ", "")
+    if len(ql) > 1 and re.search("[ㄱ-ㅎ]", ql) and not re.search("[가-힣]", ql):       # 초성으로 찾기 (ㅅㅅㅈㅈ → 삼성전자)
+        M, best = _mcap(), {}
+        for h, c in _cho_list():
+            if h.startswith(ql):
+                best[c["code"]] = c
+        return sorted(best.values(), key=lambda c: -(M.get(c["code"]) or 0))[:limit]
     first = [k for a, k in KR_ALIAS.items() if a.lower() == ql]
     res = _search(q, limit)
     if ql and re.search("[가-힣]", ql):
@@ -324,6 +385,14 @@ def search(q: str, limit: int = 8) -> list[dict]:
             if ql.startswith(a):
                 res = [x for x in _search(b + ql[len(a):], limit) if not x.get("us")][:limit - 2] + res if not any(x["name"].replace(" ", "").lower() == ql for x in res) else res
                 break
+    if not res and re.search("[ㄱ-ㅎ가-힣]", ql):
+        res = _typing(ql, limit)
+    if len(ql) >= 4 and re.fullmatch(r"[a-z0-9.&'-]+", ql) and not any(not x.get("us") for x in res[:1]):
+        u = [_g(EN_KO[ql])] if ql in EN_KO else _us_by_name(q.strip())
+        res = u + [x for x in res if not u or x["code"].lower() != ql]          # 'TESLA' 같은 없는 티커는 뺌
+    if q.strip().upper() in US_KO and ql.isascii() and not any(x["code"].lower() == ql for x in res):       # KO → 코카콜라 (KODEX … 에 밀리지 않게)
+        i = 1 if res and res[0].get("corp_code") else 0
+        res = res[:i] + [_g(q.strip().upper())] + res[i:]
     if first:
         res = [c for c in load_corps() if c["code"] == first[0]] + res
     seen, out = set(), []
@@ -400,6 +469,8 @@ def _search(q: str, limit: int = 8) -> list[dict]:
         if exact_sym or ticker_like:
             return ((exact_sym or [_g(sym)]) + rest)[:limit]
         return found or [_g(sym)]                  # 'toyota' 같은 영문 이름
+    if re.search("[ㄱ-ㅎ가-힣]", q):                   # 야후 검색은 영어만 알아들음 → 기다리지 않음
+        return []
     return yahoo_search(q, limit)                  # 영문 회사 이름 (toyota, tencent …)
 
 
