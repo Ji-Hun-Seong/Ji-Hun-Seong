@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "chartpage"))
+import soxl_paper
 import bot  # .env 로드, 장부·API 함수 재사용
 
 STATIC = os.path.join(HERE, "static")
@@ -78,7 +79,13 @@ def role_info(ip: str) -> tuple[str, str]:
 
 def for_viewer(d: dict) -> dict:
     """보기 전용: 실제 계좌 금액·장기/단기 금액 비율을 빼고 긴급 정지는 못 쓰게"""
-    return {**d, "account": {"hidden": True}, "mix": {"hidden": True}, "viewer": True}
+    d = {**d, "account": {"hidden": True}, "mix": {"hidden": True}, "viewer": True}
+    if d.get("mode") == "live":                   # 실전: 실제 보유·주문·금액은 남에게 안 보임 → 원금을 100만원으로 바꾼 수익률만
+        k = d["kr"]; z = 1_000_000 / (k["capital"] or 1)
+        d["kr"] = {**k, "capital": 1_000_000, "cash": k["equity"] * z, "equity": k["equity"] * z, "positions": [], "pending": [], "closed": [],
+                   "curve": [[t, round(v * z)] for t, v in k["curve"]], "stats": {**k["stats"], "pnl": 0}, "hidden": True}
+        d["detections"] = [{**x, "result": "실전 운용 중 — 매매 내용은 비공개", "quality": ""} for x in d["detections"]]
+    return d
 
 
 def cached(key, ttl, fn):
@@ -254,7 +261,7 @@ def data():
     return {
         "now": bot.now().isoformat(timespec="seconds"), "mode": s["mode"], "created": s["created"],
         "stopped": bot.stopped(),
-        "kr": {"capital": bot.CFG["kr_capital"], "cash": k["cash"], "equity": kr_eq, "positions": pos,
+        "kr": {"capital": bot.kr_cap(s), "cash": k["cash"], "equity": kr_eq, "positions": pos,
                "pending": [{"code": p["code"], "name": p["name"], "qty": p["qty"], "how": p.get("how"), "for": p.get("for"),
                             "detected": p.get("detected")} for p in k["pending"]],
                "curve": k["equity"][-250:], "closed": cl[-60:][::-1], "slots": bot.CFG["kr_slots"],
@@ -264,9 +271,10 @@ def data():
                "symbol": bot.CFG["us_symbol"], "equity": us_eq, "curve": u.get("equity", [])[-250:],
                "history": u.get("history", [])[-30:][::-1],
                "signal": swr("us_signal", 600, us_signal)},
+        "soxl": _try(soxl_paper.both, None),       # 🧪 SOXL 하루 매매 — 가상 전용
         "detections": detections(),
         "account": cached("account", 60, account),
-        "mix": _try(lambda: mix(s["mode"], pos, kr_eq, us_eq, u["qty"], upx), {"error": "비율 계산 실패"}),
+        "mix": _try(lambda: mix(s["mode"], pos, kr_eq, us_eq, u["qty"], upx, bot.kr_cap(s)), {"error": "비율 계산 실패"}),
     }
 
 
@@ -284,12 +292,14 @@ def usdkrw():
     return out.get("fx") or 1400.0
 
 
-def mix(mode, pos, kr_eq, us_eq, us_qty, us_px):
+def mix(mode, pos, kr_eq, us_eq, us_qty, us_px, kr_capital):
     import heroes
     P = heroes.PRINCIPLES["mix"]
     fx = usdkrw()
+    us_on = mode != "live" or bot.CFG["us_live"]      # 실전인데 미국 전략이 꺼져 있으면 미국 쪽은 가짜 돈 → 빼고 계산
+    us_eq = us_eq if us_on else 0
     short = kr_eq + us_eq * fx
-    limit = bot.CFG["kr_capital"] + bot.CFG["us_capital"] * fx
+    limit = kr_capital + (bot.CFG["us_capital"] * fx if us_on else 0)
     acct = cached("account", 60, account)
     out = {"target": P["target_short"], "max": P["max_short"], "text": P["text"], "fx": fx, "mode": mode,
            "short": short, "short_kr": kr_eq, "short_us": us_eq * fx, "limit": limit}

@@ -2,7 +2,7 @@
 - 토큰: client 당 1개만 유효 → 파일 캐시로 재사용 (재발급하면 이전 토큰 즉시 무효)
 - 허용 IP 에서만 호출 가능 (WTS 설정 > Open API > 허용 IP 관리)
 """
-import fcntl, json, os, time, threading
+import datetime as dt, fcntl, json, os, time, threading
 import requests
 
 BASE = "https://openapi.tossinvest.com"
@@ -190,6 +190,17 @@ class Toss:
         if symbol:
             p["symbol"] = symbol
         return (self.req("GET", "/api/v1/orders", "ORDER_HISTORY", p, account=True) or {}).get("orders", [])
+
+    def find_order(self, symbol, side, qty, since):
+        """응답을 못 받은 주문을 주문 목록에서 찾기 (종목·방향·수량이 같고 since 이후에 낸 것). 없으면 None"""
+        for st in ("OPEN", "CLOSED"):
+            r = self.req("GET", "/api/v1/orders", "ORDER_HISTORY", {"status": st, "symbol": symbol, "limit": 100}, account=True) or {}
+            for o in r.get("orders", []):
+                t = dt.datetime.fromisoformat(o["orderedAt"])
+                if str(o["symbol"]).endswith(symbol) and o["side"] == side and float(o["quantity"] or 0) == float(qty) \
+                        and t >= since - dt.timedelta(seconds=60):
+                    return o
+        return None
 
     def modify(self, order_id, price=None, qty=None, order_type="LIMIT"):
         body = {"orderType": order_type}

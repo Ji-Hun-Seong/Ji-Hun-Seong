@@ -74,6 +74,9 @@ CFG = dict(
     kr_after=(os.environ.get("KR_AFTER_MARKET") or "allow").strip().lower() != "block",   # block: 애프터마켓 즉시매수 대신 다음 날 시가 예약
     us_capital=float(os.environ.get("US_CAPITAL_USD") or 2000),
     us_symbol=os.environ.get("US_SYMBOL") or "TQQQ",
+    # 2026-12-24 실전 전환: 실전 원금은 따로(기본 200만원), 미국 전략은 US_LIVE=1 을 직접 넣기 전까지 실제 주문 안 냄
+    kr_live_capital=float(os.environ.get("KR_LIVE_CAPITAL") or 2_000_000),
+    us_live=(os.environ.get("US_LIVE") or "").strip() == "1",
 )
 
 
@@ -125,6 +128,75 @@ def ledger():
         tmp = STATE + ".tmp"
         json.dump(s, open(tmp, "w"), ensure_ascii=False, indent=1)
         os.replace(tmp, STATE)
+
+
+def kr_cap(s):
+    """한국 전략 원금 — 장부에 적힌 값(실전 전환 때 기록)이 먼저, 없으면 설정값"""
+    return float(s["kr"].get("capital") or CFG["kr_capital"])
+
+
+def kr_reserved(k):
+    """아직 체결 안 된 매수 주문·예약에 묶인 돈 (상한가 기준) — 같은 현금으로 두 번 사지 않게"""
+    return sum(p["qty"] * p["prev_close"] * (1 + CFG["kr_chase"]) * (1 + KR_FEE_BUY) for p in k["pending"])
+
+
+def order_lost(e):
+    """주문이 들어갔는지 알 수 없는 오류인가 (연결 끊김 · 서버 오류 · 처리 중). 분명한 거절이면 False"""
+    return isinstance(e, requests.RequestException) or getattr(e, "status", 400) in (0, 409) or getattr(e, "status", 400) >= 500
+
+
+def order_open(d):
+    """아직 체결될 수 있는 주문인가. 일부 체결 뒤 취소된 주문은 상태가 PARTIAL_FILLED 로 남을 수 있어 취소 시각도 봄"""
+    if (d.get("orderedAt") or "9")[:10] < now().date().isoformat():
+        return False                                      # 어제 주문은 이미 끝남(DAY·OPG)
+    return d["status"] in ("PENDING", "PENDING_CANCEL", "PENDING_REPLACE") or (d["status"] == "PARTIAL_FILLED" and not d.get("canceledAt"))
+
+
+def sell_check(a, x, p, today):
+    """실전 매도 확인 → (체결 정보, 수량, 안내). 시가 매도가 안 됐으면 장중 시장가로 한 번 더 — 손절을 놓치지 않게"""
+    if not x.get("order_id") and x.get("lost"):
+        x["order_id"] = (a.find_order(x["code"], "SELL", x["qty"], dt.datetime.fromisoformat(x["lost"])) or {}).get("orderId")
+    d = a.get_order(x["order_id"]) if x.get("order_id") else None
+    if d and order_open(d):
+        return None, 0, f"⏳ {p['name']} 매도가 아직 처리 중 → 토스 앱에서 확인하세요"
+    q = int(float(d["execution"].get("filledQuantity") or 0)) if d else 0
+    if q or stopped():
+        return (d or {"execution": {}})["execution"], q, ""
+    n = min(p["qty"], a.sellable(x["code"]))
+    if n <= 0:
+        return None, 0, f"🚨 {p['name']} 매도 미체결인데 계좌에 팔 수 있는 주식이 없음 → 직접 확인하세요"
+    t = now().isoformat(timespec="seconds")
+    try:
+        r = a.order(x["code"], "SELL", n, f"{today}-S2-{x['code']}", order_type="MARKET", tif="DAY")
+    except Exception as e:
+        x.update(order_id=None, qty=n, lost=t if order_lost(e) else None)
+        return None, 0, f"🚨 {p['name']} 장중 매도도 실패: {str(e)[:120]} → 토스 앱에서 직접 확인하세요"
+    x.update(order_id=r["orderId"], qty=n, lost=None); time.sleep(3)
+    d = a.get_order(x["order_id"])
+    if order_open(d):
+        return None, 0, f"⏳ {p['name']} 장중 시장가 매도를 냈고 처리 중 → 토스 앱에서 확인하세요"
+    return d["execution"], int(float(d["execution"].get("filledQuantity") or 0)), ""
+
+
+def set_mode(m):
+    """모드 전환. 가상 ↔ 실전 장부를 절대 섞지 않음: 쓰던 장부는 따로 보관하고 빈 장부로 시작"""
+    if m not in ("live", "paper"):
+        return "모드는 live 또는 paper"
+    with ledger() as s:
+        old = s["mode"]
+        if old == m:
+            return f"이미 {m} 모드"
+        if old == "live" and (s["kr"]["positions"] or s["kr"]["pending"]):
+            return "실전 보유·주문이 남아 있어 가상으로 못 바꿈 → 새 매수만 멈추려면 STOP 을 쓰세요"
+        keep = os.path.join(STATE_DIR, f"ledger-{old}-{now():%Y%m%d-%H%M%S}.json")
+        with open(keep, "w") as f:
+            json.dump(s, f, ensure_ascii=False, indent=1)
+        new = _blank()
+        new["mode"], new["us"], new["seen"] = m, s["us"], s["seen"]      # 미국 가상 기록과 '이미 처리한 공시'는 이어 감
+        c = CFG["kr_live_capital"] if m == "live" else CFG["kr_capital"]
+        new["kr"].update(capital=c, cash=c)
+        s.clear(); s.update(new)
+    return f"모드: {old} → {m} · 원금 {won(c)} · 빈 장부로 시작 (이전 장부 보관: {os.path.basename(keep)})"
 
 
 def peek():
@@ -287,12 +359,15 @@ def kr_buy_now(a, s, f, sess, t):
             + (f" · 재무 {qv['fin']}" if qv.get("fin") else "")
     last = float(a.prices([code])[0]["lastPrice"])
     cap = prev_close * (1 + CFG["kr_chase"])
-    base = CFG["kr_capital"] / CFG["kr_slots"]
+    base = kr_cap(s) / CFG["kr_slots"]
     big = f.get("size_pct") is not None and f["size_pct"] >= CFG["kr_big_pct"]
     want = base * (CFG["kr_big_mult"] if big else 1.0)
-    slot = min(want, k["cash"])
+    free = k["cash"] - kr_reserved(k)
+    if s["mode"] == "live":
+        free = min(free, a.buying_power())                # 실제 계좌에 있는 현금보다 많이 주문하지 않음
+    slot = min(want, free)
     if slot < base * 0.3:                                 # 백테스트와 동일: 남은 현금이 한 종목분의 30% 미만이면 안 삼
-        return f"{f['name']} 남은 현금 부족({won(k['cash'])}, 한 종목분 {won(base)}의 30% 미만)"
+        return f"{f['name']} 남은 현금 부족({won(max(free, 0))}, 한 종목분 {won(base)}의 30% 미만)"
     if big and "비중 ×" not in (f.get("quality") or ""):
         f["quality"] = (f.get("quality") or "") + f" · 규모 시총 {f['size_pct']:.1%} → 비중 ×{CFG['kr_big_mult']:g}"
     qty = math.floor(slot / (cap * (1 + KR_FEE_BUY)))
@@ -327,8 +402,14 @@ def kr_buy_now(a, s, f, sess, t):
                                      "placed": t.isoformat(timespec="seconds")})
                 exec_log(**sig, how="now", limit=limit, order_id=r["orderId"])
                 return f"🔺 {f['name']} {qty}주 지정가 {won(limit)} 주문 (현재 {won(last)}, 전일比 {last / prev_close - 1:+.1%}){why}"
-            except TossError as e:
-                log("즉시 주문 실패 → 내일 시가로", code, e)
+            except (TossError, requests.RequestException) as e:
+                if not order_lost(e):
+                    log("즉시 주문 거절 → 내일 시가로", code, e)
+                else:                                         # 주문이 들어갔는지 모름 → 다시 보내지 말고 주문 목록에서 확인
+                    log("주문 응답 없음 → 확인 필요", code, e)
+                    k["pending"].append({**rec, "how": "now", "order_id": None, "limit": limit,
+                                         "placed": t.isoformat(timespec="seconds")})
+                    return f"⚠️ {f['name']} {qty}주 주문을 보냈지만 응답이 없음 → 3분 뒤 자동 확인"
         elif s["mode"] == "paper":
             px = min(limit, last * (1 + PAPER_SLIP))
             exec_log(**sig, how="now", limit=limit)
@@ -448,11 +529,24 @@ def check_now_orders(a):
         for p in s["kr"]["pending"]:
             if p.get("how") != "now" or (now() - dt.datetime.fromisoformat(p["placed"])).total_seconds() < 180:
                 keep.append(p); continue
-            d = a.get_order(p["order_id"])
-            if d["status"] in ("PENDING", "PARTIAL_FILLED"):
-                with contextlib.suppress(TossError):
-                    a.cancel(p["order_id"])
-                time.sleep(1); d = a.get_order(p["order_id"])
+            try:
+                if not p.get("order_id"):                  # 응답을 못 받은 주문: 주문 목록에서 찾음 (토스 멱등키는 10분만 유효 → 재전송은 두 번 살 위험)
+                    o = a.find_order(p["code"], "BUY", p["qty"], dt.datetime.fromisoformat(p["placed"]))
+                    if not o:
+                        done.append(f"⚠️ {p['name']} 주문이 들어가지 않은 것으로 확인 → 안 삼"); continue
+                    p["order_id"] = o["orderId"]
+                d = a.get_order(p["order_id"])
+                if order_open(d):
+                    with contextlib.suppress(TossError):
+                        a.cancel(p["order_id"])
+                    time.sleep(1); d = a.get_order(p["order_id"])
+                if order_open(d):
+                    keep.append(p); continue                # 아직 취소 안 됨 → 다음 번에 다시
+            except Exception as e:
+                log("주문 확인 실패", p["code"], type(e).__name__, str(e)[:150]); p["err"] = p.get("err", 0) + 1; keep.append(p)
+                if p["err"] == 5:
+                    done.append(f"🚨 {p['name']} 주문 상태를 확인하지 못함 → 토스 앱에서 직접 확인하세요")
+                continue
             ex = d["execution"]; q = int(float(ex.get("filledQuantity") or 0))
             if q:
                 kr_fill(s, p, float(ex["averageFilledPrice"]), q, now().date().isoformat(), "공시 직후 지정가")
@@ -479,10 +573,15 @@ def kr_open(a):
             if not p or x.get("placed"):
                 continue
             if live:
-                q = min(p["qty"], a.sellable(x["code"]))       # 봇 장부 수량 이상은 절대 안 팜
-                if q > 0:
+                try:
+                    q = min(p["qty"], a.sellable(x["code"]))       # 봇 장부 수량 이상은 절대 안 팜
+                    if q <= 0:
+                        L.append(f"🚨 {p['name']} 장부엔 {p['qty']}주인데 계좌에 팔 수 있는 주식이 없음 → 직접 확인하세요"); continue
                     r = a.order(x["code"], "SELL", q, f"{today}-S-{x['code']}", order_type="MARKET", tif="OPG")
-                    x["order_id"] = r["orderId"]; x["qty"] = q
+                except Exception as e:                           # 들어갔는지 모르면 lost, 거절이면 그대로 → 둘 다 9:10 kr_confirm 이 처리
+                    x["placed"] = today; x["lost"] = now().isoformat(timespec="seconds") if order_lost(e) else None; x["qty"] = p["qty"]
+                    L.append(f"⚠️ 시가 매도 주문 실패 {p['name']}: {str(e)[:120]} → 9:10에 확인하고 다시 팝니다"); log("매도 주문 실패", x["code"], e); continue
+                x["order_id"] = r["orderId"]; x["qty"] = q
             x["placed"] = today
             L.append(f"🔻 매도 {p['name']} {p['qty']}주 ({x['why']})")
         for p in k["pending"]:
@@ -490,7 +589,12 @@ def kr_open(a):
                 continue
             limit = tick(p["prev_close"] * (1 + CFG["kr_chase"]))
             if live:
-                r = a.order(p["code"], "BUY", p["qty"], f"{today}-B-{p['code']}", order_type="LIMIT", tif="OPG", price=limit)
+                try:
+                    r = a.order(p["code"], "BUY", p["qty"], f"{today}-B-{p['code']}", order_type="LIMIT", tif="OPG", price=limit)
+                except Exception as e:                           # 거절: placed 를 안 적음 → 9:01 뒤 process_late 가 장중 매수. 들어갔는지 모르면 9:10 에 확인
+                    if order_lost(e):
+                        p.update(placed=today, limit=limit, lost=now().isoformat(timespec="seconds"))
+                    L.append(f"⚠️ 시가 매수 주문 실패 {p['name']}: {str(e)[:120]}"); log("매수 주문 실패", p["code"], e); continue
                 p["order_id"] = r["orderId"]
             p["placed"] = today; p["limit"] = limit
             L.append(f"🔺 매수 {p['name']} {p['qty']}주 (상한 {won(limit)})")
@@ -505,18 +609,23 @@ def kr_confirm(a):
     today = now().date().isoformat()
     with ledger() as s:
         k = s["kr"]; live = s["mode"] == "live"; L = []
-        for x in [x for x in k["sell_next"] if x.get("placed") == today]:
+        for x in [x for x in k["sell_next"] if (x.get("placed") if live else x.get("placed") == today)]:
             p = k["positions"].get(x["code"])
             if not p:
                 continue
             if live:
-                ex = a.get_order(x["order_id"])["execution"]; q = int(float(ex.get("filledQuantity") or 0))
+                try:
+                    ex, q, say = sell_check(a, x, p, today)
+                    if ex is None:
+                        L.append(say); continue
+                except Exception as e:
+                    L.append(f"🚨 {p['name']} 매도 체결을 확인하지 못함 → 다음에 다시 확인 ({str(e)[:80]})"); continue
                 px = float(ex["averageFilledPrice"]) if q else None
             else:
                 bars = daily(a, x["code"], 1); q = p["qty"]
                 px = bars[-1][1] * (1 - PAPER_SLIP) if bars and bars[-1][0] == today else None
             if not q or not px:
-                L.append(f"⚠️ {p['name']} 매도 미체결 → 내일 다시"); x.pop("placed", None); continue
+                L.append(f"⚠️ {p['name']} 매도 미체결 → 내일 다시"); [x.pop(z, None) for z in ("placed", "order_id", "lost")]; continue
             proceeds = px * q * (1 - KR_FEE_SELL)
             part = p["cost"] * q / p["qty"]
             k["cash"] += proceeds
@@ -525,16 +634,26 @@ def kr_confirm(a):
             L.append(f"🔻 {p['name']} {q}주 @ {won(px)} → {proceeds / part - 1:+.1%} ({won(proceeds - part)})")
             if q >= p["qty"]:
                 del k["positions"][x["code"]]
-            else:
-                p["cost"] -= part; p["qty"] -= q
-            x["done"] = True
+                x["done"] = True
+            else:                                                # 일부만 팔림 → 남은 수량은 내일 다시
+                p["cost"] -= part; p["qty"] -= q; [x.pop(z, None) for z in ("placed", "order_id", "lost")]
         k["sell_next"] = [x for x in k["sell_next"] if not x.get("done")]
         keep = []
         for p in k["pending"]:
-            if p.get("how") != "open" or p.get("placed") != today:
+            if p.get("how") != "open" or not (p.get("placed") if live else p.get("placed") == today):
                 keep.append(p); continue
             if live:
-                ex = a.get_order(p["order_id"])["execution"]; q = int(float(ex.get("filledQuantity") or 0))
+                try:
+                    if not p.get("order_id"):
+                        p["order_id"] = (a.find_order(p["code"], "BUY", p["qty"], dt.datetime.fromisoformat(p["lost"])) or {}).get("orderId")
+                    d = a.get_order(p["order_id"]) if p["order_id"] else {"status": "REJECTED"}
+                    if d["status"] == "REJECTED":               # 시가 주문이 안 들어감 → process_late 가 장중 매수로 전환
+                        [p.pop(z, None) for z in ("placed", "order_id", "lost")]; keep.append(p); continue
+                    if order_open(d):
+                        L.append(f"⏳ {p['name']} 시가 매수가 아직 처리 중 → 다음에 다시 확인"); keep.append(p); continue
+                    ex = d["execution"]; q = int(float(ex.get("filledQuantity") or 0))
+                except Exception as e:
+                    L.append(f"🚨 {p['name']} 매수 체결을 확인하지 못함 → 다음에 다시 확인 ({str(e)[:80]})"); keep.append(p); continue
                 px = float(ex["averageFilledPrice"]) if q else None
             else:
                 bars = daily(a, p["code"], 1)
@@ -576,7 +695,7 @@ def kr_close(a):
         eq = k["cash"] + sum(p["qty"] * p["last"] for p in k["positions"].values())
         k["equity"].append([today, round(eq)])
         # 계좌 손실 한도: 고점 대비 -KR_HALT 이하면 kr_halt_days 동안 신규 매수 중지 (보유 종목 관리는 그대로)
-        peak = max(k.get("peak") or CFG["kr_capital"], eq)
+        cap0 = kr_cap(s); peak = max(k.get("peak") or cap0, eq)
         halted_now = None
         if CFG["kr_halt"] and eq / peak - 1 <= -CFG["kr_halt"] and not (k.get("halt_until") and today <= k["halt_until"]):
             k["halt_until"] = (now().date() + dt.timedelta(days=CFG["kr_halt_days"])).isoformat()
@@ -590,10 +709,18 @@ def kr_close(a):
         days_run = (now().date() - dt.date.fromisoformat(s["created"])).days
         pend = [p for p in k["pending"] if p.get("how") == "open"]
     head = [f"📈 <b>토스봇 한국 마감 보고</b> {today} [{'💰 실전' if mode == 'live' else '🧪 가상'}]",
-            f"평가 {won(eq)} (원금 {won(CFG['kr_capital'])}, {eq / CFG['kr_capital'] - 1:+.1%}) · 현금 {won(k['cash'])}",
+            f"평가 {won(eq)} (원금 {won(cap0)}, {eq / cap0 - 1:+.1%}) · 현금 {won(k['cash'])}",
             f"청산 {len(cl)}건" + (f", 승률 {sum(1 for x in cl if x['ret'] > 0) / len(cl):.0%}, 손익 {won(sum(x['pnl'] for x in cl))}" if cl else "")]
     if halted_now:
         head += ["", f"⛔ 계좌가 고점 대비 {halted_now[0]:+.1%} → {halted_now[1]}까지 신규 매수 중지"]
+    if mode == "live":                                      # 장부와 실제 계좌가 어긋나면 바로 알림
+        try:
+            real = {str(i["symbol"])[-6:]: float(i["quantity"]) for i in (a.holdings() or {}).get("items", [])}
+            for code, p in peek()["kr"]["positions"].items():
+                if real.get(code, 0) < p["qty"]:
+                    head += ["", f"🚨 {p['name']}: 봇 장부 {p['qty']}주, 실제 계좌 {real.get(code, 0):g}주 → 확인하세요"]
+        except Exception as e:
+            head += ["", f"⚠️ 실제 계좌와 장부를 비교하지 못함({type(e).__name__})"]
     slips = exec_followup(a, today)
     if slips:
         avg = sum(slips) / len(slips)
@@ -610,6 +737,8 @@ def kr_close(a):
 
 # ── 미국: 나스닥 변동성 맞춤 레버리지 (주 1회) ──────────────────────
 def us_rebalance(a):
+    if peek()["mode"] == "live" and not CFG["us_live"]:
+        log("실전 모드지만 미국 전략은 꺼 둠(US_LIVE 없음) → 주문 안 함"); return
     cal = a.us_calendar()
     reg = (cal["today"] or {}).get("regularMarket")
     t = now()
@@ -705,9 +834,15 @@ def main():
         m = sys.argv[2]
         if m == "live" and input("실제 돈으로 주문합니다. 계속하려면 '실전' 입력: ").strip() != "실전":
             print("취소"); return
-        with ledger() as s:
-            s["mode"] = m
-        tg(f"⚙️ 토스봇 모드 → {m}"); print("모드:", m); return
+        if m == "live":
+            try:
+                bp = api().buying_power(); print("실제 매수 가능 금액:", won(bp), "| 봇 한도:", won(CFG["kr_live_capital"]))
+                if bp < CFG["kr_live_capital"]:
+                    print("⚠️ 계좌 현금이 봇 한도보다 적음 — 있는 현금 안에서만 삽니다")
+            except Exception as e:
+                print("계좌 확인 실패 → 전환하지 않음:", str(e)[:200]); return
+        msg = set_mode(m)
+        tg(f"⚙️ 토스봇 {msg}"); print(msg); return
     lock = open(os.path.join(STATE_DIR, f"{cmd}.lock"), "w")         # 같은 작업 중복 실행 방지
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

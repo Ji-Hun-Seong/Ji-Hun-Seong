@@ -403,6 +403,7 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
     <canvas id="q-chart" style="margin-top:12px"></canvas>
   </div>
   <div class="card"><h2>조정 내역</h2><div id="u-hist"></div></div>
+  <div class="card"><h2>🧪 SOXL 하루 매매 <span class="tiny mut">가상 전용 · 실제 주문 없음</span></h2><div id="u-soxl"></div></div>
 </section>
 
 <section id="t-acct">
@@ -611,6 +612,15 @@ function render(d) {
   }
   $("u-hist").innerHTML = u.history.length ? u.history.map(h => `<div class="item small row"><span>${h.date} ${h.side === "BUY" ? "🔺 매수" : "🔻 매도"}</span>
     <span>${Number(h.qty).toFixed(4)}주 @ ${usd(h.px)} <span class="mut">목표 ${(h.target * 100).toFixed(0)}%</span></span></div>`).join("") : `<div class="empty">아직 조정 없음 (매주 화요일 00:10)</div>`;
+
+  const sx = (x, nm, desc) => { const xt = x ? x.trades : [], xv = x ? (x.pos ? x.pos.cost : x.cash) : 0;
+    return `<div class="name" style="margin-top:14px">${nm}</div><div class="small mut" style="line-height:1.6">${desc}</div>` + (!x ? `<div class="empty">아직 기록 없음 (다음 거래일부터 기록)</div>` :
+    `<div class="mid" style="margin-top:10px">${usd(xv)} <span class="${cls(xv - x.capital)}">${pct(xv / x.capital - 1, 1)}</span></div>
+     <div class="tiny mut">${x.days.length}일 확인 · ${xt.length}번 매매 · 이긴 횟수 ${xt.filter(t => t.ret > 0).length}${x.pos ? ` · 지금 ${esc(x.pos.sym)} ${usd(x.pos.px)}에 가상 보유 중` : ""}</div>
+     ${xt.slice(-10).reverse().map(t => `<div class="item small row"><span>${esc(t.day)} ${esc(t.sym)} <span class="mut">신호 ${pct(t.sig, 1)}</span></span><span>${usd(t.in)} → ${usd(t.out)} <b class="${cls(t.ret)}">${pct(t.ret, 2)}</b></span></div>`).join("")}`); };
+  $("u-soxl").innerHTML = `<div class="small mut" style="line-height:1.6">두 방법 모두 과거 시험에서 효과가 확실하지 않아 가짜 돈으로만 지켜보는 중이에요. 밤을 넘기지 않고 그날 미국 장이 끝나기 5분 전에 반드시 팔아요.</div>`
+    + sx((d.soxl || {}).open30, "① 첫 30분", "미국 장이 열리고 30분 동안 2% 넘게 오르면 SOXL을 사요.")
+    + sx((d.soxl || {}).korea, "② 한국 → 미국", "삼성전자·하이닉스가 장중 평균 2% 넘게 오르면 SOXL, 2% 넘게 내리면 SOXS(거꾸로 움직이는 상품)를 오후 3시 41분에 사요.");
 
   // 보기 전용(아빠 등): 계좌 금액·장기/단기 비율·긴급 정지 숨김
   const V = !!d.viewer;
