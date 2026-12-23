@@ -62,7 +62,7 @@
       document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
       w = document.createElement("div"); w.id = "ssWrap";
       w.innerHTML = `<div id="ss"><h3>기록 동기화</h3><p>나만 아는 <b>동기화 코드</b>를 정하면 기록이 서버에 저장돼요. 다른 주소·기기·홈 화면 아이콘에서도 같은 코드를 넣으면 이어서 공부할 수 있어요. 세 앱(마스터로드·펀드로드·자문패스)에 같은 코드를 쓰면 돼요.</p>
-        <input id="ssCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: jihun-study-0917 (6자 이상)"><div class="st" id="ssSt"></div>
+        <input id="ssCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="나만 아는 말 (6자 이상)"><div class="st" id="ssSt"></div>
         <div class="bt"><button data-x>닫기</button><button class="go" id="ssGo">연결하고 불러오기</button></div><button class="off" id="ssOff">이 기기에서 동기화 끄기</button></div>`;
       document.body.appendChild(w);
       if (!getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()) w.style.setProperty("--ss-on", "#fff");

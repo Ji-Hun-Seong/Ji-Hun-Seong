@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Invest Atlas</title>
 <script src="kchart.js?v=20261105c"></script>
-<script src="board.js?v=20261224t"></script>
+<script src="board.js?v=20261224u"></script>
 <script src="icons.js?v=20261112b" defer></script>
 <script defer src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
@@ -329,7 +329,7 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=20261224t">
+<link rel="stylesheet" href="ui.css?v=20261224u">
 </head>
 <body>
 <header><h1>Invest Atlas</h1><span><button class="thbtn" id="mktBtn" title="한국·미국 바꾸기" style="display:none">🇰🇷 한국</button><button class="thbtn" id="thBtn" title="화면 테마">🌓 자동</button><span id="mode" class="badge">…</span></span></header>
@@ -2383,7 +2383,7 @@ async function obCheckOff(stop) {                         // 스트림이 안 �
 }
 function obHint(m) {                                      // 흔한 원인을 사람 말로
   m = String(m || "");
-  if (/403|허용 IP/.test(m)) return "토스증권 WTS → 설정 → Open API → 허용 IP 에 서버 IP(161.33.184.20)를 등록해 주세요";
+  if (/403|허용 IP/.test(m)) return "토스증권 WTS → 설정 → Open API → 허용 IP 에 이 서버의 IP 를 등록해 주세요";
   if (/401|invalid_client|auth|토큰/.test(m)) return "토스 Open API 키(TOSS_CLIENT_ID·SECRET)가 맞는지 서버 .env 를 확인해 주세요";
   if (/키가 없음/.test(m)) return "서버 .env 에 TOSS_CLIENT_ID · TOSS_CLIENT_SECRET 을 넣고 재시작해 주세요";
   if (/Timeout|timed out|Connection/.test(m)) return "서버가 토스에 접속하지 못했어요 — 잠시 뒤 다시 시도";
@@ -2880,21 +2880,21 @@ document.addEventListener("click", e => {
   addEventListener("scroll", () => box.classList.remove("on"), {passive: true});
 })();
 </script>
-<script src="ui.js?v=20261224t"></script>
-<script src="play.js?v=20261224t"></script>
-<script src="co.js?v=20261224t"></script>
-<script src="learn.js?v=20261224t"></script>
-<script src="sig.js?v=20261224t"></script>
-<script src="am.js?v=20261224t"></script>
-<script src="cmp.js?v=20261224t"></script>
-<script src="scr.js?v=20261224t"></script>
-<script src="flow.js?v=20261224t"></script>
-<script src="cal.js?v=20261224t"></script>
-<script src="home.js?v=20261224t"></script>
-<script src="brief.js?v=20261224t"></script>
-<script src="watch.js?v=20261224t"></script>
-<script src="map.js?v=20261224t"></script>
-<script src="close.js?v=20261224t"></script>
-<script src="acct.js?v=20261224t"></script>
+<script src="ui.js?v=20261224u"></script>
+<script src="play.js?v=20261224u"></script>
+<script src="co.js?v=20261224u"></script>
+<script src="learn.js?v=20261224u"></script>
+<script src="sig.js?v=20261224u"></script>
+<script src="am.js?v=20261224u"></script>
+<script src="cmp.js?v=20261224u"></script>
+<script src="scr.js?v=20261224u"></script>
+<script src="flow.js?v=20261224u"></script>
+<script src="cal.js?v=20261224u"></script>
+<script src="home.js?v=20261224u"></script>
+<script src="brief.js?v=20261224u"></script>
+<script src="watch.js?v=20261224u"></script>
+<script src="map.js?v=20261224u"></script>
+<script src="close.js?v=20261224u"></script>
+<script src="acct.js?v=20261224u"></script>
 </body>
 </html>

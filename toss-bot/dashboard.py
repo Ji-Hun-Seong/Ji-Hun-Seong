@@ -1729,6 +1729,9 @@ class H(BaseHTTPRequestHandler):
                 import board
                 cs = sorted({c for c in q.get("c", "").split(",") if re.fullmatch(r"[0-9A-Z]{6}", c)})[:60]
                 return J(cached("quotes:" + ",".join(cs), 15, lambda: {"px": board.prices(api(), cs, krx_base)}) if cs else {"px": {}})
+            if path == "/api/usmap":
+                import usmap
+                return J(usmap.data(lambda: json.loads(board_base("us", True)[0])["rows"]))
             if path == "/api/breadth":
                 import live
                 return J(live.breadth())
@@ -1790,7 +1793,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/screen", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:
