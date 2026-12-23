@@ -223,6 +223,28 @@ def _drop_aggregates(vals: dict) -> dict:
     return keep
 
 
+# 기계 번역이 틀리던 사업 이름(I Phone → '나는 전화')을 직접 적음 — 열쇠는 영어 이름에서 빈칸을 뺀 소문자
+SEG_KO = dict(x.strip().split("=", 1) for x in """iphone=아이폰|mac=맥|ipad=아이패드|service=서비스|services=서비스|product=제품|products=제품|wearableshomeandaccessories=애플워치·에어팟·액세서리
+serverproductsandcloudservices=서버·클라우드(애저)|microsoftthreesixfivecommercialproductsandcloudservices=기업용 오피스 365|microsoftthreesixfiveconsumerproductsandcloudservices=개인용 오피스 365|xbox=엑스박스(게임)|linkedincorporation=링크드인
+windowsanddevices=윈도우·기기|searchadvertising=검색 광고|dynamicsproductsandcloudservices=다이나믹스(기업 관리 프로그램)|enterpriseandpartnerservices=기업 지원 서비스|otherproductsandservices=기타
+onlinestores=온라인 쇼핑몰|physicalstores=오프라인 매장|thirdpartysellerservices=외부 판매자 수수료·배송|advertising=광고|subscriptionservices=구독(프라임 등)|amazonwebservices=클라우드(AWS)|otherservices=기타 서비스
+familyofapps=페이스북·인스타그램 등 앱|realitylabs=가상현실 기기(리얼리티 랩스)|compute=AI 계산용 칩|networking=네트워크 장비|gaming=게임용 그래픽카드|professionalvisualization=전문가용 그래픽|automotive=자동차|oemandother=기타(OEM)
+subscriptionsandservices=구독·서비스|collaborationandotherrevenue=공동 개발·기타|membership=회비|foodandsundries=식품·생필품|nonfoods=비식품|freshfood=신선식품|other=기타|otherrevenue=기타|concentrateoperations=원액 판매|finishedproductoperations=완제품 음료
+subscriptionandaffiliatefees=구독료·방송 수수료|admission=놀이공원 입장료|resortandvacations=리조트·여행|contentsales=콘텐츠 판매|license=라이선스|companyoperatedcoffeehouses=직영점|licensedcoffeehouses=라이선스 매장|productandserviceother=기타
+footwear=신발|apparel=의류|sportingequipment=스포츠 용품|accessories=액세서리|usmarket=미국|internationaloperatedmarkets=해외 주요국|internationaldevelopmentallicensedmarketsandcorporate=해외 위탁 운영국·본사
+softwarelicense=소프트웨어 판매|softwaresupport=소프트웨어 유지보수|softwarerevenues=소프트웨어|cloudinfrastructure=클라우드 서버|professionalservicesandother=컨설팅·기타|agentforcesales=영업 관리|agentforceservice=고객 상담|agentforce360platformslackandother=플랫폼·슬랙
+agentforcemarketingandagentforcecommerce=마케팅·쇼핑몰|agentforceintegrationandagentforceanalytics=데이터 연결·분석|subscriptionrevenue=구독|serviceother=기타 서비스|analog=아날로그 반도체|embeddedprocessing=임베디드 반도체|allothersegments=기타
+dramproducts=D램|nandproducts=낸드|otherproductsales=기타 제품|innovativemedicine=의약품|medtech=의료기기|machinerypowerenergy=건설기계·에너지 장비|financialproducts=할부 금융
+commercialenginesandservicesreportablesegment=민간 항공기 엔진|defenseandpropulsiontechnologiesreportablesegment=방산·추진 장치|dataprocessingrevenues=결제 처리|internationaltransactionrevenues=해외 결제|valueaddedservices=부가 서비스
+walmartus=월마트 미국|walmartinternational=월마트 해외|samsclubus=샘스클럽|automotivesales=자동차 판매|energygenerationandstorage=태양광·에너지 저장|servicesandother=서비스·기타|automotiveregulatorycredits=탄소배출권 판매|automotiveleasing=자동차 리스
+energygenerationandstorageleasing=에너지 설비 리스|goldproducts=금|copper=구리|silver=은|fitnesssegment=피트니스|outdoorsegment=아웃도어|marinesegment=해양|aviationsegment=항공|autooemsegment=자동차 부품|cargo=화물|passenger=여객|passengers2=여객|passengers=여객|shoes=신발
+womensapparel=여성 의류|mensapparel=남성 의류|womensproduct=여성 의류|mensproduct=남성 의류|womens=여성 의류|mens=남성 의류|othercategories=액세서리·기타|accessoriesandothercategories=액세서리·기타""".replace("\n", "|").split("|"))
+
+
+def _seg_ko(en: str) -> str | None:
+    return SEG_KO.get(re.sub(r"[^a-z0-9]", "", en.lower()).removesuffix("member"))
+
+
 def us_segments(sym: str) -> dict:
     def get():
         tick = requests.get("https://www.sec.gov/files/company_tickers.json", headers=_ua(), timeout=30).json()
@@ -283,6 +305,7 @@ def us_segments(sym: str) -> dict:
                     if ed == end and len(dims) == 1 and dims[0][0].split(":")[-1] == ax \
                             and (dt.date.fromisoformat(ed) - dt.date.fromisoformat(sd)).days > 340 and v > 0:
                         vals[dims[0][1]] = v
+                vals = {k: v for k, v in vals.items() if "Aggregation" not in k}      # 여러 부문을 합친 줄은 사업이 아님
                 if len(vals) < 2:
                     continue
                 vals = _best_split(vals, total) or _drop_aggregates(vals)
@@ -294,17 +317,18 @@ def us_segments(sym: str) -> dict:
                 ko = {}
                 try:
                     from stock_info import ko_translate
-                    tr = ko_translate(" | ".join(en.values()))
+                    tr = ko_translate(" | ".join(en.values())) if not all(map(_seg_ko, en.values())) else None
                     parts = [p.strip() for p in (tr or "").split("|")]
                     if len(parts) == len(en):
                         ko = dict(zip(en, parts))
                 except Exception:
                     pass
+                ko.update({k: _seg_ko(e) for k, e in en.items() if _seg_ko(e)})
                 items = [{"name": ko.get(k) or en[k], "pct": v / denom * 100} for k, v in vals.items()]
                 return {**_finish(items, f"SEC {form} ({fdate}) XBRL · {'제품·서비스별' if 'Product' in ax else '사업부문별'}", end, f"{base}/{doc}"),
                         "en": [en[k] for k in vals]}
         return {}
-    return _cache(f"us_{sym.upper()}", 30 * 86400, get)
+    return _cache(f"us2_{sym.upper()}", 30 * 86400, get)
 
 
 if __name__ == "__main__":
