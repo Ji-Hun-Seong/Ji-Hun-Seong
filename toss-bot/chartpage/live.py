@@ -231,6 +231,9 @@ def bot_trades(s: dict, det: list) -> list:
         add(x["out"], "SELL", x["code"], x["name"], q, o, x.get("why") or "", x["ret"], x["pnl"], amt=cost + x["pnl"] if cost else None)
     for p in k["pending"]:
         add(p.get("for") or str(p.get("detected") or "")[:10], "BUY", p["code"], p["name"], p["qty"], p.get("limit"), "주문 대기", st="대기")
+    for h in (k.get("park") or {}).get("history") or []:
+        out.append({"day": h["date"], "side": h["side"], "code": k["park"]["code"], "name": k["park"]["name"], "qty": h["qty"], "px": h["px"], "amt": h["px"] * h["qty"],
+                    "why": h["why"], "ret": h.get("ret"), "pnl": h.get("pnl"), "st": "체결", "t": "", "paper": True})
     for h in s["us"].get("history") or []:
         out.append({"day": h["date"], "side": h["side"], "code": h.get("sym") or "TQQQ", "name": h.get("sym") or "TQQQ", "us": True, "qty": h["qty"], "px": h["px"], "amt": h["px"] * h["qty"],
                     "why": f"목표 비중 {h['target'] * 100:.0f}%", "st": "체결", "t": "", "paper": True})

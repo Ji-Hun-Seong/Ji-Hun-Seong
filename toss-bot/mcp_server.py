@@ -11,6 +11,8 @@
 from __future__ import annotations
 
 import base64
+import hashlib
+import gzip
 import json
 import re
 import os
@@ -248,7 +250,7 @@ def pub_cached() -> dict:
 # · 대시보드에 'X-Toss-Public: 1' 을 붙여 넘겨서 항상 👀 보기 전용 → 계좌 탭·긴급 정지·주문 화면이 숨겨짐
 # · 아래 목록에 있는 '읽기' 주소만 넘기고, 주문·체결내역·예약·실시간 호가 스트림·POST 는 아예 안 넘김(404/403)
 # · 내 펀드는 소개 페이지 약속대로 기준가·수익률만 (보유 종목·매매내역 빼고, profile.json show_my_fund=false 면 통째로 숨김)
-PUB_STATIC = {"", "index.html", "ui.css", "ui.js", "board.js", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
+PUB_STATIC = {"", "index.html", "ui.css", "ui.js", "play.js", "board.js", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
               "masterroad/index.html", "masterroad/data1.js", "masterroad/data2.js", "masterroad/data3.js",
               "fundrule/index.html", "fundrule/data.js", "fundrule/data2.js", "fundrule/data4.js",
               "fundroad/index.html", "fundroad/data.js", "fundroad/quiz.js", "deep.js"}
@@ -256,7 +258,7 @@ PUB_DEEP = re.compile(r"^(?:(?:fundroad|masterroad)/deep/(?:index|topics/[\w-]+)
                       r"|(?:fundroad|masterroad)/dict/terms\.json|dict\.js|bondcalc\.js|calc\.js|sync\.js"        # 백과·채권 계산기
                       r"|jamunpass/(?:index\.html|[\w-]+\.js))$")                                # 자문패스
 PUB_API = {"/api/data", "/api/radar", "/api/scan", "/api/stock", "/api/stock-quick", "/api/stock-extra", "/api/picks", "/api/search",
-           "/api/chart", "/api/fin", "/api/screen", "/api/popular", "/api/doc", "/api/orderbook", "/api/mini", "/api/dividend",
+           "/api/chart", "/api/fin", "/api/screen", "/api/popular", "/api/doc", "/api/orderbook", "/api/mini", "/api/dividend", "/api/dividend/upcoming", "/api/hot", "/api/play",
            "/api/study", "/api/board", "/api/board-px", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/live"}
 PUB_BLOCKED = {"/api/orders", "/api/ledger", "/api/rank", "/api/report", "/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}
 _pub_sem = threading.BoundedSemaphore(int(os.environ.get("PUB_MAX_CONC", "12")))   # 한꺼번에 몰려도 서버가 버티게
@@ -423,6 +425,9 @@ def handle(msg: dict):
     return {"jsonrpc": "2.0", "id": mid, "result": res}
 
 
+_gz: dict = {}                                    # 화면 파일 압축본 (내용 지문 → gzip)
+
+
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -432,8 +437,33 @@ class H(BaseHTTPRequestHandler):
     def _ok_path(self):
         return SECRET and self.path.split("?")[0].rstrip("/") == f"/{SECRET}/mcp"
 
-    def _send(self, code, body=b"", ctype="application/json", cache=None):
+    def _send_app(self, code, body, ctype, cache, static):
+        """공개 앱 응답: 글자 파일은 압축(약 1/3), 화면 파일이 그대로면 304 로 끝"""
+        hd = {"Vary": "Accept-Encoding"}
+        if static and code == 200:
+            tag = hashlib.sha1(body).hexdigest()[:20]
+            hd["ETag"] = f'W/"{tag}"'
+            if tag in (self.headers.get("If-None-Match") or ""):
+                self.send_response(304)
+                for k, v in {**hd, "Cache-Control": cache or "no-cache"}.items():
+                    self.send_header(k, v)
+                self.end_headers()
+                return
+        if len(body) > 1400 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not ctype.startswith("image/"):
+            z = _gz.get(tag) if static and code == 200 else None
+            if z is None:
+                z = gzip.compress(body, 6 if static else 4)
+                if static and code == 200:
+                    if len(_gz) > 60:
+                        _gz.clear()
+                    _gz[tag] = z
+            body = z; hd["Content-Encoding"] = "gzip"
+        self._send(code, body, ctype, cache, hd)
+
+    def _send(self, code, body=b"", ctype="application/json", cache=None, extra=None):
         self.send_response(code)
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         if cache:
             self.send_header("Cache-Control", cache)
         if body:
@@ -459,7 +489,7 @@ class H(BaseHTTPRequestHandler):
         if path.startswith("/app/") or path == "/api/doc":   # 화면 안에서 /api/doc 만 절대 주소로 부름
             q = self.path.split("?", 1)[1] if "?" in self.path else ""
             code, body, ctype, cache = pub_proxy(path[len("/app/"):] if path.startswith("/app/") else "api/doc", q)
-            return self._send(code, body, ctype, cache)
+            return self._send_app(code, body, ctype, cache, not path.startswith(("/app/api/", "/api/")))
         if path == "/pub/data":
             try:
                 body = json.dumps(pub_cached(), ensure_ascii=False, default=str).encode("utf-8")

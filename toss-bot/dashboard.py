@@ -243,7 +243,8 @@ def detections(n=40):
 def data():
     s = bot.peek()
     k, u = s["kr"], s["us"]
-    syms = list(k["positions"]) + [bot.CFG["us_symbol"]]
+    pk = k.get("park") if s["mode"] == "paper" else None
+    syms = list(k["positions"]) + [bot.CFG["us_symbol"]] + ([pk["code"]] if pk and pk["qty"] else [])
     px = swr("px:" + ",".join(sorted(syms)), 20, lambda: live_prices(syms))
     if "error" in px:
         px = {}
@@ -254,14 +255,18 @@ def data():
                     "rate": last / p["entry"] - 1, "value": last * p["qty"], "days": p.get("days", 0),
                     "date": p["date"], "how": p.get("how"),
                     "sell": next((x["why"] for x in k["sell_next"] if x["code"] == code), None)})
-    kr_eq = k["cash"] + sum(x["value"] for x in pos)
+    if pk:                                        # 가상: 노는 현금을 넣어 둔 ETF. gain = 지금까지 이 기능이 더하거나 뺀 돈
+        last = px.get(pk["code"]) or pk["last"]
+        pk = {"code": pk["code"], "name": pk["name"], "qty": pk["qty"], "avg": pk["avg"], "last": last, "value": last * pk["qty"],
+              "rate": last / pk["avg"] - 1 if pk["avg"] else 0, "gain": pk["pnl"] + (last - pk["avg"]) * pk["qty"]}
+    kr_eq = k["cash"] + sum(x["value"] for x in pos) + (pk["value"] if pk else 0)
     upx = px.get(bot.CFG["us_symbol"])
     us_eq = u["cash"] + u["qty"] * (upx or u.get("avg") or 0)
     cl = k["closed"]
     return {
         "now": bot.now().isoformat(timespec="seconds"), "mode": s["mode"], "created": s["created"],
         "stopped": bot.stopped(),
-        "kr": {"capital": bot.kr_cap(s), "cash": k["cash"], "equity": kr_eq, "positions": pos,
+        "kr": {"capital": bot.kr_cap(s), "cash": k["cash"], "equity": kr_eq, "positions": pos, "park": pk,
                "pending": [{"code": p["code"], "name": p["name"], "qty": p["qty"], "how": p.get("how"), "for": p.get("for"),
                             "detected": p.get("detected")} for p in k["pending"]],
                "curve": k["equity"][-250:], "closed": cl[-60:][::-1], "slots": bot.CFG["kr_slots"],
@@ -1629,6 +1634,16 @@ class H(BaseHTTPRequestHandler):
         try:
             if path == "/api/ticker":
                 return J(swr("ticker", 15, live.ticker))
+            if path == "/api/hot":
+                import play
+                k = q.get("k", "search")
+                if k == "claude":
+                    return J({"error": "보기 전용"}, 403) if self._role()[0] == "viewer" else J(swr("hot:claude", 600, lambda: play.liked(stock_names())))
+                k = k if k == "us" or k in play.KINDS else "search"
+                return J(swr("hot:" + k, 60, lambda: play.hot(k, k == "us")))
+            if path == "/api/play":
+                import play
+                return J(play.quiz() if q.get("k") != "then" else play.then(code, q.get("d", "202001"), stock_names()))
             if path == "/api/movers":
                 return J(live.movers())
             if path == "/api/whys":
@@ -1663,7 +1678,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:
@@ -1727,7 +1742,8 @@ class H(BaseHTTPRequestHandler):
                                   "application/json; charset=utf-8")
         if path == "/api/popular":                # 🔥 토스 인기 TOP 10 (종목 탭 첫 화면)
             tag = "us" if (parse_qs(urlparse(self.path).query).get("m") or ["kr"])[0] == "us" else "kr"
-            out = cached("popular:" + tag, 60, lambda: toss_popular(tag))
+            import play
+            out = swr("popular:" + tag, 60, lambda: play.popular(tag))
             return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")
         if path == "/api/board":                  # 🔎 발굴 종목 표 (PC) — 점수+재무를 한 번에, 안 바뀌었으면 304
             m = (parse_qs(urlparse(self.path).query).get("m") or ["kr"])[0]

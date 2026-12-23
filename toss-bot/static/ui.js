@@ -1,6 +1,6 @@
 // 새 화면 — 지수 줄 · 홈 요약 · 실시간 소식 · 계좌 주문/체결 · 증권사 순위 · '왜 올랐을까' · 클로드 애널리스트
 (function () {
-  const get = async u => { const r = await fetch(u, {cache: "no-store"}); return r.json(); };
+  const get = async u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 25000); try { return await (await fetch(u, {cache: "no-store", signal: c.signal})).json(); } finally { clearTimeout(t); } };
   const on = id => $(id).classList.contains("act") && !document.hidden;
   const sg = (v, d = 1) => v == null ? "" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "%";
   const pick = (el, fn) => el.querySelectorAll("button[data-v]").forEach(b => b.onclick = () => { el.querySelectorAll("button[data-v]").forEach(x => x.classList.toggle("act", x === b)); fn(b.dataset.v); });
@@ -52,7 +52,8 @@
   const rd = render; window.render = render = d => { rd(d); try { homeTop(d); acctNote(d); } catch (e) { console.warn(e); } };
   async function movers() {
     if (!on("t-home")) return;
-    let d; try { d = await get("api/movers"); } catch (e) { return; }
+    let d; try { d = await get("api/movers"); } catch (e) { d = {}; }
+    if (!d.up && $("hm-m").querySelector(".mv2")) return;
     const row = x => `<button class="mv" data-c="${esc(x.code)}"><b>${esc(x.name)}</b><i class="${cls(x.chg)}">${sg(x.chg)}</i><small>${esc(x.line)}</small></button>`;
     $("hm-m").style.display = d.up && (d.up.length || d.down.length) ? "" : "none";
     if (d.up) $("hm-m").innerHTML = `<h2>왜 움직였을까 <span class="tiny mut">${d.day ? +d.day.slice(4, 6) + "월 " + +d.day.slice(6) + "일" : ""}</span></h2><div class="mv2"><div><h3>오른 종목</h3>${d.up.map(row).join("") || `<div class="empty">없음</div>`}</div><div><h3>내린 종목</h3>${d.down.map(row).join("") || `<div class="empty">없음</div>`}</div></div>`;
@@ -85,15 +86,19 @@
     if ($("nl-m")) $("nl-m").onclick = () => { NL.more = n + 40; news(); };
     $("nl-g").innerHTML = (d.score || []).length ? `<details style="margin-top:12px"><summary>어떤 소식이 실제로 더 올랐나</summary><table class="rkt"><tr><th></th><th>소식 종류</th><th>건수</th><th>30분 뒤 평균</th><th>오른 비율</th></tr>${d.score.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.k)}</td><td>${s.n}</td><td class="${cls(s.avg)}">${sg(s.avg, 2)}</td><td>${s.up}%</td></tr>`).join("")}</table></details>` : `<div class="note" style="margin-top:12px">소식이 나온 순간 주가와 30분 뒤 주가를 계속 기록하고 있어요. 10건 이상 모이면 어떤 소식이 실제로 더 올랐는지 여기 보여 줘요.</div>`;
   }
+  function homeNews() {                                    // 홈 소식 칸 — 새 소식이 없다고 답이 와도 이미 받은 것으로 채움
+    if (!NL.d || !NL.d.items) return;
+    const L = NL.d.items, H = L.filter(inF.hot).concat(L.filter(x => !inF.hot(x) && x.lv >= 2)).slice(0, 5);
+    $("hm-n").style.display = H.length ? "" : "none"; $("hm-n").innerHTML = `<button class="lk" data-go="scan">방금 들어온 소식</button>` + H.map(x => nrow(x)).join("");
+  }
   async function live() {
     if (document.hidden) return;
     let d; try { d = await get("api/live?n=150&v=" + (NL.d ? NL.d.ver : "")); } catch (e) { return; }
     if (d.error) return;
-    if (d.same) { NL.d.stat = {...d.stat, src: NL.d.stat.src}; if (on("t-scan")) news(); return; }
+    if (d.same) { NL.d.stat = {...d.stat, src: NL.d.stat.src}; if (on("t-scan")) news(); homeNews(); return; }
     const ids = new Set(d.items.map(x => x.id)); NL.fresh = NL.seen ? new Set([...ids].filter(i => !NL.seen.has(i))) : null; NL.seen = ids; NL.d = d;
     if (on("t-scan")) news();
-    if (on("t-home")) { const H = d.items.filter(inF.hot).concat(d.items.filter(x => !inF.hot(x) && x.lv >= 2)).slice(0, 5);
-      $("hm-n").style.display = H.length ? "" : "none"; $("hm-n").innerHTML = `<button class="lk" data-go="scan">방금 들어온 소식</button>` + H.map(x => nrow(x)).join(""); }
+    homeNews();
     const t = NL.fresh && d.items.find(x => NL.fresh.has(x.id) && x.lv === 3 && x.sg);
     if (t && !on("t-scan")) { const T = $("toast"); T.innerHTML = `<button><b>${esc(t.name)} ${sg(t.chg)}</b>${esc(t.t)}</button>`; T.className = "on"; T.firstChild.onclick = () => { T.className = ""; openStock(t.code); }; clearTimeout(NL.tt); NL.tt = setTimeout(() => T.className = "", 9000); }
   }

@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Invest Atlas</title>
 <script src="kchart.js?v=20261105c"></script>
-<script src="board.js?v=20261224b"></script>
+<script src="board.js?v=20261224c"></script>
 <script src="icons.js?v=20261112b" defer></script>
-<script src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
+<script defer src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
 :root,:root[data-theme=dark]{--bg:#0f1720;--card:#17212b;--line:#243140;--txt:#e8eef5;--sub:#8a9bb0;--sub2:#c4d0de;--blue:#4f8cff;--up:#f04452;--dn:#3d8bfd;--ok:#2fbf71;--warn:#f5a524;
   --g-bg:#173826;--g-fg:#6fe3a2;--r-bg:#3a1f24;--r-fg:#ff9aa3;--y-bg:#3a2a12;--y-fg:#f5c26b;--y-fg2:#f3dfb8;--y-bd:#6b4a17;--b-bg:#1d2c45;--b-fg:#8fb6ff;
@@ -327,7 +327,9 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 .dvmore{margin-top:10px}.dvmore summary{cursor:pointer;color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
 .dvtb{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}.dvtb th,.dvtb td{padding:6px 3px;border-bottom:1px solid var(--line);text-align:center}.dvtb th{color:var(--sub);font-weight:600}
 </style>
-<link rel="stylesheet" href="ui.css?v=20261224b">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="ui.css?v=20261224c">
 </head>
 <body>
 <header><h1>Invest Atlas</h1><span><button class="thbtn" id="mktBtn" title="한국·미국 바꾸기" style="display:none">🇰🇷 한국</button><button class="thbtn" id="thBtn" title="화면 테마">🌓 자동</button><span id="mode" class="badge">…</span></span></header>
@@ -579,14 +581,17 @@ function render(d) {
 
   // 한국
   $("k-eq").textContent = won(k.equity);
-  $("k-sub").innerHTML = `<span class="${cls(kr)}">${pct(kr)}</span> · 현금 ${won(k.cash)} · ${k.positions.length}/${k.slots}종목`;
+  $("k-sub").innerHTML = `<span class="${cls(kr)}">${pct(kr)}</span> · 현금 ${won(k.cash)}${k.park && k.park.qty ? ` · 나스닥100 ETF ${won(k.park.value)}` : ""} · ${k.positions.length}/${k.slots}종목`;
   line("k-chart", k.curve.map(x => x[0].slice(5)), [{data: k.curve.map(x => x[1]), color: "#4f8cff"}]);
   $("k-pos-h").textContent = `보유 종목 ${k.positions.length}`;
   $("k-pos").innerHTML = k.positions.length ? k.positions.map(p => `
     <div class="item tap" data-stock="${esc(p.code)}"><div class="row"><div><span class="name">${esc(p.name)}</span>${p.sell ? `<span class="pill sell">내일 매도</span>` : ""}
       <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}</div></div>
       <div style="text-align:right"><div class="${cls(p.rate)} name">${pct(p.rate)}</div><div class="tiny mut">${won(p.last)}</div></div></div></div>`).join("")
-    : `<div class="empty">보유 종목 없음 — 남는 돈은 현금으로 대기</div>`;
+    : `<div class="empty">보유 종목 없음</div>`;
+  if (k.park) $("k-pos").innerHTML += `<div class="item tap" data-stock="${esc(k.park.code)}"><div class="row"><div><span class="name">${esc(k.park.name)}</span><span class="pill">노는 현금 (가상)</span>
+      <div class="tiny mut">${k.park.qty}주 · 평균 ${won(k.park.avg)} · 이 기능이 지금까지 낸 손익 <b class="${cls(k.park.gain)}">${won(k.park.gain)}</b></div></div>
+      <div style="text-align:right"><div class="${cls(k.park.rate)} name">${pct(k.park.rate)}</div><div class="tiny mut">${won(k.park.last)}</div></div></div></div>`;
   $("k-pend").innerHTML = k.pending.length ? k.pending.map(p => `<div class="item small tap" data-stock="${esc(p.code)}"><b>${esc(p.name)}</b> ${p.qty}주
     <span class="mut">· ${p.how === "open" ? p.for + " 시가" : "지정가 대기"}</span></div>`).join("") : `<div class="empty">없음</div>`;
   const st = k.stats;
@@ -1097,7 +1102,7 @@ const sEok = v => v == null ? "-" : (v > 0 ? "+" : "") + (Math.abs(v) >= 100 ? f
 
 let SD = {prev: "home", last: null, range: 120, ma: true, bb: true, who: "frgn", fin: "annual", ctx: null,
   tab: "info", mcr: "3M",
-  obN: (() => { try { return +localStorage.getItem("ob-n") || 5; } catch (e) { return 5; } })(),
+  obN: (() => { try { return +localStorage.getItem("ob-n2") || 10; } catch (e) { return 10; } })(),
   kc: (() => { try { return JSON.parse(localStorage.getItem("kc-state")) || {tf: "D", rng: "6M", ma: true, bb: true, sig: true}; } catch (e) { return {tf: "D", rng: "6M", ma: true, bb: true, sig: true}; } })()};
 
 const SCACHE = new Map();                               // ⚡ 방금 본 종목은 2분 동안 다시 받지 않고 바로 (최근 8개)
@@ -1151,7 +1156,7 @@ let popM = "kr";
 try { if (localStorage.getItem("pop-m") === "us") popM = "us"; } catch (e) {}
 function cHome() {
   SD.prev = null; SD.req = (SD.req || 0) + 1; cq.value = "";
-  $("c-out").innerHTML = `<div class="card" id="c-home"><div class="row"><h2 style="margin:0">🔥 토스증권 <span id="pop-t">인기</span> TOP 10</h2><span class="tiny mut" id="pop-at"></span></div>
+  $("c-out").innerHTML = `<div class="card" id="c-home"><div class="row"><h2 style="margin:0"><span id="pop-t">많이 찾는 종목</span></h2><span class="tiny mut" id="pop-at"></span></div>
     <div class="seg" id="pop-seg" style="margin:10px 0 4px"><button data-m="kr" class="${popM === "kr" ? "act" : ""}">국내</button><button data-m="us" class="${popM === "us" ? "act" : ""}">해외</button></div>
     <div id="pop-list"><div class="empty">불러오는 중…</div></div></div>`;
   document.querySelectorAll("#pop-seg button").forEach(b => b.onclick = () => { popM = b.dataset.m; try { localStorage.setItem("pop-m", popM); } catch (e) {} document.querySelectorAll("#pop-seg button").forEach(x => x.classList.toggle("act", x === b)); popLoad(); });
@@ -2425,7 +2430,7 @@ function obAvgRow(levels) {                               // 내 평균 매수�
 function obRender() {
   const d = OB.d, a = OB.a; if (!d || !$("sd-ob")) return;
   const us = !!a.us, base = obBase(), D = d.day || {}, fm = v => v == null ? "-" : us ? Number(v).toFixed(2) : fmtN(v);
-  const N = SD.obN === 10 ? 10 : 5;                     // 기본 5호가 (작게) · "10호가" 누르면 펼침
+  const N = SD.obN === 10 ? 10 : 5;                     // 기본 10호가 · 누르면 5호가로 접음
   const asks = d.asks.slice(-N), bids = d.bids.slice(0, N), mx = Math.max(1, ...asks.map(x => x.v || 0), ...bids.map(x => x.v || 0));
   const avgP = obAvgRow(asks.concat(bids));
   const pc = p => base ? cls(p - base) : "";
@@ -2449,7 +2454,7 @@ function obRender() {
     <div class="obsum"><span class="dn">매도 ${fmtN(sa)}</span><span class="tiny mut">왼쪽 아래 = 실시간 체결(빨강 매수·파랑 매도 주도 추정)</span><span class="up">매수 ${fmtN(sb)}</span></div>
     <div class="mixbar" style="margin-top:6px;height:6px"><i style="width:${sa + sb ? sa / (sa + sb) * 100 : 50}%;background:var(--dn)"></i><i style="width:${sa + sb ? sb / (sa + sb) * 100 : 50}%;background:var(--up)"></i></div>
     ${window.VIEWER ? "" : `<div class="tiny mut" style="margin-top:6px">가격을 누르면 그 가격으로 주문창이 열려요 · 체결강도는 이 화면을 연 뒤부터 계산</div>`}</div>`;
-  const nb = $("ob-n"); if (nb) nb.onclick = e => { e.stopPropagation(); SD.obN = N === 5 ? 10 : 5; try { localStorage.setItem("ob-n", SD.obN); } catch (er) {} obRender(); };
+  const nb = $("ob-n"); if (nb) nb.onclick = e => { e.stopPropagation(); SD.obN = N === 5 ? 10 : 5; try { localStorage.setItem("ob-n2", SD.obN); } catch (er) {} obRender(); };
   if (!window.VIEWER) $("sd-ob").querySelectorAll("[data-px]").forEach(el => el.onclick = () => tvOpen(TV.tab === "SELL" ? "SELL" : "BUY", +el.dataset.px));
   tvLive();
 }
@@ -2875,6 +2880,7 @@ document.addEventListener("click", e => {
   addEventListener("scroll", () => box.classList.remove("on"), {passive: true});
 })();
 </script>
-<script src="ui.js?v=20261224b"></script>
+<script src="ui.js?v=20261224c"></script>
+<script src="play.js?v=20261224c"></script>
 </body>
 </html>

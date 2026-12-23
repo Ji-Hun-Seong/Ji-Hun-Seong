@@ -42,6 +42,8 @@ EXEC = os.path.join(STATE_DIR, "exec.jsonl")           # 체결 기록: 신호 �
 DART = "https://opendart.fss.or.kr/api"
 PAPER_SLIP = 0.003                                     # 가상 체결 시 불리하게 0.3% 가정
 KR_FEE_BUY, KR_FEE_SELL = 0.00015, 0.00015 + 0.0018   # 수수료 + 매도 거래세(근사)
+PARK_CODE, PARK_NAME = "133690", "TIGER 미국나스닥100"      # 노는 현금을 넣어 둘 ETF (가상 모드 전용, 2026-12-24)
+PARK_SLIP, PARK_TAX = 0.0005, 0.154                       # ETF 는 호가가 촘촘해 0.05% 불리하게 · 이익의 15.4% 세금
 
 
 def load_env():
@@ -72,6 +74,8 @@ CFG = dict(
     kr_halt=float(os.environ.get("KR_HALT") or 0.08),               # 계좌가 고점 대비 이만큼 빠지면 신규 매수 중지 (0=끔)
     kr_halt_days=int(os.environ.get("KR_HALT_DAYS") or 14),         # 중지 기간(달력일, 약 10거래일)
     kr_after=(os.environ.get("KR_AFTER_MARKET") or "allow").strip().lower() != "block",   # block: 애프터마켓 즉시매수 대신 다음 날 시가 예약
+    # 노는 현금 중 ETF 에 넣을 비율 (가상 모드 전용. 백테스트 세금 전 연 17.6% → 26.9%, 최대하락 -26% → 비슷). 끄려면 KR_PARK=0
+    kr_park=min(1.0, max(0.0, float(os.environ.get("KR_PARK") or 0.5))),
     us_capital=float(os.environ.get("US_CAPITAL_USD") or 2000),
     us_symbol=os.environ.get("US_SYMBOL") or "TQQQ",
     # 2026-12-24 실전 전환: 실전은 정해 둔 한도 없이 계좌의 원화 현금을 따라감(kr_sync), 미국 전략은 US_LIVE=1 을 직접 넣기 전까지 실제 주문 안 냄
@@ -136,7 +140,74 @@ def kr_cap(s):
 
 
 def kr_equity(k):
-    return k["cash"] + sum(p["qty"] * (p.get("last") or p["entry"]) for p in k["positions"].values())
+    return k["cash"] + sum(p["qty"] * (p.get("last") or p["entry"]) for p in k["positions"].values()) + park_value(k)
+
+
+# ── 노는 현금 → 나스닥100 ETF (가상 모드 전용: 실전에서는 어떤 함수도 주문을 내지 않음) ─────────
+def park_value(k):
+    p = k.get("park") or {}
+    return p.get("qty", 0) * (p.get("last") or p.get("avg") or 0)
+
+
+def park_net(k, px):
+    """ETF 한 주를 px 에 팔면 손에 남는 돈 (불리한 체결 · 수수료 · 이익에 대한 세금을 뺀 값)"""
+    sp = px * (1 - PARK_SLIP)
+    return sp * (1 - KR_FEE_BUY) - max(0.0, sp - k["park"]["avg"]) * PARK_TAX
+
+
+def park_trade(s, n, px, day, why):
+    """장부에만 기록하는 가상 매매: n>0 사기, n<0 팔기 → 실제로 처리한 주 수"""
+    if s["mode"] != "paper":
+        raise RuntimeError("ETF 넣어 두기는 가상 모드 전용")
+    k = s["kr"]
+    p = k.setdefault("park", {"code": PARK_CODE, "name": PARK_NAME, "qty": 0, "avg": 0.0, "last": px, "pnl": 0.0, "history": []})
+    if n > 0:
+        one = px * (1 + PARK_SLIP) * (1 + KR_FEE_BUY)
+        n = min(n, math.floor(k["cash"] / one))
+        if n <= 0:
+            return 0
+        p["avg"] = (p["avg"] * p["qty"] + one * n) / (p["qty"] + n)
+        p["qty"] += n; k["cash"] -= one * n; fill, gain = px * (1 + PARK_SLIP), None
+    else:
+        q = min(-n, p["qty"])
+        if q <= 0:
+            return 0
+        net = park_net(k, px); gain = (net - p["avg"]) * q
+        p["qty"] -= q; k["cash"] += net * q; p["pnl"] += gain; fill, n = px * (1 - PARK_SLIP), -q
+    p["last"] = px
+    p["history"].append({"date": day, "side": "BUY" if n > 0 else "SELL", "qty": abs(n), "px": round(fill, 2), "why": why,
+                         "pnl": None if gain is None else round(gain), "ret": None if gain is None else round(net / p["avg"] - 1, 4)})
+    return n
+
+
+def park_raise(s, need, px, day, why):
+    """현금이 need 원보다 모자라면 모자란 만큼만 ETF 를 팖"""
+    k = s["kr"]; lack = need - k["cash"]
+    if lack > 0 and park_value(k) > 0:
+        park_trade(s, -math.ceil(lack / park_net(k, px)), px, day, why)
+
+
+def park_open(a, today):
+    b = daily(a, PARK_CODE, 1)
+    return b[-1][1] if b and b[-1][0] == today else None
+
+
+def park_rebalance(a, s, today):
+    """시가 매매가 끝난 뒤: 노는 현금(예약분 제외)과 ETF 를 합친 돈의 kr_park 만큼을 ETF 로. 전체의 5% 넘게 어긋날 때만"""
+    k = s["kr"]
+    if s["mode"] != "paper" or stopped() or not (CFG["kr_park"] or park_value(k)):
+        return []
+    px = park_open(a, today)
+    if not px:
+        return ["⚠️ 나스닥100 ETF 시가를 못 받아 오늘은 그대로 둠"]
+    if k.get("park"):
+        k["park"]["last"] = px
+    hold = park_value(k); free = max(0.0, k["cash"] - kr_reserved(k))
+    d = (free + hold) * CFG["kr_park"] - hold
+    if abs(d) <= 0.05 * kr_equity(k):
+        return []
+    n = park_trade(s, (1 if d > 0 else -1) * math.floor(abs(d) / (px * (1 + PARK_SLIP) * (1 + KR_FEE_BUY))), px, today, "노는 현금 넣어 두기" if d > 0 else "비중 맞추기")
+    return [f"{'🔺' if n > 0 else '🔻'} {PARK_NAME} {abs(n)}주 @ {won(px)} (노는 현금의 {CFG['kr_park']:.0%})"] if n else []
 
 
 def kr_sync(a, s):
@@ -397,7 +468,11 @@ def kr_buy_now(a, s, f, sess, t):
     base = (kr_equity(k) if s["mode"] == "live" else kr_cap(s)) / CFG["kr_slots"]      # 실전: 지금 가진 돈(현금+봇 보유 주식)의 1/4
     big = f.get("size_pct") is not None and f["size_pct"] >= CFG["kr_big_pct"]
     want = base * (CFG["kr_big_mult"] if big else 1.0)
-    free = k["cash"] - kr_reserved(k)
+    free = liquid = k["cash"] - kr_reserved(k)
+    ppx = None
+    if s["mode"] == "paper" and park_value(k) > 0:                 # 가상: 넣어 둔 ETF 를 팔면 쓸 수 있는 돈까지
+        ppx = float(a.prices([PARK_CODE])[0]["lastPrice"])
+        free += k["park"]["qty"] * park_net(k, ppx)
     if s["mode"] == "live":
         free = min(free, a.buying_power() - kr_reserved({"pending": [p for p in k["pending"] if not p.get("placed")]}))   # 계좌 현금 − 내일 시가 예약분
     slot = min(want, free)
@@ -419,7 +494,8 @@ def kr_buy_now(a, s, f, sess, t):
            "size_pct": f.get("size_pct")}
     why = f"\n  ⭐ {f['quality']}" if f.get("quality") else ""
     # 애프터마켓 즉시 매수는 KR_AFTER_MARKET=block 이면 건너뛰고 다음 날 시가 예약으로 (기본은 예전처럼 허용)
-    will_now = bool(in_regular or (in_after and nxt and CFG["kr_after"]))
+    # ETF 를 팔아야 돈이 되는데 정규장이 끝났으면(ETF 는 애프터마켓이 없음) 지금 못 사고 다음 날 시가로
+    will_now = bool(in_regular or (in_after and nxt and CFG["kr_after"] and not (ppx and slot > liquid)))
     day_for = today if (sess["open"] and t < sess["start"]) else sess["next"]
     entry_day = today if will_now else day_for
     if entries_on(k, entry_day) >= CFG["kr_max_new_day"]:        # 하루 신규 최대 종목 수 (같은 날 몰린 공시 = 한 베팅)
@@ -448,6 +524,8 @@ def kr_buy_now(a, s, f, sess, t):
         elif s["mode"] == "paper":
             px = min(limit, last * (1 + PAPER_SLIP))
             exec_log(**sig, how="now", limit=limit)
+            if ppx:
+                park_raise(s, px * qty * (1 + KR_FEE_BUY) + kr_reserved(k), ppx, today, f"{f['name']} 살 돈 마련")
             kr_fill(s, rec, px, qty, today, "공시 직후 " + ("장중" if in_regular else "애프터마켓"))
             return f"🧪 {f['name']} {qty}주 @ {won(px)} 가상 매수 (전일比 {px / prev_close - 1:+.1%}){why}"
     # 장 마감 후(NXT 미지원)·장 시작 전·휴장일 → 다음 거래일 시가, 전일 종가+5% 지정가(갭이 크면 안 삼)
@@ -694,12 +772,23 @@ def kr_confirm(a):
                 bars = daily(a, p["code"], 1)
                 o = bars[-1][1] if bars and bars[-1][0] == today else None
                 q, px = (p["qty"], o * (1 + PAPER_SLIP)) if o and o <= p["limit"] else (0, None)
+            if q and px and not live and k.get("park"):         # 가상: 현금이 모자라면 ETF 를 같은 날 시가에 팔아 마련
+                need = px * q * (1 + KR_FEE_BUY); ep = park_open(a, today) if need > k["cash"] and park_value(k) > 0 else None
+                if ep:
+                    park_raise(s, need, ep, today, f"{p['name']} 살 돈 마련")
+                q = min(q, math.floor(max(0.0, k["cash"]) / (px * (1 + KR_FEE_BUY))))
+                if q < 1:
+                    L.append(f"⏭ {p['name']} 현금이 모자라 안 삼"); continue
             if q and px:
                 kr_fill(s, p, px, q, today, "다음 날 시가")
                 L.append(f"🔺 {p['name']} {q}주 @ {won(px)} (전일比 {px / p['prev_close'] - 1:+.1%})")
             else:
                 L.append(f"⏭ {p['name']} 시가가 상한({won(p['limit'])}) 넘어 안 삼")
         k["pending"] = keep
+        try:
+            L += park_rebalance(a, s, today)
+        except Exception as e:
+            log("ETF 넣어 두기 실패", type(e).__name__, str(e)[:150])
     if L:
         tg(f"✅ <b>토스봇 체결</b> {today} [{'💰 실전' if live else '🧪 가상'}]\n" + "\n".join(L))
 
@@ -729,7 +818,11 @@ def kr_close(a):
                 k["sell_next"].append({"code": code, "why": why})
             L.append(f"▪ {p['name']} {p['qty']}주 {p['last'] / p['entry'] - 1:+.1%} · {p['days']}일째 · RSI {r or 0:.0f}"
                      + (f" → 내일 매도({why})" if why else ""))
-        eq = k["cash"] + sum(p["qty"] * p["last"] for p in k["positions"].values())
+        if park_value(k) > 0:
+            with contextlib.suppress(Exception):
+                k["park"]["last"] = daily(a, PARK_CODE, 1)[-1][4]
+            z = k["park"]; L.append(f"▪ {z['name']} {z['qty']}주 {z['last'] / z['avg'] - 1:+.1%} · 노는 현금")
+        eq = k["cash"] + sum(p["qty"] * p["last"] for p in k["positions"].values()) + park_value(k)
         k["equity"].append([today, round(eq)])
         # 계좌 손실 한도: 고점 대비 -KR_HALT 이하면 kr_halt_days 동안 신규 매수 중지 (보유 종목 관리는 그대로)
         cap0 = kr_cap(s); peak = max(k.get("peak") or cap0, eq, 1)

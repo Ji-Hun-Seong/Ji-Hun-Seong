@@ -1,5 +1,4 @@
 /* 새 디자인 — index.html 의 기본 스타일 뒤에 읽혀서 덮어씀 */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 :root[data-theme=light]{--bg:#f3f4f6;--card:#fff;--line:#e7e9ed;--txt:#15181d;--sub:#6a717d;--sub2:#434a55;--blue:#0b7a6b;--ac:#0b7a6b;--ac-bg:#e3f3f0;--up:#e5383b;--dn:#1f6fe5;--nav:rgba(255,255,255,.92);--iron-a:#fff;--iron-bd:transparent;--iron-bd2:#e7e9ed;--ink:#15181d;--ink-fg:#fff;--b-bg:#e3f3f0;--b-fg:#0b6a5d}
 :root,:root[data-theme=dark]{--ac:#4fd1bd;--ac-bg:#15302d}
 :root[data-theme=dark]{--bg:#0d0f13;--card:#16191f;--line:#262a32;--txt:#eceef2;--sub:#8b93a1;--sub2:#c1c7d1;--blue:#4fd1bd;--up:#ff5a5f;--dn:#5b9bff;--nav:rgba(13,15,19,.92);--iron-a:#16191f;--iron-bd:transparent;--iron-bd2:#262a32;--ink:#eceef2;--ink-fg:#14171c;--b-bg:#15302d;--b-fg:#7fe0d0;--grid:#20242c}
@@ -35,6 +34,16 @@ nav button.act svg{stroke-width:2.2}
 .mv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:var(--txt);font-size:15px}
 .mv:first-of-type{border-top:0}.mv b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mv i{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.mv small{grid-column:1/-1;font-size:13.5px;color:var(--sub);line-height:1.45}
 .mv2{display:grid;gap:0 32px}.mv2 h3{font-size:13.5px;color:var(--sub);font-weight:600;margin:4px 0 2px}
+
+/* 지금 볼 만한 종목 · 놀이터 */
+.hts{display:grid;gap:0 32px}.ht{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:58px;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt);text-align:left;cursor:pointer;font-size:15px}
+.ht em{font-style:normal;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}.ht b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ht small{display:block;font-size:13px;color:var(--sub);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ht .p{text-align:right;font-variant-numeric:tabular-nums}.ht .p small{font-weight:700}.ht .p small.up{color:var(--up)}.ht .p small.dn{color:var(--dn)}.ht:hover b{text-decoration:underline;text-underline-offset:3px}
+.qz{display:block;width:100%;height:180px;margin:14px 0}.q2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.q2 button,.go{border:0;border-radius:12px;min-height:48px;font-size:15.5px;font-weight:700;cursor:pointer;color:#fff}.q2 .up{background:var(--up)}.q2 .dn{background:var(--dn)}
+.go{background:var(--ink);color:var(--ink-fg);padding:0 22px;margin-top:14px}.qr{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:14px;font-variant-numeric:tabular-nums}.lkb{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.tf label{font-size:13px;color:var(--sub)}.tf input,.tf select{display:block;width:100%;box-sizing:border-box;height:46px;margin-top:5px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--txt);font-size:16px;padding:0 12px}.tf .go{margin:0;grid-column:1/-1}
+/* 호가: 줄 사이 흰 띠 없애기 */
+.ob-card .obr{align-items:stretch}.ob-card .obr .ov,.ob-card .obr .oi{display:flex;align-items:center}.ob-card .obr.ask .ov{justify-content:flex-end}.ob-card .obr .oi{background:none}.ob-card .obr .ov i{top:8px;bottom:8px}
 
 /* 실시간 소식 */
 .nl-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}.nl-h h2{margin:0;flex:1}.nl-st{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:7px;margin-bottom:14px;flex-wrap:wrap}
@@ -82,7 +91,7 @@ nav button.act svg{stroke-width:2.2}
   .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}
   .rkt .x{display:none}.eb{width:84px}
 }
-@media (min-width:640px){.mv2,.rp .two{grid-template-columns:1fr 1fr}.sum4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:640px){.mv2,.hts,.rp .two{grid-template-columns:1fr 1fr}.hts{grid-auto-flow:column;grid-template-rows:repeat(5,auto)}.tf{grid-template-columns:minmax(0,2fr) 1fr 1fr 1fr auto}.tf .go{grid-column:auto}.qz{height:220px}.sum4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1024px){
   body{padding:22px 32px 84px 252px}body>header,body>section,body>.banner,body>.foot{max-width:1240px}
   nav{width:220px;padding:22px 14px;border-right:1px solid var(--line);background:var(--bg)}nav button{font-size:15px;padding:11px 12px;color:var(--sub2)}nav button b{width:24px}nav button svg{width:20px;height:20px}nav button.act{background:var(--card);color:var(--txt);box-shadow:0 1px 2px rgba(0,0,0,.05)}nav button:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}
