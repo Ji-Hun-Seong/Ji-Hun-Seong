@@ -19,6 +19,7 @@ git fetch -q origin main 2>>"$LOG" || exit 0
 OLD=$(git rev-parse HEAD)
 NEW=$(git rev-parse origin/main)
 [ "$OLD" = "$NEW" ] && exit 0
+git merge-base --is-ancestor "$NEW" "$OLD" && exit 0     # 서버가 GitHub보다 앞서 있으면(아직 안 올린 커밋) 받을 게 없음 → 재시작 반복 방지
 
 ts() { date '+%F %T'; }
 if ! git merge -q --ff-only origin/main 2>>"$LOG"; then
