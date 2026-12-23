@@ -1725,7 +1725,7 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/sector":
                 import sector
                 return J({**sector.today(api(), krx_base), "say": "가장 많이 오른 종목을 따라 사면 대체로 시장보다 못했습니다. 덜 오른 종목은 평균이 좋아 보여도 몇 번 크게 오른 덕이고 기준을 조금 바꾸면 사라져서, 사라는 신호로 쓰기 어렵습니다."})
-            if path == "/api/screen":
+            if path == "/api/screen" and not parse_qs(urlparse(self.path).query).get("m"):      # ?m= 이 붙으면 재무 필터(아래)
                 import rating
                 return J(rating.screen_data())
             if path == "/api/quotes":                         # 관심 종목 시세 (국내, 한 번에 60종목까지)
@@ -1803,7 +1803,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/health", "/api/notable", "/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/health", "/api/notable", "/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders") and not (path == "/api/screen" and "m=" in self.path):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:

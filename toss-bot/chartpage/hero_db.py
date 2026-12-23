@@ -368,14 +368,14 @@ def industry_kr() -> dict:
 
 
 # ── 화면용 읽기 (바로 응답) ─────────────────────────────
-_IND = None
+_KO_IND = None
 
 
 def ko_row(code: str, name: str, ind: str | None) -> tuple:
     """해외 종목 이름·업종을 한국어로 — 채점할 때 저장된 옛 기계 번역('하숙' → 호텔)도 여기서 바로잡음"""
-    global _IND
+    global _KO_IND
     import data_sources as ds
-    if _IND is None:
+    if _KO_IND is None:
         import glob
         import stock_info as si
         slug = {re.sub(r"[^\w.-]", "_", "lbl_" + k): v for k, v in si.INDUSTRY_KO.items()}
@@ -385,8 +385,8 @@ def ko_row(code: str, name: str, ind: str | None) -> tuple:
             try:
                 if k in slug: m[json.load(open(f, encoding="utf-8"))["text"]] = slug[k]
             except Exception: pass
-        _IND = m
-    return ds.US_KO.get(code) or short_name(name), _IND.get(ind, ind)
+        _KO_IND = m
+    return ds.US_KO.get(code) or short_name(name), _KO_IND.get(ind, ind)
 
 
 def screen(market: str) -> dict:
