@@ -289,7 +289,51 @@ def load_etfs() -> list[dict]:
     return out
 
 
+# 흔히 부르는 이름 → 종목코드 (공식 이름이 달라서 못 찾던 것들)
+KR_ALIAS = dict(x.split("=") for x in """현대차=005380 현차=005380 현대자동차=005380 삼전=005930 삼성=005930 하닉=000660 하이닉스=000660 닉스=000660 네이버=035420 포스코=005490 포스코홀딩스=005490 엘지엔솔=373220 엔솔=373220 엘지에너지솔루션=373220 LG엔솔=373220 엘화=051910
+삼바=207940 삼성바이오=207940 한전=015760 한국전력=015760 현중=329180 HD현대중공업=329180 현대중공업=329180 한화에어로=012450 한에어=012450 두빌=034020 두에빌=034020 두산중공업=034020 대우조선=042660 대우조선해양=042660 농협=005940 엔에이치투자증권=005940
+국민은행=105560 케이비금융=105560 신한은행=055550 하나은행=086790 우리은행=316140 기업은행=024110 엔씨=036570 엔씨소프트=036570 카뱅=323410 카페이=377300 크래프톤=259960 배틀그라운드=259960 배그=259960 에코프로비엠=247540 에코비엠=247540 에프앤에프=383220
+아모레=090430 아모레퍼시픽=090430 케이티앤지=033780 담배인삼공사=033780 한국항공우주=047810 카이=047810 흠슬라=011200 현대상선=011200 에이치엠엠=011200 포퓨=003670 포스코케미칼=003670 포인=047050 대우인터=047050 삼성물산=028260 삼전기=009150 삼에스디아이=006400
+이마트=139480 신세계=004170 쿠쿠=284740 에쓰오일=010950 에스오일=010950 대한항공=003490 현대모비스=012330 모비스=012330 글로비스=086280 현대글로비스=086280 엘엔에프=066970 와이지=122870 에스엠=041510 제이와이피=035900 JYP=035900 와이지엔터=122870 빅히트=352820 방탄=352820 비에이치=090460
+케이티=030200 KT=030200 에스케이텔레콤=017670 SKT=017670 스크=017670 엘지유플러스=032640 유플러스=032640 에스디에스=018260 불닭=003230 삼양=003230 진라면=007310 초코파이=271560 오리온=271560 신라면=004370 농심=004370 메로나=005180""".split())
+_LETTERS = (("엘지", "LG"), ("에스케이", "SK"), ("케이티", "KT"), ("씨제이", "CJ"), ("지에스", "GS"), ("엘에스", "LS"), ("케이비", "KB"), ("디비", "DB"), ("에이치디", "HD"), ("비엔케이", "BNK"), ("포스코", "POSCO"))
+
+
+def _mcap() -> dict:
+    """국내 종목코드 → 시가총액(억) — 검색 결과를 큰 회사부터 보여 주려고. 1시간 캐시"""
+    hit = _MEM.get("mcap")
+    if hit and time.time() - hit[0] < (3600 if hit[1] else 60):
+        return hit[1]
+    out = {}
+    try:
+        import hero_db
+        out = {c: m for c, m in hero_db.db().execute("SELECT code,mcap_eok FROM stocks WHERE market='kr'") if m}
+    except Exception as e:
+        print("시가총액 순서 실패:", type(e).__name__)
+    _MEM["mcap"] = (time.time(), out)
+    return out
+
+
 def search(q: str, limit: int = 8) -> list[dict]:
+    """흔히 부르는 이름까지 찾기 — '현대차'·'네이버'·'삼전'은 맨 앞에, '엘지전자'처럼 글자로 읽은 이름은 LG전자로 다시 찾음"""
+    ql = q.strip().lower().replace(" ", "")
+    first = [k for a, k in KR_ALIAS.items() if a.lower() == ql]
+    res = _search(q, limit)
+    if ql and re.search("[가-힣]", ql):
+        for a, b in _LETTERS:
+            if ql.startswith(a):
+                res = [x for x in _search(b + ql[len(a):], limit) if not x.get("us")][:limit - 2] + res if not any(x["name"].replace(" ", "").lower() == ql for x in res) else res
+                break
+    if first:
+        res = [c for c in load_corps() if c["code"] == first[0]] + res
+    seen, out = set(), []
+    for x in res:
+        if x["code"] not in seen:
+            seen.add(x["code"]); out.append(x)
+    return out[:limit]
+
+
+def _search(q: str, limit: int = 8) -> list[dict]:
     """한국(DART 목록 + ETF) → 한글 해외 별칭 → 숫자 코드 규칙(일본·홍콩·중국) → 야후 심볼/검색"""
     q = q.strip()
     if not q:
@@ -323,7 +367,10 @@ def search(q: str, limit: int = 8) -> list[dict]:
     only_inside = bool(e_contains) and not (exact or starts or contains or e_exact or e_starts)
     exact = exact + e_exact
     # '반도체'처럼 회사 이름에도 많이 들어가는 말이면 ETF 자리를 몇 칸 남김
-    res = (exact + sorted(starts, key=lambda c: len(c["name"])) + e_starts
+    M = _mcap()
+    big = lambda c: (-(M.get(c["code"]) or 0), len(c["name"]))
+    contains.sort(key=big)
+    res = (exact + sorted(starts, key=big) + e_starts
            + contains[:limit - min(3, len(e_contains))] + e_contains)[:limit]
     if only_inside and re.fullmatch(r"[A-Za-z\-]{1,5}", q):              # 미국 티커가 국내 ETF 이름 속에 있어도 티커를 먼저
         res = ([_g(q.upper())] + res)[:limit]
@@ -336,11 +383,11 @@ def search(q: str, limit: int = 8) -> list[dict]:
         if v not in seen:
             seen.add(v); world.append(_g(v, k))
     res = (world[:3] + res + world[3:])[:limit] if world and not exact else (res + world)[:limit]
-    if re.search("[가-힣]", q) and (len(ql) > 1 or not res):             # 그 밖의 미국 회사 한글 이름 — 똑같으면 앞에, 앞부분만 같으면 한국 회사 뒤에
+    if re.search("[가-힣]", q) :             # 그 밖의 미국 회사 한글 이름 — 똑같으면 앞에, 앞부분만 같으면 한국 회사 뒤에
         nm = lambda n: n.lower().replace(" ", "")
         got = {x["code"] for x in res}
         same = [_g(k) for k, n in US_KO.items() if nm(n) == ql and k not in got]
-        near = [_g(k) for k, n in US_KO.items() if nm(n).startswith(ql) and nm(n) != ql and k not in got][:3]
+        near = [_g(k) for k, n in US_KO.items() if nm(n).startswith(ql) and nm(n) != ql and k not in got][:3 if len(ql) > 1 else 0]
         res = same + res[:limit - len(same) - len(near)] + near if not exact else res[:limit - len(same) - len(near)] + same + near
     if res:
         return res
