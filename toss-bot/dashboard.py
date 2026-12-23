@@ -116,16 +116,19 @@ def cached_once(key, ttl, fn):
 
 
 _gzc = {}                                         # 정적 파일 압축본 (경로+ETag → gzip 바이트)
+_scr = {}                                         # 골라보기 응답 본문 (파일이 바뀔 때만 다시 만듦)
 _bg = {}                                          # 키 → 계산 시작 시각 (같은 계산이 겹쳐 돌지 않게)
 
 
-def swr(key, ttl, fn):
+def swr(key, ttl, fn, max_old=None):
     """⚡ 오래된 값이라도 있으면 바로 돌려주고, 기한이 지났으면 뒤에서 한 번만 새로 계산 (stale-while-revalidate).
        처음(값이 아예 없을 때)만 기다림. → 발굴·계좌 화면이 15분마다 한 번씩 '한세월' 걸리던 문제"""
     with _lock:
         hit = _cache.get(key)
         if hit and time.time() - hit[0] < ttl:
             return hit[1]
+        if hit and max_old and time.time() - hit[0] > max_old:   # 너무 오래된 값(잔고 등)은 보여 주지 않고 새로 받음
+            hit = None
         running = _bg.get(key)
         if hit and not (running and time.time() - running < 600):
             _bg[key] = time.time()
@@ -142,7 +145,7 @@ def swr(key, ttl, fn):
             threading.Thread(target=work, daemon=True).start()
     if hit:
         return hit[1]
-    return cached(key, ttl, fn)
+    return cached_once(key, ttl, fn)
 
 
 def bg_cached(key, ttl, fn):
@@ -201,6 +204,11 @@ def account():
     except Exception:
         out["cash_usd"] = None
     return out
+
+
+def acct_cached():
+    """잔고: 10분 안의 값이 있으면 바로 주고 뒤에서 새로 받음"""
+    return swr("account", 60, account, max_old=600)
 
 
 def us_signal():
@@ -278,7 +286,7 @@ def data():
                "signal": swr("us_signal", 600, us_signal)},
         "soxl": _try(soxl_paper.both, None),       # 🧪 SOXL 하루 매매 — 가상 전용
         "detections": detections(),
-        "account": cached("account", 60, account),
+        "account": acct_cached(),
         "mix": _try(lambda: mix(s["mode"], pos, kr_eq, us_eq, u["qty"], upx, bot.kr_cap(s)), {"error": "비율 계산 실패"}),
     }
 
@@ -305,7 +313,7 @@ def mix(mode, pos, kr_eq, us_eq, us_qty, us_px, kr_capital):
     us_eq = us_eq if us_on else 0
     short = kr_eq + us_eq * fx
     limit = kr_capital + (bot.CFG["us_capital"] * fx if us_on else 0)
-    acct = cached("account", 60, account)
+    acct = acct_cached()
     out = {"target": P["target_short"], "max": P["max_short"], "text": P["text"], "fx": fx, "mode": mode,
            "short": short, "short_kr": kr_eq, "short_us": us_eq * fx, "limit": limit}
     if not isinstance(acct, dict) or not acct.get("items"):
@@ -540,7 +548,7 @@ def stock_names():
     import hero_db
     N = {c["code"]: c["name"] for c in ds.load_corps()}
     N.update({r[0]: r[1] for r in hero_db.db().execute("SELECT code,name FROM stocks")})
-    a = cached("account", 60, account)
+    a = acct_cached()
     N.update({i["symbol"]: i["name"] for i in (a.get("items") or [])} if isinstance(a, dict) else {})
     return N
 
@@ -563,6 +571,15 @@ def news_loop():
     FEED.run(api, krx_base, ds.load_corps, lambda: hero_db.db().execute("SELECT code,name FROM stocks WHERE market='kr' AND active=1").fetchall())
 
 
+def _warm_pick_cards():
+    """발굴 위쪽 카드(눈여겨볼 공시)를 미리 만들어 둠 → 처음 연 사람도 기다리지 않게"""
+    try:
+        import notable
+        swr("notable", 300, notable.data)
+    except Exception as e:
+        print("미리 받기 실패 notable:", e, flush=True)
+
+
 def warm_up():
     """대시보드 시작 시 종목 목록을 미리 받아 둠 → 첫 검색이 느리지 않게"""
     try:
@@ -575,6 +592,7 @@ def warm_up():
     with ThreadPoolExecutor(4) as ex:               # 발굴 목록을 동시에 미리 (하나가 느려도 나머지는 먼저 준비)
         list(ex.map(lambda k: _safe_pick(k), ks))
     _warm_board()
+    _warm_pick_cards()
     import live as _lv
     for k in ("broker", "analyst"):                 # 증권사 순위도 첫 화면이 바로 뜨게
         cached(f"rank:{k}:120", 3600, lambda k=k: _lv.ranking(k, 120))
@@ -583,6 +601,7 @@ def warm_up():
         for k in ks:
             _safe_pick(k)
         _warm_board()
+        _warm_pick_cards()
         try:
             data()
         except Exception:
@@ -1704,6 +1723,21 @@ class H(BaseHTTPRequestHandler):
                 pass
         self.close_connection = True
 
+    def _screen(self):
+        """골라보기 자료: 하루 한 번 바뀌는 큰 파일 → 한 번만 만들어 두고, 화면에 같은 것이 있으면 304"""
+        import rating
+        m = os.path.getmtime(rating.SCR)
+        if _scr.get("m") != m:
+            _scr.update(m=m, b=json.dumps(rating.screen_data(), ensure_ascii=False, default=str, separators=(",", ":")).encode())
+        etag = f'"scr-{int(m)}-{len(_scr["b"])}"'
+        if self.headers.get("If-None-Match") == etag:
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            return
+        self._send(200, _scr["b"], "application/json; charset=utf-8", cache="no-cache", etag=etag, gzkey=etag)
+
     def _new(self, path, q):
         """새 화면 자료 (chartpage/live.py · newsfeed.py). 계좌·주문은 주인만"""
         import live
@@ -1726,15 +1760,14 @@ class H(BaseHTTPRequestHandler):
                 import sector
                 return J({**sector.today(api(), krx_base), "say": "가장 많이 오른 종목을 따라 사면 대체로 시장보다 못했습니다. 덜 오른 종목은 평균이 좋아 보여도 몇 번 크게 오른 덕이고 기준을 조금 바꾸면 사라져서, 사라는 신호로 쓰기 어렵습니다."})
             if path == "/api/screen" and not parse_qs(urlparse(self.path).query).get("m"):      # ?m= 이 붙으면 재무 필터(아래)
-                import rating
-                return J(rating.screen_data())
+                return self._screen()
             if path == "/api/quotes":                         # 관심 종목 시세 (국내, 한 번에 60종목까지)
                 import board
                 cs = sorted({c for c in q.get("c", "").split(",") if re.fullmatch(r"[0-9A-Z]{6}", c)})[:60]
                 return J(cached("quotes:" + ",".join(cs), 15, lambda: {"px": board.prices(api(), cs, krx_base)}) if cs else {"px": {}})
             if path == "/api/notable":
                 import notable
-                return J(cached("notable", 300, notable.data))
+                return J(swr("notable", 300, notable.data))
             if path == "/api/usmap":
                 import usmap
                 return J(usmap.data(lambda: json.loads(board_base("us", True)[0])["rows"]))
@@ -1890,7 +1923,7 @@ class H(BaseHTTPRequestHandler):
         if path == "/api/screen":                 # 🔎 재무 필터 (발굴 탭)
             m = (parse_qs(urlparse(self.path).query).get("m") or ["kr"])[0]
             try:
-                out = cached("screen:" + m, 300, lambda: __import__("hero_db").screen(m))
+                out = swr("screen:" + m, 300, lambda: __import__("hero_db").screen(m))
             except Exception as e:
                 out = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")

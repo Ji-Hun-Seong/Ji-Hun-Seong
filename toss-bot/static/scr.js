@@ -29,7 +29,7 @@
     loss: ["적자 회사", "최근 1년 동안 번 돈보다 쓴 돈이 많은 회사입니다.", [["roe", null, -.1], ["cap", 500, null]], "roe", "fin"]
   };
   const G = [["싸고 튼튼한 회사", ["valuehi", "growcheap", "value", "asset", "calm", "score", "bb"]], ["오르는 종목", ["up5", "hi", "vol", "quiet"]], ["떨어진 종목", ["turn", "drop", "dn5"]], ["조심할 종목", ["limit", "dilute", "loss"]]];
-  const get = async u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 30000); try { return await (await fetch(u, {cache: "no-store", signal: c.signal})).json(); } finally { clearTimeout(t); } };
+  const get = async u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 30000); try { return await (await fetch(u, {cache: "no-cache", signal: c.signal})).json(); } finally { clearTimeout(t); } };
   const sg = (v, d = 1) => v == null ? "-" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "%", col = v => v > 0 ? "up" : v < 0 ? "dn" : "mut", eok = v => v == null ? "-" : v >= 10000 ? (v / 10000).toLocaleString("ko-KR", {maximumFractionDigits: 1}) + "조" : Math.round(v).toLocaleString("ko-KR") + "억";
   const LS = "sc-mine"; let mine = {}; try { mine = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {} const keep = () => { try { localStorage.setItem(LS, JSON.stringify(mine)); } catch (e) {} };
   let D0 = null, id = "valuehi", F = [], th = "", mk = "", sort = "-sc", more = 0, busy = false, touched = false;
