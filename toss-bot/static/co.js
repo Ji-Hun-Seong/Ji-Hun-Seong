@@ -98,7 +98,7 @@
         const z = A[A.length - 1], b = z && A.find(x => x.k === (+z.k.slice(0, 4) - 1) + z.k.slice(4)); return z && b && b.r > 0 ? {when: `${z.k.slice(0, 4)}년 ${+z.k.slice(4) / 3}분기`, rev: z.r, op: z.o, rev0: b.r, op0: b.o} : null; } return M.q; })();
     const g = q && q.rev0 > 0 ? (q.rev / q.rev0 - 1) * 100 : null;
     if (!S.length && !M.rev && !cust.length && !dev.length) { E.innerHTML = ""; return; }
-    const one = N.one || (S.length ? S.length === 1 ? `${S[0].name.replace(/ ?(사업)?부문$/, "")} 한 가지 사업에 집중하는 회사예요.` : `${S[0].name}에서 매출의 ${P1(S[0].pct)}\u2060가 나와요.` : "");
+    const one = N.one || (S.length ? S.length === 1 ? `${S[0].name.replace(/ ?(사업)?부문$/, "")} 한 가지 사업에 집중하는 회사예요.` : S.reduce((s, x) => s + x.pct, 0) > 103 ? `가장 큰 사업은 ${S[0].name} 쪽이에요.` : `${S[0].name}에서 매출의 ${P1(S[0].pct)}\u2060가 나와요.` : "");
     const blank = t => `<div class="none">${t}</div>`;
     const over = S.reduce((s, x) => s + x.pct, 0) > 103;
     E.innerHTML = `<div class="card co"><h2>이 회사, 한눈에</h2>${one ? `<div class="one">${esc(one)}</div>` : ""}<div class="when">${esc((same && M.when || when || M.when || "").replace(/^(\d\d)\.(\d)Q누적$/, "20$1년 1~$2분기 합계"))}</div>
