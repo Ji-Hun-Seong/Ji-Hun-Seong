@@ -183,6 +183,36 @@ WORLD_KO = {
     "하워드휴즈": "HHH", "유니버설뮤직": "UMG.AS", "브룩필드": "BN", "힐튼": "HLT", "레스토랑브랜즈": "QSR", "우버": "UBER",
 }
 WORLD_KO = {k: v for k, v in WORLD_KO.items() if v}
+# 기계 번역이 엉뚱하게 옮기는 회사 이름(앱러빈 → '사과 와인', SAP → '수액')은 직접 적음 — 한글 검색도 됨
+US_KO = {
+    "TSM": "TSMC", "ASML": "ASML", "GOOG": "구글", "BHP": "BHP", "VZ": "버라이즌", "BRK-A": "버크셔", "APP": "앱러빈", "SAP": "SAP", "IBM": "IBM", "ISRG": "인튜이티브 서지컬", "AMAT": "어플라이드 머티어리얼즈", "SHEL": "쉘", "TTE": "토탈에너지스", "ONON": "온 홀딩",
+    "SCCO": "서던 코퍼", "SPCX": "스페이스X", "ADP": "ADP", "ABT": "애보트", "AXP": "아메리칸 익스프레스", "LOW": "로우스", "UNH": "유나이티드헬스", "BUD": "앤하이저부시 인베브",
+    "BKNG": "부킹 홀딩스", "BMY": "브리스톨마이어스스퀴브", "BTI": "브리티시 아메리칸 토바코", "BBVA": "BBVA 은행", "SAN": "산탄데르 은행", "RY": "캐나다 왕립은행", "TD": "TD 은행",
+    "TJX": "TJX", "TMUS": "T모바일", "TXN": "텍사스 인스트루먼트", "GS": "골드만삭스", "PGR": "프로그레시브", "SCHW": "찰스 슈왑", "SNY": "사노피", "MFG": "미즈호 금융그룹",
+    "MUFG": "미쓰비시UFJ 금융그룹", "SMFG": "미쓰이스미토모 금융그룹", "ARM": "ARM", "DE": "디어", "MRK": "머크", "GFI": "골드필즈", "KLAC": "KLA", "PLD": "프로로지스", "UBS": "UBS",
+    "PH": "파커 하니핀", "ANET": "아리스타 네트웍스", "NVO": "노보 노디스크", "HSBC": "HSBC", "MDT": "메드트로닉", "ITUB": "이타우 우니방쿠", "PM": "필립모리스", "MO": "알트리아", "BABA": "알리바바",
+    "WFC": "웰스파고", "C": "씨티그룹", "SPY": "SPY (S&P 500 ETF)", "QQQ": "QQQ (나스닥 100 ETF)", "CB": "처브", "SBUX": "스타벅스", "NKE": "나이키", "MCD": "맥도날드", "CAT": "캐터필러",
+    "BA": "보잉", "GM": "GM", "F": "포드", "T": "AT&T", "PFE": "화이자", "JNJ": "존슨앤드존슨", "PG": "P&G", "CVX": "셰브론", "XOM": "엑슨모빌", "HON": "하니웰", "MMM": "3M", "RTX": "RTX",
+    "CMG": "치폴레", "SNOW": "스노우플레이크", "NOW": "서비스나우", "INTU": "인튜이트", "ADBE": "어도비", "CRM": "세일즈포스", "ORCL": "오라클", "UPS": "UPS", "FDX": "페덱스", "TGT": "타깃",
+    "HD": "홈디포", "COST": "코스트코", "WMT": "월마트", "DIS": "디즈니", "V": "비자", "MA": "마스터카드", "PYPL": "페이팔", "ABNB": "에어비앤비", "DASH": "도어대시", "SPOT": "스포티파이",
+    "RBLX": "로블록스", "U": "유니티", "SOFI": "소파이", "HOOD": "로빈후드", "COIN": "코인베이스", "MSTR": "스트래티지", "RIVN": "리비안", "LCID": "루시드", "NIO": "니오", "SNAP": "스냅",
+    "PINS": "핀터레스트", "EA": "일렉트로닉 아츠", "TTWO": "테이크투", "MRNA": "모더나", "REGN": "리제네론", "VRTX": "버텍스", "BSX": "보스턴 사이언티픽", "ELV": "엘리번스 헬스", "CI": "시그나",
+    "VST": "비스트라", "CEG": "컨스텔레이션 에너지", "OKLO": "오클로", "SMR": "뉴스케일 파워", "IONQ": "아이온큐", "RGTI": "리게티 컴퓨팅", "RKLB": "로켓랩", "CRWV": "코어위브", "SNDK": "샌디스크",
+}
+_have = set(WORLD_KO.values())
+for _s, _n in US_KO.items():
+    if _s not in _have and re.search("[가-힣]", _n):
+        WORLD_KO.setdefault(_n, _s)
+
+
+def pick(q: str, us_hint=None) -> list[dict]:
+    """종목 하나 고르기 — 미국 티커를 적었는데 앞 글자가 같은 다른 나라 종목(TSM → 대만 TSMC, ASM → 네덜란드 ASML)이 열리지 않게"""
+    hits, t = search(q, 1), q.strip().upper()
+    if hits and re.fullmatch(r"[A-Z]{1,5}(-[A-Z])?", t) and hits[0].get("us") and hits[0]["code"] != t:
+        h = hits[0]; base = h["code"].split(".")[0]
+        if h["name"].upper() != t or (us_hint and base == t):
+            return [_g(t, US_KO.get(t))]
+    return hits
 
 
 def market_of(sym: str) -> tuple[str, str]:
@@ -193,7 +223,7 @@ def market_of(sym: str) -> tuple[str, str]:
 
 def _g(sym: str, name: str | None = None) -> dict:
     mk, ccy = market_of(sym)
-    return {"name": name or sym, "code": sym, "corp_code": None, "us": True, "mkt": mk, "ccy": ccy}
+    return {"name": name or US_KO.get(sym) or sym, "code": sym, "corp_code": None, "us": True, "mkt": mk, "ccy": ccy}
 
 
 def yahoo_search(q: str, limit: int = 8) -> list[dict]:

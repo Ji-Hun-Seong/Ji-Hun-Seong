@@ -1305,7 +1305,7 @@ def stock_detail(q, us_hint=None):
     import data_sources as ds
     import stock_info as si
     q = q.strip()
-    hits = ds.search(q, 1)
+    hits = ds.pick(q, us_hint)
     if not hits:
         return {"error": f"'{q}' 종목을 찾지 못했습니다"}
     it = hits[0]
@@ -1379,7 +1379,7 @@ def stock_quick(q, us_hint=None):
     import data_sources as ds
     import stock_info as si
     q = q.strip()
-    hits = ds.search(q, 1)
+    hits = ds.pick(q, us_hint)
     if not hits:
         return {"error": f"'{q}' 종목을 찾지 못했습니다"}
     it = hits[0]
@@ -1405,7 +1405,7 @@ def stock_extra(q, us_hint=None):
     """종목 상세의 느린 부분(사업요약 번역·매출비중) — 화면이 먼저 뜬 뒤 따로 받아 채움. 6시간 캐시"""
     import data_sources as ds
     import stock_info as si
-    hits = ds.search(q.strip(), 1)
+    hits = ds.pick(q, us_hint)
     if not hits:
         return {}
     it = hits[0]

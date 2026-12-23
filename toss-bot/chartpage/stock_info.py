@@ -752,6 +752,8 @@ def _ko_name(sym: str, en: str) -> str:
     """해외 종목 이름 한국어로: 자주 찾는 종목 한글 별칭 → 없으면 번역(저장). 실패하면 영어 그대로"""
     try:
         import data_sources as ds
+        if sym in ds.US_KO:
+            return ds.US_KO[sym]
         for k, v in ds.WORLD_KO.items():
             if v == sym:
                 return k

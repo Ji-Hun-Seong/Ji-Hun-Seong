@@ -146,7 +146,7 @@ def _facts(d: dict) -> dict:
     fin = d.get("finance") or {}
     ok = lambda v: v if _ok(v) else None
     F = {"us": us, "per": ok(P.get("per")), "pbr": ok(P.get("pbr")), "dy": ok(P.get("div_yield")),
-         "mcap_eok": ok(P.get("mcap_eok")) or (P["mcap_usd"] * 1400 / 1e8 if _ok(P.get("mcap_usd")) else None),
+         "mcap_eok": ok(P.get("mcap_eok")) or (P["mcap_usd"] * {"TWD": 44, "EUR": 1620, "JPY": 9.3, "HKD": 180, "CNY": 200, "GBP": 1860, "CHF": 1750, "INR": 16}.get(d.get("ccy"), 1400) / 1e8 if _ok(P.get("mcap_usd")) else None),
          "close": ok((d.get("tech") or {}).get("close")) or ok(d.get("close")), "target": ok(P.get("target")),
          "eps_est": _series(fin, "EPS", est=True), "src": "naver"}
     by = {}
