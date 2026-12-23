@@ -16,5 +16,5 @@
   }
   async function load() { if (busy || D && !D.error) return; busy = true; try { const r = await fetch("api/notable"); if (!r.ok) throw 0; D = await r.json(); } catch (e) { D = {error: 1}; } busy = false; draw(); }
   box.onclick = e => { const b = e.target.closest("[data-code]"); if (b) openStock(b.dataset.code); };
-  document.querySelector('nav button[data-t="pick"]').addEventListener("click", load); draw(); if ($("t-pick").classList.contains("act")) load();
+  document.addEventListener("pick-open", load); draw(); if ($("t-pick").classList.contains("act")) load();
 })();

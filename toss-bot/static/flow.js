@@ -30,5 +30,5 @@
   }
   async function load() { if (busy || D && !D.error) return; busy = true; try { const r = await fetch("api/flow"); if (!r.ok) throw 0; D = await r.json(); } catch (e) { D = {error: 1}; } busy = false; draw(); }
   box.onclick = e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset; if (d.k) { if (d.k === "who") who = d.v; else if (d.k === "side") side = +d.v; else n = +d.v; more = 0; draw(); } else if ("more" in d) { more = 1; draw(); } else if (d.code) openStock(d.code); };
-  document.querySelector('nav button[data-t="pick"]').addEventListener("click", load); draw(); if ($("t-pick").classList.contains("act")) load();
+  document.addEventListener("pick-open", load); draw(); if ($("t-pick").classList.contains("act")) load();
 })();

@@ -67,6 +67,6 @@
     else if (q("[data-save]")) { const n = (prompt("조건 이름을 적어 주세요", "내 조건 " + (Object.keys(mine).length + 1)) || "").trim().slice(0, 24); if (n) { const k = "m" + Date.now(); mine[k] = [n, "내가 만든 조건입니다.", F.map(f => [...f]), sort, null, th, mk]; keep(); pick(k); } }
   };
   box.onchange = e => { const t = e.target, d = t.dataset; if (d.i) { const v = parseFloat(t.value.replace(/[^\d.-]/g, "")); F[+d.i][+d.s] = isFinite(v) ? v : null; } else if ("mk" in d) mk = t.value; else if ("th" in d) th = t.value; else if ("add" in d && t.value) F.push([t.value, null, null]); touched = true; draw(); };
-  document.querySelector('nav button[data-t="pick"]').addEventListener("click", load); if ($("t-pick").classList.contains("act")) load(); pick("valuehi");
+  document.addEventListener("pick-open", load); if ($("t-pick").classList.contains("act")) load(); pick("valuehi");
   window.screen_ = k => { document.querySelector('nav button[data-t="pick"]').click(); if (P[k]) pick(k); };
 })();

@@ -35,7 +35,7 @@
   let ld = null; const load = () => ld || (ld = load1());
   async function load1() {
     sec.innerHTML = `<div class="card"><div class="empty">백과사전을 펴는 중…</div></div>`;
-    try { await js("lemon-data1.js?v=20261224zt"); await js("lemon-data2.js?v=20261224zt"); } catch (e) { sec.innerHTML = `<div class="card"><div class="empty">백과사전을 불러오지 못했습니다.<br><button class="more" id="l-re">다시 불러오기</button></div></div>`; $("l-re").onclick = load; ld = null; return; }
+    try { await js("lemon-data1.js?v=20261224zu"); await js("lemon-data2.js?v=20261224zu"); } catch (e) { sec.innerHTML = `<div class="card"><div class="empty">백과사전을 불러오지 못했습니다.<br><button class="more" id="l-re">다시 불러오기</button></div></div>`; $("l-re").onclick = load; ld = null; return; }
     L = LEMON; CH = LEMON_CH; L.forEach((x, i) => { x.i = i; M[x.id] = x; }); main();
     try { const d = await (await fetch("api/terms")).json(); T = d.t || []; DN = d.deep || 0; T.forEach(t => { TI[t[4] + ":" + nrm(t[1])] = t; }); if (at === null) main(); else if (M[at]) page(at, true); } catch (e) { T = T || []; }
   }
