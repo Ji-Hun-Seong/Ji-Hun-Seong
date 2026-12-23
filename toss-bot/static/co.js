@@ -84,13 +84,14 @@
     const cite = k => { const s = (N.src || {})[k]; return s ? link(s[1] === "dart" ? (N.rno ? "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + N.rno : dart) : s[1], s[0]) : ""; };
     let S = [], when = "";
     if (N.seg) { S = N.seg.map(x => ({name: x[0], amt: x[1], pct: x[1] / N.segsum * 100, what: x[2]})); when = N.segwhen; }
-    else if ((F.seg || []).length) { S = F.seg.map(x => ({...x, name: (N.names || {})[x.name] || x.name})); when = F.rep; }
+    else if ((F.seg || []).length) { S = F.seg.map(x => ({...x, name: (N.names || {})[x.raw || x.name] || x.name})); when = F.rep; }
     else if (a.us && ((a.segments || {}).items || []).length) { S = a.segments.items.slice(0, 7).map(x => ({name: x.name, pct: x.pct})); when = String(a.segments.asof || "").slice(0, 10) + " 기준"; }
     S = S.slice(0, 7);
     const same = N.seg && M.rev ? Math.abs(N.segsum / M.rev - 1) < .03 : true;                  // 사업 표와 손익의 기간이 다르면 한 그림에 잇지 않음
     const list = L => `<div class="it">${L.map(x => `<div><b>${esc(x[0])}</b>${x[1] ? `<span>${esc(x[1])}</span>` : ""}${x[2] ? cite(x[2]) : ""}</div>`).join("")}</div>`;
     const cu = F.cust || {}, cust = N.cust || [...(cu.names || []).length ? [[cu.names.join(" · "), "회사가 보고서에 적은 주요 매출처"]] : [], ...(cu.orders || []).map(o => [o.who, o.what + (o.end ? ` · ${o.end}까지` : "")])];
     if (!N.cust && cu.share) cust.push([`상위 ${cu.share.n}곳이 매출의 ${cu.share.pct}%`, cu.share.pct >= 50 ? "몇몇 고객에게 많이 기대는 편이에요" : ""]);
+    if (!N.cust && (F.geo || []).length) cust.push([F.geo.map(x => `${x[0]} ${P1(x[1])}`).join(" · "), "어디에서 팔렸나 (매출 비율)"]);
     const dev = (N.dev || []).length ? N.dev : (F.dev || []).map(x => [x.field || x.text, x.field ? x.text : ""]);
     const sh = F.share || [];
     const q = (() => { if (!a.us) { const f = ((a.finance || {}).quarter) || {}, P = f.periods || [], R = f.rows || {}, A = P.map((p, i) => ({k: p.key, e: p.est, r: (R["매출액"] || [])[i], o: (R["영업이익"] || [])[i]})).filter(x => !x.e && num(x.r));
@@ -102,7 +103,7 @@
     const over = S.reduce((s, x) => s + x.pct, 0) > 103;
     E.innerHTML = `<div class="card co"><h2>이 회사, 한눈에</h2>${one ? `<div class="one">${esc(one)}</div>` : ""}<div class="when">${esc((same && M.when || when || M.when || "").replace(/^(\d\d)\.(\d)Q누적$/, "20$1년 1~$2분기 합계"))}</div>
       ${M.rev && same && S.length ? `<div id="co-f"></div>` : ""}
-      ${S.length ? `<div class="leg" style="margin-top:10px">${S.map((x, i) => `<div><i style="background:${C(i)}"></i><span>${esc(x.name)}${x.what ? `<small>${esc(x.what)}</small>` : ""}</span><b>${P1(x.pct)}${x.amt ? `<small>${money(x.amt, N.seg ? "USD" : "KRW")}</small>` : ""}</b></div>`).join("")}</div>${over ? `<div class="when" style="margin-top:6px">사업부끼리 사고판 금액이 들어 있어 합이 100%를 넘어요.</div>` : ""}` : blank("사업별 매출을 공시에서 읽지 못해 비워 뒀어요.")}
+      ${S.length ? `<div class="leg" style="margin-top:10px">${S.map((x, i) => `<div><i style="background:${C(i)}"></i><span>${esc(x.name)}${x.what ? `<small>${esc(x.what)}</small>` : ""}</span><b>${P1(x.pct)}${x.amt ? `<small>${money(x.amt, N.seg ? "USD" : "KRW")}</small>` : ""}</b></div>`).join("")}</div>${over ? `<div class="when" style="margin-top:6px">사업부끼리 사고판 금액이 들어 있어 합이 100%를 넘어요.</div>` : ""}` : blank((F.geo || []).length ? "보고서에 사업별 매출은 없고 나라별 매출만 있어요." : "사업별 매출을 공시에서 읽지 못해 비워 뒀어요.")}
       ${M.rev ? `<p>${M.op >= 0 ? `100원어치 팔면 <b>${(M.op / M.rev * 100).toFixed(1).replace(/\.0$/, "")}원</b>이 영업이익으로 남아요.${(M.bal || {}).peer && num(M.bal.peer.opm) && !(M.bal.peer.dr > 400) ? ` 같은 업종의 가운데 값은 ${M.bal.peer.opm}원이에요(2025년 기준).` : ""}` : `지금은 100원어치 팔면 <b>${Math.abs(M.op / M.rev * 100).toFixed(1)}원</b>을 손해 보고 있어요.`}${g != null ? ` ${esc(q.when)}에는 1년 전보다 매출 <b class="${cls(g)}">${g > 0 ? "+" : ""}${g.toFixed(0)}%</b>${num(q.op) && q.op0 > 0 && q.op > 0 ? `, 영업이익 <b class="${cls(q.op - q.op0)}">${q.op > q.op0 ? "+" : ""}${((q.op / q.op0 - 1) * 100).toFixed(0)}%</b>` : ""}예요.` : ""}</p>` : ""}
       ${balance(M, a)}
       ${N.why ? `<div class="two"><div><h3>주목할 점</h3>${list(N.why)}</div><div><h3>조심할 점</h3>${list(N.risk)}</div></div>` : ""}

@@ -374,9 +374,34 @@ def _split(s: str) -> list:
     return out if len(out) >= 2 and hit >= len(s) * (.85 if len(s) > 8 else 1) else [s]
 
 
+def _hj(s: str) -> str:
+    return re.sub(r"\s*外", " 등", s).replace("向", "용").replace(" 용 ", "용 ")
+
+
+def _sp(s: str) -> str:
+    """'건 축', '플 랜 트'처럼 글자마다 벌어진 낱말 붙이기"""
+    w = s.split()
+    return "".join(w) if len(w) > 1 and not s.startswith("그 ") and re.fullmatch(r"[가-힣 ]+", s) and sum(len(x) == 1 for x in w) >= len(w) * .6 else s
+
+
 def tidy(d: dict, name: str = "") -> dict:
     """읽은 것 다듬기: 뜻 없는 이름·기간·부서 이름·표 제목을 걸러 냄 (여러 번 해도 결과가 같음)"""
     d = dict(d)
+    sg = []
+    for x in d.get("seg") or []:
+        n = _sp(re.sub(r"\s*\((?:주|\*|※)\s*\d*\)|\*+$", "", x.get("name") or "").strip()); w = []
+        for q in re.split(r"\s*,\s*", x.get("what") or ""):
+            q = _sp(q.strip(" ·-"))
+            if len(_K(q)) >= 2 and not re.fullmatch(r"기타|내수|수출|국내|해외|상품|제품|용역|등", _K(q)) and q not in w and _K(q) != _K(n):
+                w.append(q)
+        sg.append({**x, "name": n, "what": _hj(", ".join(w)), **({"raw": x["name"]} if n != x.get("name") and "raw" not in x else {})})
+    if sg:
+        real = [x["name"] for x in sg if not re.fullmatch(r"기타.*|합계|조정.*|연결조정.*", _K(x["name"]))]
+        if not real or any(re.search(r"원화자금|외화자금|예수금|차입금|조달|신탁계정|^부채$|^자본$", n) for n in real):
+            sg = []                                          # 은행이 돈을 끌어온 방법은 사업별 매출이 아님
+        elif all(re.fullmatch(r"(?:국내|해외|내수|수출|한국|미국|미주|북미|남미|중국|일본|유럽|아시아|아태|중동|인도|동남아|기타)(?:지역|매출|시장)?(?:등)?", _K(n)) for n in real):
+            d["geo"] = [[x["name"], x.get("pct")] for x in sg if x.get("pct")][:5]; sg = []      # 나라별 매출은 따로 보여 줌
+        d["seg"] = sg
     cu = d.get("cust")
     if cu:
         cu, N = dict(cu), []
@@ -402,7 +427,7 @@ def tidy(d: dict, name: str = "") -> dict:
             f = ""
         if any(_K(t)[:22] == _K(y["text"])[:22] and f == y["field"] for y in dv):
             continue
-        dv.append({"field": f, "text": t})
+        dv.append({"field": _hj(f), "text": _hj(t)})
     d["dev"] = dv
     return d
 
