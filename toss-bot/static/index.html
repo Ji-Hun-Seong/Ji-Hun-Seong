@@ -1667,7 +1667,7 @@ document.querySelectorAll("#p-seg button").forEach(b => {
   b.onclick = () => { pKind = b.dataset.k; try { localStorage.setItem("p-kind", pKind); } catch (e) {}
     document.querySelectorAll("#p-seg button").forEach(x => x.classList.toggle("act", x === b)); pLoad(); };
 });
-document.querySelector('nav button[data-t="pick"]').addEventListener("click", () => pLoad());
+document.querySelector('nav button[data-t="pick"]').addEventListener("click", () => { pLoad(); document.dispatchEvent(new Event("pick-open")); });
 function openHero() { pKind = "hero"; try { localStorage.setItem("p-kind", "hero"); } catch (e) {}
   document.querySelectorAll("#p-seg button").forEach(x => x.classList.toggle("act", x.dataset.k === "hero")); goTab("pick"); }
 // 대가 탭 안의 국가 선택 (한국·미국·유럽·중국·일본)
@@ -2883,7 +2883,7 @@ document.addEventListener("click", e => {
 <script src="ui.js?v=20261224zu"></script>
 <script src="play.js?v=20261224zu"></script>
 <script src="co.js?v=20261224zu"></script>
-<script src="learn.js?v=20261224zv"></script>
+<script src="learn.js?v=20261224zw"></script>
 <script src="sig.js?v=20261224zu"></script>
 <script src="am.js?v=20261224zu"></script>
 <script src="cmp.js?v=20261224zu"></script>
