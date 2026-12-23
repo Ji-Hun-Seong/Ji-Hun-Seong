@@ -1420,6 +1420,36 @@ def stock_extra(q, us_hint=None):
     return out
 
 
+_terms = {}
+
+
+def study_terms():
+    """마스터로드·펀드로드 백과의 이름표만 — 배움 화면의 찾기용 (본문은 각 백과에서)"""
+    B = os.path.join(HERE, "static"); F = [os.path.join(B, a, "dict", "terms.json") for a in ("masterroad", "fundroad")]
+    k = tuple(os.path.getmtime(f) for f in F)
+    if _terms.get("k") != k:
+        out, deep = [], 0
+        for f, m in zip(F, "mf"):
+            with open(f, encoding="utf-8") as fh:
+                j = json.load(fh)
+            out += [[x["id"], x["k"], x.get("one", "")[:150], x.get("area", ""), m, " ".join((x.get("al") or [])[:6])] for x in (j.get("terms") if isinstance(j, dict) else j)]
+            with open(os.path.join(os.path.dirname(os.path.dirname(f)), "deep", "index.json"), encoding="utf-8") as fh:
+                deep += len(json.load(fh)["topics"])
+        _terms.update(k=k, v={"t": out, "deep": deep})
+    return _terms["v"]
+
+
+def atlas_loop():
+    """통합 자료실에 새 공시·뉴스·리포트를 30분마다 이어 붙임 — 메모리를 나눠 쓰지 않게 따로 띄워 끝나면 사라짐"""
+    time.sleep(90)
+    while True:
+        try:
+            subprocess.run(["nice", "-n", "12", sys.executable, os.path.join(HERE, "chartpage", "atlasdb.py"), "sync"], timeout=900, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as e:
+            print(f"자료실 갱신 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
+        time.sleep(1800)
+
+
 def company(code, us, ind=""):
     """이 회사, 한눈에 — 사업별 매출·현금과 빚·매출처·개발 (공시에서 읽음) + 직접 확인해 쓴 글"""
     import biz
@@ -1661,6 +1691,11 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/play":
                 import play
                 return J(play.quiz() if q.get("k") != "then" else play.then(code, q.get("d", "202001"), stock_names()))
+            if path == "/api/terms":
+                return J(study_terms())
+            if path == "/api/find":
+                import atlasdb
+                return J(atlasdb.find(q.get("s", ""), code, {"n": "뉴스", "d": "공시", "r": "리포트"}.get(q.get("k"), ""), int(re.sub(r"\D", "", q.get("n", "")) or 40), self.headers.get("X-Toss-Public") == "1"))
             if path == "/api/biz":
                 return J(company(code, q.get("us") == "1", re.sub(r"\D", "", q.get("ind", ""))[:6]))
             if path == "/api/movers":
@@ -1697,7 +1732,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:
@@ -1969,6 +2004,7 @@ if __name__ == "__main__":
     hero_db.start(hero_extras)                   # 🏛️ 대가 채점 일꾼 (뒤에서 계속)
     threading.Thread(target=warm_up, daemon=True).start()
     threading.Thread(target=intraday_loop, daemon=True).start()
+    threading.Thread(target=atlas_loop, daemon=True).start()      # 통합 자료실
     threading.Thread(target=news_loop, daemon=True).start()       # ⚡ 실시간 뉴스
     import etf
     threading.Thread(target=etf.worker, daemon=True).start()   # 📦 ETF: KRX 일별 데이터 채우기 (매시간)

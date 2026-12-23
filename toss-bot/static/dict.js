@@ -13,7 +13,7 @@ function dcBlockText(b) { if (b.hero) return [b.hero.title, b.hero.sub, ...(b.he
 const dcRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 async function dcLoad() {
-  try { const r = await fetch("dict/terms.json?v=" + new Date().toISOString().slice(0, 13)); if (!r.ok) throw 0; const j = await r.json(); dcIndex(j.terms || j); DC.err = ""; }
+  try { const r = await fetch("dict/terms.json?v=" + new Date().toISOString().slice(0, 13)); if (!r.ok) throw 0; const j = await r.json(); dcIndex(j.terms || j); DC.err = ""; const h = /^#t=(.+)/.exec(location.hash); if (h && DC.id[decodeURIComponent(h[1])]) { history.replaceState(null, "", location.pathname); setTimeout(() => dcOpen(decodeURIComponent(h[1]), "")); } }
   catch (e) { DC.err = "백과를 불러오지 못했어요"; DC.list = DC.list || []; }
   if (!cur() ? V.tab === "dict" : ["dterm", "lesson", "dtopic", ...(DC.cfg.linkViews || [])].includes(cur().v)) render();
 }
