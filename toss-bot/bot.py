@@ -327,6 +327,19 @@ def exec_log(**kw):
             fh.write(json.dumps({"t": now().isoformat(timespec="seconds"), **kw}, ensure_ascii=False) + "\n")
 
 
+def log_orders(a):
+    """봇이 낸 주문 번호를 기록 → 계좌 화면에서 '봇 주문'으로 표시 (주문 내용은 바꾸지 않음)"""
+    send = a.order
+
+    def order(symbol, side, *args, **kw):
+        r = send(symbol, side, *args, **kw)
+        with contextlib.suppress(Exception):
+            exec_log(event="order", code=symbol, side=side, order_id=r["orderId"])
+        return r
+    a.order = order
+    return a
+
+
 def entries_on(k, day):
     """그 거래일에 진입하는(했거나 예약된) 종목 수"""
     n = sum(1 for p in k["positions"].values() if p.get("date") == day)
@@ -652,7 +665,7 @@ def kr_confirm(a):
             part = p["cost"] * q / p["qty"]
             k["cash"] += proceeds
             k["closed"].append({"code": x["code"], "name": p["name"], "in": p["date"], "out": today,
-                                "ret": round(proceeds / part - 1, 4), "pnl": round(proceeds - part), "why": x["why"]})
+                                "ret": round(proceeds / part - 1, 4), "pnl": round(proceeds - part), "why": x["why"], "qty": q, "px": round(px, 2), "entry": p["entry"]})
             L.append(f"🔻 {p['name']} {q}주 @ {won(px)} → {proceeds / part - 1:+.1%} ({won(proceeds - part)})")
             if q >= p["qty"]:
                 del k["positions"][x["code"]]
@@ -871,7 +884,7 @@ def main():
     except BlockingIOError:
         return
     try:
-        a = api()
+        a = log_orders(api())
         {"test": test, "watch": watch, "kr_open": kr_open, "kr_confirm": kr_confirm, "kr_close": kr_close,
          "us_rebalance": us_rebalance}[cmd](a)
     except Exception as e:

@@ -374,25 +374,77 @@ def _rnd(x, n=1):
     return None if x is None or x != x else round(float(x), n)
 
 
+_memo = {"key": None, "out": None}
+_sum_lock = threading.Lock()
+SUMV = 1                                 # 계산식을 바꾸면 올림 → 저장해 둔 결과를 버리고 다시 계산
+
+
 def summary():
+    with _sum_lock:                      # 동시에 두 번 계산하지 않게
+        return _summary()
+
+
+def _summary():
+    """자료(일별 시세·보수·한국 비중)가 바뀌었을 때만 다시 계산. 80만 줄을 읽는 일이라 앱 안에서 하면 다른 화면이 멈춤
+       → 따로 띄운 프로그램이 계산해 state/etf_sum.json 에 두고, 앱은 그 결과만 읽음(껐다 켜도 바로 뜸)"""
+    c = _conn()
+    key = [SUMV] + [list(c.execute(q).fetchone()) for q in ("SELECT COUNT(*), MAX(d), MAX(at) FROM days WHERE n > 0", "SELECT COUNT(*), COUNT(fee) FROM fee",
+                                                            "SELECT COUNT(*), COUNT(kr), COUNT(eq) FROM geo")]
+    c.close()
+    if _memo["key"] != key:
+        p = DB[:-3] + "_sum.json"
+        try:
+            with open(p, encoding="utf-8") as fh:
+                j = json.load(fh)
+        except (OSError, ValueError):
+            j = {}
+        if j.get("key") != key:
+            import subprocess
+            import sys
+            subprocess.run([sys.executable, os.path.abspath(__file__), "--build", DB, p + ".tmp", json.dumps(key)], check=True, timeout=280, stdout=subprocess.DEVNULL,
+                           preexec_fn=(lambda: os.nice(10)) if os.name == "posix" else None)
+            os.replace(p + ".tmp", p)
+            with open(p, encoding="utf-8") as fh:
+                j = json.load(fh)
+        _memo["out"], _memo["key"] = j["out"], key
+    return {**_memo["out"], "status": dict(STATUS), "has_key": bool(_key())}
+
+
+def _build():
     import numpy as np
     import pandas as pd
     c = _conn()
-    days = pd.read_sql("SELECT d FROM days WHERE n > 0 ORDER BY d", c)["d"].tolist()
+    # 휴장일도 KRX가 가격이 빈 줄로 내려줌 → 거래일로 세면 3개월 전 가격이 비어 순위가 통째로 사라졌음
+    days = [r[0] for r in c.execute("SELECT d FROM days WHERE n > 0 AND EXISTS (SELECT 1 FROM px WHERE px.d = days.d AND px.close IS NOT NULL) ORDER BY d")]
     base = {"kind": "etf", "status": dict(STATUS), "hist_days": len(days), "has_key": bool(_key())}
     if not days:
         c.close()
         return {**base, "items": [], "empty": True}
     cut = days[max(0, len(days) - 800)]
-    px = pd.read_sql("SELECT d, code, name, close, nav, net, tv, idx FROM px WHERE d >= ?", c, params=(cut,))
+    # 약 3년치(80만 줄)를 글자 칸까지 통째로 올리지 않고, 한 줄씩 읽어 숫자 표 두 개에 바로 채움
+    use = {d: i for i, d in enumerate(d for d in days if d >= cut)}
+    codes = [r[0] for r in c.execute("SELECT DISTINCT code FROM px WHERE d >= ? ORDER BY code", (cut,))]
+    ci = {k: i for i, k in enumerate(codes)}
+    A, B = (np.full((len(use), len(codes)), np.nan) for _ in range(2))
+    seen_d, seen_c = np.zeros(len(use), bool), np.zeros(len(codes), bool)
+    for d, k, cl, ne in c.execute("SELECT d, code, close, net FROM px WHERE d >= ?", (cut,)):
+        i = use.get(d)
+        if i is None:
+            continue
+        j = ci[k]
+        seen_d[i] = seen_c[j] = True
+        if cl is not None:
+            A[i, j] = cl
+        if ne is not None:
+            B[i, j] = ne
+    ix, cols = pd.Index(list(use), name="d")[seen_d], pd.Index(codes, name="code")[seen_c]
+    close, net = (pd.DataFrame(M[seen_d][:, seen_c], index=ix, columns=cols) for M in (A, B))
+    del A, B
+    L = close.index[-1]
+    last = pd.read_sql("SELECT d, code, name, close, nav, net, tv, idx FROM px WHERE d = ?", c, params=(L,)).set_index("code")
     fees = dict(c.execute("SELECT code, fee FROM fee WHERE fee IS NOT NULL").fetchall())
     geo = {k: (kr, eq) for k, kr, eq in c.execute("SELECT code, kr, eq FROM geo WHERE kr IS NOT NULL OR eq IS NOT NULL")}
     c.close()
-    px = px[px.d.isin(days)]
-    close = px.pivot(index="d", columns="code", values="close").sort_index()
-    net = px.pivot(index="d", columns="code", values="net").sort_index()
-    L = close.index[-1]
-    last = px[px.d == L].set_index("code")
     n = len(close)
 
     def ret(col, h, at=None):
@@ -504,6 +556,14 @@ def _backtest(close, net, last):
     wins = sum(1 for _, a, b in res if a > b)
     return {"n": len(res), "wins": wins, "avg_top": round(float(np.mean([a for _, a, _ in res])), 1),
             "avg_bench": round(float(np.mean([b for _, _, b in res])), 1), "from": res[0][0], "to": res[-1][0]}
+
+
+if len(__import__("sys").argv) == 5 and __import__("sys").argv[1] == "--build" and __name__ == "__main__":
+    _a = __import__("sys").argv
+    DB = _a[2]
+    with open(_a[3], "w", encoding="utf-8") as _f:
+        json.dump({"key": json.loads(_a[4]), "out": _build()}, _f, ensure_ascii=False)
+    raise SystemExit
 
 
 if __name__ == "__main__":

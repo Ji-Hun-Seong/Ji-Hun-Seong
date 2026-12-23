@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Invest Atlas</title>
 <script src="kchart.js?v=20261105c"></script>
-<script src="board.js?v=20261223a"></script>
+<script src="board.js?v=20261224a"></script>
 <script src="icons.js?v=20261112b" defer></script>
 <script src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
@@ -327,6 +327,7 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 .dvmore{margin-top:10px}.dvmore summary{cursor:pointer;color:var(--sub);font-size:13px;font-weight:700;padding:6px 0}
 .dvtb{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}.dvtb th,.dvtb td{padding:6px 3px;border-bottom:1px solid var(--line);text-align:center}.dvtb th{color:var(--sub);font-weight:600}
 </style>
+<link rel="stylesheet" href="ui.css?v=20261224a">
 </head>
 <body>
 <header><h1>Invest Atlas</h1><span><button class="thbtn" id="mktBtn" title="한국·미국 바꾸기" style="display:none">🇰🇷 한국</button><button class="thbtn" id="thBtn" title="화면 테마">🌓 자동</button><span id="mode" class="badge">…</span></span></header>
@@ -413,7 +414,8 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
     <div class="big" id="a-val">-</div>
     <div class="small" id="a-sub">-</div>
   </div>
-  <div class="card"><h2>보유 종목 (봇 외 포함)</h2><div id="a-items"></div></div>
+  <div class="card"><h2>보유 종목</h2><div id="a-items"></div></div>
+  <div id="a-log"></div>
 </section>
 
 <section id="t-div">
@@ -436,12 +438,13 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 
 <section id="t-pick">
   <div class="ironbar fomo" id="p-iron">🧘 <b>FOMO 금지</b> · 여기 목록은 공부·관찰용 — 이미 급등한 종목은 쫓지 않고, 원칙에 맞는 가격까지 기다린다</div>
-  <div class="seg" id="p-seg"><button data-k="hero" class="act">🏛️ 대가</button><button data-k="surge">🚀 급등</button><button data-k="fund">🏦 펀드</button><button data-k="etf">📦 ETF</button><button data-k="screen">🔎 필터</button></div>
+  <div class="seg" id="p-seg"><button data-k="hero" class="act">🏛️ 대가</button><button data-k="surge">🚀 급등</button><button data-k="fund">🏦 펀드</button><button data-k="etf">📦 ETF</button><button data-k="rank">🏅 증권사 순위</button><button data-k="screen">🔎 필터</button></div>
   <div id="p-out"><div class="card"><div class="empty">불러오는 중…</div></div></div>
 </section>
 
 <section id="t-scan">
-  <div class="card"><h2 style="margin-bottom:6px">📰 뉴스·공시 레이더</h2>
+  <div id="n-live"></div>
+  <div class="card" id="r-head"><h2 style="margin-bottom:6px">📰 뉴스·공시 레이더</h2>
     <div class="tiny mut" style="line-height:1.6">급등은 대부분 '재료'(공시·뉴스)에서 시작해요. 오늘·어제 나온 호재 공시와 뉴스를 3분마다 모아서, <b>재료는 나왔는데 주가는 아직 덜 움직인 종목</b>을 맨 위에 보여 줘요. 매수 신호가 아니라 '먼저 알아 두기'용이에요 🧘</div></div>
   <div id="r-out"><div class="card"><div class="empty small">불러오는 중…</div></div></div>
   <details class="card" id="s-box"><summary class="small" style="font-weight:700">📈 실시간 급등 기록 <span class="tiny mut">(서버 toss-scan — 장중 30초마다 +10% 돌파·상한가 기록)</span></summary>
@@ -470,15 +473,16 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 <div id="tbar"><button class="sell" onclick="tvOpen('SELL')">매도</button><button class="buy" onclick="tvOpen('BUY')">매수</button></div>
 
 <nav><div>
-  <button data-t="home" class="act"><b>⌂</b>홈</button>
-  <button data-t="pick"><b>💡</b>발굴</button>
-  <button data-t="chart"><b>📈</b>종목</button>
-  <button data-t="scan"><b>🔔</b>감시</button>
-  <button data-t="mkt"><b id="mktIco">🤖</b>자동</button>
-  <button data-t="acct"><b>◎</b>계좌</button>
+  <button data-t="home" class="act"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></b>홈</button>
+  <button data-t="pick"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></b>발굴</button>
+  <button data-t="chart"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></b>종목</button>
+  <button data-t="scan"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13z"/></svg></b>실시간</button>
+  <button data-t="mkt"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></b>자동매매</button>
+  <button data-t="acct"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h1"/></svg></b>내 계좌</button>
 </div></nav>
 
 <script>
+window.UI = {rank() {}, stock() {}};                      // ui.js 가 채움
 const $ = id => document.getElementById(id);
 // ── 낮/밤 테마: 기본은 기기 설정(아이폰 라이트·다크)을 그대로 따라감 · 버튼으로 자동 → 낮 → 밤 고정 ─────
 const TC = {};
@@ -1140,7 +1144,7 @@ function sdQuick(x) {
     document.querySelectorAll("#sd-mcp button").forEach(z => z.classList.toggle("act", z === b)); miniChart(x); });
   miniChart(x);
 }
-const TABN = {div: "배당", pick: "발굴", home: "홈", scan: "감시", kr: "한국", us: "미국", acct: "계좌", det: "공시"};
+const TABN = {div: "배당", pick: "발굴", home: "홈", scan: "실시간", kr: "한국", us: "미국", acct: "계좌", det: "공시"};
 const backBtn = () => SD.prev && SD.prev !== "chart" ? `<button class="back" onclick="goTab('${SD.prev}')">‹ ${TABN[SD.prev] || "뒤로"}</button>` : `<button class="back" onclick="cHome()">‹ 종목 홈</button>`;
 // 🔥 종목 탭 첫 화면 — 토스증권 인기 TOP 10 (검색창을 비우거나 아래 '종목'을 한 번 더 누르면 돌아옴)
 let popM = "kr";
@@ -1276,6 +1280,7 @@ function sdRender(a) {
   <div class="sdp" data-noswipe data-p="info">
   <div class="card"><div class="mc-wrap"><canvas id="sd-mc"></canvas></div>
     <div class="pills" id="sd-mcp">${MCR.map(([k, l]) => `<button data-r="${k}" class="${SD.mcr === k ? "act" : ""}">${l}</button>`).join("")}</div></div>
+  <div id="sd-why"></div><div id="sd-rep"></div>
   <div class="card"><h2>📌 투자 지표</h2><div class="kv">${kvs.join("")}</div>${err}</div>
   ${perfCard(a)}
   <div id="sd-seg">${segCard(a)}</div>
@@ -1309,6 +1314,7 @@ function sdRender(a) {
   const bz = document.querySelector(".biz"); if (bz) bz.querySelectorAll(".txt,.more").forEach(e => e.onclick = () => { bz.classList.toggle("open"); const m = bz.querySelector(".more"); if (m) m.textContent = bz.classList.contains("open") ? "접기" : "더 보기"; });
   document.querySelectorAll("#pf-k button").forEach(b => b.onclick = () => { SD.perf = b.dataset.k;
     document.querySelectorAll("#pf-k button").forEach(x => x.classList.toggle("act", x === b)); perfDraw(a); });
+  UI.stock(a);
   sdTab(a, false);
   sdSwipe(a);
   obStart(a);
@@ -1671,6 +1677,7 @@ const pKey = () => pKind === "hero" && hMkt !== "kr" ? "hero_" + hMkt : pKind ==
 async function pLoad(force) {
   $("t-pick").classList.toggle("bdx", BD.on(pKind));
   if (BD.on(pKind)) return BD.show();
+  if (pKind === "rank") return UI.rank();
   if (pKind === "screen") return scrLoad();
   const k = pKey();
   const bld = PK[k] && PK[k].d.progress && PK[k].d.progress.fresh < PK[k].d.progress.pool;
@@ -2868,5 +2875,6 @@ document.addEventListener("click", e => {
   addEventListener("scroll", () => box.classList.remove("on"), {passive: true});
 })();
 </script>
+<script src="ui.js?v=20261224a"></script>
 </body>
 </html>

@@ -248,7 +248,7 @@ def pub_cached() -> dict:
 # · 대시보드에 'X-Toss-Public: 1' 을 붙여 넘겨서 항상 👀 보기 전용 → 계좌 탭·긴급 정지·주문 화면이 숨겨짐
 # · 아래 목록에 있는 '읽기' 주소만 넘기고, 주문·체결내역·예약·실시간 호가 스트림·POST 는 아예 안 넘김(404/403)
 # · 내 펀드는 소개 페이지 약속대로 기준가·수익률만 (보유 종목·매매내역 빼고, profile.json show_my_fund=false 면 통째로 숨김)
-PUB_STATIC = {"", "index.html", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
+PUB_STATIC = {"", "index.html", "ui.css", "ui.js", "board.js", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
               "masterroad/index.html", "masterroad/data1.js", "masterroad/data2.js", "masterroad/data3.js",
               "fundrule/index.html", "fundrule/data.js", "fundrule/data2.js", "fundrule/data4.js",
               "fundroad/index.html", "fundroad/data.js", "fundroad/quiz.js", "deep.js"}
@@ -257,8 +257,8 @@ PUB_DEEP = re.compile(r"^(?:(?:fundroad|masterroad)/deep/(?:index|topics/[\w-]+)
                       r"|jamunpass/(?:index\.html|[\w-]+\.js))$")                                # 자문패스
 PUB_API = {"/api/data", "/api/radar", "/api/scan", "/api/stock", "/api/stock-quick", "/api/stock-extra", "/api/picks", "/api/search",
            "/api/chart", "/api/fin", "/api/screen", "/api/popular", "/api/doc", "/api/orderbook", "/api/mini", "/api/dividend",
-           "/api/study"}
-PUB_BLOCKED = {"/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}
+           "/api/study", "/api/board", "/api/board-px", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/live"}
+PUB_BLOCKED = {"/api/orders", "/api/ledger", "/api/rank", "/api/report", "/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}
 _pub_sem = threading.BoundedSemaphore(int(os.environ.get("PUB_MAX_CONC", "12")))   # 한꺼번에 몰려도 서버가 버티게
 _ob_cache = {}                                    # 호가: 같은 종목은 3초 동안 같은 답 (토스 API 아끼기)
 

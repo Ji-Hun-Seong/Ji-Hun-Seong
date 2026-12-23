@@ -22,3 +22,5 @@
 52 1,2,4,5 * * 2-6  cd $HOME/ji-hun-seong/toss-bot && .venv/bin/python soxl_paper.py exit   >> state/soxl.log 2>&1
 41 15 * * 1-5  cd $HOME/ji-hun-seong/toss-bot && .venv/bin/python soxl_paper.py korea  >> state/soxl.log 2>&1
 5 7 * * 2-6  cd $HOME/ji-hun-seong/toss-bot && .venv/bin/python soxl_paper.py settle >> state/soxl.log 2>&1
+# ❓ 왜 움직였나 — 크게 움직인 종목의 이유를 기사·공시·수급에서 미리 찾아 둠
+*/15 9-19 * * 1-5  cd $HOME/ji-hun-seong/toss-bot && timeout 300 nice -n 10 .venv/bin/python chartpage/why.py run >> state/why.log 2>&1

@@ -73,7 +73,7 @@
     const f = S.s === "n" ? null : col(S.s)[1], g = S.asc ? 1 : -1;
     list.sort(f ? (a, b) => { const u = f(a), v = f(b); return u == null ? (v == null ? 0 : 1) : v == null ? -1 : (u - v) * g || (b.mc || 0) - (a.mc || 0); } : (a, b) => a.n.localeCompare(b.n, "ko") * g);
   }
-  const tr = (x, i, C) => `<tr data-i="${i}"><td class="no">${i + 1}</td><td class="nm" data-sc="${esc(x.c)}" data-us="${S.m === "kr" ? 0 : 1}" tabindex="0"><b>${esc(x.n)}</b>${x.held ? `<em title="내 계좌에 있음">보유</em>` : ""}<small>${esc(x.ind)}</small></td>${C.map(k => `<td class="${col(k)[4] || ""}" data-k="${k}">${col(k)[2](x)}</td>`).join("")}<td class="why w2" title="${esc([x.why, x.bad && "주의: " + x.bad].filter(Boolean).join("\n"))}">${esc((x.why || "").replace(/^[①-⑳]\s*/, ""))}</td></tr>`;
+  const tr = (x, i, C) => `<tr data-i="${i}"><td class="no">${i + 1}</td><td class="nm" data-sc="${esc(x.c)}" data-us="${S.m === "kr" ? 0 : 1}" tabindex="0"><b>${esc(x.n)}</b>${x.held ? `<em title="내 계좌에 있음">보유</em>` : ""}<small>${esc(x.ind)}</small></td>${C.map(k => `<td class="${col(k)[4] || ""}" data-k="${k}">${col(k)[2](x)}</td>`).join("")}${S.m === "kr" && window.UI && UI.line ? UI.line(x) : `<td class="why w2">${esc((x.why || "").replace(/^[①-⑳]\s*/, ""))}</td>`}</tr>`;
   function more() {
     const C = cols(), b = el("bd-b"); if (!b || shown >= list.length) return;
     b.insertAdjacentHTML("beforeend", list.slice(shown, shown + CH).map((x, i) => tr(x, shown + i, C)).join("")); shown = Math.min(list.length, shown + CH);
@@ -82,7 +82,7 @@
     if (!el("bd-t") || !D[S.m]) return;
     pick();
     const C = cols(), h = (k, l, c) => `<th class="${c || ""}" aria-sort="${S.s === k ? (S.asc ? "ascending" : "descending") : "none"}"><button data-s="${k}">${esc(l)}<span>${S.s === k ? (S.asc ? "↑" : "↓") : ""}</span></button></th>`;
-    el("bd-t").innerHTML = `<thead><tr><th class="no"></th>${h("n", "종목", "nm")}${C.map(k => h(k, col(k)[0], col(k)[4])).join("")}<th class="why w2">고른 이유</th></tr></thead><tbody id="bd-b"></tbody>`;
+    el("bd-t").innerHTML = `<thead><tr><th class="no"></th>${h("n", "종목", "nm")}${C.map(k => h(k, col(k)[0], col(k)[4])).join("")}<th class="why ${S.m === "kr" ? "" : "w2"}">${S.m === "kr" ? "한 줄 요약" : "고른 이유"}</th></tr></thead><tbody id="bd-b"></tbody>`;
     shown = 0; more();
     el("bd-n").textContent = `${fmtN(list.length)}개`;
     el("bd-e").textContent = list.length ? "" : "조건에 맞는 종목이 없어요. 조건을 하나 지워 보세요.";
@@ -172,5 +172,5 @@
   setInterval(() => { if (live()) loadPx().then(ok => ok && cells()).catch(() => {}); }, 20000);
   document.addEventListener("click", e => { if (el("bd-o") && !el("bd-o").hidden && !e.target.closest("#bd") && document.contains(e.target)) close(); });
   MQ.addEventListener("change", () => { if (document.getElementById("t-pick").classList.contains("act")) { el("p-out").innerHTML = ""; pLoad(); } });
-  window.BD = {on: k => MQ.matches && (k === "hero" || k === "screen"), show, warm: () => { if (MQ.matches) { load(S.m).catch(() => {}); loadPx().catch(() => {}); } }};
+  window.BD = {redraw: () => { if (live()) table(); }, on: k => MQ.matches && (k === "hero" || k === "screen"), show, warm: () => { if (MQ.matches) { load(S.m).catch(() => {}); loadPx().catch(() => {}); } }};
 })();

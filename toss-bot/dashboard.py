@@ -526,6 +526,35 @@ def mini_chart(q, us_hint=False):
     return out
 
 
+def stock_names():
+    """코드 → 이름 (한국 상장사 + 발굴 목록 + 내 보유)"""
+    import data_sources as ds
+    import hero_db
+    N = {c["code"]: c["name"] for c in ds.load_corps()}
+    N.update({r[0]: r[1] for r in hero_db.db().execute("SELECT code,name FROM stocks")})
+    a = cached("account", 60, account)
+    N.update({i["symbol"]: i["name"] for i in (a.get("items") or [])} if isinstance(a, dict) else {})
+    return N
+
+
+def why_now(code):
+    """종목 화면 '왜 올랐을까' — 지금 등락률 기준"""
+    import live
+    m = mini_chart(code)
+    if m.get("error") or m.get("chg") is None:
+        return {"none": True}
+    return live.why_one(code, m["name"], m["chg"] * 100, m["close"], api())
+
+
+def news_loop():
+    """⚡ 실시간 뉴스 (chartpage/newsfeed.py)"""
+    import data_sources as ds
+    import hero_db
+    from newsfeed import FEED
+    time.sleep(20)                                  # 화면 준비가 먼저
+    FEED.run(api, krx_base, ds.load_corps, lambda: hero_db.db().execute("SELECT code,name FROM stocks WHERE market='kr' AND active=1").fetchall())
+
+
 def warm_up():
     """대시보드 시작 시 종목 목록을 미리 받아 둠 → 첫 검색이 느리지 않게"""
     try:
@@ -1589,10 +1618,50 @@ class H(BaseHTTPRequestHandler):
                 pass
         self.close_connection = True
 
+    def _new(self, path, q):
+        """새 화면 자료 (chartpage/live.py · newsfeed.py). 계좌·주문은 주인만"""
+        import live
+        J = lambda o, c=200: self._send(c, json.dumps(o, ensure_ascii=False, default=str, separators=(",", ":")), "application/json; charset=utf-8")
+        code = q.get("q", "").strip().upper()
+        try:
+            if path == "/api/ticker":
+                return J(swr("ticker", 15, live.ticker))
+            if path == "/api/movers":
+                return J(live.movers())
+            if path == "/api/whys":
+                w = swr("whys", 20, live.whys)
+                if self.headers.get("X-Toss-Public") == "1" and w.get("why"):   # 공개 주소에는 내 리포트를 내보내지 않음
+                    w = {**w, "why": {c: v for c, v in w["why"].items() if v[0] != "rep"}}
+                return J(w)
+            if path == "/api/live":
+                from newsfeed import FEED
+                return J({"ver": FEED.ver, "same": True, "stat": FEED.stat} if q.get("v") == str(FEED.ver) and not FEED.stat.get("on") else FEED.view(max(10, min(200, int(q.get("n", 80))))))
+            if path == "/api/report":
+                return J(live.report(code))
+            if path == "/api/why":
+                if not re.fullmatch(r"\d[0-9A-Z]{5}", code):
+                    return J({"none": True})
+                return J(cached_once("why:" + code, 300, lambda: why_now(code)))
+            if self._role()[0] == "viewer":
+                return J({"error": "보기 전용"}, 403)
+            if path == "/api/rank":
+                return J(cached(f"rank:{q.get('k')}:{q.get('h')}", 3600, lambda: live.ranking(q.get("k", "broker"), int(q.get("h", 120)))))
+            if path == "/api/ledger":
+                return J({"mode": bot.peek()["mode"], "items": live.bot_trades(bot.peek(), [])})
+            import manual_trade as mt
+            if not mt.enabled()[0]:
+                return J({"error": mt.enabled()[1], "disabled": True})
+            days = max(1, min(365, int(q.get("days", 30))))
+            return J(cached_once(f"orders:{days}", 10, lambda: live.orders(mt, days, stock_names())))
+        except Exception as e:
+            return J({"error": f"{type(e).__name__}: {str(e)[:200]}"})
+
     def do_GET(self):
         if not self._auth():
             return
         path = self.path.split("?")[0]
+        if path in ("/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+            return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:
                 out = bg_cached("radar", 120, news_radar)
@@ -1781,7 +1850,7 @@ class H(BaseHTTPRequestHandler):
         if not fp.startswith(STATIC) or not os.path.isfile(fp):
             return self._send(404, "not found", "text/plain")
         ctype = {".html": "text/html; charset=utf-8", ".json": "application/manifest+json", ".png": "image/png",
-                 ".js": "text/javascript"}.get(os.path.splitext(fp)[1], "application/octet-stream")
+                 ".js": "text/javascript", ".css": "text/css; charset=utf-8"}.get(os.path.splitext(fp)[1], "application/octet-stream")
         # ⚡ 정적 파일: 바뀌지 않았으면 304(본문 없이) — 앱을 열 때마다 220KB를 다시 받지 않음
         st_ = os.stat(fp)
         etag = f'"{int(st_.st_mtime)}-{st_.st_size}"'
@@ -1862,6 +1931,7 @@ if __name__ == "__main__":
     hero_db.start(hero_extras)                   # 🏛️ 대가 채점 일꾼 (뒤에서 계속)
     threading.Thread(target=warm_up, daemon=True).start()
     threading.Thread(target=intraday_loop, daemon=True).start()
+    threading.Thread(target=news_loop, daemon=True).start()       # ⚡ 실시간 뉴스
     import etf
     threading.Thread(target=etf.worker, daemon=True).start()   # 📦 ETF: KRX 일별 데이터 채우기 (매시간)
     ThreadingHTTPServer((host, port), H).serve_forever()
