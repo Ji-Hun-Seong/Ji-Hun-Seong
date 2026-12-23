@@ -65,20 +65,22 @@ def build(board_rows) -> dict:
     return d
 
 
+def _fresh(board_rows) -> None:
+    with _lk:
+        if _m["d"] and time.time() - _m["t"] < _hold():
+            return
+        try:
+            _m.update(d=build(board_rows), t=time.time())
+        except Exception as e:
+            print(f"미국 지도 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
+            _m["t"] = time.time() - _hold() + 120            # 2분 뒤 다시
+
+
 def data(board_rows) -> dict:
     if not _m["d"] and os.path.exists(OUT):
         _m.update(d=json.load(open(OUT, encoding="utf-8")), t=os.path.getmtime(OUT))
-    if _m["d"] and time.time() - _m["t"] < _hold():
-        return _m["d"]
-    if _m["d"] and _lk.locked():                             # 다른 요청이 새로 만드는 중이면 있던 것을 먼저 줌
-        return _m["d"]
-    with _lk:
-        if not _m["d"] or time.time() - _m["t"] >= _hold():
-            try:
-                _m.update(d=build(board_rows), t=time.time())
-            except Exception as e:
-                print(f"미국 지도 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
-                _m["t"] = time.time() - _hold() + 120        # 2분 뒤 다시
-                if not _m["d"]:
-                    return {"error": "미국 시세를 받지 못했습니다"}
-    return _m["d"]
+    if not _m["d"]:
+        _fresh(board_rows)
+    elif time.time() - _m["t"] >= _hold() and not _lk.locked():   # 있던 값을 먼저 보여 주고 뒤에서 새로 받음
+        threading.Thread(target=_fresh, args=(board_rows,), daemon=True).start()
+    return _m["d"] or {"error": "미국 시세를 받지 못했습니다"}
