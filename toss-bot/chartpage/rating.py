@@ -179,7 +179,7 @@ def why(p, i):
     Z = sorted([(x, k) for k, x in enumerate(p) if x is not None], reverse=True); return [H[k] for x, k in Z if x >= .6 and H[k] and (k < 5 or i["iss"] is not None and i["iss"] <= 0)][:3], [B[k] for x, k in Z[::-1] if x <= .4 and B[k]][:3]
 
 
-SCR = os.path.join(ROOT, "state", "screen.json")
+SCR = os.path.join(ROOT, "state", "screen.json"); BACK = {"r1": 1, "r5": 5, "r20": 20, "r60": 60, "r250": 250, "lv": 60, "hi": 250, "q": 15, "up": 60, "dn": 60}      # 며칠 전 값까지 보는 칸인가
 
 
 def screen(px, SH, S, I, NM, last):
@@ -196,9 +196,10 @@ def screen(px, SH, S, I, NM, last):
         n, p = len(cl), cl[-1]; up = dn = 0
         while up < 60 and cl[-1 - up] > cl[-2 - up]: up += 1
         while dn < 60 and cl[-1 - dn] < cl[-2 - dn]: dn += 1
+        jump = next((j for j in range(1, min(n, 251)) if abs(cl[-j] / cl[-j - 1] - 1) > .305), 999)      # 감자·거래 재개처럼 하루 제한폭을 넘게 뛴 날이 끼면 그 기간 수익률은 뜻이 없음
         a = sum(am[-21:-1]) / 20; W = cl[-61:]; r = [y / x - 1 for x, y in zip(W, W[1:])]; m = sum(r) / len(r); i = I.get(k) or {}; sh = SH.get(k)
         rows.append({x: y for x, y in {"c": k, "n": NM[k][0], "m": "코스피" if NM[k][1] == "KOSPI" else "코스닥", "p": round(p), "cap": round(p * sh / 1e8) if sh else None, "a": round(a, 1), "r1": pc(p, cl[-2]) if abs(p / cl[-2] - 1) <= .305 else None, "r5": pc(p, cl[-6]), "r20": pc(p, cl[-21]), "r60": pc(p, cl[-61]), "r250": pc(p, cl[-251]), "up": up, "dn": dn, "hi": round(p / max(cl[-251:-1]) * 100, 1), "vr": round(am[-1] / a, 1) if a else None,
-            "q": round((max(cl[-15:]) / min(cl[-15:]) - 1) * 100, 1), "lv": round(math.sqrt(sum((x - m) ** 2 for x in r) / len(r)) * 100, 2), "sc": round(S[k][0], 1) if k in S else None, "bb": 1 if k in BB else None, "t": T[k][:3] or None, "per": i.get("per"), "pbr": i.get("pbr"), "roe": i.get("roe"), "og": i.get("opg"), "rg": i.get("rg"), "g": i.get("g"), "dr": i.get("dr"), "iss": i.get("iss")}.items() if y is not None})
+            "q": round((max(cl[-15:]) / min(cl[-15:]) - 1) * 100, 1), "lv": round(math.sqrt(sum((x - m) ** 2 for x in r) / len(r)) * 100, 2), "sc": round(S[k][0], 1) if k in S else None, "bb": 1 if k in BB else None, "t": T[k][:3] or None, "per": i.get("per"), "pbr": i.get("pbr"), "roe": i.get("roe"), "og": i.get("opg"), "rg": i.get("rg"), "g": i.get("g"), "dr": i.get("dr"), "iss": i.get("iss")}.items() if y is not None and jump > BACK.get(x, 0)})
     out = {"date": f"{last[:4]}-{last[4:6]}-{last[6:]}", "rows": rows, "themes": sorted({t for x in rows for t in x.get("t", ())}), "past": json.load(open(os.path.join(HERE, "screen_past.json")))}
     json.dump(out, open(SCR + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(SCR + ".tmp", SCR); return len(rows)
 
