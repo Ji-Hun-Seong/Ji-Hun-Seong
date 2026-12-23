@@ -1527,7 +1527,7 @@ def fin_long(q):
 # ── 📚 학습 앱 기록 동기화 (마스터로드·펀드로드·자문패스) ───────────────────
 # 기록은 원래 브라우저에만 있어서 주소가 바뀌거나 사파리가 지우면 사라졌다 → 사용자가 정한 '동기화 코드'로 서버에 보관.
 # 코드는 해시로만 파일 이름이 되고 원문은 저장하지 않음. 주문·계좌와 무관한 공부 기록이라 공개 주소(보기 전용)에서도 허용.
-STUDY_APPS = {"masterroad", "fundroad", "jamunpass", "watch"}
+STUDY_APPS = {"masterroad", "fundroad", "jamunpass", "watch", "mock"}
 STUDY_MAX, STUDY_FILES = 1_500_000, 2000
 _study_lock = threading.Lock()
 
