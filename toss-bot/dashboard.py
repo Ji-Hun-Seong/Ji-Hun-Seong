@@ -1453,6 +1453,12 @@ def atlas_loop():
                 subprocess.run(["ionice", "-c3", "nice", "-n", "12", sys.executable, os.path.join(HERE, "chartpage", "rating.py"), "run"], timeout=1200, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception as e:
             print(f"평가 갱신 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
+        try:                                                 # 지켜보는 매매법의 가상 기록 (주문 없음)
+            p = os.path.join(HERE, "state", "lab.json")
+            if not os.path.exists(p) or time.time() - os.path.getmtime(p) > 6 * 3600:
+                subprocess.run([sys.executable, os.path.join(HERE, "chartpage", "paperlab.py"), "run"], timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as e:
+            print(f"가상 기록 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
         try:                                                 # 외국인·기관 매매: 하루 한 번, 저녁 8시 뒤 (그날 집계가 끝난 다음)
             p = os.path.join(HERE, "state", "flow.json"); age = time.time() - os.path.getmtime(p) if os.path.exists(p) else 9e9
             if age > 9e8 or age > 20 * 3600 and (n.hour >= 20 or n.hour < 7):
@@ -1713,6 +1719,9 @@ class H(BaseHTTPRequestHandler):
                 import board
                 cs = sorted({c for c in q.get("c", "").split(",") if re.fullmatch(r"[0-9A-Z]{6}", c)})[:60]
                 return J(cached("quotes:" + ",".join(cs), 15, lambda: {"px": board.prices(api(), cs, krx_base)}) if cs else {"px": {}})
+            if path == "/api/lab":
+                import paperlab
+                return J(paperlab.data())
             if path == "/api/flow":
                 import flow
                 return J(flow.data())
@@ -1768,7 +1777,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/screen", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/screen", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:

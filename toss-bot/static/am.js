@@ -25,7 +25,7 @@
   const wait = `<div class="empty">불러오는 중…</div>`, bad = `<div class="empty">불러오지 못했습니다.<br><button class="more" data-re>다시 불러오기</button></div>`;
   function draw() {
     sec.innerHTML = `<div class="amh">${[["find", "종목 찾는 팀"], ["perf", "수익률 팀"], ["back", "백오피스"]].map(([k, t]) => `<button data-am="${k}" class="${k === tab ? "act" : ""}">${t}</button>`).join("")}</div><div class="am2">${tab === "find" ? find() : tab === "perf" ? perf() : back()}</div>`;
-    if (tab === "perf" && K && !K.error && !K.hidden) chart(); if (tab === "back") tax();
+    if (tab === "perf" && K && !K.error && !K.hidden) { labp(); chart(); } if (tab === "back") tax();
   }
   function find() {
     if (!R) return `<div class="card w">${wait}</div>`; if (R.error) return `<div class="card w">${bad}</div>`;
@@ -47,7 +47,7 @@
     ["watch", "우리 점수 위 20종목을 달마다 갈아타기", "연 +3.1%, +8.6%", "앞은 2017~2020년, 뒤는 2021~2026년입니다. 최근만 좋아서 아직 믿기 어렵습니다."],
     ["watch", "미국 반도체 3배 ETF, 첫 30분에 2% 오르면 사기", "한 번에 +0.37%", "266번 가운데 가장 좋았던 10번을 빼면 손해입니다. 가상으로만 기록합니다."],
     ["watch", "삼성전자·하이닉스가 크게 움직인 날 미국 반도체 3배 ETF", "한 번에 +1.25%", "가장 크게 깨진 폭이 63%라 위험합니다. 가상으로만 기록합니다."],
-    ["watch", "나스닥이 1% 넘게 내린 다음 날, 아침에 하이닉스를 사서 그날 팔기", "한 번에 +0.2%", "세금과 수수료를 뺀 값입니다. 2010~2026년 595번을 넷으로 나눠도 모두 이익이었지만, 이익이 얇아 조금만 불리하게 체결돼도 사라집니다."],
+    ["watch", "나스닥이 1% 넘게 내린 다음 날, 아침에 하이닉스를 사서 그날 팔기", "한 번에 +0.2%", "세금과 수수료를 뺀 값입니다. 2010~2026년 595번을 넷으로 나눠도 모두 이익이었지만, 이익이 얇아 조금만 불리하게 체결돼도 사라집니다.", "hynix"],
     ["no", "자사주 공시를 우리 점수로 거르기", "나아지지 않음", "2021년 뒤 점수가 낮은 회사는 10일에 +3.2%, 높은 회사는 +2.5%로 차이가 없었습니다."],
     ["no", "코스닥 자사주 공시까지 넓히기", "더 나빠짐", "신호는 통하지만 작은 종목이라 사고파는 비용이 이익을 먹었습니다."],
     ["no", "싸고 잘 버는데 오르는 10종목을 달마다", "연 +8.8%, +2.7%", "앞은 2017~2020년, 뒤는 2021~2026년입니다. 최근에는 비용을 빼면 남는 것이 적습니다."],
@@ -56,7 +56,8 @@
     ["no", "자사주 신호를 아침 말고 종가에 사기", "더 나빠짐", "밤사이 미국이 오르든 내리든, 아침 시가에 사는 지금 방식이 늘 나았습니다. 2015~2026년 629번을 비교했습니다."],
     ["no", "미국이 오른 다음 날 아침 하이닉스 따라 사기", "하루 −0.5%", "나스닥이 1% 넘게 오른 다음 날 690번입니다. 시작할 때 이미 올라 있어서 그날 안에는 대체로 내렸습니다."],
     ["no", "공급계약·임상·합병 공시 다음 날 사기", "지수보다 못함", "발표 순간에 이미 값이 올라 다음 날에는 늦습니다."]];
-  const labs = () => `<div class="card w"><h2>시험해 본 매매법</h2><p class="s2" style="margin:0 0 6px">과거 자료로 돌려 본 결과입니다. 앞으로도 같다는 뜻은 아닙니다.</p>${[["use", "가상 매매에 쓰는 중"], ["watch", "지켜보는 중"], ["no", "쓰지 않기로 함"]].map(([k, t]) => `<h3 style="font-size:14px;margin:18px 0 2px">${t}</h3>${LAB.filter(l => l[0] === k).map(l => `<div class="aml"><b>${l[1]}</b><em>${l[2]}</em><p>${l[3]}</p></div>`).join("")}`).join("")}</div>`;
+  const labs = () => `<div class="card w"><h2>시험해 본 매매법</h2><p class="s2" style="margin:0 0 6px">과거 자료로 돌려 본 결과입니다. 앞으로도 같다는 뜻은 아닙니다.</p>${[["use", "가상 매매에 쓰는 중"], ["watch", "지켜보는 중"], ["no", "쓰지 않기로 함"]].map(([k, t]) => `<h3 style="font-size:14px;margin:18px 0 2px">${t}</h3>${LAB.filter(l => l[0] === k).map(l => `<div class="aml"><b>${l[1]}</b><em>${l[2]}</em><p>${l[3]}${l[4] ? `<span data-lab="${l[4]}"></span>` : ""}</p></div>`).join("")}`).join("")}</div>`;
+  let LB = null; const labp = async () => { const E = document.querySelectorAll("[data-lab]"); if (!E.length) return; if (!LB) try { LB = await get("api/lab"); } catch (e) { return; } E.forEach(e => { const x = LB[e.dataset.lab]; if (x) e.innerHTML = `<br><b style="color:var(--txt);font-size:13.5px">가상 기록 ${x.n ? `${x.n}번, 이긴 적 ${x.win}번, 한 번에 평균 ${x.avg > 0 ? "+" : ""}${x.avg}%` : "아직 없음"}</b> (${x.from.replace(/-/g, ".")}부터 자동으로 적음)`; }); };
   function chart() {
     const N = K.nav, el = $("am-c"); if (N.length < 3) return; const W = 800, H = 190, A = N.flatMap(x => [x[1], x[2]]).filter(v => v != null), lo = Math.min(...A), hi = Math.max(...A), y = v => 8 + (hi - v) / ((hi - lo) || 1) * (H - 16), x = i => i / (N.length - 1) * W;
     const p = k => N.map((r, i) => r[k] == null ? "" : x(i).toFixed(1) + "," + y(r[k]).toFixed(1)).filter(Boolean).join(" ");
