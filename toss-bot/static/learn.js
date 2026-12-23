@@ -18,11 +18,11 @@
 .lbk{background:none;border:0;color:var(--sub);font-size:14px;font-weight:600;padding:10px 4px;cursor:pointer}
 .lsg{display:grid;gap:22px}.lsl{display:grid;gap:12px}.lsl label{display:grid;grid-template-columns:104px 1fr 84px;align-items:center;gap:10px;font-size:14px}.lsl b{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.lsl input{width:100%;accent-color:var(--ac);height:28px}
 .lbar{display:flex;gap:2px;height:34px;margin:4px 0 10px}.lbar i{display:block;min-width:0;border-radius:4px;transition:flex .25s}.llg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub2)}.llg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.l3{display:grid;gap:14px}.l3 h3{font-size:14px;margin:0 0 4px}.l3 div.q{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.l3 .q:last-child{border:0;font-weight:800}
+.lq3{display:grid;gap:14px}.lq3 h3{font-size:14px;margin:0 0 4px}.lq3 div.q{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.lq3 .q:last-child{border:0;font-weight:800}
 .lsay{background:var(--bg);border-radius:14px;padding:15px;font-size:14.5px;line-height:1.7}
 .lcx{display:grid;gap:10px;background:var(--bg);border-radius:16px;padding:16px;margin-bottom:16px}.lcx label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}.lcx input{width:150px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);text-align:right;padding:0 12px;font-size:16px;font-variant-numeric:tabular-nums}.lcx .o{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;padding-top:9px;border-top:1px solid var(--line)}.lcx .o b{font-size:16px;text-align:right}
 .lqz button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;color:var(--txt);border-radius:12px;padding:14px;margin-top:8px;font-size:15px;font-weight:600;cursor:pointer}.lqz button.ok{border-color:#0ca37a;background:color-mix(in srgb,#0ca37a 12%,transparent)}.lqz button.no{opacity:.55}
-@media(min-width:760px){.lch{grid-template-columns:1fr 1fr}.lsg{grid-template-columns:1fr 1.25fr}.l3{grid-template-columns:repeat(3,1fr)}.lps{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}}
+@media(min-width:760px){.lch{grid-template-columns:1fr 1fr}.lsg{grid-template-columns:1fr 1.25fr}.lq3{grid-template-columns:repeat(3,1fr)}.lps{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}}
 @media(max-width:1023px){nav button{font-size:10.5px!important;padding-left:0;padding-right:0}}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${CSS}</style>`);
   const sec = document.createElement("section"); sec.id = "t-learn"; $("t-home").after(sec);
@@ -35,7 +35,7 @@
   let ld = null; const load = () => ld || (ld = load1());
   async function load1() {
     sec.innerHTML = `<div class="card"><div class="empty">백과사전을 펴는 중…</div></div>`;
-    try { await js("lemon-data1.js?v=20261224j"); await js("lemon-data2.js?v=20261224j"); } catch (e) { sec.innerHTML = `<div class="card"><div class="empty">백과사전을 불러오지 못했습니다.<br><button class="more" id="l-re">다시 불러오기</button></div></div>`; $("l-re").onclick = load; ld = null; return; }
+    try { await js("lemon-data1.js?v=20261224k"); await js("lemon-data2.js?v=20261224k"); } catch (e) { sec.innerHTML = `<div class="card"><div class="empty">백과사전을 불러오지 못했습니다.<br><button class="more" id="l-re">다시 불러오기</button></div></div>`; $("l-re").onclick = load; ld = null; return; }
     L = LEMON; CH = LEMON_CH; L.forEach((x, i) => { x.i = i; M[x.id] = x; }); main();
     try { const d = await (await fetch("api/terms")).json(); T = d.t || []; DN = d.deep || 0; T.forEach(t => { TI[t[4] + ":" + nrm(t[1])] = t; }); if (at === null) main(); else if (M[at]) page(at, true); } catch (e) { T = T || []; }
   }
@@ -88,7 +88,7 @@
   const S = {p: 1000, n: 3000, c: 400, f: 90, d: 50, r: 10, v: 600};
   function sim() {
     const R = [["p", "한 잔 값", 500, 2000, 50, v => n0(v) + "원"], ["n", "판 잔 수", 500, 6000, 100, v => n0(v) + "잔"], ["c", "한 잔 재료값", 100, 1200, 50, v => n0(v) + "원"], ["f", "월급·자릿세", 0, 300, 10, man], ["d", "빌린 돈", 0, 300, 10, man], ["r", "이자율", 0, 20, 1, v => v + "%"], ["v", "가게에 매긴 값", 100, 2000, 50, man]];
-    $("l-sim").innerHTML = `<h2>가게를 직접 운영해 보세요</h2><p class="s2" style="margin:0 0 16px">막대를 움직이면 재무제표 세 장이 함께 바뀝니다. 내 돈 100만원으로 시작했습니다.</p><div class="lsg"><div class="lsl">${R.map(r => `<label>${r[1]}<input type="range" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${S[r[0]]}"><b id="ls-${r[0]}"></b></label>`).join("")}</div><div><div class="lbar" id="ls-bar"></div><div class="llg" id="ls-lg"></div><div class="lsay" id="ls-say" style="margin-top:16px"></div></div></div><div class="l3" id="ls-3" style="margin-top:22px"></div>`;
+    $("l-sim").innerHTML = `<h2>가게를 직접 운영해 보세요</h2><p class="s2" style="margin:0 0 16px">막대를 움직이면 재무제표 세 장이 함께 바뀝니다. 내 돈 100만원으로 시작했습니다.</p><div class="lsg"><div class="lsl">${R.map(r => `<label>${r[1]}<input type="range" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${S[r[0]]}"><b id="ls-${r[0]}"></b></label>`).join("")}</div><div><div class="lbar" id="ls-bar"></div><div class="llg" id="ls-lg"></div><div class="lsay" id="ls-say" style="margin-top:16px"></div></div></div><div class="lq3" id="ls-3" style="margin-top:22px"></div>`;
     const run = () => {
       R.forEach(r => $("ls-" + r[0]).textContent = r[5](S[r[0]]));
       const rev = S.p * S.n / 1e4, cg = S.c * S.n / 1e4, dep = 10, op = rev - cg - S.f - dep, it = S.d * S.r / 100, pre = op - it, tx = Math.max(0, pre * .2), net = pre - tx, rec = rev * 20 / 300, inv = 5, ocf = net + dep - rec - inv, cash = 100 + S.d - 50 + ocf, eq = 100 + net, ast = cash + rec + inv + 40;
