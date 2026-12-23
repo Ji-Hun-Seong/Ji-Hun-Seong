@@ -48,7 +48,7 @@
     }
     $("hm-b").className = "card" + (V ? " w" : "");
     $("hm-b").innerHTML = `<button class="lk" data-go="mkt">자사주 자동매매 · ${d.mode === "live" ? "실제 계좌" : "가상 연습"}</button><div class="big ${cls(r)}">${pct(r)}</div>
-      <div class="s2">평가 금액 <b>${won(k.equity)}</b> · 보유 <b>${k.positions.length}종목</b>${k.pending.length ? ` · 주문 대기 <b>${k.pending.length}</b>` : ""}</div>
+      <div class="s2">평가 금액 <b>${won(k.equity)}</b> ${k.hidden ? "" : `· 보유 <b>${k.positions.length}종목</b>`}${k.pending.length ? ` · 주문 대기 <b>${k.pending.length}</b>` : ""}</div>
       <div class="spk">${spark(k.curve.map(x => x[1]), 400, 54, r >= 0 ? "var(--up)" : "var(--dn)").replace("<svg", '<svg style="width:100%;height:54px"')}</div>`;
   }
   const rd = render; window.render = render = d => { rd(d); try { homeTop(d); acctNote(d); } catch (e) { console.warn(e); } };
@@ -191,7 +191,7 @@
         ${["flow", "market"].includes(w.sure) ? `<div class="note" style="margin-top:4px">기사나 공시에서는 이유를 못 찾아서, 숫자로 보이는 것만 적었어요.</div>` : ""}
         <ul>${w.items.map(i => `<li><span>${esc(i.k)}</span><div>${safe(i.url) ? `<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.t)}</a>` : esc(i.t)}<small>${esc(i.sub || "")}</small></div></li>`).join("")}${op ? `<li><span>목표가</span><div>증권사 ${op.n}곳 평균 ${won(op.avg)}${op.gap != null ? ` (지금보다 ${sg(op.gap)})` : ""}<small>최근 60일 · 올린 곳 ${op.up} · 내린 곳 ${op.down}</small></div></li>` : ""}</ul></div>`;
     }).catch(() => { if ($("sd-why")) $("sd-why").innerHTML = ""; });
-    get("api/report?q=" + a.code).then(r => { if (SD.last === a && $("sd-rep")) $("sd-rep").innerHTML = r.none || r.error ? "" : rep(r, a); }).catch(() => {});
+    if (!location.pathname.startsWith("/app")) get("api/report?q=" + a.code).then(r => { if (SD.last === a && $("sd-rep")) $("sd-rep").innerHTML = r.none || r.error ? "" : rep(r, a); }).catch(() => {});
   }
   function rep(r, a) {
     const T = r.thesis, F = r.fair, now = (a.tech || {}).close || r.price, op = T && T.op || r.op, oc = op === "긍정" ? "g" : op === "조심" ? "r" : "", d = s => `${+s.slice(4, 6)}월 ${+s.slice(6, 8)}일`, ymd = s => String(s || "").replace(/-/g, "");

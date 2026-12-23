@@ -12,7 +12,7 @@
     const op = b.querySelector("details") && b.querySelector("details").open;
     b.innerHTML = `<h2>실제 계좌로 바꾸기 전에</h2><p class="s2" style="margin:0">지금은 가상 연습 중이라 토스증권에 주문을 보내지 않습니다.</p><ol>${L.map(([ok, t, s]) => `<li class="${ok ? "ok" : ""}"><i aria-label="${ok ? "됨" : "아직"}">${ok ? "✓" : ""}</i><span>${t}<small>${s}</small></span></li>`).join("")}</ol>
       <details ${op ? "open" : ""}><summary>바꾸는 방법과 달라지는 점</summary><p class="s2" style="margin:0">서버의 toss-bot 폴더에서 아래 줄을 실행하고, 물어보면 <b>실전</b>이라고 적습니다.</p><code>.venv/bin/python bot.py mode live</code>
-      <p class="s2" style="margin:10px 0 0">가상 기록은 따로 보관되고 빈 장부로 시작합니다. 지금 가상으로 들고 있는 ${((d.kr || {}).positions || []).length}종목은 이어지지 않고, 다음 새 공시부터 삽니다. 실제로 주문하는 것은 한국 자사주 공시 매매 하나입니다. 미국 ETF는 가상으로 남고, 노는 돈 ETF는 실제 계좌에서는 사지 않습니다.</p></details>`;
+      <p class="s2" style="margin:10px 0 0">가상 기록은 따로 보관되고 빈 장부로 시작합니다. 지금 가상으로 들고 있는 ${((d.kr || {}).positions || []).length}종목은 이어지지 않고, 다음 새 공시부터 삽니다. 실제로 주문하는 것은 한국 자사주 공시 매매 하나입니다. 미국 ETF는 가상으로 남고, 노는 돈 ETF는 실제 계좌에서는 사지 않습니다. 공개 주소에서는 보유 종목과 거래 내역이 자동으로 가려지고 수익률만 보입니다.</p></details>`;
   }
   document.querySelector('nav button[data-t="acct"]')?.addEventListener("click", () => setTimeout(go, 300)); if (sec.classList.contains("act")) go();
 })();

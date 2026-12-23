@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Invest Atlas</title>
 <script src="kchart.js?v=20261105c"></script>
-<script src="board.js?v=20261224u"></script>
+<script src="board.js?v=20261224v"></script>
 <script src="icons.js?v=20261112b" defer></script>
 <script defer src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
@@ -90,8 +90,8 @@ canvas.c-big{max-height:none}
 .cf{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.cf small{color:var(--sub);font-size:12px;margin-left:3px}.cf b{flex:none;font-variant-numeric:tabular-nums}.cf-q{color:var(--blue);font-size:12px;margin-left:4px;cursor:pointer}.hg{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px}.hg summary{font-size:14px}.hgi{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.hgi span:first-child{flex:none}.hgi span:last-child{text-align:right;font-size:12px}.cf-h{margin-top:4px}.cf-h b{font-size:26px}
 #p-seg button{padding-left:2px;padding-right:2px;font-size:13px;white-space:nowrap}
 .seg button.act{background:var(--line);color:var(--txt);font-weight:700}
-.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sub);margin-right:6px;vertical-align:middle}
-.live.on{background:var(--ok);box-shadow:0 0 0 3px rgba(47,191,113,.25)}
+.live:not(.badge){display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sub);margin-right:6px;vertical-align:middle}
+.live.on:not(.badge){background:var(--ok);box-shadow:0 0 0 3px rgba(47,191,113,.25)}
 .ev{display:flex;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.ev:first-child{border-top:0}
 .ev .t{color:var(--sub);min-width:58px;font-variant-numeric:tabular-nums}
 .srow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.srow:first-child{border-top:0}
@@ -329,7 +329,7 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=20261224u">
+<link rel="stylesheet" href="ui.css?v=20261224v">
 </head>
 <body>
 <header><h1>Invest Atlas</h1><span><button class="thbtn" id="mktBtn" title="한국·미국 바꾸기" style="display:none">🇰🇷 한국</button><button class="thbtn" id="thBtn" title="화면 테마">🌓 자동</button><span id="mode" class="badge">…</span></span></header>
@@ -581,25 +581,25 @@ function render(d) {
 
   // 한국
   $("k-eq").textContent = won(k.equity);
-  $("k-sub").innerHTML = `<span class="${cls(kr)}">${pct(kr)}</span> · 현금 ${won(k.cash)}${k.park && k.park.qty ? ` · 나스닥100 ETF ${won(k.park.value)}` : ""} · ${k.positions.length}/${k.slots}종목`;
+  $("k-sub").innerHTML = `<span class="${cls(kr)}">${pct(kr)}</span> ${k.hidden ? "· 100만원으로 시작했다고 바꿔 본 값" : `· 현금 ${won(k.cash)}${k.park && k.park.qty ? ` · 나스닥100 ETF ${won(k.park.value)}` : ""} · ${k.positions.length}/${k.slots}종목`}`;
   line("k-chart", k.curve.map(x => x[0].slice(5)), [{data: k.curve.map(x => x[1]), color: "#4f8cff"}]);
-  $("k-pos-h").textContent = `보유 종목 ${k.positions.length}`;
+  $("k-pos-h").textContent = k.hidden ? "보유 종목" : `보유 종목 ${k.positions.length}`;
   $("k-pos").innerHTML = k.positions.length ? k.positions.map(p => `
     <div class="item tap" data-stock="${esc(p.code)}"><div class="row"><div><span class="name">${esc(p.name)}</span>${p.sell ? `<span class="pill sell">내일 매도</span>` : ""}
       <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}</div></div>
       <div style="text-align:right"><div class="${cls(p.rate)} name">${pct(p.rate)}</div><div class="tiny mut">${won(p.last)}</div></div></div></div>`).join("")
-    : `<div class="empty">보유 종목 없음</div>`;
+    : `<div class="empty">${k.hidden ? "실제 계좌로 매매하는 중이라 공개 화면에서는 보여 주지 않습니다" : "보유 종목 없음"}</div>`;
   if (k.park) $("k-pos").innerHTML += `<div class="item tap" data-stock="${esc(k.park.code)}"><div class="row"><div><span class="name">${esc(k.park.name)}</span><span class="pill">노는 현금 (가상)</span>
       <div class="tiny mut">${k.park.qty}주 · 평균 ${won(k.park.avg)} · 이 기능이 지금까지 낸 손익 <b class="${cls(k.park.gain)}">${won(k.park.gain)}</b></div></div>
       <div style="text-align:right"><div class="${cls(k.park.rate)} name">${pct(k.park.rate)}</div><div class="tiny mut">${won(k.park.last)}</div></div></div></div>`;
   $("k-pend").innerHTML = k.pending.length ? k.pending.map(p => `<div class="item small tap" data-stock="${esc(p.code)}"><b>${esc(p.name)}</b> ${p.qty}주
-    <span class="mut">· ${p.how === "open" ? p.for + " 시가" : "지정가 대기"}</span></div>`).join("") : `<div class="empty">없음</div>`;
+    <span class="mut">· ${p.how === "open" ? p.for + " 시가" : "지정가 대기"}</span></div>`).join("") : `<div class="empty">${k.hidden ? "비공개" : "없음"}</div>`;
   const st = k.stats;
-  $("k-stat").textContent = st.n ? `${st.n}건 · 승률 ${(st.win * 100).toFixed(0)}% · 평균 ${pct(st.avg)} · 손익 ${won(st.pnl)}` : "";
+  $("k-stat").textContent = st.n ? `${st.n}건 · 승률 ${(st.win * 100).toFixed(0)}% · 평균 ${pct(st.avg)}${k.hidden ? "" : ` · 손익 ${won(st.pnl)}`}` : "";
   $("k-closed").innerHTML = k.closed.length ? k.closed.map(c => `<div class="item tap" data-stock="${esc(c.code)}"><div class="row"><div><span class="name">${esc(c.name)} <span class="mut">›</span></span>
       <div class="tiny mut">${c.in} → ${c.out} · ${esc(c.why || "")}</div></div>
       <div style="text-align:right"><div class="${cls(c.ret)} name">${pct(c.ret)}</div><div class="tiny mut">${won(c.pnl)}</div></div></div></div>`).join("")
-    : `<div class="empty">아직 청산 없음</div>`;
+    : `<div class="empty">${k.hidden ? "비공개" : "아직 청산 없음"}</div>`;
   $("k-closed").querySelectorAll("[data-stock]").forEach(el => el.onclick = e => { e.stopPropagation(); openStock(el.dataset.stock || el.querySelector(".name").firstChild.textContent.trim()); });   // 누르면 종목 검색처럼 (줄에 직접 연결)
 
   // 미국
@@ -2880,21 +2880,21 @@ document.addEventListener("click", e => {
   addEventListener("scroll", () => box.classList.remove("on"), {passive: true});
 })();
 </script>
-<script src="ui.js?v=20261224u"></script>
-<script src="play.js?v=20261224u"></script>
-<script src="co.js?v=20261224u"></script>
-<script src="learn.js?v=20261224u"></script>
-<script src="sig.js?v=20261224u"></script>
-<script src="am.js?v=20261224u"></script>
-<script src="cmp.js?v=20261224u"></script>
-<script src="scr.js?v=20261224u"></script>
-<script src="flow.js?v=20261224u"></script>
-<script src="cal.js?v=20261224u"></script>
-<script src="home.js?v=20261224u"></script>
-<script src="brief.js?v=20261224u"></script>
-<script src="watch.js?v=20261224u"></script>
-<script src="map.js?v=20261224u"></script>
-<script src="close.js?v=20261224u"></script>
-<script src="acct.js?v=20261224u"></script>
+<script src="ui.js?v=20261224v"></script>
+<script src="play.js?v=20261224v"></script>
+<script src="co.js?v=20261224v"></script>
+<script src="learn.js?v=20261224v"></script>
+<script src="sig.js?v=20261224v"></script>
+<script src="am.js?v=20261224v"></script>
+<script src="cmp.js?v=20261224v"></script>
+<script src="scr.js?v=20261224v"></script>
+<script src="flow.js?v=20261224v"></script>
+<script src="cal.js?v=20261224v"></script>
+<script src="home.js?v=20261224v"></script>
+<script src="brief.js?v=20261224v"></script>
+<script src="watch.js?v=20261224v"></script>
+<script src="map.js?v=20261224v"></script>
+<script src="close.js?v=20261224v"></script>
+<script src="acct.js?v=20261224v"></script>
 </body>
 </html>
