@@ -56,6 +56,34 @@ def shares(codes):
     json.dump({"d": dt.date.today().isoformat(), "s": S}, open(p, "w")); return S
 
 
+PR = {}
+
+
+def prefs():
+    """우선주까지 더한 회사 전체 값 ÷ 보통주 값 (일주일에 한 번). 순이익은 우선주 몫까지라서, 보통주 값만 쓰면 PER이 실제보다 낮게 나옴"""
+    import requests
+    p = os.path.expanduser("~/atlas-db/pref.json"); J = json.load(open(p)) if os.path.exists(p) else {}
+    if J and time.time() - os.path.getmtime(p) < 7 * 86400: return J
+    V = {}
+    try:
+        for m in ("KOSPI", "KOSDAQ"):
+            for i in range(1, 40):
+                j = requests.get(f"https://m.stock.naver.com/api/stocks/marketValue/{m}", params={"page": i, "pageSize": 100}, headers={"User-Agent": "Mozilla/5.0"}, timeout=10).json()
+                for x in j.get("stocks") or []:
+                    if x.get("stockEndType") == "stock": V[x["itemCode"]] = _n(str(x.get("marketValue") or "")) or 0
+                if i * 100 >= (j.get("totalCount") or 0): break
+                time.sleep(.15)
+    except Exception as e:
+        print("우선주", type(e).__name__, str(e)[:80]); return J
+    add = {}
+    for c, v in V.items():
+        b = c[:5] + "0"
+        if c[-1] != "0" and V.get(b): add[b] = add.get(b, 0) + v
+    J = {b: round(1 + v / V[b], 4) for b, v in add.items()}
+    if len(V) > 1500: json.dump(J, open(p, "w"))
+    return J
+
+
 def prices(a, codes):
     """최근 420거래일 종가·거래대금(억원)을 작은 파일에 모아 두고 새 날짜만 더함.
        일봉 표는 날짜순으로 쌓여 있어 종목마다 1년치를 읽으면 디스크를 수십만 번 뒤지고, 그동안 다른 화면이 멈춤"""
@@ -94,7 +122,7 @@ def score(px, F, PUB, SH, mk, ago=0):
     for c, P in px.items():
         dd, cl, vo = P; n = len(dd) - ago; sh = SH.get(c)
         if n < 251 or not sh or not c.endswith("0"): continue
-        d, last = dd[n - 1], cl[n - 1]; cap = sh * last
+        d, last = dd[n - 1], cl[n - 1]; cap = sh * last * PR.get(c, 1)
         if last < 1000 or cap < 5e10 or sum(vo[n - 20:n]) / 20 < 2: continue
         L = [x for x in PUB.get(c, ()) if x[0] <= d]
         if not L: continue
@@ -157,7 +185,7 @@ def screen(px, SH, S, I, NM, last):
 
 
 def run():
-    t0 = time.time(); n = 0
+    t0 = time.time(); n = 0; PR.update(prefs())
     try: n = fetch()
     except Exception as e: print("재무 받기 실패", type(e).__name__, str(e)[:100])
     f = sqlite3.connect(f"file:{FIN}?mode=ro", uri=True); y0 = dt.date.today().year - 3; F, PUB = collections.defaultdict(dict), collections.defaultdict(dict)

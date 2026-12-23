@@ -86,7 +86,7 @@
   sec.addEventListener("click", e => { const t = e.target.closest("[data-am]"), c = e.target.closest("[data-code]"), l = e.target.closest("[data-lemon]"); if (t) { tab = t.dataset.am; draw(); scrollTo(0, 0); } else if (c) openStock(c.dataset.code); else if (l) lemon(l.dataset.lemon); else if (e.target.closest("[data-re]")) { K = R = null; draw(); load(); } });
   // ── 종목 화면: 우리 점수 ──
   const RT = {}, card = async a => {
-    if (a.us || !/^\d{6}$/.test(a.code || "")) return; const c0 = $("sd-co"); if (!c0) return; let b = $("sd-rt"); if (!b) { b = document.createElement("div"); b.id = "sd-rt"; c0.before(b); }
+    if (a.us || !/^\d{6}$/.test(a.code || "")) return; const c0 = $("sd-co"); if (!c0) return; let b = $("sd-rt"); if (!b) { b = document.createElement("div"); b.id = "sd-rt"; b.style.order = 2; c0.before(b); }
     let x = RT[a.code]; if (!x) { try { x = RT[a.code] = await get("api/rating?q=" + a.code); } catch (e) { return; } } b = $("sd-rt"); if (!b || !SD.last || SD.last.code !== a.code) return; if (!x || x.none || x.score == null) { b.innerHTML = ""; return; }
     const mv = x.was == null ? "" : Math.abs(x.score - x.was) < 5 ? "한 달 전과 비슷합니다" : `한 달 전 ${Math.round(x.was)}점에서 ${x.score > x.was ? "올랐습니다" : "내렸습니다"}`;
     b.innerHTML = `<div class="card"><h2>우리 점수 <span class="tiny mut">${esc(x.date)}</span></h2><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">${Math.round(x.score)}<span style="font-size:16px">점</span></span><b style="font-size:17px">${esc(x.lab)}</b><span class="tiny mut">${mv}</span></div>
