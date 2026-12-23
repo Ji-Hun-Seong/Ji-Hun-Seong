@@ -417,9 +417,9 @@ def chart_data(it):
     fl = None
     if flows is not None and not flows.empty:
         fl = num(flows["frgn_eok"].reindex(d.index))
-    last, prev = d.iloc[-1], d.iloc[-2]
+    last = d.iloc[-1]
     return {"name": it["name"], "code": it["code"], "us": us, "src": src, "asof": f"{d.index[-1]:%Y-%m-%d}",
-            "close": float(last["close"]), "chg": float(last["close"] / prev["close"] - 1),
+            "close": float(last["close"]), "chg": day_chg(it["code"], us, d),
             "pctb": float(last["pctb"]), "bw": float(last["bw"]), "mfi": float(last["mfi"]),
             "buy": bool(r["buy"]), "checks": checks,
             "dates": [f"{t:%m-%d}" for t in d.index], "closeS": num(d["close"]), "upper": num(d["upper"]),
@@ -458,6 +458,37 @@ def chart_lookup(q):
     return out
 
 
+_base: dict = {}                                   # (코드, 날짜) → 거래소 기준가(전일 종가). 하루 동안 안 바뀜
+
+
+def krx_base(code, day):
+    """그날 등락률의 기준이 되는 거래소 전일 종가 (토스증권 화면과 같은 기준, 코스피·코스닥).
+       일봉의 전날 종가는 시간외 거래가 섞여 등락률이 다르게 나와서 따로 받음. 모르면 None"""
+    if (code, day) in _base:
+        return _base[code, day]
+    try:
+        import stock_info as si
+        b = si._get(f"{si.NAVER}/{code}/basic", timeout=5).json() or {}
+        close, diff = si.num(b.get("closePrice")), si.num(b.get("compareToPreviousClosePrice"))
+        if not close or diff is None or str(b.get("localTradedAt") or "")[:10] != day:
+            return None
+        if len(_base) > 3000:
+            _base.clear()
+        _base[code, day] = close - diff
+        return close - diff
+    except Exception as e:
+        print(f"기준가 실패 {code}: {type(e).__name__} {str(e)[:80]}", flush=True)
+        return None
+
+
+def day_chg(code, us, df):
+    """일봉 마지막 날의 등락률 — 한국은 거래소 전일 종가 기준, 기준가를 모르면 일봉끼리 비교"""
+    c = df["close"]
+    base = None if us else krx_base(code, f"{df.index[-1]:%Y-%m-%d}")
+    base = base or (float(c.iloc[-2]) if len(c) > 1 else None)
+    return float(c.iloc[-1]) / base - 1 if base else None
+
+
 def mini_chart(q, us_hint=False):
     """🖱️ 마우스 올렸을 때 미니 차트용 — 최근 3개월 종가만 (가볍게, 서버 캐시)"""
     import data_sources as ds
@@ -475,7 +506,7 @@ def mini_chart(q, us_hint=False):
         df, _ = chart_ohlcv(it["code"], bool(it.get("us")))
         c = df["close"].tail(64)
         return {"name": it["name"], "code": it["code"], "us": bool(it.get("us")), "asof": f"{c.index[-1]:%m-%d}",
-                "close": float(c.iloc[-1]), "chg": float(c.iloc[-1] / c.iloc[-2] - 1),
+                "close": float(c.iloc[-1]), "chg": day_chg(it["code"], bool(it.get("us")), df),
                 "closes": [round(float(v), 4) for v in c]}
     key = "mini:" + it["code"]
     out = cached(key, min(chart_ttl(), 300), build)
@@ -530,7 +561,7 @@ def _board_prices():
     import board
     import hero_db
     codes = [r[0] for r in hero_db.db().execute("SELECT code FROM stocks WHERE market='kr' AND active=1")]
-    return board.prices(api(), codes)
+    return board.prices(api(), codes, krx_base)
 
 
 def _safe_pick(k):
@@ -1245,7 +1276,14 @@ def stock_detail(q, us_hint=None):
         ex = ThreadPoolExecutor(1)
         fut = ex.submit(dart_long, it["corp_code"])
         ex.shutdown(wait=False)
-    out = cached_once(key, chart_ttl(), lambda: si.detail(it, us_px))
+    def build():
+        o = si.detail(it, us_px)
+        T = o.get("tech") if isinstance(o, dict) else None
+        base = krx_base(it["code"], str(o.get("asof"))[:10]) if T and T.get("close") and not it.get("us") else None
+        if base:
+            T["chg"] = T["close"] / base - 1
+        return o
+    out = cached_once(key, chart_ttl(), build)
     if isinstance(out, dict) and out.get("error") and not out.get("stale"):
         with _lock:
             _cache.pop(key, None)
@@ -1306,7 +1344,7 @@ def stock_quick(q, us_hint=None):
         df = chart_ohlcv(it["code"], True)[0] if us else si.kr_ohlcv(it["code"])
         c = df["close"]
         return si.clean({"name": it["name"], "code": it["code"], "us": us, "asof": f"{df.index[-1]:%Y-%m-%d}",
-                         "close": c.iloc[-1], "chg": c.iloc[-1] / c.iloc[-2] - 1 if len(c) > 1 else None,
+                         "close": c.iloc[-1], "chg": day_chg(it["code"], us, df),
                          "ohlc": si.ohlc(df, us)})
     key = "quick:" + it["code"]
     out = cached_once(key, chart_ttl(), build)
@@ -1485,6 +1523,8 @@ class H(BaseHTTPRequestHandler):
                     istoday = t_[0] == bot.now().strftime("%Y-%m-%d") or not code.isdigit()
                     day0 = {"open": t_[1], "high": t_[2], "low": t_[3], "vol": t_[5], "prev": (cs[-2][4] if len(cs) > 1 else None) if istoday else t_[4],
                             "today": istoday}
+                    if istoday and code.isdigit():
+                        day0["prev"] = krx_base(code, t_[0]) or day0["prev"]
             except Exception:
                 pass
             snap["day"] = day0

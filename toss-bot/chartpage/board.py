@@ -12,7 +12,7 @@ import os
 import threading
 import urllib.request
 
-URL = "https://data-dbg.krx.co.kr/svc/apis/sto/"
+URL = "https://data-dbg.krx.co.kr/svc/apis/sto/stk_bydd_trd"
 FIN = ["roe", "roe3", "opm", "npm", "dr", "cr", "payout", "rev_g", "op_g", "ni_g", "eg", "streak", "psr", "fcfy"]
 COLS = ["c", "n", "ind", "mc", "per", "pbr", "dy", "r5"] + FIN + ["total", "value", "growth", "style", "grade", "vg", "gg",
         "buf", "lyn", "ok", "rev5", "cat", "why", "bad", "held"]
@@ -40,20 +40,13 @@ _lock = threading.Lock()
 
 
 def krx_close(day: str) -> dict:
-    """그날 코스피·코스닥 전 종목 종가. 아직 안 올라왔으면 빈 값(기억하지 않음)"""
+    """그날 코스피 전 종목 종가. 아직 안 올라왔으면 빈 값(기억하지 않음)"""
     with _lock:
         if day in _days:
             return _days[day]
-        L = []
-        for part in ("stk_bydd_trd", "ksq_bydd_trd"):     # 후보에 코스닥 종목도 조금 섞여 있음 (보유·대표 종목)
-            r = urllib.request.Request(f"{URL}{part}?basDd={day}", headers={"AUTH_KEY": os.environ.get("KRX_API_KEY", "").strip(), "User-Agent": "toss-bot"})
-            try:
-                with urllib.request.urlopen(r, timeout=20) as f:
-                    L += json.loads(f.read().decode("utf-8", "replace")).get("OutBlock_1") or []
-            except Exception as e:
-                if part == "stk_bydd_trd":
-                    raise
-                print(f"KRX 코스닥 종가 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
+        r = urllib.request.Request(f"{URL}?basDd={day}", headers={"AUTH_KEY": os.environ.get("KRX_API_KEY", "").strip(), "User-Agent": "toss-bot"})
+        with urllib.request.urlopen(r, timeout=20) as f:
+            L = json.loads(f.read().decode("utf-8", "replace")).get("OutBlock_1") or []
         out = {x["ISU_CD"]: float(x["TDD_CLSPRC"]) for x in L if x.get("TDD_CLSPRC") not in (None, "", "-")}
         if out:
             _days[day] = out
@@ -62,7 +55,7 @@ def krx_close(day: str) -> dict:
         return out
 
 
-def prices(api, codes: list[str]) -> dict:
+def prices(api, codes: list[str], base=None) -> dict:
     """{"at": 가장 늦은 체결 시각, "px": {코드: [현재가, 등락률%]}} — 전일 종가를 모르면 등락률은 null (추측하지 않음)"""
     P = api.prices(codes)
     j = api.index_candles("KOSPI", 8)                # 거래일 달력 대신: 지수 일봉이 있는 날 = 거래일
@@ -81,6 +74,8 @@ def prices(api, codes: list[str]) -> dict:
                 print(f"KRX 전일 종가 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
                 prev[d] = {}
         c = prev[d].get(p["symbol"])
+        if not c and prev[d] and base and d == days[-1]:   # 코스닥처럼 거래소 파일에 없는 몇 종목만 따로
+            c = base(p["symbol"], d)
         r = round((last / c - 1) * 100, 2) if c else None
         out[p["symbol"]] = [last, r if r is not None and abs(r) <= 30.5 else None]   # 가격제한폭 밖 = 액면분할 등 → 비움
         at = max(at, ts)
