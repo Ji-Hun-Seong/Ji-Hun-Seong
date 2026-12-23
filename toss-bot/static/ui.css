@@ -110,3 +110,6 @@ nav button.act svg{stroke-width:2.2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body:has(#t-chart.act) #hs{visibility:hidden}
 @media(max-width:899px){.rkt th,.rkt td{padding-left:4px!important;padding-right:4px!important}.rkt .eb{width:56px!important;min-width:0!important}}
+
+/* 종목을 연 뒤에는 최근 검색을 한 줄로 */
+@media (max-width:899px){#t-chart:has(.sdp) #c-recent{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}#t-chart:has(.sdp) #c-recent::-webkit-scrollbar{display:none}#t-chart:has(.sdp) #c-recent>*{flex:none}#t-chart:has(.sdp) #c-recent .rclr{display:none}}

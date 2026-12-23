@@ -56,7 +56,7 @@ def shares(codes):
     json.dump({"d": dt.date.today().isoformat(), "s": S}, open(p, "w")); return S
 
 
-PR = {}
+PR = {}; ODD = set()      # 자회사의 남의 몫이 커서 요약 재무로는 "싸다"를 잴 수 없는 지주회사들
 
 
 def prefs():
@@ -82,6 +82,25 @@ def prefs():
     J = {b: round(1 + v / V[b], 4) for b, v in add.items()}
     if len(V) > 1500: json.dump(J, open(p, "w"))
     return J
+
+
+def vals(SH, most=500):
+    """주당 이익·주당 자산(네이버: 주주 몫만, 자기 주식 뺌) — 한 달마다, 주식 수가 바뀌면 바로 다시.
+       DART 요약에는 자회사의 남의 몫이 섞여 있어 지주회사 PER·PBR이 실제보다 훨씬 싸게 나옴(한화 0.12배 → 0.58배). 화면 표시에만 쓰고 점수는 검증한 방식 그대로"""
+    import requests
+    p = os.path.expanduser("~/atlas-db/val.json"); V = json.load(open(p)) if os.path.exists(p) else {}; now, k, bad = time.time(), 0, 0; s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0"
+    for c in sorted((c for c in SH if c.endswith("0")), key=lambda c: V.get(c, [0, 0, 0])[2]):
+        v = V.get(c)
+        if v and now - v[2] < 25 * 86400 and abs(SH[c] / (v[3] or 1) - 1) < .05: continue
+        if k >= most or bad > 15: break
+        try:
+            j = s.get(f"https://m.stock.naver.com/api/stock/{c}/integration", timeout=8).json(); t = {x.get("code"): _n(str(x.get("value") or "").rstrip("원배").strip()) for x in j.get("totalInfos") or []}; V[c] = [t.get("eps"), t.get("bps"), round(now), SH[c]]; k += 1
+        except Exception: bad += 1
+        time.sleep(.12)
+    if k:
+        with open(p + ".tmp", "w") as f: json.dump(V, f)
+        os.replace(p + ".tmp", p)
+    return V
 
 
 def prices(a, codes):
@@ -137,8 +156,8 @@ def score(px, F, PUB, SH, mk, ago=0):
             x = f.get((yy, rp, k)); z = 0 if rp == "11013" else f.get((yy, PREV[rp], k)); return None if x is None or z is None else x - z
         net, op, rev, op0, rev0 = ttm("net", y), ttm("op", y), ttm("rev", y), ttm("op", y - 1), ttm("rev", y - 1); eq, ast, db, cs, cs0 = g("eq"), g("ast"), g("debt"), g("cs"), g("cs", y - 1); q1, q0 = qtr("op", y), qtr("op", y - 1)
         W = cl[n - 251:n]; r = [b / a - 1 for a, b in zip(W[-61:], W[-60:])]; m = sum(r) / len(r)
-        D = lambda a, b: a / b if a is not None and b and b > 0 else None
-        for k, v in (("ep", D(net, cap)), ("op", D(op, cap)), ("bp", D(eq, cap)), ("sp", D(rev, cap)), ("roa", D(op, ast)), ("roe", D(net, eq)), ("gop", D(None if None in (op, op0) else op - op0, ast)), ("gq", D(None if None in (q1, q0) else q1 - q0, ast)), ("grev", (D(rev, rev0) or 0) - 1 if rev and rev0 and rev0 > 0 else None),
+        D = lambda a, b: a / b if a is not None and b and b > 0 else None; cap_ = None if c in ODD or eq and 0 < eq < cap / 300 else cap      # 달러로 공시하는 회사(두산밥캣)는 원화 시가총액과 견줄 수 없음
+        for k, v in (("ep", D(net, cap_)), ("op", D(op, cap_)), ("bp", D(eq, cap_)), ("sp", D(rev, cap_)), ("roa", D(op, ast)), ("roe", D(net, eq)), ("gop", D(None if None in (op, op0) else op - op0, ast)), ("gq", D(None if None in (q1, q0) else q1 - q0, ast)), ("grev", (D(rev, rev0) or 0) - 1 if rev and rev0 and rev0 > 0 else None),
                      ("m12", W[-21] / W[0] - 1), ("hi", last / max(W)), ("lv", -math.sqrt(sum((x - m) ** 2 for x in r) / len(r))), ("ld", None if not eq or eq <= 0 or db is None else -db / eq), ("nd", -min(1, cs / cs0 - 1) if cs and cs0 else None)): R[k][c] = v
         info[c] = {"d": d, "m1": round(last / W[-21] - 1, 4), "per": round(cap / net, 1) if net and net > 0 else None, "pbr": round(cap / eq, 2) if eq and eq > 0 else None, "roe": round(net / eq * 100, 1) if net is not None and eq and eq > 0 else None, "opg": round((op / op0 - 1) * 100) if op and op0 and op0 > 0 else None, "rg": round((rev / rev0 - 1) * 100, 1) if rev and rev0 and rev0 > 0 else None, "loss": bool(net is not None and net < 0),
                    "hi": round(last / max(W) * 100), "m12": round((last / W[0] - 1) * 100), "dr": round(db / eq * 100) if db is not None and eq and eq > 0 else None, "iss": round((cs / cs0 - 1) * 100) if cs and cs0 else None, "g": None if None in (op, op0) or not ast else round((op - op0) / ast * 100, 1), "rep": f"{y}년 " + {"11013": "1분기", "11012": "2분기", "11014": "3분기", "11011": "사업보고서"}[rp]}
@@ -194,6 +213,14 @@ def run():
     PUB = {c: [(p, y * 10000 + END[rp], y, rp) for (y, rp), p in v.items()] for c, v in PUB.items()}
     a = sqlite3.connect(f"file:{ADB}?mode=ro", uri=True); NM = {c: (nm, m) for c, nm, m in a.execute("SELECT code,name,market FROM stock")}; px, last = prices(a, [c for c in F if c in NM])
     SH = shares(sorted(px)); mk = {c: m for c, (_, m) in NM.items()}; S, I = score(px, F, PUB, SH, mk); S0, _ = score(px, F, PUB, SH, mk, 20)
+    try: V = vals({c: SH[c] for c in I if SH.get(c)})
+    except Exception as e: V = {}; print("주당 값", type(e).__name__)
+    ODD.update(c for c, i in I.items() if i["pbr"] and (V.get(c) or [0, 0])[1] and px[c][1][-1] / V[c][1] / i["pbr"] > 1.8)
+    if ODD: S, I = score(px, F, PUB, SH, mk); S0, _ = score(px, F, PUB, SH, mk, 20); print("싸다를 뺀 회사", len(ODD))
+    for c, i in I.items():
+        e, b = (V.get(c) or [None, None])[:2]; q = px[c][1][-1]
+        if e: i["per"] = round(q / e, 1) if e > 0 else None
+        if b and b > 0: i["pbr"] = round(q / b, 2)
     A = {}
     for c, (s, p) in S.items():
         g, b = why(p, I[c]); A[c] = {"name": NM[c][0], "mk": NM[c][1], "score": round(s, 1), "was": round(S0[c][0], 1) if c in S0 else None, "lab": next(t for x, t in LAB if s >= x), "p": [None if x is None else round(x * 100) for x in p], "good": g, "bad": b, **{k: I[c][k] for k in ("m1", "per", "pbr", "roe", "rep")}}
