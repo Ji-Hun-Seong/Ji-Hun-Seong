@@ -1905,6 +1905,13 @@ class H(BaseHTTPRequestHandler):
             try:
                 import dividend
                 out = dividend.upcoming()
+                try:                                  # 공시에 적힌 시가배당률은 공시할 때 주가 기준이라, 그 뒤 오른 회사는 부풀려져 보임 → 지금 주가로
+                    import rating
+                    px = {r["c"]: r["p"] for r in rating.screen_data()["rows"]}
+                    for x in out["items"]:
+                        if x.get("dps") and px.get(x["code"]): x["yield"] = round(x["dps"] / px[x["code"]] * 100, 2)
+                    out["items"].sort(key=lambda i: (i["buy_by"], -(i.get("yield") or 0)))
+                except Exception as e: print("배당 수익률", type(e).__name__, flush=True)
             except Exception as e:
                 out = {"items": [], "error": f"{type(e).__name__}: {str(e)[:200]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")

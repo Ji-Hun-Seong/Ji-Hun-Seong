@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Invest Atlas</title>
 <script src="kchart.js?v=20261105c"></script>
-<script src="board.js?v=20261224zj"></script>
+<script src="board.js?v=20261224zk"></script>
 <script src="icons.js?v=20261112b" defer></script>
 <script defer src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
@@ -329,7 +329,7 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=20261224zj">
+<link rel="stylesheet" href="ui.css?v=20261224zk">
 </head>
 <body>
 <header><h1>Invest Atlas</h1><span><button class="thbtn" id="mktBtn" title="한국·미국 바꾸기" style="display:none">🇰🇷 한국</button><button class="thbtn" id="thBtn" title="화면 테마">🌓 자동</button><span id="mode" class="badge">…</span></span></header>
@@ -974,7 +974,7 @@ function dvmItems(win) {
   return DVM.sort === "yield" ? xs.slice().sort((a, b) => (b.yield || 0) - (a.yield || 0)) : xs;
 }
 const dvmRow = (x, add) => `<div class="srow small"><span data-stock="${esc(x.name)}" style="flex:1;min-width:0"><b>${esc(x.name)}</b> <span class="tiny mut">${esc(x.slot_name || "")}</span> ${dvTag(x.status)}<br>
-    <span class="tiny mut">${x.dps != null ? "1주 " + fmtN(x.dps) + "원" : "금액 미정"}${x.yield != null ? " · 시가배당률 " + fmtN(x.yield, 1) + "%" : ""} · 기준일 ${dvD(x.record)}${x.pay ? " · 지급 " + dvD(x.pay) : ""}</span></span>
+    <span class="tiny mut">${x.dps != null ? "1주 " + fmtN(x.dps) + "원" : "금액 미정"}${x.yield != null ? " · 지금 주가의 " + fmtN(x.yield, 1) + "%" : ""} · 기준일 ${dvD(x.record)}${x.pay ? " · 지급 " + dvD(x.pay) : ""}</span></span>
   <span style="text-align:right;white-space:nowrap;margin-left:8px"><b class="${x.days_left <= 7 ? "dvhot" : ""}">${dvDW(x.buy_by)}까지</b> <span class="tiny mut">D-${x.days_left}</span>${add ? `<br><button class="more" style="padding:2px 0 0" data-dvadd="${x.code}" data-n="${esc(x.name)}">${(DV.list || []).some(s => s.code === x.code) ? "담김" : "+ 담기"}</button>` : ""}</span></div>`;
 function dvmRender() {
   const el = $("dv-mkt"); if (!el) return;
@@ -2880,25 +2880,25 @@ document.addEventListener("click", e => {
   addEventListener("scroll", () => box.classList.remove("on"), {passive: true});
 })();
 </script>
-<script src="ui.js?v=20261224zj"></script>
-<script src="play.js?v=20261224zj"></script>
-<script src="co.js?v=20261224zj"></script>
-<script src="learn.js?v=20261224zj"></script>
-<script src="sig.js?v=20261224zj"></script>
-<script src="am.js?v=20261224zj"></script>
-<script src="cmp.js?v=20261224zj"></script>
-<script src="scr.js?v=20261224zj"></script>
-<script src="flow.js?v=20261224zj"></script>
-<script src="cal.js?v=20261224zj"></script>
-<script src="home.js?v=20261224zj"></script>
-<script src="brief.js?v=20261224zj"></script>
-<script src="watch.js?v=20261224zj"></script>
-<script src="map.js?v=20261224zj"></script>
-<script src="close.js?v=20261224zj"></script>
-<script src="acct.js?v=20261224zj"></script>
-<script src="shome.js?v=20261224zj"></script>
-<script src="mock.js?v=20261224zj"></script>
-<script src="filing.js?v=20261224zj"></script>
-<script src="notable.js?v=20261224zj"></script>
+<script src="ui.js?v=20261224zk"></script>
+<script src="play.js?v=20261224zk"></script>
+<script src="co.js?v=20261224zk"></script>
+<script src="learn.js?v=20261224zk"></script>
+<script src="sig.js?v=20261224zk"></script>
+<script src="am.js?v=20261224zk"></script>
+<script src="cmp.js?v=20261224zk"></script>
+<script src="scr.js?v=20261224zk"></script>
+<script src="flow.js?v=20261224zk"></script>
+<script src="cal.js?v=20261224zk"></script>
+<script src="home.js?v=20261224zk"></script>
+<script src="brief.js?v=20261224zk"></script>
+<script src="watch.js?v=20261224zk"></script>
+<script src="map.js?v=20261224zk"></script>
+<script src="close.js?v=20261224zk"></script>
+<script src="acct.js?v=20261224zk"></script>
+<script src="shome.js?v=20261224zk"></script>
+<script src="mock.js?v=20261224zk"></script>
+<script src="filing.js?v=20261224zk"></script>
+<script src="notable.js?v=20261224zk"></script>
 </body>
 </html>
