@@ -11,6 +11,7 @@ dart_fin.py — DART 전자공시 재무제표 '최대치' (대시보드 종목 
 """
 from __future__ import annotations
 
+import math
 import datetime as dt
 import json
 import os
@@ -247,6 +248,32 @@ def statements(periods: list[tuple[str, list, str]]) -> dict:
     return out
 
 
+def per_share(net, own_net, eq, own_eq, eps):
+    """해마다의 주식 수를 지금 기준으로 맞춤 — 주가는 액면분할·무상증자가 반영된 값인데 옛 주당 이익은 그때 주식 수 기준이라, 그대로 나누면 삼성전자 2016년 PER이 0.2배로 나옴.
+       모든 목록은 최신 → 과거. 돌려줌: (주당 이익, 주당 자산, 그해 주식 1주가 지금 몇 주인가)"""
+    n = len(eps); part = [o / e for o, e in zip(own_eq, eq) if o and e and e > 0]; thin = bool(part) and min(part) < .95      # 자회사에 남의 몫이 큰 회사
+    E = [o if o is not None else None if thin else e for o, e in zip(own_eq, eq)]; N = [o if o is not None else None if thin else x for o, x in zip(own_net, net)]
+    S = [x * 1e8 / e if x and e and x * e > 0 else None for x, e in zip(N, eps)]; T = [x * 1e8 / e if x and e and x * e > 0 else None for x, e in zip(net, eps)]; F = [1.0] * n; f, last = 1.0, None
+    for i in range(n):                                       # 분할 찾기는 모든 해에 있는 전체 이익으로 (T), 주식 수의 크기는 주주 몫으로 (S)
+        if T[i]:
+            U = S if last is not None and S[last] and S[i] else T; q = U[last] / U[i] if last is not None else 1; b = max(q, 1 / q)
+            if b > 1.8:
+                g = eq[last] / eq[i] if eq[last] and eq[i] and eq[i] > 0 else 1; nx = next((W[j] / W[i] for W in (U, T) for j in range(i + 1, n) if W[j]), None)
+                nice = min((2, 2.5, 3, 4, 5, 8, 10, 20, 25, 50, 100), key=lambda k: abs(math.log(b / k)))
+                if b > (3.5 if thin else 1.8) and abs(math.log(b / nice)) < .16 and .5 < g < max(1.7, b / 2) and (nx is None or .4 < nx < 2.2): f *= nice if q > 1 else 1 / nice; last = i      # 자본은 그대로인데 주식 수만 몇 배 = 분할
+            else: last = i                                   # 한 해만 튄 값(잘못 적힌 주당 이익)은 다음 해와 견주는 기준으로 쓰지 않음
+        F[i] = f
+    A = [s * k if s else None for s, k in zip(S, F)]; ok = []
+    for i in range(n):
+        w = sorted(x for x in A[max(0, i - 2):i + 3] if x); ok.append(bool(A[i]) and len(w) > 0 and .7 < A[i] / w[len(w) // 2] < 1.45)
+    good = [i for i in range(n) if ok[i]]
+    def near(i):
+        j = min(good, key=lambda j: abs(j - i), default=None); return A[j] if j is not None and abs(j - i) <= 2 else None
+    C = [A[i] if ok[i] else near(i) for i in range(n)]
+    P = [None if e is None else round(e / k) if ok[i] or N[i] is None or not C[i] else round(N[i] * 1e8 / C[i]) for i, (e, k) in enumerate(zip(eps, F))]
+    return P, [round(x * 1e8 / c) if x is not None and c else None for x, c in zip(E, C)], F
+
+
 def build(corp: str, closes: dict | None = None) -> dict:
     """closes = {"2024": 그해 마지막 종가, ...} (PER·PBR·배당수익률 계산용, 없어도 됨)"""
     if not _key():
@@ -330,13 +357,18 @@ def build(corp: str, closes: dict | None = None) -> dict:
         "EPS": [eps.get(l) for l in labels], "DPS": [dps.get(l) for l in labels], "배당성향": [payout.get(l) for l in labels],
     }
     # 주식 수 ≈ 지배순이익 / EPS → BPS, 그해 말 종가로 PER·PBR·배당수익률
-    shares = [None if (n is None or e in (None, 0)) else n * 1e8 / e for n, e in zip(ni_owner, m["EPS"])]
-    m["BPS"] = [None if (q is None or s in (None, 0)) else round(q * 1e8 / s) for q, s in zip(eq_owner, shares)]
+    m["EPS"], m["BPS"], fac = per_share(K["당기순이익"], K["지배순이익"], K["자본총계"], K["지배자본"], m["EPS"])
+    m["DPS"] = [None if d is None else round(d / f, 1) for d, f in zip(m["DPS"], fac)]
     if closes:
         px = [closes.get(l) for l in labels]
         m["연말 주가"] = px
         m["PER"] = [None if (p is None or e in (None, 0) or e < 0) else round(p / e, 2) for p, e in zip(px, m["EPS"])]
         m["PBR"] = [None if (p is None or b in (None, 0)) else round(p / b, 2) for p, b in zip(px, m["BPS"])]
+        z = None                                             # 이웃한 해와 6배 넘게 다르면 주식 수를 잘못 짚은 것 → 틀린 값 대신 비움
+        for i, b in enumerate(m["PBR"]):
+            if b and z and not 1 / 6 < b / z < 6: m["PBR"][i] = None
+            elif b: z = b
+        m["PER"] = [None if x is not None and x < .3 else x for x in m["PER"]]
         m["배당수익률"] = [None if (p in (None, 0) or d is None) else round(d / p * 100, 2) for p, d in zip(px, m["DPS"])]
     else:
         m["배당수익률"] = [yld_rep.get(l) for l in labels]
