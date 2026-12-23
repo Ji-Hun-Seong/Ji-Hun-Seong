@@ -75,6 +75,26 @@ TICK = [("KOSPI", "코스피", 2), ("KOSDAQ", "코스닥", 2), (".IXIC", "나스
         ("USDKRW", "달러 환율", 2), ("TNX", "미국 10년 금리(%)", 2), ("CL", "WTI 유가", 2), ("GC", "국제 금", 1), ("BTC", "비트코인", 0)]
 
 
+_br = {"t": 0, "d": {}}
+
+
+def breadth() -> dict:
+    """거래소 전체의 오른·내린 종목 수와 외국인·기관·개인이 산 금액(억원). 장중 1분, 그 밖에는 10분마다"""
+    import requests, datetime as dt
+    n = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))); hold = 60 if n.weekday() < 5 and 9 <= n.hour < 16 else 600
+    if time.time() - _br["t"] < hold and _br["d"]:
+        return _br["d"]
+    f = lambda v: int(float(str(v or 0).replace(",", "").replace("+", ""))); d = {}
+    for k in ("KOSPI", "KOSDAQ"):
+        j = requests.get(f"https://m.stock.naver.com/api/index/{k}/integration", headers={"User-Agent": "Mozilla/5.0"}, timeout=8).json()
+        u, t = j.get("upDownStockInfo") or {}, j.get("dealTrendInfo") or {}; b = str(t.get("bizdate") or "")
+        if not u or len(b) != 8:
+            return _br["d"]
+        d[k] = {"date": f"{b[:4]}-{b[4:6]}-{b[6:]}", "up": f(u.get("riseCount")), "dn": f(u.get("fallCount")), "flat": f(u.get("steadyCount")), "f": f(t.get("foreignValue")), "o": f(t.get("institutionalValue")), "p": f(t.get("personalValue"))}
+    _br.update(t=time.time(), d=d)
+    return d
+
+
 def ticker() -> dict:
     M = "https://api.stock.naver.com/marketindex/"
     P = "https://polling.finance.naver.com/api/realtime/"

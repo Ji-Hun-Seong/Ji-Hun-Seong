@@ -1,0 +1,34 @@
+// 지금 장은 어떤가 / 오늘 장, 어땠나 — 거래일 9시부터 자정까지, 쉬는 날은 하루 종일 (지난 거래일). 지수만 보면 놓치는 것: 오른 종목 수, 누가 끌었나, 업종
+(function () {
+  const H = $("hm"); if (!H) return; const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])), sg = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + "%", col = v => v > 0 ? "up" : v < 0 ? "dn" : "", n0 = v => v.toLocaleString("ko-KR");
+  const k = new Date(Date.now() + 324e5), hr = k.getUTCHours() + k.getUTCMinutes() / 60, wd = k.getUTCDay(), day = k.toISOString().slice(0, 10), E = window.cal_ || [], rest = !wd || wd === 6 || E.some(e => e.d === day && e.k === "휴장" && e.t.includes("한국") && e.t.includes("쉼")), force = location.hash === "#close";
+  if (!force && !rest && hr < 9.05) return;
+  document.head.insertAdjacentHTML("beforeend", `<style>
+#hm-e{order:0}#hm-e .c1{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.5;margin:10px 0 14px}#hm-e .bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden}#hm-e .bar i{display:block}#hm-e .bl{display:flex;justify-content:space-between;font-size:13.5px;margin-top:7px;font-variant-numeric:tabular-nums}
+#hm-e .ix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}#hm-e .ix span{display:block;color:var(--sub);font-size:13px}#hm-e .ix b{font-size:21px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#hm-e dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:18px 0 0;font-size:15px;line-height:1.55}#hm-e dt{color:var(--sub);font-size:13.5px;padding-top:1px;white-space:nowrap}#hm-e dd{margin:0}#hm-e dd button{border:0;background:none;color:inherit;font:inherit;font-weight:650;padding:0;cursor:pointer}#hm-e dd span{font-variant-numeric:tabular-nums}@media(max-width:600px){#hm-e dt{white-space:normal;width:84px;word-break:keep-all}}</style>`);
+  const J = async u => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  let z = null;
+  async function go() {
+    const [T, S, B, F, A] = await Promise.all([J("api/ticker"), J("api/screen"), J("api/board-px?m=kr"), J("api/flow"), J("api/breadth")]); if (!S || !S.rows || !B || !B.px || !A || !A.KOSPI || !A.KOSDAQ) return; const at = A.KOSPI.date; if (!force && !rest && at !== day) return;
+    const g = q => ((T || {}).items || []).find(x => x.k === q), R = S.rows.map(r => ({...r, v: (B.px[r.c] || [])[1]})).filter(r => r.v != null && r.cap); if (R.length < 100) return;
+    const all = k => A.KOSPI[k] + A.KOSDAQ[k], up = all("up"), dn = all("dn"), z0 = all("flat"), N = up + dn + z0 || 1, on = at === day && (new Date(Date.now() + 324e5)).getUTCHours() * 60 + (new Date(Date.now() + 324e5)).getUTCMinutes() < 940, ks = g("KOSPI"), kq = g("KOSDAQ"), i = ks ? ks.r : 0, wide = A.KOSPI.up / (A.KOSPI.up + A.KOSPI.dn || 1);
+    const q = i > .15 ? (wide < .45 ? 0 : wide > .65 ? 1 : 2) : i < -.15 ? (wide > .55 ? 3 : wide < .35 ? 4 : 5) : 6, say = (on ? [
+      "코스피는 오르지만 내리는 종목이 더 많습니다. 큰 회사 몇 곳이 끌어올리고 있습니다.", "코스피 종목 대부분이 함께 오르고 있습니다.", "코스피가 오르고 있습니다. 오르는 종목과 내리는 종목이 섞여 있습니다.",
+      "코스피는 내리지만 오르는 종목이 더 많습니다. 큰 회사 몇 곳이 끌어내리고 있습니다.", "코스피 종목 대부분이 함께 내리고 있습니다.", "코스피가 내리고 있습니다. 오르는 종목과 내리는 종목이 섞여 있습니다.", "코스피는 거의 제자리입니다."] : [
+      "코스피는 올랐지만 내린 종목이 더 많았습니다. 큰 회사 몇 곳이 끌어올린 날입니다.", "코스피 종목 대부분이 함께 올랐습니다.", "코스피가 올랐고, 오른 종목과 내린 종목이 섞여 있었습니다.",
+      "코스피는 내렸지만 오른 종목이 더 많았습니다. 큰 회사 몇 곳이 끌어내린 날입니다.", "코스피 종목 대부분이 함께 내렸습니다.", "코스피가 내렸고, 오른 종목과 내린 종목이 섞여 있었습니다.", "코스피는 거의 제자리였습니다."])[q] + (kq && Math.abs(i) > .15 && Math.abs(kq.r) > .15 && kq.r * i < 0 ? ` 코스닥은 ${kq.r > 0 ? (on ? "오르고 있습니다." : "올랐습니다.") : (on ? "내리고 있습니다." : "내렸습니다.")}` : "");
+    const K = R.filter(r => r.m === "코스피").map(r => ({...r, w: r.cap * r.v})), top = K.slice().sort((a, b) => b.w - a.w).filter(r => r.w > 0).slice(0, 3), bot = K.slice().sort((a, b) => a.w - b.w).filter(r => r.w < 0).slice(0, 3), G = {};
+    if (window.ind_) R.slice().sort((a, b) => b.cap - a.cap).slice(0, 300).forEach(r => { const t = window.ind_(r); if (t === "그 밖" || t === "지주회사") return; const q = G[t] = G[t] || {n: 0, c: 0, s: 0}; q.n++; q.c += r.cap; q.s += r.cap * r.v; });
+    const I = Object.entries(G).filter(([, q]) => q.n >= 4).map(([t, q]) => ({t, v: q.s / q.c})).sort((a, b) => b.v - a.v), L = (a, f) => a.map(f).join(", "), nm = r => `<button data-code="${r.c}">${esc(r.n)}</button> <span class="${col(r.v)}">${sg(r.v)}</span>`, it = x => `${esc(x.t)} <span class="${col(x.v)}">${sg(x.v)}</span>`, D = [];
+    if (top.length) D.push([on ? "코스피를 올리는 종목" : "코스피를 올린 종목", L(top, nm)]); if (bot.length) D.push([on ? "코스피를 내리는 종목" : "코스피를 내린 종목", L(bot, nm)]);
+    if (I.length > 5) { const a = I.slice(0, 3).filter(x => x.v > 0), b = I.slice(-3).reverse().filter(x => x.v < 0); if (a.length) D.push(["많이 오른 업종", L(a, it)]); if (b.length) D.push(["많이 내린 업종", L(b, it)]); }
+    const won = v => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 1e4 ? (Math.abs(v) / 1e4).toFixed(1) + "조원" : n0(Math.abs(v)) + "억원"), W = [["외국인", "f"], ["기관", "o"], ["개인", "p"]].map(([n, q]) => { const v = all(q); return `${n} <span class="${col(v)}">${won(v)}</span>`; }); if (A.KOSPI.f != null) D.push(["누가 샀나", W.join(", ")]); if (F && F.date === at) { const X = F.rows.filter(r => r.f[0] > 0 && r.o[0] > 0).sort((a, b) => b.f[0] + b.o[0] - a.f[0] - a.o[0]).slice(0, 4); if (X.length) D.push(["외국인·기관이 함께 산 종목", L(X, r => `<button data-code="${r.c}">${esc(r.n)}</button>`)]); }
+    if (!z) { z = document.createElement("div"); z.className = "card w"; z.id = "hm-e"; (H.querySelector(".hL") || H).prepend(z); z.onclick = e => { const c = e.target.closest("[data-code]"); if (c) openStock(c.dataset.code); else if (e.target.closest("[data-map]")) { document.querySelector('nav button[data-t="scan"]').click(); setTimeout(() => $("mp") && $("mp").scrollIntoView({behavior: "smooth"}), 500); } }; }
+    const w = x => x / N * 100;
+    z.innerHTML = `<h2>${on ? "지금 장은 어떤가" : at === day ? "오늘 장, 어땠나" : `${+at.slice(5, 7)}월 ${+at.slice(8)}일 장, 어땠나`}</h2><p class="c1">${say}</p><div class="ix">${[["코스피", ks], ["코스닥", kq]].map(([a, x]) => x ? `<div><span>${a}</span><b class="${col(x.r)}">${sg(x.r, 2)}</b></div>` : "").join("")}</div>
+      <div class="bar" role="img" aria-label="오른 종목 ${up}개, 그대로 ${z0}개, 내린 종목 ${dn}개"><i style="width:${w(up)}%;background:var(--up)"></i><i style="width:${w(z0)}%;background:var(--line)"></i><i style="width:${w(dn)}%;background:var(--dn)"></i></div><div class="bl"><span class="up">오른 종목 ${n0(up)}</span><span class="dn">내린 종목 ${n0(dn)}</span></div>
+      <dl>${D.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><button class="more" data-map style="margin-top:14px">시장 지도로 보기</button>`;
+  }
+  setTimeout(go, 600); setInterval(() => { if (!document.hidden && $("t-home").classList.contains("act")) go(); }, 90000);
+})();

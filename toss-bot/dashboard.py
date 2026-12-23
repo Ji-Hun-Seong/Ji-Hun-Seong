@@ -1439,6 +1439,16 @@ def study_terms():
     return _terms["v"]
 
 
+def _due(p, n):
+    """저녁 8시 자료가 아직 반영되지 않았나 — 저녁 8시부터 아침 7시 사이에만 새로 만듦 (파일이 없으면 바로)"""
+    if not os.path.exists(p):
+        return True
+    last = n.replace(hour=20, minute=0, second=0, microsecond=0)
+    if n < last:
+        last -= dt.timedelta(days=1)
+    return os.path.getmtime(p) < last.timestamp() and (n.hour >= 20 or n.hour < 7)
+
+
 def atlas_loop():
     """통합 자료실에 새 공시·뉴스·리포트를 30분마다 이어 붙임 — 메모리를 나눠 쓰지 않게 따로 띄워 끝나면 사라짐"""
     time.sleep(90)
@@ -1449,7 +1459,7 @@ def atlas_loop():
             print(f"자료실 갱신 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
         try:                                                 # 새 평가: 하루 한 번 (가격이 다 모인 밤이나 장 시작 전)
             p, n = os.path.join(HERE, "state", "screen.json"), dt.datetime.now(dt.timezone(dt.timedelta(hours=9))); age = time.time() - os.path.getmtime(p) if os.path.exists(p) else 9e9
-            if age > 9e8 or age > 20 * 3600 and (n.hour >= 20 or n.hour < 7):
+            if _due(p, n):
                 subprocess.run(["ionice", "-c3", "nice", "-n", "12", sys.executable, os.path.join(HERE, "chartpage", "rating.py"), "run"], timeout=1200, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception as e:
             print(f"평가 갱신 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
@@ -1461,7 +1471,7 @@ def atlas_loop():
             print(f"가상 기록 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
         try:                                                 # 외국인·기관 매매: 하루 한 번, 저녁 8시 뒤 (그날 집계가 끝난 다음)
             p = os.path.join(HERE, "state", "flow.json"); age = time.time() - os.path.getmtime(p) if os.path.exists(p) else 9e9
-            if age > 9e8 or age > 20 * 3600 and (n.hour >= 20 or n.hour < 7):
+            if _due(p, n):
                 subprocess.run(["ionice", "-c3", "nice", "-n", "12", sys.executable, os.path.join(HERE, "chartpage", "flow.py"), "run"], timeout=1200, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception as e:
             print(f"매매 동향 갱신 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
@@ -1719,6 +1729,9 @@ class H(BaseHTTPRequestHandler):
                 import board
                 cs = sorted({c for c in q.get("c", "").split(",") if re.fullmatch(r"[0-9A-Z]{6}", c)})[:60]
                 return J(cached("quotes:" + ",".join(cs), 15, lambda: {"px": board.prices(api(), cs, krx_base)}) if cs else {"px": {}})
+            if path == "/api/breadth":
+                import live
+                return J(live.breadth())
             if path == "/api/lab":
                 import paperlab
                 return J(paperlab.data())
@@ -1777,7 +1790,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/screen", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/screen", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:
