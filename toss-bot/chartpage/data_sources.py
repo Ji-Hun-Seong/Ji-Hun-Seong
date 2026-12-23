@@ -199,10 +199,25 @@ US_KO = {
     "PINS": "핀터레스트", "EA": "일렉트로닉 아츠", "TTWO": "테이크투", "MRNA": "모더나", "REGN": "리제네론", "VRTX": "버텍스", "BSX": "보스턴 사이언티픽", "ELV": "엘리번스 헬스", "CI": "시그나",
     "VST": "비스트라", "CEG": "컨스텔레이션 에너지", "OKLO": "오클로", "SMR": "뉴스케일 파워", "IONQ": "아이온큐", "RGTI": "리게티 컴퓨팅", "RKLB": "로켓랩", "CRWV": "코어위브", "SNDK": "샌디스크",
 }
-_have = set(WORLD_KO.values())
-for _s, _n in US_KO.items():
-    if _s not in _have and re.search("[가-힣]", _n):
-        WORLD_KO.setdefault(_n, _s)
+for _x in """GOOGL=구글 MU=마이크론 AMD=AMD CSCO=시스코 PLTR=팔란티어 PANW=팔로알토네트웍스 GE=GE에어로스페이스 INTC=인텔 NVS=노바티스 AZN=아스트라제네카 TMO=써모피셔 MS=모건스탠리 CRWD=크라우드스트라이크 NFLX=넷플릭스 TM=토요타(미국상장)
+AMGN=암젠 LIN=린데 SHOP=쇼피파이 LRCX=램리서치 DELL=델 GEV=GE버노바 GILD=길리어드 APH=암페놀 WELL=웰타워 NEE=넥스트에라에너지 BLK=블랙록 ADI=아날로그디바이스 UNP=유니언퍼시픽 DHR=다나허 COP=코노코필립스 SONY=소니(미국상장) HDB=HDFC은행
+MRVL=마벨 FTNT=포티넷 LMT=록히드마틴 BX=블랙스톤 IBKR=인터랙티브브로커스 UL=유니레버 NET=클라우드플레어 SPGI=S&P글로벌 STX=씨게이트 IBN=ICICI은행 ACN=액센추어 WDC=웨스턴디지털 ETN=이튼 PDD=핀둬둬(테무) RIO=리오틴토 MCK=맥케슨
+CME=CME그룹 SYK=스트라이커 NEM=뉴몬트 ENB=엔브리지 SO=서던컴퍼니 PBR=페트로브라스 HCA=HCA헬스케어 EQIX=에퀴닉스 MAR=메리어트 GD=제너럴다이내믹스 COF=캐피털원 VLO=발레로에너지 CVS=CVS헬스 BMO=몬트리올은행 MPC=마라톤페트롤리엄 ICE=인터콘티넨털익스체인지
+PWR=콴타서비스 DUK=듀크에너지 PSX=필립스66 HWM=하우멧에어로스페이스 BNS=노바스코샤은행 CMCSA=컴캐스트 BNY=뱅크오브뉴욕멜론 WM=웨이스트매니지먼트 MSI=모토로라솔루션 AMT=아메리칸타워 GLW=코닝 WMB=윌리엄스 EQNR=에퀴노르 CVNA=카바나 CTAS=신타스 EMR=에머슨
+MNST=몬스터음료 TT=트레인테크놀로지스 ECL=에코랩 JCI=존슨컨트롤즈 SPG=사이먼프로퍼티 MCO=무디스 RCL=로열캐리비안 SHW=셔윈윌리엄스 USB=US뱅코프 NOC=노스롭그루먼 NGG=내셔널그리드 SNPS=시놉시스 PNC=PNC은행 MDLZ=몬델리즈 TRV=트래블러스 ITW=일리노이툴웍스
+SU=선코에너지 MELI=메르카도리브레 CDNS=케이던스 CL=콜게이트 E=에니 KMI=킨더모건 FCX=프리포트맥모란 NSC=노퍽서던 ARGX=아르젠엑스 RACE=페라리 DDOG=데이터독 ORLY=오라일리 VRT=버티브 TDG=트랜스다임 NTES=넷이즈 TAK=다케다제약 BCS=바클레이스 AON=에이온
+COR=센코라 URI=유나이티드렌탈스 APO=아폴로 LYG=로이즈은행 NXPI=NXP반도체 MFC=매뉴라이프 GWW=그레인저 DLR=디지털리얼티 ALL=올스테이트 HPE=휴렛팩커드엔터프라이즈 CAH=카디널헬스 LNG=셰니어에너지 NU=누홀딩스 NDAQ=나스닥 KMB=킴벌리클라크 ROST=로스스토어
+BE=블룸에너지 CMI=커민스 EW=에드워즈라이프사이언스 WPM=휘턴귀금속 NUE=뉴코어 PSA=퍼블릭스토리지 DB=도이체방크 FAST=패스널 D=도미니언에너지 LITE=루멘텀 IDXX=아이덱스 AFL=애플락 B=배릭 MET=메트라이프 BDX=벡톤디킨슨 O=리얼티인컴 PCAR=파카 DEO=디아지오
+DAL=델타항공 KEYS=키사이트 GRMN=가민 OXY=옥시덴털 A=애질런트 HUM=휴마나 INFY=인포시스 COHR=코히런트 DVN=데번에너지 FANG=다이아몬드백에너지 TEVA=테바 BKR=베이커휴스 AZO=오토존 KDP=큐리그닥터페퍼 SE=씨(쇼피) ZS=지스케일러 HMC=혼다(미국상장) NOK=노키아 LYV=라이브네이션
+ADSK=오토데스크 XYZ=블록 EBAY=이베이 BIIB=바이오젠 YUM=얌브랜즈(KFC) TRI=톰슨로이터 ROK=로크웰오토메이션 STT=스테이트스트리트 VALE=발레 CARR=캐리어 CCL=카니발 STM=ST마이크로 KR=크로거 OKTA=옥타 WDAY=워크데이 NTAP=넷앱 CIEN=시에나 SYY=시스코(식자재)
+EL=에스티로더 ALC=알콘 PRU=푸르덴셜 VOD=보다폰 KB=KB금융(미국상장) SHG=신한지주(미국상장) ALAB=아스테라랩스 JD=징둥 MCHP=마이크로칩 GEHC=GE헬스케어 AXON=액손 ILMN=일루미나 TER=테라다인 DHI=DR호튼 HSY=허쉬 UAL=유나이티드항공 ERIC=에릭슨 ZTS=조에티스 RMD=레즈메드 SN=샤크닌자
+CPNG=쿠팡 PCG=PG&E TEAM=아틀라시안 UMC=UMC(대만) DG=달러제너럴 JBL=자빌 RYAAY=라이언에어 DXCM=덱스콤 CCJ=카메코 CLS=셀레스티카 EXPE=익스피디아 FWONK=포뮬러원 HPQ=HP KHC=크래프트하인즈 DLTR=달러트리 NBIS=네비우스 TWLO=트윌리오 TCOM=트립닷컴 CTSH=코그니전트
+ON=온세미 CBRS=세레브라스 RBRK=루브릭 HBAN=헌팅턴은행 KKR=KKR BN=브룩필드 AIG=AIG CHTR=차터 FISV=파이서브 SKHY=SK하이닉스(미국상장) LULU=룰루레몬 SMCI=슈퍼마이크로 DECK=데커스(호카) LOGI=로지텍 ALGN=얼라인 LUV=사우스웨스트항공 AAL=아메리칸항공 MGM=MGM리조트 LVS=라스베이거스샌즈
+WYNN=윈리조트 BBY=베스트바이 ULTA=울타뷰티 GIS=제너럴밀스 K=켈로그 STZ=컨스텔레이션브랜즈 HAL=할리버튼 DOW=다우 DD=듀폰 ALB=앨버말 AA=알코아 CLF=클리블랜드클리프스 X=US스틸 ZM=줌 DOCU=도큐사인 ROKU=로쿠 ETSY=엣시 W=웨이페어 CHWY=츄이 DKNG=드래프트킹스 PATH=유아이패스
+MDB=몽고디비 GTLB=깃랩 ESTC=엘라스틱 TTD=트레이드데스크 AFRM=어펌 UPST=업스타트 JOBY=조비 ACHR=아처 LUNR=인튜이티브머신스 QBTS=디웨이브 SOUN=사운드하운드 BBAI=빅베어AI TEM=템퍼스AI AI=C3.ai GME=게임스톱 AMC=AMC BYND=비욘드미트 PTON=펠로톤 ENPH=엔페이즈 FSLR=퍼스트솔라""".split():
+    US_KO.setdefault(*_x.split("=", 1))
+for _k, _s in WORLD_KO.items():
+    US_KO.setdefault(_s, _k)
 
 
 def pick(q: str, us_hint=None) -> list[dict]:
@@ -321,6 +336,12 @@ def search(q: str, limit: int = 8) -> list[dict]:
         if v not in seen:
             seen.add(v); world.append(_g(v, k))
     res = (world[:3] + res + world[3:])[:limit] if world and not exact else (res + world)[:limit]
+    if re.search("[가-힣]", q) and (len(ql) > 1 or not res):             # 그 밖의 미국 회사 한글 이름 — 똑같으면 앞에, 앞부분만 같으면 한국 회사 뒤에
+        nm = lambda n: n.lower().replace(" ", "")
+        got = {x["code"] for x in res}
+        same = [_g(k) for k, n in US_KO.items() if nm(n) == ql and k not in got]
+        near = [_g(k) for k, n in US_KO.items() if nm(n).startswith(ql) and nm(n) != ql and k not in got][:3]
+        res = same + res[:limit - len(same) - len(near)] + near if not exact else res[:limit - len(same) - len(near)] + same + near
     if res:
         return res
     if re.fullmatch(r"[A-Za-z0-9^=\-]{1,12}(\.[A-Za-z]{1,3})?", q):   # 티커·심볼 (AAPL, 7203.T, MC.PA, BRK-B)

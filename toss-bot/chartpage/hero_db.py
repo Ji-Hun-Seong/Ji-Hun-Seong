@@ -368,6 +368,27 @@ def industry_kr() -> dict:
 
 
 # ── 화면용 읽기 (바로 응답) ─────────────────────────────
+_IND = None
+
+
+def ko_row(code: str, name: str, ind: str | None) -> tuple:
+    """해외 종목 이름·업종을 한국어로 — 채점할 때 저장된 옛 기계 번역('하숙' → 호텔)도 여기서 바로잡음"""
+    global _IND
+    import data_sources as ds
+    if _IND is None:
+        import glob
+        import stock_info as si
+        slug = {re.sub(r"[^\w.-]", "_", "lbl_" + k): v for k, v in si.INDUSTRY_KO.items()}
+        m = {}
+        for f in glob.glob(os.path.join(si._DESC_DIR, "lbl_*.json")):
+            k = os.path.basename(f)[:-5]
+            try:
+                if k in slug: m[json.load(open(f, encoding="utf-8"))["text"]] = slug[k]
+            except Exception: pass
+        _IND = m
+    return ds.US_KO.get(code) or short_name(name), _IND.get(ind, ind)
+
+
 def screen(market: str) -> dict:
     """🔎 재무 필터 — 종목별 숫자만 가볍게. 조건 계산은 화면에서 (입력할 때마다 바로 반영)"""
     if market not in MARKETS:
@@ -382,7 +403,9 @@ def screen(market: str) -> dict:
         f = x.get("fin") or {}
         n_fin += bool(f)
         i = ind.get(x.get("code"))
-        items.append({**f, "c": x["code"], "n": x["name"] if market == "kr" else short_name(x.get("name")), "u": market != "kr",
+        if market != "kr":
+            x["name"], x["industry"] = ko_row(x["code"], x.get("name"), x.get("industry"))
+        items.append({**f, "c": x["code"], "n": x["name"], "u": market != "kr",
                       "ind": (i or {}).get("sector") or x.get("industry"), "per": pos(x.get("per")), "pbr": pos(x.get("pbr")),
                       "dy": x.get("yield"), "r5": (x.get("steady") or {}).get("rev5"), "mc": round(x.get("mcap_eok") or mc or 0) or None})
     return {"market": market, "items": items, "n_fin": n_fin, "min_eok": MIN_KR_EOK if market == "kr" else MIN_GL_EOK}
@@ -402,7 +425,7 @@ def board(market: str) -> dict:
             x["industry"], x["product"] = i["sector"] or x.get("industry"), i["product"]
         x["src"], x["held"] = json.loads(src or "[]"), bool(held)
         if market != "kr":
-            x["name"] = short_name(x.get("name"))
+            x["name"], x["industry"] = ko_row(x["code"], x.get("name"), x.get("industry"))
         if x.get("mcap_eok") is None:
             x["mcap_eok"] = mc
         items.append(x)
