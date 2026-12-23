@@ -383,7 +383,7 @@ def search(q: str, limit: int = 8) -> list[dict]:
     if ql and re.search("[가-힣]", ql):
         for a, b in _LETTERS:
             if ql.startswith(a):
-                res = [x for x in _search(b + ql[len(a):], limit) if not x.get("us")][:limit - 2] + res if not any(x["name"].replace(" ", "").lower() == ql for x in res) else res
+                res = [x for x in _search(b + ql[len(a):], limit) if not x.get("us")][:max(1, limit - 2)] + res if not any(x["name"].replace(" ", "").lower() == ql for x in res) else res
                 break
     if not res and re.search("[ㄱ-ㅎ가-힣]", ql):
         res = _typing(ql, limit)

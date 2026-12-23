@@ -404,6 +404,9 @@ def chart_ohlcv(code, us):
                 return si.kr_ohlcv(code), "네이버"
             except Exception:
                 pass
+        if us and ("." in code or "-" in code):                  # 일본·대만·유럽 등은 토스에 없음 → 상세 화면과 같은 출처
+            import stock_info as si
+            return si.us_ohlcv(code), "야후 파이낸스"
         return ds.get_ohlcv(code, us=us, rng="2y"), "야후 파이낸스"
 
 
@@ -513,7 +516,7 @@ def mini_chart(q, us_hint=False):
     hits = ds.search(q, 1)
     it = hits[0] if hits else None
     if us_hint and (not it or not it.get("us")):
-        it = {"name": q.upper(), "code": q.upper(), "us": True}
+        it = {"name": ds.US_KO.get(q.upper(), q.upper()), "code": q.upper(), "us": True}
     if not it:
         return {"error": f"'{q}' 종목을 찾지 못했습니다"}
 
@@ -1310,7 +1313,7 @@ def stock_detail(q, us_hint=None):
         return {"error": f"'{q}' 종목을 찾지 못했습니다"}
     it = hits[0]
     if us_hint and not it.get("us"):
-        it = {"name": q.upper(), "code": q.upper(), "us": True}
+        it = {"name": ds.US_KO.get(q.upper(), q.upper()), "code": q.upper(), "us": True}
     key = "stock:" + it["code"]
 
     def us_px(sym):
@@ -1384,7 +1387,7 @@ def stock_quick(q, us_hint=None):
         return {"error": f"'{q}' 종목을 찾지 못했습니다"}
     it = hits[0]
     if us_hint and not it.get("us"):
-        it = {"name": q.upper(), "code": q.upper(), "us": True}
+        it = {"name": ds.US_KO.get(q.upper(), q.upper()), "code": q.upper(), "us": True}
     us = bool(it.get("us"))
 
     def build():
@@ -1410,7 +1413,7 @@ def stock_extra(q, us_hint=None):
         return {}
     it = hits[0]
     if us_hint and not it.get("us"):
-        it = {"name": q.upper(), "code": q.upper(), "us": True}
+        it = {"name": ds.US_KO.get(q.upper(), q.upper()), "code": q.upper(), "us": True}
     base = _cache.get("stock:" + it["code"])
     prof = (base[1].get("profile") if base and isinstance(base[1], dict) else None) or {}
     out = cached("extra:" + it["code"], 6 * 3600, lambda: si.extras(it, prof))
