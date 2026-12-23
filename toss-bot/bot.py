@@ -74,8 +74,7 @@ CFG = dict(
     kr_after=(os.environ.get("KR_AFTER_MARKET") or "allow").strip().lower() != "block",   # block: 애프터마켓 즉시매수 대신 다음 날 시가 예약
     us_capital=float(os.environ.get("US_CAPITAL_USD") or 2000),
     us_symbol=os.environ.get("US_SYMBOL") or "TQQQ",
-    # 2026-12-24 실전 전환: 실전 원금은 따로(기본 200만원), 미국 전략은 US_LIVE=1 을 직접 넣기 전까지 실제 주문 안 냄
-    kr_live_capital=float(os.environ.get("KR_LIVE_CAPITAL") or 2_000_000),
+    # 2026-12-24 실전 전환: 실전은 정해 둔 한도 없이 계좌의 원화 현금을 따라감(kr_sync), 미국 전략은 US_LIVE=1 을 직접 넣기 전까지 실제 주문 안 냄
     us_live=(os.environ.get("US_LIVE") or "").strip() == "1",
 )
 
@@ -132,7 +131,29 @@ def ledger():
 
 def kr_cap(s):
     """한국 전략 원금 — 장부에 적힌 값(실전 전환 때 기록)이 먼저, 없으면 설정값"""
-    return float(s["kr"].get("capital") or CFG["kr_capital"])
+    c = s["kr"].get("capital")
+    return float(CFG["kr_capital"] if c is None else c)
+
+
+def kr_equity(k):
+    return k["cash"] + sum(p["qty"] * (p.get("last") or p["entry"]) for p in k["positions"].values())
+
+
+def kr_sync(a, s):
+    """실전: 봇 현금 = 계좌의 매수 가능 원화. 입금·출금(직접 산 주식 포함)이 있으면 원금도 같이 움직여 수익률이 틀어지지 않게"""
+    k = s["kr"]
+    if s["mode"] != "live" or any(p.get("placed") for p in k["pending"]) or any(x.get("placed") for x in k["sell_next"]):
+        return 0.0                                        # 처리 중인 주문이 있으면 계좌 현금이 잠깐 달라 보임 → 나중에
+    d = a.buying_power() - k["cash"]
+    if abs(d) < 100:
+        return 0.0
+    k["cash"] += d
+    if abs(d) >= max(5000, 0.003 * (k["cash"] + 1)):       # 이보다 작은 차이는 수수료·세금 오차 → 수익률에 반영
+        k["capital"] = max(0.0, kr_cap(s) + d)
+        if k.get("peak"):
+            k["peak"] = max(0.0, k["peak"] + d)
+        log(f"계좌 현금 변화 반영 {d:+,.0f}원 → 봇 원금 {k['capital']:,.0f}원")
+    return d
 
 
 def kr_reserved(k):
@@ -178,7 +199,7 @@ def sell_check(a, x, p, today):
     return d["execution"], int(float(d["execution"].get("filledQuantity") or 0)), ""
 
 
-def set_mode(m):
+def set_mode(m, cash=None):
     """모드 전환. 가상 ↔ 실전 장부를 절대 섞지 않음: 쓰던 장부는 따로 보관하고 빈 장부로 시작"""
     if m not in ("live", "paper"):
         return "모드는 live 또는 paper"
@@ -193,7 +214,7 @@ def set_mode(m):
             json.dump(s, f, ensure_ascii=False, indent=1)
         new = _blank()
         new["mode"], new["us"], new["seen"] = m, s["us"], s["seen"]      # 미국 가상 기록과 '이미 처리한 공시'는 이어 감
-        c = CFG["kr_live_capital"] if m == "live" else CFG["kr_capital"]
+        c = float(cash or 0) if m == "live" else CFG["kr_capital"]
         new["kr"].update(capital=c, cash=c)
         s.clear(); s.update(new)
     return f"모드: {old} → {m} · 원금 {won(c)} · 빈 장부로 시작 (이전 장부 보관: {os.path.basename(keep)})"
@@ -359,14 +380,15 @@ def kr_buy_now(a, s, f, sess, t):
             + (f" · 재무 {qv['fin']}" if qv.get("fin") else "")
     last = float(a.prices([code])[0]["lastPrice"])
     cap = prev_close * (1 + CFG["kr_chase"])
-    base = kr_cap(s) / CFG["kr_slots"]
+    kr_sync(a, s)
+    base = (kr_equity(k) if s["mode"] == "live" else kr_cap(s)) / CFG["kr_slots"]      # 실전: 지금 가진 돈(현금+봇 보유 주식)의 1/4
     big = f.get("size_pct") is not None and f["size_pct"] >= CFG["kr_big_pct"]
     want = base * (CFG["kr_big_mult"] if big else 1.0)
     free = k["cash"] - kr_reserved(k)
     if s["mode"] == "live":
-        free = min(free, a.buying_power())                # 실제 계좌에 있는 현금보다 많이 주문하지 않음
+        free = min(free, a.buying_power() - kr_reserved({"pending": [p for p in k["pending"] if not p.get("placed")]}))   # 계좌 현금 − 내일 시가 예약분
     slot = min(want, free)
-    if slot < base * 0.3:                                 # 백테스트와 동일: 남은 현금이 한 종목분의 30% 미만이면 안 삼
+    if slot <= 0 or slot < base * 0.3:                                 # 백테스트와 동일: 남은 현금이 한 종목분의 30% 미만이면 안 삼
         return f"{f['name']} 남은 현금 부족({won(max(free, 0))}, 한 종목분 {won(base)}의 30% 미만)"
     if big and "비중 ×" not in (f.get("quality") or ""):
         f["quality"] = (f.get("quality") or "") + f" · 규모 시총 {f['size_pct']:.1%} → 비중 ×{CFG['kr_big_mult']:g}"
@@ -676,6 +698,8 @@ def kr_close(a):
     today = now().date().isoformat()
     with ledger() as s:
         k = s["kr"]; L = []
+        with contextlib.suppress(Exception):
+            kr_sync(a, s)
         for code, p in k["positions"].items():
             bars = daily(a, code, 40)
             if not bars:
@@ -695,9 +719,9 @@ def kr_close(a):
         eq = k["cash"] + sum(p["qty"] * p["last"] for p in k["positions"].values())
         k["equity"].append([today, round(eq)])
         # 계좌 손실 한도: 고점 대비 -KR_HALT 이하면 kr_halt_days 동안 신규 매수 중지 (보유 종목 관리는 그대로)
-        cap0 = kr_cap(s); peak = max(k.get("peak") or cap0, eq)
+        cap0 = kr_cap(s); peak = max(k.get("peak") or cap0, eq, 1)
         halted_now = None
-        if CFG["kr_halt"] and eq / peak - 1 <= -CFG["kr_halt"] and not (k.get("halt_until") and today <= k["halt_until"]):
+        if CFG["kr_halt"] and cap0 > 0 and eq / peak - 1 <= -CFG["kr_halt"] and not (k.get("halt_until") and today <= k["halt_until"]):
             k["halt_until"] = (now().date() + dt.timedelta(days=CFG["kr_halt_days"])).isoformat()
             halted_now = (eq / peak - 1, k["halt_until"]); peak = eq
         k["peak"] = peak
@@ -709,7 +733,7 @@ def kr_close(a):
         days_run = (now().date() - dt.date.fromisoformat(s["created"])).days
         pend = [p for p in k["pending"] if p.get("how") == "open"]
     head = [f"📈 <b>토스봇 한국 마감 보고</b> {today} [{'💰 실전' if mode == 'live' else '🧪 가상'}]",
-            f"평가 {won(eq)} (원금 {won(cap0)}, {eq / cap0 - 1:+.1%}) · 현금 {won(k['cash'])}",
+            f"평가 {won(eq)} (원금 {won(cap0)}, {eq / cap0 - 1 if cap0 else 0:+.1%}) · 현금 {won(k['cash'])}",
             f"청산 {len(cl)}건" + (f", 승률 {sum(1 for x in cl if x['ret'] > 0) / len(cl):.0%}, 손익 {won(sum(x['pnl'] for x in cl))}" if cl else "")]
     if halted_now:
         head += ["", f"⛔ 계좌가 고점 대비 {halted_now[0]:+.1%} → {halted_now[1]}까지 신규 매수 중지"]
@@ -836,12 +860,10 @@ def main():
             print("취소"); return
         if m == "live":
             try:
-                bp = api().buying_power(); print("실제 매수 가능 금액:", won(bp), "| 봇 한도:", won(CFG["kr_live_capital"]))
-                if bp < CFG["kr_live_capital"]:
-                    print("⚠️ 계좌 현금이 봇 한도보다 적음 — 있는 현금 안에서만 삽니다")
+                bp = api().buying_power(); print("실제 매수 가능 금액:", won(bp), "→ 이 돈으로 시작. 나중에 입금·출금하면 자동으로 따라감")
             except Exception as e:
                 print("계좌 확인 실패 → 전환하지 않음:", str(e)[:200]); return
-        msg = set_mode(m)
+        msg = set_mode(m, bp if m == "live" else None)
         tg(f"⚙️ 토스봇 {msg}"); print(msg); return
     lock = open(os.path.join(STATE_DIR, f"{cmd}.lock"), "w")         # 같은 작업 중복 실행 방지
     try:
