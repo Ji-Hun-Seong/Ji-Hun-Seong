@@ -1,4 +1,4 @@
-// 배움 — 레모네이드 금융 백과사전 · 가게 놀이 · 계산기 · 퀴즈 · 전문 백과 연결
+// 배움 — 금융 백과 · 재무제표 실험 · 계산기 · 퀴즈 · 전문 백과 연결
 (function () {
   const CSS = `
 #t-learn .card h2{margin-bottom:10px}
@@ -27,16 +27,16 @@
   document.head.insertAdjacentHTML("beforeend", `<style>${CSS}</style>`);
   const sec = document.createElement("section"); sec.id = "t-learn"; $("t-home").after(sec);
   const scan = document.querySelector('nav button[data-t="scan"]');
-  scan.insertAdjacentHTML("afterend", `<button data-t="learn"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l-1.2 11.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8zM12 8l2-5h3M8 12.5h8"/></svg></b>배움</button>`);
+  scan.insertAdjacentHTML("afterend", `<button data-t="learn"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1.500v14c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.5-6 0-8 1.500zM12 6v14"/></svg></b>배움</button>`);
   let L = [], CH = [], M = {}, T = null, TI = {}, DN = 0, at = null, q = "", RD = new Set(); try { RD = new Set(JSON.parse(localStorage.getItem("lemon-read") || "[]")); } catch (e) {}
   const save = () => { try { localStorage.setItem("lemon-read", JSON.stringify([...RD])); } catch (e) {} };
-  const nrm = s => String(s || "").toLowerCase().replace(/[\s·()\-_/.,&]/g, ""), n0 = v => Math.round(v).toLocaleString("ko-KR"), man = v => n0(v) + "만";
+  const nrm = s => String(s || "").toLowerCase().replace(/[\s·()\-_/.,&]/g, ""), n0 = v => Math.round(v).toLocaleString("ko-KR"), man = v => n0(v) + "만", eok = v => n0(v) + "억";
   const js = u => new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s); });
   let ld = null; const load = () => ld || (ld = load1());
   async function load1() {
     sec.innerHTML = `<div class="card"><div class="empty">백과사전을 펴는 중…</div></div>`;
-    try { await js("lemon-data1.js?v=20261224zu"); await js("lemon-data2.js?v=20261224zu"); } catch (e) { sec.innerHTML = `<div class="card"><div class="empty">백과사전을 불러오지 못했습니다.<br><button class="more" id="l-re">다시 불러오기</button></div></div>`; $("l-re").onclick = load; ld = null; return; }
-    L = LEMON; CH = LEMON_CH; L.forEach((x, i) => { x.i = i; M[x.id] = x; }); main();
+    try { await js("lemon-data1.js?v=20261224zv"); await js("lemon-data2.js?v=20261224zv"); } catch (e) { sec.innerHTML = `<div class="card"><div class="empty">백과사전을 불러오지 못했습니다.<br><button class="more" id="l-re">다시 불러오기</button></div></div>`; $("l-re").onclick = load; ld = null; return; }
+    CH = LEMON_CH; const ord = c => CH.findIndex(x => x[0] === c); L = [...LEMON].sort((a, b) => ord(a.c) - ord(b.c)); L.forEach((x, i) => { x.i = i; M[x.id] = x; }); main();
     try { const d = await (await fetch("api/terms")).json(); T = d.t || []; DN = d.deep || 0; T.forEach(t => { TI[t[4] + ":" + nrm(t[1])] = t; }); if (at === null) main(); else if (M[at]) page(at, true); } catch (e) { T = T || []; }
   }
   const hit = (s, x) => { const k = nrm(x.k), a = nrm(x.al); return k === s ? 100 : k.startsWith(s) ? 80 : k.includes(s) ? 70 : a.includes(s) ? 60 : nrm(x.o).includes(s) ? 30 : nrm((x.l || "") + (x.r || "") + (x.b || "")).includes(s) ? 10 : 0; };
@@ -49,10 +49,10 @@
   const ring = p => `<svg class="rg" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" stroke="var(--line)"/><circle cx="22" cy="22" r="18" stroke="#e0a800" stroke-linecap="round" stroke-dasharray="${(p * 113).toFixed(1)} 200" transform="rotate(-90 22 22)" style="${p ? "" : "display:none"}"/><text x="22" y="26.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--txt)">${p >= 1 ? "✓" : Math.round(p * 100)}</text></svg>`;
   function main() {
     at = null; const next = L.find(x => !RD.has(x.id)) || L[0], tot = L.length + (T ? T.length + DN : 0);
-    sec.innerHTML = `<div class="card lh"><h1>레모네이드 가게 하나로<br>금융을 전부 배웁니다</h1><p>쉬운 글 ${L.length}쪽${T && T.length ? `에서 시작해 전문 백과 ${T.length}개와 심화 글 ${DN}편까지, 모두 ${n0(tot)}쪽입니다.` : "으로 시작합니다."}</p><label class="lq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="l-q" type="search" placeholder="영업이익, 유상증자, 매수청구권, 기준가" value="${esc(q)}" autocomplete="off" aria-label="백과사전에서 찾기"></label></div>
+    sec.innerHTML = `<div class="card lh"><h1>주문 버튼부터 펀드 기준가까지<br>돈이 움직이는 순서로 배웁니다</h1><p>쉬운 글 ${L.length}쪽${T && T.length ? `에서 시작해 전문 백과 ${T.length}개와 심화 글 ${DN}편까지, 모두 ${n0(tot)}쪽입니다.` : "으로 시작합니다."}</p><label class="lq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="l-q" type="search" placeholder="영업이익, 유상증자, 매수청구권, 기준가" value="${esc(q)}" autocomplete="off" aria-label="백과사전에서 찾기"></label></div>
       <div id="l-res"></div><div id="l-rest">
       <div class="card"><h2>${RD.size ? "이어서 읽기" : "여기서 시작하세요"}</h2><button class="lp" data-p="${next.id}" style="padding:6px 0"><b style="font-size:18px">${esc(next.k)}</b><span style="font-size:15px">${esc(next.o)}</span></button></div>
-      <div class="card"><h2>주식 마스터로 가는 길 <span class="tiny mut">${RD.size} / ${L.length}쪽</span></h2><div class="lch">${CH.map(c => { const P = L.filter(x => x.c === c[0]), d = P.filter(x => RD.has(x.id)).length; return `<button data-ch="${c[0]}">${ring(d / P.length)}<span><b>${esc(c[1])}</b><span>${esc(c[2])} · ${P.length}쪽</span></span></button>`; }).join("")}</div></div>
+      <div class="card"><h2>배우는 순서 <span class="tiny mut">${RD.size} / ${L.length}쪽</span></h2><div class="lch">${CH.map(c => { const P = L.filter(x => x.c === c[0]), d = P.filter(x => RD.has(x.id)).length; return `<button data-ch="${c[0]}">${ring(d / P.length)}<span><b>${esc(c[1])}</b><span>${esc(c[2])} · ${P.length}쪽</span></span></button>`; }).join("")}</div></div>
       <div class="card" id="l-sim"></div><div class="card lqz" id="l-qz"></div></div>`;
     $("l-q").oninput = e => { q = e.target.value; find(); }; sim(); quiz(); if (q) find();
   }
@@ -68,7 +68,7 @@
     const x = M[id]; if (!x) return; at = id; if (!RD.has(id)) { RD.add(id); save(); }
     const C = CH.find(c => c[0] === x.c), p = L[x.i - 1], n = L[x.i + 1], g = (x.go || []).map(k => M[k] ? `<button data-p="${k}">${esc(M[k].k)}</button>` : T && TI[k.slice(0, 2) + nrm(k.slice(2))] ? link(TI[k.slice(0, 2) + nrm(k.slice(2))]) : "").join("");
     const pt = (k, t, v) => v ? `<div class="pt ${k}"><b>${t}</b><span>${esc(v)}</span></div>` : "";
-    sec.innerHTML = `<div class="lpg"><button class="lbk" data-ch="${x.c}">‹ ${esc(C[1])}</button><article class="card"><h1>${esc(x.k)}</h1><div class="one">${esc(x.o)}</div><div class="lm"><b>레모네이드 가게에서는</b>${esc(x.l)}</div>${tbl(x.x)}${x.f ? `<div class="fm">${esc(x.f)}</div>` : ""}${x.calc ? `<div class="lcx" id="l-cx"></div>` : ""}${pt("", "실제로는", x.r)}${pt("g", "좋은 때", x.g)}${pt("w", "조심할 때", x.b)}${pt("", "헷갈리지 마세요", x.t)}</article>${g ? `<div class="card"><h2>이어서 읽으면 좋은 글</h2><div class="lk2">${g}</div></div>` : ""}<div class="lnx">${p ? `<button data-p="${p.id}">‹ ${esc(p.k)}</button>` : ""}${n ? `<button class="p" data-p="${n.id}">${esc(n.k)} ›</button>` : ""}</div></div>`;
+    sec.innerHTML = `<div class="lpg"><button class="lbk" data-ch="${x.c}">‹ ${esc(C[1])}</button><article class="card"><h1>${esc(x.k)}</h1><div class="one">${esc(x.o)}</div><div class="lm"><b>예를 들면</b>${esc(x.l)}</div>${tbl(x.x)}${x.f ? `<div class="fm">${esc(x.f)}</div>` : ""}${x.calc ? `<div class="lcx" id="l-cx"></div>` : ""}${pt("", "실제로는", x.r)}${pt("g", "좋은 때", x.g)}${pt("w", "조심할 때", x.b)}${pt("", "헷갈리지 마세요", x.t)}</article>${g ? `<div class="card"><h2>이어서 읽으면 좋은 글</h2><div class="lk2">${g}</div></div>` : ""}<div class="lnx">${p ? `<button data-p="${p.id}">‹ ${esc(p.k)}</button>` : ""}${n ? `<button class="p" data-p="${n.id}">${esc(n.k)} ›</button>` : ""}</div></div>`;
     if (x.calc) calc(x.calc); if (!keep) scrollTo(0, 0);
   }
   // ── 계산기 ──
@@ -84,25 +84,25 @@
     const run = () => { const V = [...b.querySelectorAll("input")].map(e => parseFloat(e.value.replace(/,/g, "")) || 0); $("l-co").innerHTML = fn(V).map(([t, v]) => `<div class="o"><span>${esc(t)}</span><b>${esc(v)}</b></div>`).join(""); };
     b.oninput = run; b.onchange = e => { const v = parseFloat(e.target.value.replace(/,/g, "")); if (isFinite(v)) e.target.value = v.toLocaleString("ko-KR", {maximumFractionDigits: 4}); }; run();
   }
-  // ── 가게 놀이 (만원) ──
+  // ── 재무제표 실험 (억원) ──
   const S = {p: 1000, n: 3000, c: 400, f: 90, d: 50, r: 10, v: 600};
   function sim() {
-    const R = [["p", "한 잔 값", 500, 2000, 50, v => n0(v) + "원"], ["n", "판 잔 수", 500, 6000, 100, v => n0(v) + "잔"], ["c", "한 잔 재료값", 100, 1200, 50, v => n0(v) + "원"], ["f", "월급·자릿세", 0, 300, 10, man], ["d", "빌린 돈", 0, 300, 10, man], ["r", "이자율", 0, 20, 1, v => v + "%"], ["v", "가게에 매긴 값", 100, 2000, 50, man]];
-    $("l-sim").innerHTML = `<h2>가게를 직접 운영해 보세요</h2><p class="s2" style="margin:0 0 16px">막대를 움직이면 재무제표 세 장이 함께 바뀝니다. 내 돈 100만원으로 시작했습니다.</p><div class="lsg"><div class="lsl">${R.map(r => `<label>${r[1]}<input type="range" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${S[r[0]]}"><b id="ls-${r[0]}"></b></label>`).join("")}</div><div><div class="lbar" id="ls-bar"></div><div class="llg" id="ls-lg"></div><div class="lsay" id="ls-say" style="margin-top:16px"></div></div></div><div class="lq3" id="ls-3" style="margin-top:22px"></div>`;
+    const R = [["p", "제품 가격", 500, 2000, 50, v => n0(v) + "만원"], ["n", "판매 수량", 500, 6000, 100, v => n0(v) + "대"], ["c", "개당 원가", 100, 1200, 50, v => n0(v) + "만원"], ["f", "인건비·임차료", 0, 300, 10, eok], ["d", "빌린 돈", 0, 300, 10, eok], ["r", "이자율", 0, 20, 1, v => v + "%"], ["v", "시가총액", 100, 2000, 50, eok]];
+    $("l-sim").innerHTML = `<h2>A사의 재무제표를 직접 움직여 보세요</h2><p class="s2" style="margin:0 0 16px">막대를 움직이면 재무제표 세 장이 함께 바뀝니다. 자본금 100억으로 시작한 회사입니다.</p><div class="lsg"><div class="lsl">${R.map(r => `<label>${r[1]}<input type="range" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${S[r[0]]}"><b id="ls-${r[0]}"></b></label>`).join("")}</div><div><div class="lbar" id="ls-bar"></div><div class="llg" id="ls-lg"></div><div class="lsay" id="ls-say" style="margin-top:16px"></div></div></div><div class="lq3" id="ls-3" style="margin-top:22px"></div>`;
     const run = () => {
       R.forEach(r => $("ls-" + r[0]).textContent = r[5](S[r[0]]));
       const rev = S.p * S.n / 1e4, cg = S.c * S.n / 1e4, dep = 10, op = rev - cg - S.f - dep, it = S.d * S.r / 100, pre = op - it, tx = Math.max(0, pre * .2), net = pre - tx, rec = rev * 20 / 300, inv = 5, ocf = net + dep - rec - inv, cash = 100 + S.d - 50 + ocf, eq = 100 + net, ast = cash + rec + inv + 40;
-      const P = [["재료값", cg, "#2a78d6"], ["월급·자릿세·기계", S.f + dep, "#eb6834"], ["이자", it, "#8a8f98"], ["세금", tx, "#c79a00"], ["내 몫", Math.max(0, net), "#1baf7a"]];
-      $("ls-bar").innerHTML = P.filter(x => x[1] > 0).map(x => `<i style="flex:${x[1]};background:${x[2]}" title="${x[0]} ${man(x[1])}원"></i>`).join(""); $("ls-lg").innerHTML = P.map(x => `<span><i style="background:${x[2]}"></i>${x[0]} ${rev ? Math.round(x[1] / rev * 100) : 0}%</span>`).join("");
+      const P = [["매출원가", cg, "#2a78d6"], ["판관비", S.f + dep, "#eb6834"], ["이자", it, "#8a8f98"], ["세금", tx, "#c79a00"], ["순이익", Math.max(0, net), "#1baf7a"]];
+      $("ls-bar").innerHTML = P.filter(x => x[1] > 0).map(x => `<i style="flex:${x[1]};background:${x[2]}" title="${x[0]} ${eok(x[1])}원"></i>`).join(""); $("ls-lg").innerHTML = P.map(x => `<span><i style="background:${x[2]}"></i>${x[0]} ${rev ? Math.round(x[1] / rev * 100) : 0}%</span>`).join("");
       const per = net > 0 ? S.v / net : null, roe = eq > 0 ? net / eq * 100 : null, say = [];
-      say.push(op < 0 ? `팔수록 손해입니다. 영업이익이 ${man(op)}원이에요. 값을 올리거나 비용을 줄여야 합니다.` : `100원어치를 팔면 <b>${(op / rev * 100).toFixed(0)}원</b>이 영업이익으로 남습니다.`);
-      say.push(per ? `가게에 ${man(S.v)}원을 매기면 PER <b>${per.toFixed(1)}배</b>, 지금처럼 벌면 본전까지 약 ${Math.round(per)}년입니다.` : "적자라서 PER은 계산할 수 없습니다.");
-      if (eq <= 0) say.push("<b>내 몫이 모두 사라졌습니다(완전자본잠식).</b>"); else if (eq < 100) say.push(`적자로 내 몫이 처음 넣은 100만원보다 줄었습니다. 자본잠식 ${(100 - eq).toFixed(0)}%입니다.`);
-      if (cash < 0) say.push("<b>돈통이 비었습니다.</b> 더 빌리거나 새 조각을 팔아야(유상증자) 문을 열 수 있습니다."); else if (net > 0 && ocf < net * .6) say.push("이익에 비해 들어온 현금이 적습니다. 못 받은 외상값 때문입니다.");
+      say.push(op < 0 ? `팔수록 손해입니다. 영업이익이 ${eok(op)}원이에요. 값을 올리거나 비용을 줄여야 합니다.` : `100원어치를 팔면 <b>${(op / rev * 100).toFixed(0)}원</b>이 영업이익으로 남습니다.`);
+      say.push(per ? `시가총액 ${eok(S.v)}원이면 PER <b>${per.toFixed(1)}배</b>, 지금처럼 벌면 본전까지 약 ${Math.round(per)}년입니다.` : "적자라서 PER은 계산할 수 없습니다.");
+      if (eq <= 0) say.push("<b>자본이 모두 사라졌습니다(완전자본잠식).</b>"); else if (eq < 100) say.push(`적자로 자본이 자본금 100억보다 줄었습니다. 자본잠식 ${(100 - eq).toFixed(0)}%입니다.`);
+      if (cash < 0) say.push("<b>현금이 바닥났습니다.</b> 더 빌리거나 새 주식을 팔아야(유상증자) 버틸 수 있습니다."); else if (net > 0 && ocf < net * .6) say.push("이익에 비해 들어온 현금이 적습니다. 회수하지 못한 매출채권 때문입니다.");
       if (S.d && op > 0 && it > 0) say.push(`번 돈으로 이자를 ${(op / it).toFixed(1)}번 낼 수 있습니다.`);
       $("ls-say").innerHTML = say.join("<br>");
       const t = (h, r, id) => `<div><h3><button class="lbk" style="padding:0;color:var(--ac)" data-p="${id}">${h} ›</button></h3>${r.map(([a, b]) => `<div class="q"><span>${a}</span><span>${b}</span></div>`).join("")}</div>`;
-      $("ls-3").innerHTML = t("손익계산서", [["매출", man(rev)], ["재료값", "−" + man(cg)], ["운영비", "−" + man(S.f + dep)], ["영업이익", man(op)], ["이자·세금", "−" + man(it + tx)], ["순이익", man(net)]], "is") + t("재무상태표", [["현금", man(cash)], ["외상값·재고", man(rec + inv)], ["기계", man(40)], ["빚", man(S.d)], ["내 몫(자본)", man(eq)], ["자산 = 빚 + 내 몫", man(ast)]], "bs") + t("현금흐름표", [["장사로", man(ocf)], ["기계 사느라", "−50만"], ["내 돈 + 빌린 돈", "+" + man(100 + S.d)], ["ROE", roe == null ? "계산 안 됨" : roe.toFixed(0) + "%"], ["PBR", eq > 0 ? (S.v / eq).toFixed(1) + "배" : "계산 안 됨"], ["돈통에 남은 돈", man(cash)]], "cf");
+      $("ls-3").innerHTML = t("손익계산서", [["매출", eok(rev)], ["매출원가", "−" + eok(cg)], ["판관비", "−" + eok(S.f + dep)], ["영업이익", eok(op)], ["이자·세금", "−" + eok(it + tx)], ["순이익", eok(net)]], "is") + t("재무상태표", [["현금", eok(cash)], ["매출채권·재고", eok(rec + inv)], ["설비", eok(40)], ["빚", eok(S.d)], ["자본", eok(eq)], ["자산 = 빚 + 자본", eok(ast)]], "bs") + t("현금흐름표", [["영업으로", eok(ocf)], ["설비 투자", "−50억"], ["출자 + 차입", "+" + eok(100 + S.d)], ["ROE", roe == null ? "계산 안 됨" : roe.toFixed(0) + "%"], ["PBR", eq > 0 ? (S.v / eq).toFixed(1) + "배" : "계산 안 됨"], ["남은 현금", eok(cash)]], "cf");
     };
     $("l-sim").oninput = e => { if (e.target.dataset.k) { S[e.target.dataset.k] = +e.target.value; run(); } }; run();
   }
