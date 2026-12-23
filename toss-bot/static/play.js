@@ -6,7 +6,7 @@
   const again = m => `<div class="empty">${m}<br><button class="more" data-again>다시 불러오기</button></div>`;
 
   // ── 지금 볼 만한 종목 ──
-  const K = [["search", "많이 찾는"], ["value", "거래대금 큰"], ["up", "많이 오른"], ["down", "많이 내린"], ["us", "해외"], ["claude", "클로드가 좋게 본"]];
+  const K = [["search", "많이 찾는"], ["value", "거래대금 큰"], ["up", "많이 오른"], ["down", "많이 내린"], ["us", "해외"], ["claude", "분석 의견 긍정"]];
   let k = "search"; try { k = localStorage.getItem("hot-k") || k; } catch (e) {}
   const H = {}, box = document.createElement("div"); box.className = "card w"; box.id = "hm-s";
   $("hm-m").before(box);

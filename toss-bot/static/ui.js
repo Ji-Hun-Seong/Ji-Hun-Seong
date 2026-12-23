@@ -1,4 +1,4 @@
-// 새 화면 — 지수 줄 · 홈 요약 · 실시간 소식 · 계좌 주문/체결 · 증권사 순위 · '왜 올랐을까' · 클로드 애널리스트
+// 새 화면 — 지수 줄 · 홈 요약 · 실시간 소식 · 계좌 주문/체결 · 증권사 순위 · '왜 올랐을까' · 종목 분석
 (function () {
   const get = async u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 25000); try { return await (await fetch(u, {cache: "no-store", signal: c.signal})).json(); } finally { clearTimeout(t); } };
   const on = id => $(id).classList.contains("act") && !document.hidden;
@@ -172,7 +172,7 @@
     load();
   }
 
-  // ── 종목 화면: 왜 움직였나 · 클로드 애널리스트 ──
+  // ── 종목 화면: 왜 움직였나 · 종목 분석 ──
   function stock(a) {
     const P = document.querySelector('.sdp[data-p="info"]'); if (!P) return;
     const mc = $("sd-mc").closest(".card"), kv = [...P.children].find(e => /투자 지표/.test(e.textContent.slice(0, 40))), pf = P.querySelector(".perf"), L = document.createElement("div"), R = document.createElement("div");
@@ -198,10 +198,10 @@
     const li = L => (L || []).map(x => `<li>${esc(typeof x === "string" ? x : x.t || x[0])}</li>`).join("");
     let bar = "";
     if (F && F.bad && F.good && F.base) { const lo = Math.min(F.bad, now) * .92, hi = Math.max(F.good, now) * 1.08, X = v => (v - lo) / (hi - lo) * 100, c = v => Math.max(6, Math.min(94, X(v)));
-      bar = `<div class="fv"><h3 style="margin-top:0">내가 계산한 적정 가격</h3><div class="bar"><i style="left:${X(F.bad)}%;right:${100 - X(F.good)}%"></i><span class="p" style="left:${c(now)}%">지금 ${fmtN(now)}</span>${[["나쁠 때", F.bad], ["보통", F.base], ["좋을 때", F.good]].filter((z, i, A) => i === 1 || Math.abs(X(z[1]) - X(F.base)) > 16).map(([l, v]) => `<span class="a" style="left:${c(v)}%">${l} ${fmtN(v)}</span>`).join("")}</div></div>`; }
+      bar = `<div class="fv"><h3 style="margin-top:0">계산한 적정 가격</h3><div class="bar"><i style="left:${X(F.bad)}%;right:${100 - X(F.good)}%"></i><span class="p" style="left:${c(now)}%">지금 ${fmtN(now)}</span>${[["나쁠 때", F.bad], ["보통", F.base], ["좋을 때", F.good]].filter((z, i, A) => i === 1 || Math.abs(X(z[1]) - X(F.base)) > 16).map(([l, v]) => `<span class="a" style="left:${c(v)}%">${l} ${fmtN(v)}</span>`).join("")}</div></div>`; }
     const H = (r.hist || []).filter((h, i, A) => i === 0 || h[1] !== A[i - 1][1]);
-    return `<div class="card rp"><div class="rh"><span>클로드 애널리스트 · ${d(ymd(T ? T.date : r.date))} 작성</span><span class="op ${oc}">${esc(op)}</span></div><h2>${esc(T ? T.head : r.head)}</h2>
-      ${T ? `<h3>이렇게 접근했어요</h3><p>${esc(T.think)}</p><h3>근거로 본 숫자</h3><div class="fig">${(T.nums || []).map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>${T.why ? `<p>${esc(T.why)}</p>` : ""}<h3>그래서 결론은</h3><p>${esc(T.end)}</p>${T.flip ? `<h3>생각이 바뀔 조건</h3><p>${esc(T.flip)}</p>` : ""}` : `<p class="note">숫자를 규칙대로 정리한 글이에요. 이 종목을 직접 따져 본 생각은 아직 쓰지 않았어요.</p>`}
+    return `<div class="card rp"><div class="rh"><span>종목 분석 · ${d(ymd(T ? T.date : r.date))} 작성</span><span class="op ${oc}">${esc(op)}</span></div><h2>${esc(T ? T.head : r.head)}</h2>
+      ${T ? `<h3>이렇게 접근했어요</h3><p>${esc(T.think)}</p><h3>근거로 본 숫자</h3><div class="fig">${(T.nums || []).map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>${T.why ? `<p>${esc(T.why)}</p>` : ""}<h3>그래서 결론은</h3><p>${esc(T.end)}</p>${T.flip ? `<h3>생각이 바뀔 조건</h3><p>${esc(T.flip)}</p>` : ""}` : `<p class="note">숫자를 규칙대로 정리한 글이에요.</p>`}
       ${bar}<div class="two"><div class="gd"><h3>좋은 점</h3><ul style="margin:0">${li(r.good) || "<li>뚜렷한 것이 없어요</li>"}</ul></div><div class="bd"><h3>걱정되는 점</h3><ul style="margin:0">${li(r.bad) || "<li>뚜렷한 것이 없어요</li>"}</ul></div></div>
       ${(r.sections || []).length ? `<details><summary>숫자로 자세히 보기</summary>${r.sections.map(s => `<h3>${esc(s.h)}</h3>${(s.p || []).map(p => `<p>${esc(p)}</p>`).join("")}${(s.add || []).length ? [].concat(s.add).map(p => `<p>${esc(typeof p === "string" ? p : "")}</p>`).join("") : ""}${(s.list || []).length ? `<ul style="margin:0">${s.list.map(x => `<li>${esc(Array.isArray(x) ? x.join(" ") : typeof x === "string" ? x : x.t || "")}</li>`).join("")}</ul>` : ""}`).join("")}</details>` : ""}
       ${H.length > 1 ? `<details><summary>지난 의견과 달라진 점</summary>${H.map(h => `<p>${d(ymd(h[0]))} · ${esc(h[1])}${h[2] ? ` · 적정 ${fmtN(h[2])}원` : ""} · 그때 가격 ${fmtN(h[3])}원</p>`).join("")}</details>` : ""}
