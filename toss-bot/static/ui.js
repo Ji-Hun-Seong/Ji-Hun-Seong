@@ -200,7 +200,7 @@
       ${(r.sections || []).length ? `<details><summary>숫자로 자세히 보기</summary>${r.sections.map(s => `<h3>${esc(s.h)}</h3>${(s.p || []).map(p => `<p>${esc(p)}</p>`).join("")}${(s.add || []).length ? [].concat(s.add).map(p => `<p>${esc(typeof p === "string" ? p : "")}</p>`).join("") : ""}${(s.list || []).length ? `<ul style="margin:0">${s.list.map(x => `<li>${esc(Array.isArray(x) ? x.join(" ") : typeof x === "string" ? x : x.t || "")}</li>`).join("")}</ul>` : ""}`).join("")}</details>` : ""}
       ${H.length > 1 ? `<details><summary>지난 의견과 달라진 점</summary>${H.map(h => `<p>${d(ymd(h[0]))} · ${esc(h[1])}${h[2] ? ` · 적정 ${fmtN(h[2])}원` : ""} · 그때 가격 ${fmtN(h[3])}원</p>`).join("")}</details>` : ""}
       ${r.how ? `<details><summary>적정 가격은 어떻게 계산했나</summary><p>${esc(Array.isArray(r.how) ? r.how.join(" ") : r.how)}</p></details>` : ""}
-      <div class="note" style="margin-top:14px">2주마다 새 자료로 다시 써요. 틀릴 수 있으니 참고만 하세요.</div></div>`;
+      <div class="note" style="margin-top:14px">아래 숫자는 2주마다 새로 받아요. 의견은 위에 적힌 날짜에 쓴 생각이에요. 틀릴 수 있으니 참고만 하세요.</div></div>`;
   }
 
   // ── 발굴 표 한 줄 요약 ──

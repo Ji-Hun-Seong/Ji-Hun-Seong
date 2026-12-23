@@ -567,6 +567,9 @@ def warm_up():
     with ThreadPoolExecutor(4) as ex:               # 발굴 목록을 동시에 미리 (하나가 느려도 나머지는 먼저 준비)
         list(ex.map(lambda k: _safe_pick(k), ks))
     _warm_board()
+    import live as _lv
+    for k in ("broker", "analyst"):                 # 증권사 순위도 첫 화면이 바로 뜨게
+        cached(f"rank:{k}:120", 3600, lambda k=k: _lv.ranking(k, 120))
     while True:                                     # ⚡ 계속 데워 둠 — 기한 지난 목록은 뒤에서 새로 (화면은 기다리지 않음)
         time.sleep(120)
         for k in ks:
@@ -1636,7 +1639,7 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/live":
                 from newsfeed import FEED
                 return J({"ver": FEED.ver, "same": True, "stat": FEED.stat} if q.get("v") == str(FEED.ver) and not FEED.stat.get("on") else FEED.view(max(10, min(200, int(q.get("n", 80))))))
-            if path == "/api/report":
+            if path == "/api/report" and self._role()[0] != "viewer":
                 return J(live.report(code))
             if path == "/api/why":
                 if not re.fullmatch(r"\d[0-9A-Z]{5}", code):
