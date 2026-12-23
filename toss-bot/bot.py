@@ -275,6 +275,26 @@ def sell_check(a, x, p, today):
     return d["execution"], int(float(d["execution"].get("filledQuantity") or 0)), ""
 
 
+def kr_extend(code, days=5):
+    """보유 기간을 한 번만 5거래일 늘림. 손절 예정이거나 매도 주문이 이미 나간 종목은 안 됨"""
+    with ledger() as s:
+        k = s["kr"]; p = k["positions"].get(code)
+        if not p:
+            return {"ok": False, "error": "보유 중인 종목이 아니에요"}
+        if p.get("ext"):
+            return {"ok": False, "error": "이미 한 번 연장한 종목이에요"}
+        x = next((x for x in k["sell_next"] if x["code"] == code), None)
+        if x and x["why"].startswith("손절"):
+            return {"ok": False, "error": "손절 예정 종목은 연장할 수 없어요"}
+        if x and x.get("placed"):
+            return {"ok": False, "error": "매도 주문이 이미 나갔어요"}
+        if x:
+            k["sell_next"].remove(x)
+        p["ext"] = days
+    log("보유 연장", code, f"+{days}거래일")
+    return {"ok": True}
+
+
 def set_mode(m, cash=None):
     """모드 전환. 가상 ↔ 실전 장부를 절대 섞지 않음: 쓰던 장부는 따로 보관하고 빈 장부로 시작"""
     if m not in ("live", "paper"):
@@ -818,12 +838,14 @@ def kr_close(a):
                 p["days"] = p.get("days", 0) + 1
             r = rsi14(closes)
             # 2026-11-27: RSI>70 익절 제거, 손절 -10% 추가 (백테스트 5종목: 연 27.9%·MDD -19% vs 기존 규칙 MDD -26%)
+            hold = CFG["kr_hold"] + p.get("ext", 0)        # 앱에서 '5일 연장'을 누른 종목은 그만큼 더 (손절은 그대로)
             why = (f"손절 {p['last'] / p['entry'] - 1:+.1%} (−{CFG['kr_stop']:.0%} 이탈)" if p["last"] <= p["entry"] * (1 - CFG["kr_stop"]) else
-                   f"{CFG['kr_hold']}거래일 보유 완료" if p["days"] >= CFG["kr_hold"] else None)
+                   f"{hold}거래일 보유 완료" if p["days"] >= hold else None)
             if why and not any(x["code"] == code for x in k["sell_next"]):
                 k["sell_next"].append({"code": code, "why": why})
             L.append(f"▪ {p['name']} {p['qty']}주 {p['last'] / p['entry'] - 1:+.1%} · {p['days']}일째 · RSI {r or 0:.0f}"
-                     + (f" → 내일 매도({why})" if why else ""))
+                     + (f" → 내일 매도({why})" if why else "")
+                     + (" · 더 들고 가려면 내일 08:45 전에 앱에서 '5일 연장'" if why and not why.startswith("손절") and not p.get("ext") else ""))
         if park_value(k) > 0:
             with contextlib.suppress(Exception):
                 k["park"]["last"] = daily(a, PARK_CODE, 1)[-1][4]
@@ -914,11 +936,22 @@ def us_rebalance(a):
                 qty = min(qty, u["qty"])
             if live:
                 cid = f"{t:%Y%m%d}-US-{side}"
-                r = (a.order(sym, "BUY", client_order_id=cid, amount=min(amt, a.buying_power_usd()))
-                     if side == "BUY" else a.order(sym, "SELL", qty, cid))
-                time.sleep(5)
-                ex = a.get_order(r["orderId"])["execution"]
-                fq, fp = float(ex.get("filledQuantity") or 0), float(ex.get("averageFilledPrice") or px)
+                if side == "BUY":                          # 매수는 시장가를 쓰지 않음: 현재가 +0.5% 지정가, 1주 단위
+                    limit = round(px * 1.005, 2)
+                    n = math.floor(min(amt, a.buying_power_usd()) / limit)
+                    r = a.order(sym, "BUY", n, cid, order_type="LIMIT", tif="DAY", price=f"{limit:.2f}") if n >= 1 else None
+                else:
+                    r = a.order(sym, "SELL", qty, cid)
+                fq, fp = 0.0, px
+                if r:
+                    time.sleep(5)
+                    d = a.get_order(r["orderId"])
+                    if side == "BUY" and order_open(d):      # 덜 체결된 나머지는 취소
+                        with contextlib.suppress(TossError):
+                            a.cancel(r["orderId"])
+                        time.sleep(1); d = a.get_order(r["orderId"])
+                    ex = d["execution"]
+                    fq, fp = float(ex.get("filledQuantity") or 0), float(ex.get("averageFilledPrice") or px)
             else:
                 fq, fp = qty, px * (1 + PAPER_SLIP if side == "BUY" else 1 - PAPER_SLIP)
             if side == "BUY":

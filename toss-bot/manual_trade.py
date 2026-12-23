@@ -261,6 +261,8 @@ def place(req: dict, mcap_eok: float | None = None) -> dict:
     otype = req.get("type") or "LIMIT"
     if not code or side not in ("BUY", "SELL") or otype not in ("LIMIT", "MARKET"):
         raise Reject("주문 정보가 올바르지 않습니다")
+    if side == "BUY" and otype == "MARKET":
+        raise Reject("시장가 매수는 막아 두었어요. 지정가로 주문해 주세요")
     if req.get("confirm") is not True:
         raise Reject("확인 단계를 거치지 않은 주문")
     us = is_us(code)

@@ -383,7 +383,7 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
     · 전일 종가보다 5% 넘게 올랐으면 추격 안 함<br>
     · 최대 4종목, 종목당 25%(매입 규모가 시총 2% 이상이면 37.5%), 같은 날 신규 최대 2종목, 같은 그룹(현대차·현대백화점·HD현대 등 실제 계열사끼리) 중복 금지<br>
     <b>언제 팔까</b><br>
-    · 10거래일 보유 후 청산<br>
+    · 10거래일 보유 후 청산 (앱에서 한 번 5일 연장 가능)<br>
     · 종가 -10%면 다음 날 시가에 손절<br>
     <b>안전장치</b><br>
     · 계좌가 최고점 대비 -8%면 14일간 신규 매수 중지<br>
@@ -586,12 +586,19 @@ function render(d) {
   $("k-pos-h").textContent = k.hidden ? "보유 종목" : `보유 종목 ${k.positions.length}`;
   $("k-pos").innerHTML = k.positions.length ? k.positions.map(p => `
     <div class="item tap" data-stock="${esc(p.code)}"><div class="row"><div><span class="name">${esc(p.name)}</span>${p.sell ? `<span class="pill sell">내일 매도</span>` : ""}
-      <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}</div></div>
+      <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}${p.ext ? ` · ${p.ext}일 연장함` : ""}</div>${!d.viewer && !p.ext && !(p.sell || "").startsWith("손절") ? `<button class="pill" data-ext="${esc(p.code)}">5일 연장</button>` : ""}</div>
       <div style="text-align:right"><div class="${cls(p.rate)} name">${pct(p.rate)}</div><div class="tiny mut">${won(p.last)}</div></div></div></div>`).join("")
     : `<div class="empty">${k.hidden ? "실제 계좌로 매매하는 중이라 공개 화면에서는 보여 주지 않습니다" : "보유 종목 없음"}</div>`;
   if (k.park) $("k-pos").innerHTML += `<div class="item tap" data-stock="${esc(k.park.code)}"><div class="row"><div><span class="name">${esc(k.park.name)}</span><span class="pill">노는 현금 (가상)</span>
       <div class="tiny mut">${k.park.qty}주 · 평균 ${won(k.park.avg)} · 이 기능이 지금까지 낸 손익 <b class="${cls(k.park.gain)}">${won(k.park.gain)}</b></div></div>
       <div style="text-align:right"><div class="${cls(k.park.rate)} name">${pct(k.park.rate)}</div><div class="tiny mut">${won(k.park.last)}</div></div></div></div>`;
+  $("k-pos").querySelectorAll("[data-ext]").forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    if (!confirm("이 종목을 5거래일 더 들고 갈까요? 한 번만 할 수 있고, -10% 손절은 그대로예요.")) return;
+    const r = await (await fetch("api/extend", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: b.dataset.ext})})).json();
+    if (!r.ok) alert(r.error || "연장하지 못했어요");
+    load();
+  });
   $("k-pend").innerHTML = k.pending.length ? k.pending.map(p => `<div class="item small tap" data-stock="${esc(p.code)}"><b>${esc(p.name)}</b> ${p.qty}주
     <span class="mut">· ${p.how === "open" ? p.for + " 시가" : "지정가 대기"}</span></div>`).join("") : `<div class="empty">${k.hidden ? "비공개" : "없음"}</div>`;
   const st = k.stats;
@@ -2598,10 +2605,11 @@ function tvRight() {
     el.querySelectorAll("[data-cx]").forEach(b => b.onclick = () => { if (confirm("이 주문을 취소할까요?")) tvPost("api/order/cancel", {order_id: b.dataset.cx}, "취소"); });
     return;
   }
+  if (TV.tab === "BUY") TV.type = "LIMIT";                  // 시장가 매수는 쓰지 않음
   const side = TV.tab, best = side === "BUY" ? (d.asks && d.asks.length ? d.asks[d.asks.length - 1].p : d.last) : (d.bids && d.bids.length ? d.bids[0].p : d.last);
   const p0 = TV.px || best || (OB.a.tech || {}).close || 0;
   el.innerHTML = `<div class="seg sm"><button class="act">일반</button><button disabled title="철칙 1">대출 🚫</button></div>
-    <div class="seg sm" id="tv-type" style="margin-top:8px"><button data-t="LIMIT" class="${TV.type === "LIMIT" ? "act" : ""}">지정가</button><button data-t="MARKET" class="${TV.type === "MARKET" ? "act" : ""}">시장가</button></div>
+    <div class="seg sm" id="tv-type" style="margin-top:8px"><button data-t="LIMIT" class="${TV.type === "LIMIT" ? "act" : ""}">지정가</button>${side === "BUY" ? "" : `<button data-t="MARKET" class="${TV.type === "MARKET" ? "act" : ""}">시장가</button>`}</div>
     <div class="stp sm" style="margin-top:10px"><button data-q="-1">−</button><input id="tv-qty" inputmode="${us ? "decimal" : "numeric"}" placeholder="수량" value="${TV.qty ?? ""}"><button data-q="1">＋</button></div>
     <div class="stp sm" id="tv-pw" style="margin-top:6px;${TV.type === "MARKET" ? "opacity:.35" : ""}"><button data-d="-1">−</button><input id="tv-px" inputmode="decimal" value="${us ? Number(p0).toFixed(2) : p0}" ${TV.type === "MARKET" ? "disabled" : ""}><button data-d="1">＋</button></div>
     <div class="row" style="margin-top:6px;gap:6px"><button class="tv-can" id="tv-can">가능</button><span class="tiny ${side === "BUY" ? "up" : "dn"}" id="tv-canq" style="flex:1;text-align:center"></span></div>

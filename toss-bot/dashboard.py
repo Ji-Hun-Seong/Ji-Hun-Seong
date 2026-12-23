@@ -261,7 +261,7 @@ def data():
         last = px.get(code) or p.get("last") or p["entry"]
         pos.append({"code": code, "name": p["name"], "qty": p["qty"], "entry": p["entry"], "last": last,
                     "rate": last / p["entry"] - 1, "value": last * p["qty"], "days": p.get("days", 0),
-                    "date": p["date"], "how": p.get("how"),
+                    "date": p["date"], "how": p.get("how"), "ext": p.get("ext", 0),
                     "sell": next((x["why"] for x in k["sell_next"] if x["code"] == code), None)})
     if pk:                                        # 가상: 노는 현금을 넣어 둔 ETF. gain = 지금까지 이 기능이 더하거나 뺀 돈
         last = px.get(pk["code"]) or pk["last"]
@@ -2094,6 +2094,13 @@ class H(BaseHTTPRequestHandler):
                 return J(200, {"ok": False, "error": str(e)})
             except Exception as e:
                 return J(200, {"ok": False, "error": f"주문 실패 — {type(e).__name__}: {str(e)[:220]}"})
+        if self.path == "/api/extend":   # 보유 5일 연장 — 주인만(위에서 보기 전용 차단)
+            if self.headers.get("X-Toss-Dash") != "1":
+                return self._send(403, json.dumps({"ok": False, "error": "대시보드 화면에서만 할 수 있어요"}, ensure_ascii=False), "application/json; charset=utf-8")
+            n = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(min(n, 4096)) or b"{}")
+            out = bot.kr_extend(str(body.get("code") or ""))
+            return self._send(200, json.dumps(out, ensure_ascii=False), "application/json; charset=utf-8")
         if self.path == "/api/stop":
             n = int(self.headers.get("Content-Length") or 0)
             on = json.loads(self.rfile.read(n) or b"{}").get("on")
