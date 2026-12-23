@@ -1779,6 +1779,10 @@ class H(BaseHTTPRequestHandler):
                 return J({"error": "보기 전용"}, 403)
             if path == "/api/rank":
                 return J(cached(f"rank:{q.get('k')}:{q.get('h')}", 3600, lambda: live.ranking(q.get("k", "broker"), int(q.get("h", 120)))))
+            if path == "/api/health":
+                import health
+                d = data()
+                return J(cached_once("health", 20, lambda: health.check(bot.STATE_DIR, d.get("account") or {}, bool(d.get("stopped")))))
             if path == "/api/ledger":
                 return J({"mode": bot.peek()["mode"], "items": live.bot_trades(bot.peek(), [])})
             import manual_trade as mt
@@ -1793,7 +1797,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/health", "/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:

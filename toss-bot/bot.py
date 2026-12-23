@@ -87,8 +87,13 @@ def now():
     return dt.datetime.now(KST)
 
 
+def hide(t):
+    """오류 문구에 섞여 나오는 공시 열쇠를 가림 (기록·알림에 남지 않게)"""
+    return re.sub(r"(crtfc_key=)\w+", r"\1***", str(t))
+
+
 def log(*a):
-    msg = now().strftime("%m-%d %H:%M:%S ") + " ".join(str(x) for x in a)
+    msg = hide(now().strftime("%m-%d %H:%M:%S ") + " ".join(str(x) for x in a))
     print(msg, flush=True)
     with open(LOG, "a") as f:
         f.write(msg + "\n")
@@ -606,11 +611,12 @@ def watch(a):
             errs = 0
             process_late(a, sess)
             check_now_orders(a)
+            open(os.path.join(STATE_DIR, "watch.beat"), "w").close()   # 살아 있다는 표시 (내 계좌의 봇 점검이 봄)
         except Exception as e:
             errs += 1
             log("감시 오류", type(e).__name__, str(e)[:200])
             if errs in (3, 30):
-                tg(f"⚠️ 토스봇 공시 감시 오류 {errs}회 연속: {type(e).__name__} {str(e)[:200]}")
+                tg(f"⚠️ 토스봇 공시 감시 오류 {errs}회 연속: {type(e).__name__} {hide(e)[:200]}")
         time.sleep(30)
     log("공시 감시 종료")
 
