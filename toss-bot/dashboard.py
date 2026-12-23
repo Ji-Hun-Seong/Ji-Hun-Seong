@@ -1511,7 +1511,7 @@ def fin_long(q):
 # ── 📚 학습 앱 기록 동기화 (마스터로드·펀드로드·자문패스) ───────────────────
 # 기록은 원래 브라우저에만 있어서 주소가 바뀌거나 사파리가 지우면 사라졌다 → 사용자가 정한 '동기화 코드'로 서버에 보관.
 # 코드는 해시로만 파일 이름이 되고 원문은 저장하지 않음. 주문·계좌와 무관한 공부 기록이라 공개 주소(보기 전용)에서도 허용.
-STUDY_APPS = {"masterroad", "fundroad", "jamunpass"}
+STUDY_APPS = {"masterroad", "fundroad", "jamunpass", "watch"}
 STUDY_MAX, STUDY_FILES = 1_500_000, 2000
 _study_lock = threading.Lock()
 
@@ -1709,6 +1709,10 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/screen":
                 import rating
                 return J(rating.screen_data())
+            if path == "/api/quotes":                         # 관심 종목 시세 (국내, 한 번에 60종목까지)
+                import board
+                cs = sorted({c for c in q.get("c", "").split(",") if re.fullmatch(r"[0-9A-Z]{6}", c)})[:60]
+                return J(cached("quotes:" + ",".join(cs), 15, lambda: {"px": board.prices(api(), cs, krx_base)}) if cs else {"px": {}})
             if path == "/api/flow":
                 import flow
                 return J(flow.data())
@@ -1764,7 +1768,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/screen", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/screen", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:
