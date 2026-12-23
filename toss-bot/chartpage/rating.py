@@ -113,7 +113,7 @@ def score(px, F, PUB, SH, mk, ago=0):
         for k, v in (("ep", D(net, cap)), ("op", D(op, cap)), ("bp", D(eq, cap)), ("sp", D(rev, cap)), ("roa", D(op, ast)), ("roe", D(net, eq)), ("gop", D(None if None in (op, op0) else op - op0, ast)), ("gq", D(None if None in (q1, q0) else q1 - q0, ast)), ("grev", (D(rev, rev0) or 0) - 1 if rev and rev0 and rev0 > 0 else None),
                      ("m12", W[-21] / W[0] - 1), ("hi", last / max(W)), ("lv", -math.sqrt(sum((x - m) ** 2 for x in r) / len(r))), ("ld", None if not eq or eq <= 0 or db is None else -db / eq), ("nd", -min(1, cs / cs0 - 1) if cs and cs0 else None)): R[k][c] = v
         info[c] = {"d": d, "m1": round(last / W[-21] - 1, 4), "per": round(cap / net, 1) if net and net > 0 else None, "pbr": round(cap / eq, 2) if eq and eq > 0 else None, "roe": round(net / eq * 100, 1) if net is not None and eq and eq > 0 else None, "opg": round((op / op0 - 1) * 100) if op and op0 and op0 > 0 else None, "loss": bool(net is not None and net < 0),
-                   "hi": round(last / max(W) * 100), "m12": round((last / W[0] - 1) * 100), "dr": round(db / eq * 100) if db is not None and eq and eq > 0 else None, "iss": round((cs / cs0 - 1) * 100) if cs and cs0 else None, "rep": f"{y}년 " + {"11013": "1분기", "11012": "2분기", "11014": "3분기", "11011": "사업보고서"}[rp]}
+                   "hi": round(last / max(W) * 100), "m12": round((last / W[0] - 1) * 100), "dr": round(db / eq * 100) if db is not None and eq and eq > 0 else None, "iss": round((cs / cs0 - 1) * 100) if cs and cs0 else None, "g": None if None in (op, op0) or not ast else round((op - op0) / ast * 100, 1), "rep": f"{y}년 " + {"11013": "1분기", "11012": "2분기", "11014": "3분기", "11011": "사업보고서"}[rp]}
     S = {}
     for M in ("KOSPI", "KOSDAQ"):                            # 검증 때와 같이 같은 시장 안에서만 줄을 세움
         U = [c for c in info if mk.get(c) == M]; Q = {k: _rank({c: v.get(c) for c in U}) for k, v in R.items()}
@@ -132,6 +132,30 @@ def why(p, i):
     Z = sorted([(x, k) for k, x in enumerate(p) if x is not None], reverse=True); return [H[k] for x, k in Z if x >= .6 and H[k] and (k < 5 or i["iss"] is not None and i["iss"] <= 0)][:3], [B[k] for x, k in Z[::-1] if x <= .4 and B[k]][:3]
 
 
+SCR = os.path.join(ROOT, "state", "screen.json")
+
+
+def screen(px, SH, S, I, NM, last):
+    """골라보기용 한 줄 요약 — 조건의 뜻은 과거 성적을 낸 계산(screen_past.json)과 같게"""
+    import atlasdb
+    c = atlasdb.con(); T = collections.defaultdict(list); since = (dt.datetime.now(KST) - dt.timedelta(days=730)).strftime("%Y-%m-%d"); d0 = int((dt.datetime.now(KST) - dt.timedelta(days=31)).strftime("%Y%m%d")) * 100000
+    try:
+        for t, code, n in c.execute("SELECT theme,code,n FROM theme_stock WHERE last>=? ORDER BY n DESC", (since,)): T[code].append(t)
+        BB = {r[0] for r in c.execute("SELECT code FROM doc WHERE id>=? AND kind='공시' AND title LIKE '%자기주식취득%결정%' AND title NOT LIKE '%해지%' AND title NOT LIKE '%처분%'", (d0,))}
+    finally: c.close()
+    rows, pc = [], lambda a, b: round((a / b - 1) * 100, 1)
+    for k, (dd, cl, am) in px.items():
+        if dd[-1] != last or not cl[-1] or k not in NM: continue
+        n, p = len(cl), cl[-1]; up = dn = 0
+        while up < 60 and cl[-1 - up] > cl[-2 - up]: up += 1
+        while dn < 60 and cl[-1 - dn] < cl[-2 - dn]: dn += 1
+        a = sum(am[-21:-1]) / 20; W = cl[-61:]; r = [y / x - 1 for x, y in zip(W, W[1:])]; m = sum(r) / len(r); i = I.get(k) or {}; sh = SH.get(k)
+        rows.append({x: y for x, y in {"c": k, "n": NM[k][0], "m": "코스피" if NM[k][1] == "KOSPI" else "코스닥", "p": round(p), "cap": round(p * sh / 1e8) if sh else None, "a": round(a, 1), "r1": pc(p, cl[-2]) if abs(p / cl[-2] - 1) <= .305 else None, "r5": pc(p, cl[-6]), "r20": pc(p, cl[-21]), "r60": pc(p, cl[-61]), "r250": pc(p, cl[-251]), "up": up, "dn": dn, "hi": round(p / max(cl[-251:-1]) * 100, 1), "vr": round(am[-1] / a, 1) if a else None,
+            "q": round((max(cl[-15:]) / min(cl[-15:]) - 1) * 100, 1), "lv": round(math.sqrt(sum((x - m) ** 2 for x in r) / len(r)) * 100, 2), "sc": round(S[k][0], 1) if k in S else None, "bb": 1 if k in BB else None, "t": T[k][:3] or None, "per": i.get("per"), "pbr": i.get("pbr"), "roe": i.get("roe"), "og": i.get("opg"), "g": i.get("g"), "dr": i.get("dr"), "iss": i.get("iss")}.items() if y is not None})
+    out = {"date": f"{last[:4]}-{last[4:6]}-{last[6:]}", "rows": rows, "themes": sorted({t for x in rows for t in x.get("t", ())}), "past": json.load(open(os.path.join(HERE, "screen_past.json")))}
+    json.dump(out, open(SCR + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(SCR + ".tmp", SCR); return len(rows)
+
+
 def run():
     t0 = time.time(); n = 0
     try: n = fetch()
@@ -146,7 +170,7 @@ def run():
     for c, (s, p) in S.items():
         g, b = why(p, I[c]); A[c] = {"name": NM[c][0], "mk": NM[c][1], "score": round(s, 1), "was": round(S0[c][0], 1) if c in S0 else None, "lab": next(t for x, t in LAB if s >= x), "p": [None if x is None else round(x * 100) for x in p], "good": g, "bad": b, **{k: I[c][k] for k in ("m1", "per", "pbr", "roe", "rep")}}
     out = {"date": f"{last[:4]}-{last[4:6]}-{last[6:]}", "n": len(A), "g": G, "all": A}; tmp = OUT + ".tmp"; json.dump(out, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(tmp, OUT)
-    import atlasdb
+    print("골라보기", screen(px, SH, S, I, NM, last)); import atlasdb
     c = atlasdb.con(True)
     with c: c.executemany("INSERT OR REPLACE INTO rating VALUES(?,?,?,?,?)", [(k, last, v["lab"], v["score"], json.dumps(v["p"])) for k, v in A.items()])
     print("채점", len(A), "새 재무 줄", n, "시장", collections.Counter(v["mk"] for v in A.values()), "주식 수", len(SH), round(time.time() - t0), "초")
@@ -162,6 +186,15 @@ def data():
 
 
 PROOF = """<p class="s2" style="margin:0 0 10px">코스피 종목을 2016년 말부터 2026년까지 달마다, 그날까지 공시된 숫자만으로 채점한 뒤 석 달을 지켜봤습니다. 표는 같은 날 채점한 종목들의 평균보다 얼마나 더 오르고 내렸는지입니다.</p><table class="amt"><tr><th>점수 등급</th><th>2016~2020년</th><th>2021~2026년</th></tr><tr><td>매력 높음 (위 10%)</td><td>−0.2%p</td><td>+1.0%p</td></tr><tr><td>매력 있음 (10~30%)</td><td>+0.3%p</td><td>+1.2%p</td></tr><tr><td>보통</td><td>−0.1%p</td><td>+0.5%p</td></tr><tr><td>매력 낮음 (70~90%)</td><td>+0.3%p</td><td>−0.3%p</td></tr><tr><td>피하는 편 (아래 10%)</td><td>−0.9%p</td><td>−4.8%p</td></tr></table><div class="ams good"><b>나쁜 종목을 피하는 데에는 쓸 만합니다</b><p>아래 10%는 2021년 뒤 석 달 가운데 79%에서 평균보다 못했습니다.</p></div><div class="ams warn"><b>크게 오를 종목을 콕 집어 주지는 못합니다</b><p>위쪽 등급의 차이는 작고 2020년까지는 거의 없었습니다. 사고파는 비용도 빼지 않은 숫자입니다. 상장폐지된 일부 회사가 자료에 없고, 코스닥은 같은 기준을 옮겨 쓴 것이라 따로 확인하지 못했습니다.</p></div>"""
+
+
+_s = {}
+
+
+def screen_data():
+    m = os.path.getmtime(SCR)
+    if _s.get("m") != m: _s.update(m=m, d=json.load(open(SCR, encoding="utf-8")))
+    return _s["d"]
 
 
 def top():

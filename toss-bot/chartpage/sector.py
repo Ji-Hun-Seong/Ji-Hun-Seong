@@ -6,6 +6,7 @@ import collections, datetime as dt, json, os, re, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__)); KST = dt.timezone(dt.timedelta(hours=9))
 NEWS = collections.deque(maxlen=3000)                       # (시각, 분야들, 제목, 주소, 매체) — newsfeed가 넣음
 _mem, _lock, _past = {}, threading.Lock(), {}
+KEEP = os.path.join(os.path.dirname(HERE), "state", "sector.json")
 _MOVE = re.compile(r"특징주|강세|약세|급등|급락|상한가|들썩|치솟|불기둥|훈풍|수혜|테마|株|[가-힣]주[ ,·…]")
 
 
@@ -73,6 +74,9 @@ def _prev(codes, day):
 def today(api, base=None):
     """분야별 오늘 — 1분 지나면 뒤에서 새로 계산하고 그동안은 직전 답을 바로 줌"""
     h = _mem.get("t")
+    if not h and os.path.exists(KEEP) and time.time() - os.path.getmtime(KEEP) < 6 * 3600:   # 다시 켠 직후: 지난 답부터 보여 주고 뒤에서 새로 계산
+        with open(KEEP, encoding="utf-8") as f:
+            h = _mem.setdefault("t", (time.time() - 61, json.load(f)))
     if h and time.time() - h[0] < 900:
         if time.time() - h[0] > 60 and not _lock.locked():
             threading.Thread(target=_safe, args=(api,), daemon=True).start()
@@ -124,4 +128,7 @@ def _calc(api):
             out.append({"t": k, "avg": round(avg, 2), "ex": round(avg - mkt, 2), "n": len(X), "w5": round(w * 100), "up": sum(x[0] > 0 for x in X), "md": round(X[len(X) // 2][0], 2), "hot": avg - mkt >= 3.5 and w >= .4, "news": len(nw), "list": nn[:5],
                         "st": [[c, n, round(r, 2)] for r, c, n in X[:30]], "past": [{"d": e["d"], "ex": e["ex"], "lead": e["lead"][:2], "all": e["all"], "lag": e["lag"], "top": e["top"]} for e in E[-6:]][::-1], "np": len(E)})
         out.sort(key=lambda x: (-x["hot"], -x["ex"]))
-        _mem["t"] = (time.time(), {"at": PP["at"], "mkt": round(mkt, 2), "items": out, "sum": past_["sum"], "from": past_["from"], "to": past_["to"], "read": len(NEWS)}); return _mem["t"][1]
+        _mem["t"] = (time.time(), {"at": PP["at"], "mkt": round(mkt, 2), "items": out, "sum": past_["sum"], "from": past_["from"], "to": past_["to"], "read": len(NEWS)})
+        with open(KEEP + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(_mem["t"][1], f, ensure_ascii=False)
+        os.replace(KEEP + ".tmp", KEEP); return _mem["t"][1]
