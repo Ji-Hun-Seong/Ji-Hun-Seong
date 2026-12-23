@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Invest Atlas</title>
 <script src="kchart.js?v=20261105c"></script>
+<script src="board.js?v=20261223a"></script>
 <script src="icons.js?v=20261112b" defer></script>
 <script src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
@@ -284,6 +285,27 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
   #tv{left:auto;width:min(760px,100vw);box-shadow:-12px 0 40px rgba(0,0,0,.18)}
   [data-stock],[data-sc]{cursor:pointer}
   [data-stock]:hover,[data-sc]:hover{background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:10px}
+  /* 🔎 발굴 종목 표 (board.js) */
+  #p-seg{width:max-content;gap:2px}#p-seg button{flex:none;padding:8px 18px;cursor:pointer}#p-seg button[data-k=screen]{display:none}
+  #t-pick.bdx{max-width:1480px}#t-pick.bdx #p-seg button[data-k=hero]{background:var(--line);color:var(--txt);font-weight:700}
+  #t-pick.bdx #p-iron{background:none;padding:0;margin:0 0 12px;font-size:13px}
+  #bd{position:relative;background:var(--card);border-radius:18px;padding:20px 20px 16px}
+  .bd-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}.bd-h h2{margin:0;font-size:20px}#bd-at{color:var(--sub);font-size:13px;flex:1}
+  #bd-q,.bd-c select,#bd-o select,#bd-o input{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--txt);font:inherit;font-size:14px;padding:0 10px}#bd-q{width:200px}
+  .bd-c{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.bd-c select{max-width:170px;cursor:pointer}
+  .bd-c button,#bd-o button{height:36px;border:0;border-radius:9px;background:var(--bg);color:var(--txt);font:inherit;font-size:14px;padding:0 13px;cursor:pointer}.bd-c button:hover,#bd-t tbody tr:hover{background:var(--line)}
+  .bd-c button.on,.bd-c select.on,#bd-o button.on{background:var(--b-bg);color:var(--b-fg);font-weight:700}.bd-c small{color:var(--sub);font-size:12px}.bd-c button.tx{background:none;color:var(--sub);padding:0 8px}
+  .bd-c span{display:inline-flex;background:var(--bg);border-radius:9px}.bd-c span button+button{padding:0 9px 0 2px;color:var(--sub)}
+  #bd-r{margin:4px 0 10px;font-size:13px;color:var(--sub)}#bd-r summary{cursor:pointer}#bd-r ol{margin:8px 0 0 20px;line-height:1.8}#bd-r b{color:var(--txt);font-weight:600}
+  #bd-o{position:absolute;z-index:30;width:270px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}#bd-o[hidden]{display:none}#bd-o>select{width:100%}#bd-o div{display:flex;gap:6px;margin-top:8px}#bd-o div>*{flex:1;min-width:0}
+  #bd-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+  #bd-t th{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:0;text-align:right;font-weight:500}
+  #bd-t th button{border:0;background:none;color:var(--sub);font:inherit;font-size:13px;padding:10px 8px;cursor:pointer;white-space:nowrap}#bd-t th button:hover,#bd-t th:not([aria-sort=none]) button{color:var(--txt)}#bd-t th span{display:inline-block;width:12px}
+  #bd-t td{padding:0 8px;height:42px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}#bd-t tbody tr{cursor:pointer}
+  #bd-t .no{width:34px;color:var(--sub);text-align:right}#bd-t .nm{text-align:left;max-width:250px;overflow:hidden;text-overflow:ellipsis}#bd-t td.nm:hover{background:none}#bd-t .nm b{font-weight:600}#bd-t .nm small{color:var(--sub);font-size:12px;margin-left:8px}
+  #bd-t .nm em{font-style:normal;font-size:11px;color:var(--b-fg);background:var(--b-bg);border-radius:5px;padding:1px 5px;margin-left:6px}#bd-t i{font-style:normal;color:var(--sub);opacity:.6}#bd-t .tag{margin:0}
+  #bd-t .why{text-align:left;color:var(--sub);font-size:13px;max-width:230px;overflow:hidden;text-overflow:ellipsis;padding-left:16px;font-weight:400}#bd td.nm:focus-visible,#bd button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  @media (max-width:1439px){#bd-t .w2{display:none}}@media (max-width:1199px){#bd-t .w1,#bd-t .nm small{display:none}}
 }
 /* 🖱️ 마우스를 종목 위에 올리면 바로 뜨는 미니 차트 */
 #hov{position:fixed;z-index:120;width:260px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);pointer-events:none;display:none;font-variant-numeric:tabular-nums}
@@ -1637,6 +1659,8 @@ function hSetMkt(m) { hMkt = m; try { localStorage.setItem("h-mkt", m); } catch 
 let sDate = null;                                       // 급등: 보고 있는 날짜 (null = 최신)
 const pKey = () => pKind === "hero" && hMkt !== "kr" ? "hero_" + hMkt : pKind === "surge" && sDate ? "surge:" + sDate : pKind;
 async function pLoad(force) {
+  $("t-pick").classList.toggle("bdx", BD.on(pKind));
+  if (BD.on(pKind)) return BD.show();
   if (pKind === "screen") return scrLoad();
   const k = pKey();
   const bld = PK[k] && PK[k].d.progress && PK[k].d.progress.fresh < PK[k].d.progress.pool;
@@ -2037,18 +2061,9 @@ function fearRender(d) {
   if (V.spark) line("fr-vix", V.spark_d, [{data: V.spark, color: "#e5484d", label: "VIX (최근 1년)"}, {data: V.spark.map(() => 30), color: "#9aa4b2", label: "30 극도 공포", dash: [4, 3]}]);
   if (P.m) line("fr-dca", P.m.d, [{data: P.m.A, color: "#4f8cff", label: "A 매주 금요일"}, {data: P.m.B, color: "#e5484d", label: "B 공포 때 더"}, {data: P.m.C, color: "#f5a524", label: "C 공포만 기다리기"}, {data: P.m.putA, color: "#9aa4b2", label: "A·C 넣은 돈", dash: [4, 3]}]);
 }
-function pRender(d) {
-  if (d.kind === "fund") return fundRender(d);
-  if (d.kind === "etf") return etfRender(d);
-  if (d.error) { $("p-out").innerHTML = `<div class="card"><div class="empty">${esc(d.error)}${d.kind === "surge" || pKind === "surge" ? "<br><br>급등 후보는 평일 장 마감 후(18:45쯤) 처음 만들어집니다." : ""}</div></div>`; return; }
-  pItems = d.items.concat(d.more || []);
-  const open = i => `data-pi="${i}"`;
-  let head = "", rows = "";
-  if (d.kind === "hero") {
-    const G = d.grades || {}, S = d.styles, glob = d.market && d.market !== "kr";
-    const two = !d.items.length || d.items[0].value !== undefined;     // 아직 채점 전이어도 💎/🚀 탭은 보이게
-    const sk = two ? hSort : "all", key = x => sk === "value" ? (x.value ?? -1) : sk === "growth" ? (x.growth ?? -1) : x.total;
-    // 💎 가치주 / 🚀 성장주 탭 — 가치 점수가 높으면 가치주, 성장 점수가 높으면 성장주 (둘 다 위성 이상이면 양쪽에)
+// 가치주·성장주 고르는 규칙 — 휴대폰 목록(pRender)과 PC 표(board.js)가 함께 씀
+function heroRules(market) {
+    const d = {market}, glob = market !== "kr";
     // 💎 가치주 탭 PBR 상한 — 한국·일본·중국 2배(저PBR 시장) · 미국·유럽 10배(거품이 있어 고ROE 우량주가 PBR 높게 나옴) · 자본잠식 제외 · 모르면 일단 보여 줌
     const pbrMax = ({ kr: 2, jp: 2, cn: 2 })[d.market || "kr"] ?? 10;
     const pbrOk = x => x.pbr == null || (x.pbr > 0 && x.pbr <= pbrMax);
@@ -2072,6 +2087,25 @@ function pRender(d) {
     const gDetail = x => egOk(x) && pegOk(x) && roeOk(x) && catOk(x);
     // 🔴 장기 부적합은 가치주·성장주 탭에서 아예 뺌 (장기 보유용 목록이라)
     const isV = x => x.vgrade !== "no" && pbrOk(x) && perOk(x) && bufOk(x) && stOk(x) && (x.style === "both" || (x.value ?? -1) >= (x.growth ?? -1)), isG = x => x.ggrade !== "no" && lynOk(x) && gDetail(x) && gPbrOk(x) && stOk(x) && (x.style === "both" || (x.growth ?? -1) > (x.value ?? -1));
+    const revN = glob ? 4 : 5;
+    const revOk = x => !x.steady || x.steady.rev5 !== false, niOk = x => !x.steady || x.steady.ok !== false;
+    const condOf = sk => sk === "value" ? [[`매출 ${revN}년 연속 증가`, revOk], ["순이익 꾸준히 증가 <small>최근 4년</small>", niOk], [`PER ${perMax}배 이하`, perOk], [`PBR ${pbrMax}배 이하 <small>자본잠식 제외</small>`, pbrOk], [`버핏 점수 ${BUF_MIN}점 이상 <a data-hg="buffett" class="cf-q">무슨 점수?</a>`, bufOk], ["장기 부적합 등급 제외", x => x.vgrade !== "no"], ["가치 점수 ≥ 성장 점수 <a data-hg='all' class='cf-q'>무슨 점수?</a>", x => x.style === "both" || (x.value ?? -1) >= (x.growth ?? -1)]]
+      : sk === "growth" ? [[`매출 ${revN}년 연속 증가`, revOk], ["순이익 꾸준히 증가 <small>최근 4년</small>", niOk], ["PBR 10배 이하 <small>자본잠식 제외</small>", gPbrOk], [`린치 점수 ${LYN_MIN}점 이상 <small>20점 만점</small> <a data-hg="lynch" class="cf-q">무슨 점수?</a>`, lynOk], ["린치 분류: 저성장주·자산주 제외", catOk], [`이익 성장률 연 ${EG_MIN}% 이상 <small>최근 5년 EPS</small>`, egOk], [`PEG ${PEG_MAX} 이하 <small>PER ÷ 이익성장률</small>`, pegOk], [`ROE ${ROE_MIN}% 이상 <small>3년 평균</small>`, roeOk], ["장기 부적합 등급 제외", x => x.ggrade !== "no"], ["성장 점수 > 가치 점수 <a data-hg='all' class='cf-q'>무슨 점수?</a>", x => x.style === "both" || (x.growth ?? -1) > (x.value ?? -1)]] : null;
+    return {isV, isG, condOf};
+}
+function pRender(d) {
+  if (d.kind === "fund") return fundRender(d);
+  if (d.kind === "etf") return etfRender(d);
+  if (d.error) { $("p-out").innerHTML = `<div class="card"><div class="empty">${esc(d.error)}${d.kind === "surge" || pKind === "surge" ? "<br><br>급등 후보는 평일 장 마감 후(18:45쯤) 처음 만들어집니다." : ""}</div></div>`; return; }
+  pItems = d.items.concat(d.more || []);
+  const open = i => `data-pi="${i}"`;
+  let head = "", rows = "";
+  if (d.kind === "hero") {
+    const G = d.grades || {}, S = d.styles, glob = d.market && d.market !== "kr";
+    const two = !d.items.length || d.items[0].value !== undefined;     // 아직 채점 전이어도 💎/🚀 탭은 보이게
+    const sk = two ? hSort : "all", key = x => sk === "value" ? (x.value ?? -1) : sk === "growth" ? (x.growth ?? -1) : x.total;
+    // 💎 가치주 / 🚀 성장주 탭 — 가치 점수가 높으면 가치주, 성장 점수가 높으면 성장주 (둘 다 위성 이상이면 양쪽에)
+    const {isV, isG, condOf} = heroRules(d.market || "kr");
     const szk = hSize[sk] || (sk === "growth" ? "mid" : "all");
     const inSize = x => szk === "all" || x.mcap_eok == null ? true : szk === "big" ? x.mcap_eok >= 100000 : x.mcap_eok < 100000;
     const inTab = x => (sk === "value" ? isV(x) : sk === "growth" ? isG(x) : true) && inSize(x);
@@ -2084,10 +2118,7 @@ function pRender(d) {
     const styBar = (two ? `<div class="seg" id="h-sort" style="margin-top:8px">${[["value", `💎 가치주 ${d.items.filter(isV).length}`], ["growth", `🚀 성장주 ${d.items.filter(isG).length}`], ["all", "전체"]].map(([k, l]) => `<button data-s="${k}" class="${sk === k ? "act" : ""}">${l}</button>`).join("")}</div>` : "")
       + `<div class="seg sm" id="h-size" style="margin-top:6px">${[["all", "전체 크기"], ["big", "대형 10조↑"], ["mid", "중소형 10조↓"]].map(([k, l]) => `<button data-z="${k}" class="${szk === k ? "act" : ""}">${l}</button>`).join("")}</div>`;
     // 이 목록에 남는 조건을 한눈에 — 위에서부터 차례로 걸렀을 때 남는 종목 수
-    const revN = glob ? 4 : 5;
-    const revOk = x => !x.steady || x.steady.rev5 !== false, niOk = x => !x.steady || x.steady.ok !== false;
-    const COND = sk === "value" ? [[`매출 ${revN}년 연속 증가`, revOk], ["순이익 꾸준히 증가 <small>최근 4년</small>", niOk], [`PER ${perMax}배 이하`, perOk], [`PBR ${pbrMax}배 이하 <small>자본잠식 제외</small>`, pbrOk], [`버핏 점수 ${BUF_MIN}점 이상 <a data-hg="buffett" class="cf-q">무슨 점수?</a>`, bufOk], ["장기 부적합 등급 제외", x => x.vgrade !== "no"], ["가치 점수 ≥ 성장 점수 <a data-hg='all' class='cf-q'>무슨 점수?</a>", x => x.style === "both" || (x.value ?? -1) >= (x.growth ?? -1)]]
-      : sk === "growth" ? [[`매출 ${revN}년 연속 증가`, revOk], ["순이익 꾸준히 증가 <small>최근 4년</small>", niOk], ["PBR 10배 이하 <small>자본잠식 제외</small>", gPbrOk], [`린치 점수 ${LYN_MIN}점 이상 <small>20점 만점</small> <a data-hg="lynch" class="cf-q">무슨 점수?</a>`, lynOk], ["린치 분류: 저성장주·자산주 제외", catOk], [`이익 성장률 연 ${EG_MIN}% 이상 <small>최근 5년 EPS</small>`, egOk], [`PEG ${PEG_MAX} 이하 <small>PER ÷ 이익성장률</small>`, pegOk], [`ROE ${ROE_MIN}% 이상 <small>3년 평균</small>`, roeOk], ["장기 부적합 등급 제외", x => x.ggrade !== "no"], ["성장 점수 > 가치 점수 <a data-hg='all' class='cf-q'>무슨 점수?</a>", x => x.style === "both" || (x.growth ?? -1) > (x.value ?? -1)]] : null;
+    const COND = condOf(sk);
     if (szk !== "all" && COND) COND.push([szk === "big" ? "시가총액 10조 이상" : "시가총액 10조 미만", inSize]);
     let hLeft = d.items;
     const condRows = (COND || []).map(([l, f]) => { hLeft = hLeft.filter(f); return `<div class="cf"><span>✅ ${l}</span><b>${fmtN(hLeft.length)}개</b></div>`; }).join("");
@@ -2288,6 +2319,7 @@ window.themeChanged = () => {                          // 테마가 바뀌면 �
 };
 load(); setInterval(load, 30000);
 if ($("t-pick").classList.contains("act")) pLoad();
+else setTimeout(() => BD.warm(), 1200);                // ⚡ 다른 화면을 보는 동안 발굴 목록을 미리 받아 둠
 if (!$("c-out").innerHTML.trim()) cHome();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 

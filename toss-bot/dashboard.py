@@ -496,14 +496,41 @@ def warm_up():
     ks = ("surge", "hero", "fund", "value", "ackman", "hero_us", "etf")
     with ThreadPoolExecutor(4) as ex:               # 발굴 목록을 동시에 미리 (하나가 느려도 나머지는 먼저 준비)
         list(ex.map(lambda k: _safe_pick(k), ks))
+    _warm_board()
     while True:                                     # ⚡ 계속 데워 둠 — 기한 지난 목록은 뒤에서 새로 (화면은 기다리지 않음)
         time.sleep(120)
         for k in ks:
             _safe_pick(k)
+        _warm_board()
         try:
             data()
         except Exception:
             pass
+
+
+def _warm_board():
+    try:
+        board_base("kr", False)
+        board_prices()
+    except Exception as e:
+        print(f"발굴 표 준비 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
+
+
+def board_base(m, viewer):
+    import board
+    return swr(f"board:{m}:{viewer}", 60, lambda: board.base(m, picks("hero" if m == "kr" else "hero_" + m), viewer))
+
+
+def board_prices():
+    t = bot.now()
+    return swr("board-px", 15 if t.weekday() < 5 and 8 <= t.hour < 20 else 300, _board_prices)
+
+
+def _board_prices():
+    import board
+    import hero_db
+    codes = [r[0] for r in hero_db.db().execute("SELECT code FROM stocks WHERE market='kr' AND active=1")]
+    return board.prices(api(), codes)
 
 
 def _safe_pick(k):
@@ -1580,6 +1607,23 @@ class H(BaseHTTPRequestHandler):
             tag = "us" if (parse_qs(urlparse(self.path).query).get("m") or ["kr"])[0] == "us" else "kr"
             out = cached("popular:" + tag, 60, lambda: toss_popular(tag))
             return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")
+        if path == "/api/board":                  # 🔎 발굴 종목 표 (PC) — 점수+재무를 한 번에, 안 바뀌었으면 304
+            m = (parse_qs(urlparse(self.path).query).get("m") or ["kr"])[0]
+            m = m if m in ("kr", "us", "eu", "cn", "jp") else "kr"
+            v = self._role()[0] == "viewer"
+            out = board_base(m, v)
+            if not isinstance(out, tuple):
+                return self._send(500, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")
+            if self.headers.get("If-None-Match") == out[1]:
+                self.send_response(304)
+                self.send_header("ETag", out[1])
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                return
+            return self._send(200, out[0], "application/json; charset=utf-8", cache="no-cache", etag=out[1])
+        if path == "/api/board-px":               # 표의 현재가·등락률만 (장중 15초, 그 밖에는 5분마다 새로)
+            out = board_prices()
+            return self._send(200, json.dumps(out, ensure_ascii=False, separators=(",", ":")), "application/json; charset=utf-8")
         if path == "/api/screen":                 # 🔎 재무 필터 (발굴 탭)
             m = (parse_qs(urlparse(self.path).query).get("m") or ["kr"])[0]
             try:
