@@ -22,7 +22,7 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(os.path.dirname(HERE), "state", "biz")
 NOTES = os.path.join(HERE, "notes")
-VER = 7
+VER = 8
 UA = {"User-Agent": "Mozilla/5.0"}
 _busy = threading.BoundedSemaphore(2)                        # 원문이 커서(수 MB) 동시에 2개까지만
 
@@ -282,7 +282,7 @@ def develop(B) -> list:
         if q not in seen:
             seen.add(q)
             R.append(x)
-    R.sort(key=lambda x: not re.search(r"양산|출시|출하|완료|승인|허가|취득|임상|상용화|인증", x["text"]))
+    R.sort(key=lambda x: 0 if re.search(r"임상\s*\d.*(?!완료)|심사 중|진행\s*중|신청", x["field"] + x["text"]) else 1 if re.search(r"양산|출시|출하|완료|허가|취득|임상|상용화|인증", x["text"]) else 2)   # 개발 중인 것이 먼저
     by, pick = {}, []                                         # 분야가 골고루 보이게 한 분야에서 둘까지
     for x in R:
         if by.get(x["field"], 0) < 2 or not x["field"]:
