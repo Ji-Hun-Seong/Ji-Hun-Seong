@@ -1447,6 +1447,12 @@ def atlas_loop():
             subprocess.run(["nice", "-n", "12", sys.executable, os.path.join(HERE, "chartpage", "atlasdb.py"), "sync"], timeout=900, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception as e:
             print(f"자료실 갱신 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
+        try:                                                 # 새 평가: 하루 한 번 (가격이 다 모인 밤이나 장 시작 전)
+            p, n = os.path.join(HERE, "state", "rating.json"), dt.datetime.now(dt.timezone(dt.timedelta(hours=9))); age = time.time() - os.path.getmtime(p) if os.path.exists(p) else 9e9
+            if age > 9e8 or age > 20 * 3600 and (n.hour >= 20 or n.hour < 7):
+                subprocess.run(["ionice", "-c3", "nice", "-n", "12", sys.executable, os.path.join(HERE, "chartpage", "rating.py"), "run"], timeout=1200, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as e:
+            print(f"평가 갱신 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
         time.sleep(1800)
 
 
@@ -1691,6 +1697,20 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/play":
                 import play
                 return J(play.quiz() if q.get("k") != "then" else play.then(code, q.get("d", "202001"), stock_names()))
+            if path == "/api/sector":
+                import sector
+                return J({**sector.today(api(), krx_base), "say": "가장 많이 오른 종목을 따라 사면 대체로 시장보다 못했습니다. 덜 오른 종목은 평균이 좋아 보여도 몇 번 크게 오른 덕이고 기준을 조금 바꾸면 사라져서, 사라는 신호로 쓰기 어렵습니다."})
+            if path == "/api/rating":
+                import rating
+                return J(rating.one(code) if code else rating.top())
+            if path == "/api/desk":
+                import desk
+                if self._role()[0] == "viewer" and data().get("mode") == "live":   # 실전 매매는 남에게 안 보임
+                    return J({"hidden": True})
+                def _idx():
+                    j = api().index_candles("KOSPI", 200); L = (j.get("candles") if isinstance(j, dict) else j) or []
+                    return sorted((x["timestamp"][:10], float(x.get("closePrice") or x.get("close"))) for x in L)
+                return J(desk.view(data()["kr"], cached("desk-idx", 1800, _idx)))
             if path == "/api/terms":
                 return J(study_terms())
             if path == "/api/find":
@@ -1732,7 +1752,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:

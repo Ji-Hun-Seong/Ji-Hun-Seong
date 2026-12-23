@@ -78,12 +78,12 @@ def sync(log=print):
         if not R: break
         with c:
             out["공시"] = out.get("공시", 0) + _add(c, [("공시", _d(x[3]), x[2], "DART", x[4].strip(), f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={x[1]}", f"d{x[1]}", None, x[5]) for x in R if x[4] and x[3]]); last = R[-1][0]; _meta(c, "filing_rowid", last)
-    for p in sorted(glob.glob(os.path.join(STATE, "news", "20*.jsonl")))[-5:]:   # 실시간 뉴스 기록
+    for p in sorted(glob.glob(os.path.join(STATE, "news", "20*.jsonl")))[-5:] + sorted(glob.glob(os.path.join(STATE, "news", "theme-*.jsonl")))[-5:]:   # 실시간 뉴스 기록
         L = []
         for l in open(p, encoding="utf-8"):
             try: x = json.loads(l)
             except ValueError: continue
-            if x.get("t") and x.get("id"): L.append(("뉴스", x["at"][:16], x.get("code"), x.get("s"), x["t"], x.get("u"), "n" + x["id"], x.get("sg"), x.get("k")))
+            if x.get("t") and x.get("id"): L.append(("뉴스", x["at"][:16], x.get("code"), x.get("s"), x["t"], x.get("u"), "n" + x["id"], x.get("sg"), x.get("k") if isinstance(x.get("k"), str) else None))
         with c: out["뉴스"] = out.get("뉴스", 0) + _add(c, L)
     with c: _meta(c, "sync", dt.datetime.now(KST).isoformat(timespec="seconds"))
     log("자료실", out, {k: c.execute(f"SELECT count(*) FROM {k}").fetchone()[0] for k in ("stock", "doc", "doc_theme", "theme_stock")}, f"{time.time()-t0:.0f}초 {os.path.getsize(DB)/1e6:.0f}MB"); c.close()

@@ -167,6 +167,12 @@ class Feed:
         w = x.get("w") or now
         if now - w > dt.timedelta(hours=20) or w - now > dt.timedelta(minutes=10):
             return None
+        if x.get("s") != "공시":                             # 분야 신호: 회사 이름이 없는 뉴스도 분야별로 기억
+            try:
+                import sector
+                sector.note(w, x["t"], x.get("u"), x.get("s"), key)
+            except Exception as e:
+                self.stat["err"]["분야"] = f"{type(e).__name__} {str(e)[:60]}"
         if x.get("code"):
             co, k, sg, p = [(x["code"], x["name"], True)], x["say"], x["sign"], 38 if x["sign"] else 22
         else:
