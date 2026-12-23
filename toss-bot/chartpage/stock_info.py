@@ -748,6 +748,25 @@ def _ko_label(text: str | None, table: dict) -> str | None:
         return text
 
 
+# 기계 번역이 틀리던 업종 이름(화학 → '약', 호텔 → '하숙')을 직접 적음
+for _l in """Advertising Agencies=광고|Agricultural Inputs=비료·농약|Airlines=항공|Airports & Air Services=공항·항공 서비스|Aluminum=알루미늄|Apparel Manufacturing=의류 제조|Apparel Retail=의류 판매|Asset Management=자산운용
+Auto & Truck Dealerships=자동차 판매|Beverages - Brewers=맥주|Beverages - Wineries & Distilleries=와인·증류주|Broadcasting=방송|Building Materials=건축 자재|Building Products & Equipment=건축 제품·설비|Business Equipment & Supplies=사무용품
+Capital Markets=증권·투자은행|Chemicals=화학|Coking Coal=제철용 석탄|Computer Hardware=컴퓨터 하드웨어|Confectioners=과자·초콜릿|Consulting Services=컨설팅|Copper=구리|Department Stores=백화점|Diagnostics & Research=진단·연구 장비
+Drug Manufacturers - Specialty & Generic=특수·복제 의약품|Education & Training Services=교육|Electrical Equipment & Parts=전기 장비·부품|Electronics & Computer Distribution=전자제품 유통|Engineering & Construction=엔지니어링·건설|Farm Products=농축산물
+Farm & Heavy Construction Machinery=농기계·건설기계|Financial Conglomerates=종합 금융|Financial Data & Stock Exchanges=금융 정보·거래소|Food Distribution=식품 유통|Furnishings, Fixtures & Appliances=가구·가전|Gambling=카지노·베팅|Gold=금광|Grocery Stores=슈퍼마켓
+Health Information Services=의료 정보 서비스|Healthcare Plans=건강보험|Home Improvement Retail=집수리 용품 판매|Industrial Distribution=산업용품 유통|Information Technology Services=IT 서비스|Infrastructure Operations=도로·공항 등 운영|Insurance - Life=생명보험
+Insurance - Property & Casualty=손해보험|Insurance - Reinsurance=재보험|Insurance - Specialty=특수 보험|Insurance Brokers=보험 중개|Integrated Freight & Logistics=택배·물류|Leisure=레저|Lodging=호텔|Lumber & Wood Production=목재|Marine Shipping=해운
+Medical Care Facilities=병원·요양 시설|Medical Devices=의료기기|Medical Distribution=의약품 유통|Medical Instruments & Supplies=의료 기구·소모품|Metal Fabrication=금속 가공|Mortgage Finance=주택담보대출|Oil & Gas Drilling=석유·가스 시추|Oil & Gas E&P=석유·가스 개발
+Oil & Gas Equipment & Services=석유·가스 장비·서비스|Oil & Gas Midstream=석유·가스 운송·저장|Oil & Gas Refining & Marketing=정유|Other Industrial Metals & Mining=기타 산업용 금속·광산|Other Precious Metals & Mining=기타 귀금속·광산|Packaged Foods=가공식품
+Packaging & Containers=포장재|Paper & Paper Products=제지|Personal Services=개인 서비스|Pharmaceutical Retailers=약국|Pollution & Treatment Controls=환경 설비|Publishing=출판|REIT - Diversified=리츠(여러 종류)|REIT - Healthcare Facilities=리츠(의료 시설)
+REIT - Hotel & Motel=리츠(호텔)|REIT - Industrial=리츠(물류 창고)|REIT - Mortgage=리츠(부동산 대출)|REIT - Office=리츠(사무실)|REIT - Residential=리츠(주택)|REIT - Retail=리츠(상가)|REIT - Specialty=리츠(통신탑·데이터센터 등)|Railroads=철도
+Real Estate - Development=부동산 개발|Real Estate - Diversified=부동산 종합|Real Estate Services=부동산 서비스|Recreational Vehicles=레저용 차량|Rental & Leasing Services=렌탈·리스|Residential Construction=주택 건설|Resorts & Casinos=리조트·카지노
+Scientific & Technical Instruments=계측·정밀 기기|Security & Protection Services=보안|Shell Companies=인수목적회사|Silver=은광|Solar=태양광|Specialty Business Services=기업 서비스|Specialty Chemicals=특수화학|Specialty Retail=전문점
+Staffing & Employment Services=인력 서비스|Steel=철강|Textile Manufacturing=섬유|Thermal Coal=발전용 석탄|Tools & Accessories=공구|Travel Services=여행|Trucking=트럭 운송|Uranium=우라늄|Utilities - Diversified=전기·가스(종합)
+Utilities - Independent Power Producers=민간 발전|Utilities - Regulated Electric=전력|Utilities - Regulated Gas=도시가스|Utilities - Regulated Water=상하수도|Utilities - Renewable=재생에너지 발전|Waste Management=폐기물 처리|Tobacco=담배|Conglomerates=복합기업""".replace("\n", "|").split("|"):
+    INDUSTRY_KO.setdefault(*_l.split("=", 1))
+
+
 def _ko_name(sym: str, en: str) -> str:
     """해외 종목 이름 한국어로: 자주 찾는 종목 한글 별칭 → 없으면 번역(저장). 실패하면 영어 그대로"""
     try:
