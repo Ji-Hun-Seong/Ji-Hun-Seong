@@ -28,7 +28,7 @@
       <div class="fg" style="--h:${Math.ceil(R.length / 2)}">${R.map((r, i) => `<button class="fr" data-code="${r.c}"><i>${i + 1}</i><b>${esc(r.n)}</b><em>${won(val(r))}</em><span>${st(r) || (who === "b" ? `외국인 ${won(r.f[n])} · 기관 ${won(r.o[n])}` : r.m)}</span><span class="${col(r.r[n])}">${N[n]} ${r.r[n] == null ? "-" : sg(r.r[n])}</span></button>`).join("") || `<div class="empty">해당하는 종목이 없습니다.</div>`}</div>
       ${!more && R.length === 10 ? `<button class="fm" data-more>더 보기</button>` : ""}${past()}`;
   }
-  async function load() { if (busy || D && !D.error) return; busy = true; try { const r = await fetch("api/flow"); if (!r.ok) throw 0; D = await r.json(); } catch (e) { D = {error: 1}; } busy = false; draw(); }
+  async function load() { if (busy || D && !D.error) return; busy = true; try { const r = await fetch("api/flow", {signal: AbortSignal.timeout(30000)}); if (!r.ok) throw 0; D = await r.json(); } catch (e) { D = {error: 1}; } busy = false; draw(); }
   box.onclick = e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset; if (d.k) { if (d.k === "who") who = d.v; else if (d.k === "side") side = +d.v; else n = +d.v; more = 0; draw(); } else if ("more" in d) { more = 1; draw(); } else if (d.code) openStock(d.code); };
   document.addEventListener("pick-open", load); draw(); if ($("t-pick").classList.contains("act")) load();
 })();

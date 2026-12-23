@@ -14,7 +14,7 @@
       ${D.bad.length ? `<h3>조심할 공시</h3><p class="s2" style="margin:0">이런 공시 뒤에는 10거래일 동안 평균보다 1~9% 못했습니다. 회사 이름을 누르면 종류마다 다른 숫자를 볼 수 있습니다.</p>${g(D.bad.slice(0, 16).map(x => row(x, esc(x.k))).join(""))}` : ""}
       <p class="s2" style="margin:14px 0 0;font-size:13px">평균이라서 절반 가까이는 반대로 움직였습니다. 살 양이 시가총액의 1%도 안 되면 효과가 없었으니 원문에서 금액을 확인하세요.</p>`;
   }
-  async function load() { if (busy || D && !D.error) return; busy = true; try { const r = await fetch("api/notable"); if (!r.ok) throw 0; D = await r.json(); } catch (e) { D = {error: 1}; } busy = false; draw(); }
+  async function load() { if (busy || D && !D.error) return; busy = true; try { const r = await fetch("api/notable", {signal: AbortSignal.timeout(30000)}); if (!r.ok) throw 0; D = await r.json(); } catch (e) { D = {error: 1}; } busy = false; draw(); }
   box.onclick = e => { const b = e.target.closest("[data-code]"); if (b) openStock(b.dataset.code); };
   document.addEventListener("pick-open", load); draw(); if ($("t-pick").classList.contains("act")) load();
 })();
