@@ -18,6 +18,27 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/1
 
 # ── 지수 줄 (네이버 증권 · 업비트) — 작은 선은 서버가 받은 값을 모아서 그림 ──────────
 _sp: dict = {}
+_yh: dict = {"t": 0, "m": {}, "busy": False}
+YH = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", ".IXIC": "^IXIC", ".INX": "^GSPC", ".DJI": "^DJI", ".SOX": "^SOX", ".VIX": "^VIX", "NQF": "NQ=F", "TNX": "^TNX", "USDKRW": "KRW=X", "CL": "CL=F", "GC": "GC=F", "BTC": "BTC-USD"}
+
+
+def _yahoo():
+    """오늘 하루 움직임(5분 간격)과 네이버에 없는 두 가지(나스닥100 선물, 미국 10년 금리) — 5분마다 뒤에서 새로"""
+    def one(kv):
+        try:
+            x = requests.get("https://query1.finance.yahoo.com/v8/finance/chart/" + requests.utils.quote(kv[1]), params={"range": "1d", "interval": "5m"}, headers={"User-Agent": "Mozilla/5.0"}, timeout=8).json()["chart"]["result"][0]
+            c = [v for v in x["indicators"]["quote"][0].get("close") or [] if v]
+            p, b = x["meta"].get("regularMarketPrice"), x["meta"].get("chartPreviousClose") or x["meta"].get("previousClose")
+            return kv[0], ([round(v, 4) for v in c[:: max(1, len(c) // 60)]], p, (p / b - 1) * 100 if p and b else None)
+        except Exception:
+            return None
+    try:
+        with cf.ThreadPoolExecutor(4) as ex:
+            m = dict(r for r in ex.map(one, YH.items()) if r)
+        if m:
+            _yh["m"].update(m)
+    finally:
+        _yh["busy"] = False
 
 
 def _n(v):
@@ -50,14 +71,14 @@ def _btc():
     return x["trade_price"], x["signed_change_rate"] * 100
 
 
-TICK = [("KOSPI", "코스피", 2), ("KOSDAQ", "코스닥", 2), (".IXIC", "나스닥", 2), (".INX", "S&P 500", 2), (".SOX", "필라델피아 반도체", 2), (".VIX", "공포지수 VIX", 2),
-        ("USDKRW", "달러 환율", 2), ("CL", "WTI 유가", 2), ("GC", "국제 금", 1), ("BTC", "비트코인", 0)]
+TICK = [("KOSPI", "코스피", 2), ("KOSDAQ", "코스닥", 2), (".IXIC", "나스닥", 2), (".INX", "S&P 500", 2), (".DJI", "다우존스", 2), ("NQF", "나스닥100 선물", 2), (".SOX", "필라델피아 반도체", 2), (".VIX", "공포지수 VIX", 2),
+        ("USDKRW", "달러 환율", 2), ("TNX", "미국 10년 금리(%)", 2), ("CL", "WTI 유가", 2), ("GC", "국제 금", 1), ("BTC", "비트코인", 0)]
 
 
 def ticker() -> dict:
     M = "https://api.stock.naver.com/marketindex/"
     P = "https://polling.finance.naver.com/api/realtime/"
-    jobs = {"kr": lambda: _idx(P + "domestic/index/KOSPI,KOSDAQ"), "us": lambda: _idx(P + "worldstock/index/.IXIC,.INX,.SOX,.VIX"),
+    jobs = {"kr": lambda: _idx(P + "domestic/index/KOSPI,KOSDAQ"), "us": lambda: _idx(P + "worldstock/index/.IXIC,.INX,.DJI,.SOX,.VIX"),
             "USDKRW": lambda: {"USDKRW": _one(M + "exchange/FX_USDKRW")}, "CL": lambda: {"CL": _one(M + "energy/CLcv1")}, "GC": lambda: {"GC": _one(M + "metals/GCcv1")}, "BTC": lambda: {"BTC": _btc()}}
     V, bad = {}, []
     with cf.ThreadPoolExecutor(6) as ex:
@@ -70,6 +91,14 @@ def ticker() -> dict:
     if not V:
         raise RuntimeError("지수 자료를 못 받음")
     t, items = time.time(), []
+    if t - _yh["t"] > 300 and not _yh["busy"]:
+        _yh.update(t=t, busy=True)
+        import threading
+        threading.Thread(target=_yahoo, daemon=True).start()
+    for k in ("NQF", "TNX"):
+        y = _yh["m"].get(k)
+        if y and y[1]:
+            V[k] = (y[1], y[2])
     for k, name, dg in TICK:
         if k not in V or V[k][0] is None:
             continue
@@ -77,7 +106,7 @@ def ticker() -> dict:
         if not L or t - L[-1][0] >= 300:
             L.append((t, V[k][0]))
             del L[:-80]
-        items.append({"k": k, "n": name, "v": V[k][0], "d": dg, "r": V[k][1], "s": [x[1] for x in L]})
+        items.append({"k": k, "n": name, "v": V[k][0], "d": dg, "r": V[k][1], "s": (_yh["m"].get(k) or [None])[0] or [x[1] for x in L]})
     return {"items": items, "at": time.strftime("%H:%M:%S"), "bad": bad}
 
 

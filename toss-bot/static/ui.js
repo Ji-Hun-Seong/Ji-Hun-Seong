@@ -25,6 +25,8 @@
     const x = $("tick").scrollLeft;
     $("tick").innerHTML = d.items.map(i => `<div><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><b class="${cls(i.r)}">${sg(i.r, 2)}</b>${spark(i.s, 38, 16, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("");
     $("tick").scrollLeft = x;
+    $("hm-i").innerHTML = `<h2>세계 시장</h2><div class="ix${window.IXA ? " all" : ""}">${d.items.map(i => `<div><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><i class="${cls(i.r)}">${sg(i.r, 2)}</i>${spark(i.s, 46, 34, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("")}</div><button class="ixm">${window.IXA ? "접기" : "환율·유가·금·비트코인 더 보기"}</button>`;
+    $("hm-i").querySelector(".ixm").onclick = e => { window.IXA = !window.IXA; $("hm-i").querySelector(".ix").classList.toggle("all", IXA); e.target.textContent = IXA ? "접기" : "환율·유가·금·비트코인 더 보기"; };
   }
 
   // ── 홈 ──
@@ -34,7 +36,7 @@
   [by("h-todo"), by("h-det"), $("h-mix"), $("h-div"), $("h-iron"), $("h-study"), $("stopCard"), ...old].forEach(e => { if (e !== sumCard && e.parentNode !== rest) rest.append(e); });
   sumCard.style.display = "none";
   home.prepend(hm); home.append(rest);
-  hm.innerHTML = `<div class="card" id="hm-a"></div><div class="card" id="hm-b"></div><div class="card w" id="hm-m">${wait}</div><div class="card w" id="hm-n">${wait}</div>`;
+  hm.innerHTML = `<div class="card w" id="hm-i"><h2>세계 시장</h2>${wait}</div><div class="card" id="hm-a"></div><div class="card" id="hm-b"></div><div class="card w" id="hm-m">${wait}</div><div class="card w" id="hm-n">${wait}</div>`;
   hm.addEventListener("click", e => { const g = e.target.closest("[data-go]"), c = e.target.closest("[data-c]"); if (g) document.querySelector(`nav button[data-t="${g.dataset.go}"]`).click(); else if (c) openStock(c.dataset.c); });
   function homeTop(d) {
     const a = d.account || {}, k = d.kr, r = k.equity / k.capital - 1, V = !!d.viewer;
@@ -175,9 +177,8 @@
     const P = document.querySelector('.sdp[data-p="info"]'); if (!P) return;
     const mc = $("sd-mc").closest(".card"), kv = [...P.children].find(e => /투자 지표/.test(e.textContent.slice(0, 40))), pf = P.querySelector(".perf"), L = document.createElement("div"), R = document.createElement("div");
     L.className = "sdc l"; R.className = "sdc r";
-    const sig = [...P.children].find(e => e.querySelector(":scope>.tally"));
-    const o = new Map([[mc, 1], [$("sd-why"), 2], [$("sd-rep"), 3], [kv, 4], [pf, 5], [$("sd-seg"), 6], [$("sd-desc"), 7], [sig, 9]]);
-    [...P.children].forEach(e => { e.classList.add("o" + (o.get(e) || 8)); ([mc, $("sd-rep"), pf, sig].includes(e) ? L : R).append(e); });
+    const o = new Map([[mc, 1], [$("sd-why"), 2], [$("sd-co"), 3], [$("sd-rep"), 4], [kv, 5], [pf, 6], [$("sd-desc"), 7]]);
+    [...P.children].forEach(e => { e.classList.add("o" + (o.get(e) || 8)); ([mc, $("sd-co"), $("sd-rep"), pf].includes(e) ? L : R).append(e); });
     P.append(L, R);
     if (a.us || a.etf || !/^\d[0-9A-Z]{5}$/.test(a.code || "")) return;
     const chg = (a.tech || {}).chg;

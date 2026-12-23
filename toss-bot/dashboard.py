@@ -1420,6 +1420,23 @@ def stock_extra(q, us_hint=None):
     return out
 
 
+def company(code, us, ind=""):
+    """이 회사, 한눈에 — 사업별 매출·현금과 빚·매출처·개발 (공시에서 읽음) + 직접 확인해 쓴 글"""
+    import biz
+    import data_sources as ds
+    if us:
+        if not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,9}", code):
+            return {"error": "종목 코드가 필요해요"}
+        return {"money": _try(lambda: cached("bizus:" + code, 6 * 3600, lambda: biz.us_money(code)), {}), "note": biz.note(code)}
+    it = next((x for x in ds.load_corps() if x["code"] == code), None)
+    if not it:
+        return {"error": "종목 코드가 필요해요"}
+    fin = _try(lambda: cached("fin:" + code, 12 * 3600, lambda: fin_long(code)), {}) or {}
+    m = biz.kr_money(fin, None, ind) if not fin.get("error") else {}
+    f = _try(lambda: biz.kr_facts(code, it["corp_code"], m.get("rev")), {}) or {}
+    return {"money": m, "facts": {k: v for k, v in f.items() if k not in ("t", "v")}, "note": biz.note(code)}
+
+
 def fin_long(q):
     """종목 → DART 2015~최근 재무 전체 + 그해 말 종가 PER·PBR (장기 재무 화면)"""
     import data_sources as ds
@@ -1644,6 +1661,8 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/play":
                 import play
                 return J(play.quiz() if q.get("k") != "then" else play.then(code, q.get("d", "202001"), stock_names()))
+            if path == "/api/biz":
+                return J(company(code, q.get("us") == "1", re.sub(r"\D", "", q.get("ind", ""))[:6]))
             if path == "/api/movers":
                 return J(live.movers())
             if path == "/api/whys":
@@ -1678,7 +1697,7 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
-        if path in ("/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
+        if path in ("/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders"):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
             try:

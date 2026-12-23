@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Invest Atlas</title>
 <script src="kchart.js?v=20261105c"></script>
-<script src="board.js?v=20261224c"></script>
+<script src="board.js?v=20261224d"></script>
 <script src="icons.js?v=20261112b" defer></script>
 <script defer src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
@@ -329,7 +329,7 @@ b[data-stock],span[data-stock].stk{cursor:pointer}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=20261224c">
+<link rel="stylesheet" href="ui.css?v=20261224d">
 </head>
 <body>
 <header><h1>Invest Atlas</h1><span><button class="thbtn" id="mktBtn" title="한국·미국 바꾸기" style="display:none">🇰🇷 한국</button><button class="thbtn" id="thBtn" title="화면 테마">🌓 자동</button><span id="mode" class="badge">…</span></span></header>
@@ -1231,7 +1231,7 @@ async function sdExtra(a, q, opt) {
   a.desc = (x && x.desc) || {}; a.segments = (x && x.segments) || {}; a.extra_done = true;
   if (SD.last !== a) return;                             // 그새 다른 종목으로 넘어갔으면 무시
   const s1 = $("sd-seg"), s2 = $("sd-desc");
-  if (s1) s1.innerHTML = segCard(a);
+  if (UI.co) UI.co(a);
   if (s2) { s2.innerHTML = descCard(a);
     const bz = s2.querySelector(".biz"); if (bz) bz.querySelectorAll(".txt,.more").forEach(e => e.onclick = () => { bz.classList.toggle("open"); const m = bz.querySelector(".more"); if (m) m.textContent = bz.classList.contains("open") ? "접기" : "더 보기"; }); }
 }
@@ -1280,20 +1280,20 @@ function sdRender(a) {
   <div class="card"><h2>📏 이평선 · 수익률</h2>
     <div class="fl" style="grid-template-columns:repeat(4,1fr)">${[5, 20, 60, 120].map(n => `<div><b>${n}일선</b><br>${money(T["ma" + n])}<br><span class="${cls(T["gap" + n])}">${pct(T["gap" + n])}</span></div>`).join("")}</div>
     <div class="tiny mut">수익률 1주 ${pct(T.ret5)} · 1개월 ${pct(T.ret20)} · 3개월 ${pct(T.ret60)} · 1년 ${pct(T.ret250)}</div>
-  </div></div>
+  </div>
+  <div class="card"><h2>차트·수급 신호</h2><div class="tally" style="margin:-4px 0 10px">${tally}</div>${sigs}
+    <div class="tiny mut" style="margin-top:8px">🟢 긍정 · 🟠 주의 · ⚪ 중립 — 기계적 기준이라 참고용</div></div></div>
   <div class="sdp" data-noswipe data-p="ob"><div id="sd-ob"></div></div>
   <div class="sdp" data-noswipe data-p="info">
   <div class="card"><div class="mc-wrap"><canvas id="sd-mc"></canvas></div>
     <div class="pills" id="sd-mcp">${MCR.map(([k, l]) => `<button data-r="${k}" class="${SD.mcr === k ? "act" : ""}">${l}</button>`).join("")}</div></div>
-  <div id="sd-why"></div><div id="sd-rep"></div>
+  <div id="sd-why"></div><div id="sd-co"></div><div id="sd-rep"></div>
   <div class="card"><h2>📌 투자 지표</h2><div class="kv">${kvs.join("")}</div>${err}</div>
   ${perfCard(a)}
-  <div id="sd-seg">${segCard(a)}</div>
   <div id="sd-desc">${a.desc === null && !a.extra_done ? `<div class="card biz"><h3>사업요약</h3><div class="tiny mut">불러오는 중…</div></div>` : descCard(a)}</div>
   ${fomoCard(a)}
   ${ctxCard()}
-  <div class="card"><h2>👀 한눈에 보기</h2><div class="tally" style="margin:-4px 0 10px">${tally}</div>${sigs}
-    <div class="tiny mut" style="margin-top:8px">🟢 긍정 · 🟠 주의 · ⚪ 중립 — 기계적 기준이라 참고용</div></div></div>
+  </div>
   <div class="sdp" data-noswipe data-p="hero">${heroCard(a) || `<div class="card"><div class="empty">대가 채점 정보 없음</div></div>`}</div>
   <div class="sdp" data-noswipe data-p="flow">${a.us ? usHolders(a) : flowCard(a)}</div>
   <div class="sdp" data-noswipe data-p="fin">${a.etf ? "" : finCard(a)}</div>
@@ -2880,7 +2880,8 @@ document.addEventListener("click", e => {
   addEventListener("scroll", () => box.classList.remove("on"), {passive: true});
 })();
 </script>
-<script src="ui.js?v=20261224c"></script>
-<script src="play.js?v=20261224c"></script>
+<script src="ui.js?v=20261224d"></script>
+<script src="play.js?v=20261224d"></script>
+<script src="co.js?v=20261224d"></script>
 </body>
 </html>
