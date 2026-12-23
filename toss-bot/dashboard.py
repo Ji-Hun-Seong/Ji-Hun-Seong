@@ -97,6 +97,17 @@ def cached(key, ttl, fn):
     return val
 
 
+_flight = {}                                      # 키 → 잠금 (같은 종목을 동시에 두 번 계산하지 않게)
+
+
+def cached_once(key, ttl, fn):
+    """cached 와 같지만, 같은 키를 이미 누가 계산 중이면 그 결과를 기다려 같이 씀 (마우스 올림 미리받기 + 클릭)"""
+    with _lock:
+        lk = _flight.setdefault(key, threading.Lock())
+    with lk:
+        return cached(key, ttl, fn)
+
+
 _gzc = {}                                         # 정적 파일 압축본 (경로+ETag → gzip 바이트)
 _bg = {}                                          # 키 → 계산 시작 시각 (같은 계산이 겹쳐 돌지 않게)
 
@@ -1174,6 +1185,17 @@ def picks(kind):
 
 
 # ── 종목 상세: 시세·이평선·볼린저·수급·재무·공시·밸류를 한 번에 ─────────────────────
+def dart_long(corp):
+    """DART 10년 재무 — 12시간 캐시 (실패는 기억하지 않음)"""
+    import dart_fin
+    key = "dartlong:" + corp
+    out = cached_once(key, 12 * 3600, lambda: dart_fin.build(corp))
+    if isinstance(out, dict) and out.get("error"):
+        with _lock:
+            _cache.pop(key, None)
+    return out
+
+
 def stock_detail(q, us_hint=None):
     import data_sources as ds
     import stock_info as si
@@ -1189,7 +1211,14 @@ def stock_detail(q, us_hint=None):
     def us_px(sym):
         df, _ = chart_ohlcv(sym, True)
         return df
-    out = cached(key, chart_ttl(), lambda: si.detail(it, us_px))
+    # ⚡ 10년 재무(DART)는 시세·수급과 동시에 받기 시작 (예전엔 다 끝난 뒤에야 시작해 최대 3초를 더 기다림)
+    t0, fut = time.time(), None
+    if not it.get("us") and it.get("corp_code"):
+        from concurrent.futures import ThreadPoolExecutor
+        ex = ThreadPoolExecutor(1)
+        fut = ex.submit(dart_long, it["corp_code"])
+        ex.shutdown(wait=False)
+    out = cached_once(key, chart_ttl(), lambda: si.detail(it, us_px))
     if isinstance(out, dict) and out.get("error") and not out.get("stale"):
         with _lock:
             _cache.pop(key, None)
@@ -1197,17 +1226,21 @@ def stock_detail(q, us_hint=None):
     try:                                          # 🏛️ 대가 10인 체크 — 한국은 DART 10년 재무로 (처음엔 받는 데 시간이 걸려 3초까지만 기다림)
         import heroes
         dd = None
-        if not it.get("us") and it.get("corp_code"):
-            from concurrent.futures import ThreadPoolExecutor, TimeoutError as TE
-            import dart_fin
-            ex = ThreadPoolExecutor(1)
-            fut = ex.submit(dart_fin.build, it["corp_code"])
+        if fut:
+            from concurrent.futures import TimeoutError as TE
             try:
-                dd = fut.result(timeout=3)
+                dd = fut.result(timeout=max(0.05, 3 - (time.time() - t0)))
             except TE:
                 dd = None                          # 백그라운드에서 계속 받음 → 다음에 열면 10년 기준
-            ex.shutdown(wait=False)
-        out = {**out, "heroes": heroes.score({**out, "dart": dd})}
+        hk = "heroes:" + it["code"]
+        hit = _cache.get(hk)                       # 재료(상세·10년 재무)가 그대로면 채점도 그대로
+        if hit and hit[1][0] is out and hit[1][1] is dd:
+            hs = hit[1][2]
+        else:
+            hs = heroes.score({**out, "dart": dd})
+            with _lock:
+                _cache[hk] = (time.time(), (out, dd, hs))
+        out = {**out, "heroes": hs, "dart_wait": bool(fut) and dd is None}   # 10년 재무가 아직이면 화면이 이 결과를 재사용하지 않음
     except Exception as e:
         out = {**out, "heroes": {"error": f"{type(e).__name__}: {str(e)[:120]}"}}
     # 어느 목록에 들어 있는지 표시 (보유·후보·20선·애크먼)
@@ -1249,7 +1282,7 @@ def stock_quick(q, us_hint=None):
                          "close": c.iloc[-1], "chg": c.iloc[-1] / c.iloc[-2] - 1 if len(c) > 1 else None,
                          "ohlc": si.ohlc(df, us)})
     key = "quick:" + it["code"]
-    out = cached(key, chart_ttl(), build)
+    out = cached_once(key, chart_ttl(), build)
     if out.get("error") and not out.get("stale"):
         with _lock:
             _cache.pop(key, None)

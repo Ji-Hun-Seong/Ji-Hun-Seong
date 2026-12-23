@@ -259,6 +259,8 @@ details summary{cursor:pointer;list-style:none;color:var(--blue);font-size:13px}
 .vtbl input.vin{width:100%;min-width:52px;padding:6px 5px;border:1px solid var(--line,#ddd);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:14px;text-align:right}
 .vtbl td:first-child{min-width:78px;font-size:13px}.vtbl td,.vtbl th{padding-left:4px;padding-right:4px}
 
+.detwhy{font-size:13px;line-height:1.55;color:var(--sub);margin-top:4px;overflow-wrap:anywhere}
+b[data-stock],span[data-stock].stk{cursor:pointer}
 /* 🖥️ PC 화면 (토스증권 웹처럼) — 폭 1024px 이상: 아래 메뉴 → 왼쪽 메뉴, 넓은 화면은 카드 2단 */
 @media (min-width:1024px){
   body{max-width:none;padding:24px 32px 40px 236px}
@@ -270,8 +272,13 @@ details summary{cursor:pointer;list-style:none;color:var(--blue);font-size:13px}
   nav button b{display:inline-flex;font-size:18px;margin:0;width:22px;justify-content:center}
   nav button:hover{background:var(--line)}
   nav button.act{background:var(--line)}
-  #t-home.act,#t-kr.act,#t-us.act,#t-acct.act,#t-det.act{columns:2;column-gap:14px}
-  #t-home .card,#t-kr .card,#t-us .card,#t-acct .card,#t-det .card{break-inside:avoid}
+  #t-home.act,#t-kr.act,#t-us.act,#t-acct.act{columns:2;column-gap:14px}
+  #t-home .card,#t-kr .card,#t-us .card,#t-acct .card{break-inside:avoid}
+  /* 공시 기록: 카드 하나를 넓게 쓰고, 기록은 두 칸으로 (왼쪽 → 오른쪽 순서로 최신순) */
+  #t-det .card{padding:24px}
+  #d-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  #d-list .item,#d-list .item:first-of-type{border-top:0;border-bottom:1px solid var(--line);padding:14px 10px}
+  #d-list .detwhy{font-size:14px}
   canvas{max-height:280px}
   #tbar{left:236px;bottom:16px;max-width:520px}
   #tv{left:auto;width:min(760px,100vw);box-shadow:-12px 0 40px rgba(0,0,0,.18)}
@@ -349,7 +356,7 @@ details summary{cursor:pointer;list-style:none;color:var(--blue);font-size:13px}
     <b>어떻게 살까</b><br>
     · 공시 직후 현재가 +0.5% 지정가 (장중·애프터마켓), 못 사면 다음날 시가 예약<br>
     · 전일 종가보다 5% 넘게 올랐으면 추격 안 함<br>
-    · 최대 5종목, 종목당 20%, 같은 날 신규 최대 2종목, 같은 그룹(현대차·현대백화점·HD현대 등 실제 계열사끼리) 중복 금지<br>
+    · 최대 4종목, 종목당 25%(매입 규모가 시총 2% 이상이면 37.5%), 같은 날 신규 최대 2종목, 같은 그룹(현대차·현대백화점·HD현대 등 실제 계열사끼리) 중복 금지<br>
     <b>언제 팔까</b><br>
     · 10거래일 보유 후 청산<br>
     · 종가 -10%면 다음 날 시가에 손절<br>
@@ -533,8 +540,8 @@ function render(d) {
   $("h-us").textContent = usd(u.equity); $("h-usr").innerHTML = `<span class="${cls(ur)}">${pct(ur)}</span> <span class="mut">원금 ${usd(u.capital)}</span>`;
 
   const todo = [];
-  k.positions.filter(p => p.sell).forEach(p => todo.push(`🔻 내일 시가 매도 · <b>${esc(p.name)}</b> <span class="mut">${esc(p.sell)}</span>`));
-  k.pending.forEach(p => todo.push(`🔺 ${p.how === "open" ? (p.for + " 시가 매수") : "지정가 체결 대기"} · <b>${esc(p.name)}</b> ${p.qty}주`));
+  k.positions.filter(p => p.sell).forEach(p => todo.push(`🔻 내일 시가 매도 · <b data-stock="${esc(p.code)}">${esc(p.name)}</b> <span class="mut">${esc(p.sell)}</span>`));
+  k.pending.forEach(p => todo.push(`🔺 ${p.how === "open" ? (p.for + " 시가 매수") : "지정가 체결 대기"} · <b data-stock="${esc(p.code)}">${esc(p.name)}</b> ${p.qty}주`));
   const sg = u.signal || {};
   if (sg.lev != null) todo.push(`🇺🇸 이번 주 목표 ${u.symbol} 비중 <b>${(sg.weight * 100).toFixed(0)}%</b> <span class="mut">(레버리지 ${sg.lev.toFixed(2)}배)</span>`);
   $("h-todo").innerHTML = todo.length ? todo.map(t => `<div class="item small">${t}</div>`).join("") : `<div class="empty">예정된 주문 없음</div>`;
@@ -706,10 +713,19 @@ function heroCard(a) {
     <div class="tiny mut" style="margin-top:10px">${H.method ? esc(H.method) + "<br>" : ""}데이터 반영률 ${Math.round((H.coverage || 0) * 100)}% · ${H.src === "dart" ? "DART 사업보고서 최대 10년" : "연간 재무 최근 4년(네이버·야후)"} 기준 · 데이터 없는 항목은 반만 인정 · 기계적 채점이라 산 이유는 직접 두 문장으로 적어 보세요</div></div>`;
 }
 
+function detView(x) {                                     // 처리 결과 → [배지, 색, 이 종목에 실제로 해당한 이유]
+  let r = String(x.result || "").trim();
+  const head = r.split("\n")[0];
+  const [lab, c] = /안 삼|안 함|부족|건너뜀|자리 없음|실패/.test(head) ? ["안 삼", ""] : /예약/.test(head) ? ["매수 예약", "y"] : /매수/.test(head) ? ["매수", "r"] : ["기록", ""];
+  const weak = r.match(/약한 공시 → 안 삼 \(.*?\) \[([\s\S]*)\]$/);     // 공통 설명은 빼고 [ ] 안의 실제 이유만
+  if (weak) r = weak[1];
+  else { r = r.replace(/^(🧪|⏰)\s*/, ""); if (x.name && r.startsWith(x.name)) r = r.slice(x.name.length).trim(); }
+  return [lab, c, r];
+}
 function detRow(x) {
-  const t = (x.t || "").slice(5, 16).replace("T", " ");
-  return `<div class="item small"><div class="row"><b>${esc(x.name)}</b><span class="tiny mut">${t}</span></div>
-    <div class="tiny mut" style="margin-top:3px">${esc(x.kind)} · ${esc(x.result)}</div>
+  const t = (x.t || "").slice(5, 16).replace("T", " "), [lab, c, why] = detView(x);
+  return `<div class="item small tap" data-stock="${esc(x.code || x.name)}"><div class="row"><span><b>${esc(x.name)}</b> <span class="mut">›</span> <span class="tag ${c}">${lab}</span></span><span class="tiny mut" style="flex:none">${t}</span></div>
+    <div class="detwhy">${esc(x.kind)} · ${esc(why)}</div>
     <a class="tiny" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${esc(x.rcept_no)}" target="_blank">공시 원문</a></div>`;
 }
 
@@ -735,7 +751,7 @@ $("stopBtn").onclick = async () => {
 
 // ── 차트 탭 ──────────────────────────────────────
 const cq = $("c-q"), csug = $("c-sug");
-let cTimer, cItems = [];
+let cTimer, cItems = [], cSeq = 0;
 // 최근 검색: {n: 표시 이름, q: 다시 찾을 값, us} — 칩마다 ✕ 삭제, 전체 삭제
 const cRecent = () => { try { return JSON.parse(localStorage.getItem("c-recent") || "[]").map(x => typeof x === "string" ? {n: x, q: x} : x); } catch (e) { return []; } };
 const cPut = r => { try { localStorage.setItem("c-recent", JSON.stringify(r)); } catch (e) {} cDrawRecent(); };
@@ -749,14 +765,16 @@ function cDrawRecent() {
   const clr = $("c-recent").querySelector(".rclr"); if (clr) clr.onclick = () => { if (confirm("최근 검색 기록을 모두 지울까요?")) cPut([]); };
 }
 cq.addEventListener("input", () => {
-  clearTimeout(cTimer); const v = cq.value.trim();
+  clearTimeout(cTimer); cItems = []; const v = cq.value.trim(), sq = ++cSeq;
   if (!v) { csug.style.display = "none"; return; }
   cTimer = setTimeout(async () => {
-    try { cItems = await (await fetch("api/search?q=" + encodeURIComponent(v))).json(); } catch (e) { cItems = []; }
+    let r = []; try { r = await (await fetch("api/search?q=" + encodeURIComponent(v))).json(); } catch (e) {}
+    if (sq !== cSeq) return;                              // 그새 더 입력했으면 늦게 온 답은 버림
+    cItems = Array.isArray(r) ? r : [];
     csug.innerHTML = cItems.map((c, i) => `<div data-i="${i}"><span>${esc(c.name)}</span><span class="mut tiny">${c.mkt ? esc(c.mkt) + " · " : ""}${esc(c.code)}</span></div>`).join("");
     csug.style.display = cItems.length ? "block" : "none";
     csug.querySelectorAll("div").forEach(d => d.onclick = () => cGo(cItems[d.dataset.i].code, {us: cItems[d.dataset.i].us}));
-  }, 200);
+  }, 120);
 });
 cq.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); cGo(cItems[0]?.code || cq.value, {us: cItems[0]?.us}); } });
 document.addEventListener("click", e => { if (!e.target.closest(".srch")) csug.style.display = "none"; });
@@ -943,7 +961,7 @@ function dvMonths(all) {                                  // 앞으로 12개월 
 }
 function dvCard(s) {
   const d = DV.data[s.code];
-  const head = `<div class="row"><div><b style="font-size:16px">${esc((d && d.name) || s.name || s.code)}</b> <span class="tiny mut">${s.code}</span></div>
+  const head = `<div class="row"><div><b data-stock="${esc(s.code)}" style="font-size:16px">${esc((d && d.name) || s.name || s.code)}</b> <span class="tiny mut">${s.code}</span></div>
     <span><label class="tiny mut">보유 <input class="dvqty" data-code="${s.code}" type="number" inputmode="numeric" min="0" value="${s.qty || ""}" placeholder="0">주</label>
     <button class="dvx" data-del="${s.code}" title="빼기">✕</button></span></div>`;
   if (!d) return `<div class="card">${head}<div class="empty">5년 치 배당 공시 읽는 중… (처음 한 번은 10~20초)</div></div>`;
@@ -972,7 +990,7 @@ function dvRender() {
   const all = dvAll(), next = all.filter(u => !u.passed);
   el.innerHTML = `${(DV.list || []).length ? `<div class="card"><h2>앞으로 12개월 배당 들어오는 달</h2>${dvMonths(all)}
       <div class="tiny mut">${all.some(u => u.qty) ? "막대 = 보유 주수 × 1주당 배당금(세전, 미확정은 작년 금액)" : "보유 주수를 넣으면 금액으로 보여 줘요"} · 연한 막대 = 예상 날짜</div></div>
-    <div class="card"><h2>사야 할 날 순서</h2>${next.length ? next.map(u => `<div class="srow small"><span><b>${esc(u.sname)}</b> ${esc(u.name)} ${dvTag(u.status)}</span>
+    <div class="card"><h2>사야 할 날 순서</h2>${next.length ? next.map(u => `<div class="srow small"><span><b data-stock="${esc(u.sname)}">${esc(u.sname)}</b> ${esc(u.name)} ${dvTag(u.status)}</span>
       <span style="text-align:right"><b class="${u.days_left <= 7 ? "dvhot" : ""}">${dvDW(u.buy_by)}</b> <span class="tiny mut">D-${u.days_left}</span><br><span class="tiny mut">기준일 ${dvD(u.record)} · 지급 ${u.pay ? dvD(u.pay) : "미정"}</span></span></div>`).join("") : `<div class="empty">불러오는 중…</div>`}</div>` : ""}
     ${(DV.list || []).map(dvCard).join("") || `<div class="empty" style="padding:20px 4px">위에서 종목을 검색해 담아 보세요.</div>`}
     <div class="card tiny mut">· 근거: DART '현금ㆍ현물배당결정'·'주주명부폐쇄(기준일 설정)' 공시 최근 5년. 새 공시가 뜨면 6시간 안에 '확정' 날짜로 바뀌어요.<br>
@@ -1046,6 +1064,7 @@ let SD = {prev: "home", last: null, range: 120, ma: true, bb: true, who: "frgn",
   obN: (() => { try { return +localStorage.getItem("ob-n") || 5; } catch (e) { return 5; } })(),
   kc: (() => { try { return JSON.parse(localStorage.getItem("kc-state")) || {tf: "D", rng: "6M", ma: true, bb: true, sig: true}; } catch (e) { return {tf: "D", rng: "6M", ma: true, bb: true, sig: true}; } })()};
 
+const SCACHE = new Map();                               // ⚡ 방금 본 종목은 2분 동안 다시 받지 않고 바로 (최근 8개)
 async function openStock(q, opt = {}) {
   q = String(q || "").trim(); if (!q) return;
   const cur = (document.querySelector("section.act") || {}).id;
@@ -1056,6 +1075,10 @@ async function openStock(q, opt = {}) {
   SD.last = null;
   const req = SD.req = (SD.req || 0) + 1;                // 그새 다른 종목을 누르면 늦게 온 답은 버림
   const qs = "?q=" + encodeURIComponent(q) + (opt.us ? "&us=1" : "");
+  const show = a => { cq.value = a.name; cSaveRecent(a.name, a.us ? a.code : a.name, a.us);
+    SD.last = a; SD.tab = "info"; sdRender(a); sdExtra(a, q, opt); };       // 새 종목은 항상 정보 탭부터
+  const old = SCACHE.get(qs);
+  if (old && Date.now() - old.t < 120000) { show(old.a); return; }
   let done = false, quick = false;
   fetch("api/stock-quick" + qs).then(r => r.json()).then(x => {   // ⚡ 가격·차트 먼저
     if (req !== SD.req || done || !x.ohlc) return;
@@ -1068,8 +1091,8 @@ async function openStock(q, opt = {}) {
     if (req !== SD.req) return;
     done = true;
     if (a.error) { fail(a.error); return; }
-    cq.value = a.name; cSaveRecent(a.name, a.us ? a.code : a.name, a.us);
-    SD.last = a; SD.tab = "info"; sdRender(a); sdExtra(a, q, opt);        // 새 종목은 항상 정보 탭부터
+    SCACHE.delete(qs); if (!a.dart_wait) SCACHE.set(qs, {t: Date.now(), a}); if (SCACHE.size > 8) SCACHE.delete(SCACHE.keys().next().value);
+    show(a);
   } catch (e) { if (req === SD.req) { done = true; fail("불러오기 실패: " + e.message); } }
 }
 // 먼저 보여 주는 화면: 이름·가격 + 미니 차트
@@ -1322,7 +1345,7 @@ function etfCard(a) {
       : `<div class="empty">보수 정보를 못 받았어요</div>`}
     ${E.idx || E.net_eok ? `<div class="tiny mut" style="margin-top:8px">${E.idx ? "기초지수 " + esc(E.idx) : ""}${E.idx && E.net_eok ? " · " : ""}${E.net_eok ? "순자산 " + fmtN(E.net_eok) + "억" : ""}</div>` : ""}</div>
   <div class="card"><h2>🧺 구성 종목 비중</h2>
-    ${H.length ? `<div class="tiny mut" style="margin:-4px 0 8px">${hasW ? `상위 10개 합 ${top.toFixed(1)}%` : "많이 담은 순 · 해외 종목은 네이버가 종목별 비중을 안 줘서 순서와 보유 주식 수만 보여요"}</div>` + H.map((h, i) => `<div style="padding:6px 0;border-top:1px solid var(--line)"><div class="row small"><span>${i + 1}. ${esc(h.name)}</span><b>${h.w != null ? h.w.toFixed(2) + "%" : h.n != null ? `<span class="tiny mut">${fmtN(h.n)}주</span>` : ""}</b></div>${h.w != null ? `<i style="display:block;height:4px;background:var(--line);border-radius:2px;margin-top:4px"><b style="display:block;height:4px;border-radius:2px;background:var(--blue);width:${h.w / mx * 100}%"></b></i>` : ""}</div>`).join("")
+    ${H.length ? `<div class="tiny mut" style="margin:-4px 0 8px">${hasW ? `상위 10개 합 ${top.toFixed(1)}%` : "많이 담은 순 · 해외 종목은 네이버가 종목별 비중을 안 줘서 순서와 보유 주식 수만 보여요"}</div>` + H.map((h, i) => `<div style="padding:6px 0;border-top:1px solid var(--line)"><div class="row small"><span${/^[0-9A-Z]{6}$/.test(h.code || "") ? ` class="stk" data-stock="${esc(h.code)}"` : ""}>${i + 1}. ${esc(h.name)}</span><b>${h.w != null ? h.w.toFixed(2) + "%" : h.n != null ? `<span class="tiny mut">${fmtN(h.n)}주</span>` : ""}</b></div>${h.w != null ? `<i style="display:block;height:4px;background:var(--line);border-radius:2px;margin-top:4px"><b style="display:block;height:4px;border-radius:2px;background:var(--blue);width:${h.w / mx * 100}%"></b></i>` : ""}</div>`).join("")
       : `<div class="empty">구성 종목 정보를 못 받았어요</div>`}
     <div class="tiny mut" style="margin-top:8px">출처: 네이버 증권 (운용사 공시 기준, 하루 늦을 수 있어요)</div></div>
   ${[["sector", "🏭 업종 비중"], ["country", "🌍 국가 비중"], ["asset", "📦 자산 비중"]].filter(([k]) => (E[k] || []).length).map(([k, t]) => `<div class="card"><h2>${t}</h2>${E[k].map(([n, w]) => `<div style="padding:5px 0"><div class="row small"><span>${esc(ETF_KO[n] || n)}</span><b>${w.toFixed(1)}%</b></div><i style="display:block;height:4px;background:var(--line);border-radius:2px;margin-top:3px"><b style="display:block;height:4px;border-radius:2px;background:var(--blue);width:${Math.min(100, w)}%"></b></i></div>`).join("")}</div>`).join("")}`;
@@ -1785,7 +1808,7 @@ function fundRender(d) {
       ${f.holdings.map(h => `<div class="row" data-sc="${esc(h.code)}" style="cursor:pointer;padding:6px 0;border-bottom:1px solid var(--line)"><div><span class="small">${esc(h.name)}</span> <span class="tiny mut">${fmtN(h.shares)}주</span></div>
         <div class="small" style="text-align:right">${h.weight != null ? h.weight.toFixed(1) + "%" : "-"} · ${pc(h.pnl)}</div></div>`).join("")}
       <div class="tiny mut" style="margin-top:8px">누적 매매비용(수수료·거래세) ${won(f.costs)} · 지급한 보수 ${won(f.fee_paid)}${f.recv.length ? ` · 미수배당 ${f.recv.map(r => `${esc(r.name)} ${fmtN(r.amount)}원(${esc(r.pay)} 입금)`).join(", ")}` : ""}</div>
-      ${f.trades.length ? `<details style="margin-top:8px"><summary class="tiny mut">최근 매매 ${f.trades.length}건</summary>${f.trades.map(t => `<div class="tiny" style="padding:3px 0">${esc(t.date)} ${t.side === "매수" ? "<span class='up'>매수</span>" : "<span class='dn'>매도</span>"} ${esc(t.name)} ${fmtN(t.qty)}주 × ${fmtN(t.price)} <span class="mut">· ${esc(t.why)} · 비용 ${fmtN(t.fee)}</span></div>`).join("")}</details>` : ""}
+      ${f.trades.length ? `<details style="margin-top:8px"><summary class="tiny mut">최근 매매 ${f.trades.length}건</summary>${f.trades.map(t => `<div class="tiny" style="padding:3px 0">${esc(t.date)} ${t.side === "매수" ? "<span class='up'>매수</span>" : "<span class='dn'>매도</span>"} <b data-stock="${esc(t.code || t.name)}" data-us="${fMkt === "us" ? 1 : 0}">${esc(t.name)}</b> ${fmtN(t.qty)}주 × ${fmtN(t.price)} <span class="mut">· ${esc(t.why)} · 비용 ${fmtN(t.fee)}</span></div>`).join("")}</details>` : ""}
     </div>`;
   });
   html += fMkt === "us" ? `<div class="card"><div class="label">운용 규칙 (🇺🇸 미국)</div><div class="small" style="margin-top:6px;line-height:1.7">
@@ -2088,7 +2111,7 @@ function pRender(d) {
       ${sk === "value" ? hbar1(x.heroes, HSTY.value, "", `💎 ${Math.round(x.value ?? 0)}`) : sk === "growth" ? hbar1(x.heroes, HSTY.growth, "gr", `🚀 ${Math.round(x.growth ?? 0)}`) : hbars(x.heroes, x)}
       <div>${x.best.slice(0, 2).map(w => `<span class="tag g">${esc(w)}</span>`).join("")}${x.worst.slice(0, 1).map(w => `<span class="tag r">${esc(w)}</span>`).join("")}</div>
       ${x.note ? `<div class="why">${esc(x.note)}</div>` : ""}</div>`).join("");
-    if (d.failed && d.failed.length) rows += `<div class="tiny mut" style="padding-top:12px">데이터 부족·실패 ${d.failed.length}종목: ${d.failed.slice(0, 12).map(x => esc(x.name)).join(" · ")}</div>`;
+    if (d.failed && d.failed.length) rows += `<div class="tiny mut" style="padding-top:12px">데이터 부족·실패 ${d.failed.length}종목: ${d.failed.slice(0, 12).map(x => `<span class="stk" data-stock="${esc(x.code || x.name)}" data-us="${x.us ? 1 : 0}">${esc(x.name)}</span>`).join(" · ")}</div>`;
   } else if (d.kind === "surge") {
     const D = d.dates || [], i = D.findIndex(x => x.date === d.date), g = d.graded, latest = i <= 0;
     const sg = v => v == null ? "-" : (v >= 0 ? "+" : "") + v + "%";
@@ -2115,7 +2138,7 @@ function pRender(d) {
       head = `<div class="card"><h2>🌅 밤사이 미국 → 오늘 움직일 대형주 <span class="tiny mut">미국 ${MO.us_date.slice(5)} 마감 기준</span></h2>
         <div class="tiny mut" style="margin:-6px 0 8px">종목마다 '같이 움직이던' 미국 동종 3사의 밤사이 평균 · 백테스트: +5%↑면 그날 평균 +2.2%(+5% 확률 2.7배) — 대부분 <b>장 시작 갭</b>에서 반영돼서 시가 추격 매수는 이득 없음 🧘</div>
         ${MO.up.map(x => `<div class="srow small" data-sc="${esc(x.code)}" style="cursor:pointer;align-items:flex-start"><span style="flex:1"><b>${esc(x.name)}</b> <span class="tag ${x.link === "강" ? "b" : ""}">연동 ${x.link}</span><div class="tiny mut">${esc(pr(x))}</div></span><span class="up name">+${x.avg.toFixed(1)}%</span></div>`).join("") || `<div class="empty small">밤사이 +2%↑ 움직인 동종 없음</div>`}
-        ${MO.down.length ? `<div class="tiny mut" style="margin-top:10px">⚠︎ 밤사이 약세: ${MO.down.map(x => `${esc(x.name)} ${x.avg.toFixed(1)}%`).join(" · ")}</div>` : ""}</div>` + head;
+        ${MO.down.length ? `<div class="tiny mut" style="margin-top:10px">⚠︎ 밤사이 약세: ${MO.down.map(x => `<span class="stk" data-stock="${esc(x.code || x.name)}">${esc(x.name)}</span> ${x.avg.toFixed(1)}%`).join(" · ")}</div>` : ""}</div>` + head;
     }
     const LV = d.live;
     if (LV && ((LV.early || []).length || (LV.items || []).length)) {
@@ -2199,7 +2222,7 @@ async function sLoad() {
   $("s-n10").textContent = a.counts.ge10 + "종목"; $("s-limit-l").textContent = us ? "확인 횟수" : "상한가";
   $("s-nlim").textContent = us ? a.polls + "회" : a.counts.limit + "종목";
   $("s-ev").innerHTML = a.events.length ? a.events.slice(0, 30).map(e => `<div class="ev"><span class="t">${esc(e.t.slice(0, 5))}</span>
-    <span style="flex:1">${EVL[e.type] || e.type} · <b>${esc(e.name)}</b> <span class="${cls(e.chg)}">${e.chg >= 0 ? "+" : ""}${Number(e.chg).toFixed(1)}%</span>
+    <span style="flex:1">${EVL[e.type] || e.type} · <b data-stock="${esc(e.code || e.name)}" data-us="${us ? 1 : 0}">${esc(e.name)}</b> <span class="${cls(e.chg)}">${e.chg >= 0 ? "+" : ""}${Number(e.chg).toFixed(1)}%</span>
     ${e.type === "fade" ? `<span class="mut">(최고 +${Number(e.max).toFixed(1)}%)</span>` : e.type === "jump" && e.prev != null ? `<span class="mut">(${Number(e.prev).toFixed(1)}%→)</span>` : ""}</span></div>`).join("")
     : `<div class="empty">아직 신호 없음</div>`;
   $("s-rows").innerHTML = a.rows.length ? a.rows.map(r => `<div class="srow" data-c="${esc(r.code)}">
