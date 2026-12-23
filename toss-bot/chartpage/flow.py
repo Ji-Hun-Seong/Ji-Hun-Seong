@@ -66,7 +66,7 @@ def data():
     try:
         t = os.path.getmtime(OUT)
         if t != _m["t"]:
-            _m.update(t=t, d=json.load(open(OUT, encoding="utf-8")))
+            _m.update(t=t, d={**json.load(open(OUT, encoding="utf-8")), "past": json.load(open(os.path.join(HERE, "flow_past.json")))})
     except (OSError, ValueError):
         pass
     return _m["d"] or {"rows": []}

@@ -42,7 +42,7 @@
   }
   // 시험해 본 매매법: [상태, 이름, 결과, 까닭]
   const LAB = [
-    ["use", "자사주를 사겠다고 공시한 회사", "연 +17.6%", "2015~2026년, 살 때와 팔 때 0.5%씩 불리하게 계산했습니다. 다음 날 아침에 사서 10거래일 뒤에 팝니다."],
+    ["use", "자사주를 사겠다고 공시한 회사", "연 +17.6%", "2015~2026년, 공시 다음 날 아침에 사서 10거래일 뒤에 판 것으로 시험했고, 살 때와 팔 때 0.5%씩 불리하게 계산했습니다."],
     ["use", "노는 돈의 절반을 나스닥100 ETF에", "연 +25.1%", "위 매매에 더한 결과이고 세금도 뺐습니다. 전부 넣으면 연 27%지만 가장 크게 깨진 폭이 35%까지 커집니다."],
     ["watch", "우리 점수 위 20종목을 달마다 갈아타기", "연 +3.1%, +8.6%", "앞은 2017~2020년, 뒤는 2021~2026년입니다. 최근만 좋아서 아직 믿기 어렵습니다."],
     ["watch", "미국 반도체 3배 ETF, 첫 30분에 2% 오르면 사기", "한 번에 +0.37%", "266번 가운데 가장 좋았던 10번을 빼면 손해입니다. 가상으로만 기록합니다."],
@@ -53,7 +53,8 @@
     ["no", "싸고 잘 버는데 오르는 10종목을 달마다", "연 +8.8%, +2.7%", "앞은 2017~2020년, 뒤는 2021~2026년입니다. 최근에는 비용을 빼면 남는 것이 적습니다."],
     ["no", "불붙은 분야의 앞장 3종목 따라 사기", "하루 −0.8%", "2012~2026년 427번의 평균입니다. 뉴스가 퍼진 다음 날 아침은 대체로 늦었습니다."],
     ["no", "상한가 다음 날 따라 사기", "20일 −6%", "2013~2026년 3,400번 넘게 시험했습니다. 세 번에 두 번은 시장보다 못했습니다."],
-    ["no", "자사주 신호를 아침 말고 종가에 사기", "더 나빠짐", "밤사이 미국이 오르든 내리든, 아침 시가에 사는 지금 방식이 늘 나았습니다. 2015~2026년 629번을 비교했습니다."],
+    ["no", "외국인·기관이 많이 산 종목 따라 사기", "이득 없음", "2016~2026년, 거래가 많은 100종목 안에서 많이 산 10종목을 다음 날 아침에 사서 5일이나 20일 들고 있었습니다. 비용을 빼면 두 시기 모두 평균보다 뚜렷하게 나은 방법이 없었습니다."],
+    ["no", "자사주 신호를 아침 말고 종가에 사기", "더 나빠짐", "다음 날 아침 시가에 살 때와 그날 종가에 살 때를 2015~2026년 629번 비교했습니다. 밤사이 미국이 오르든 내리든 아침이 나았습니다."],
     ["no", "미국이 오른 다음 날 아침 하이닉스 따라 사기", "하루 −0.5%", "나스닥이 1% 넘게 오른 다음 날 690번입니다. 시작할 때 이미 올라 있어서 그날 안에는 대체로 내렸습니다."],
     ["no", "공급계약·임상·합병 공시 다음 날 사기", "지수보다 못함", "발표 순간에 이미 값이 올라 다음 날에는 늦습니다."]];
   const labs = () => `<div class="card w"><h2>시험해 본 매매법</h2><p class="s2" style="margin:0 0 6px">과거 자료로 돌려 본 결과입니다. 앞으로도 같다는 뜻은 아닙니다.</p>${[["use", "가상 매매에 쓰는 중"], ["watch", "지켜보는 중"], ["no", "쓰지 않기로 함"]].map(([k, t]) => `<h3 style="font-size:14px;margin:18px 0 2px">${t}</h3>${LAB.filter(l => l[0] === k).map(l => `<div class="aml"><b>${l[1]}</b><em>${l[2]}</em><p>${l[3]}${l[4] ? `<span data-lab="${l[4]}"></span>` : ""}</p></div>`).join("")}`).join("")}</div>`;
@@ -90,7 +91,7 @@
   sec.addEventListener("click", e => { const t = e.target.closest("[data-am]"), c = e.target.closest("[data-code]"), l = e.target.closest("[data-lemon]"); if (t) { tab = t.dataset.am; draw(); scrollTo(0, 0); } else if (c) openStock(c.dataset.code); else if (l) lemon(l.dataset.lemon); else if (e.target.closest("[data-re]")) { K = R = null; draw(); load(); } });
   // ── 종목 화면: 우리 점수 ──
   const RT = {}, card = async a => {
-    if (a.us || !/^\d{6}$/.test(a.code || "")) return; const c0 = $("sd-co"); if (!c0) return; let b = $("sd-rt"); if (!b) { b = document.createElement("div"); b.id = "sd-rt"; b.style.order = 2; c0.before(b); }
+    if (a.us || !/^\d{6}$/.test(a.code || "")) return; const c0 = $("sd-co"); if (!c0) return; let b = $("sd-rt"); if (!b) { b = document.createElement("div"); b.id = "sd-rt"; b.style.order = 2; $("sd-desc") ? $("sd-desc").before(b) : c0.before(b); }
     let x = RT[a.code]; if (!x) { try { x = RT[a.code] = await get("api/rating?q=" + a.code); } catch (e) { return; } } b = $("sd-rt"); if (!b || !SD.last || SD.last.code !== a.code) return; if (!x || x.none || x.score == null) { b.innerHTML = ""; return; }
     const mv = x.was == null ? "" : Math.abs(x.score - x.was) < 5 ? "한 달 전과 비슷합니다" : `한 달 전 ${Math.round(x.was)}점에서 ${x.score > x.was ? "올랐습니다" : "내렸습니다"}`;
     b.innerHTML = `<div class="card"><h2>우리 점수 <span class="tiny mut">${esc(x.date)}</span></h2><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big">${Math.round(x.score)}<span style="font-size:16px">점</span></span><b style="font-size:17px">${esc(x.lab)}</b><span class="tiny mut">${mv}</span></div>
