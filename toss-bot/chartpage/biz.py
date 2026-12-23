@@ -22,7 +22,7 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(os.path.dirname(HERE), "state", "biz")
 NOTES = os.path.join(HERE, "notes")
-VER = 6
+VER = 7
 UA = {"User-Agent": "Mozilla/5.0"}
 _busy = threading.BoundedSemaphore(2)                        # 원문이 커서(수 MB) 동시에 2개까지만
 
@@ -226,6 +226,11 @@ def customers(B) -> dict:
 DEV = re.compile(r"개발|양산|출하|출시|임상|승인|허가|착수|인증|상용화|국산화|수주")
 
 
+def col_named(x) -> bool:
+    """품목 이름이 붙은 줄은 이름까지 봐서 겹침을 가림 (여러 약이 모두 '한국 승인'일 수 있음)"""
+    return bool(re.search(r"[A-Za-z]{1,}[- ]?\d|[가-힣]{2,}(정|주|캡슐|액)$", x["field"]))
+
+
 def develop(B) -> list:
     """연구개발 실적·과제 표에서 짧은 항목들 [{field, text}]"""
     out, on, sec = [], False, ""
@@ -240,7 +245,16 @@ def develop(B) -> list:
             elif k == "h" or re.search(r"^\W*(?:\d+|[가-하])[.)]\s", v):
                 on = bool(re.search(r"연구|개발", v))
             continue
+        kv = {_K(r[0]): r[1].strip() for r in v if len(r) == 2 and r[1].strip(" -")}   # 약 하나를 세로로 적은 표 (적응증 / 제품의 특성 / 진행 경과)
+        now = next((kv[x] for x in kv if re.match(r"진행경과|진행현황|현재현황|개발단계|진행단계", x)), None)
+        if now and len(kv) >= 4:
+            nm = next((kv[x] for x in kv if re.match(r"품목|제품명|과제명|제품의특성|물질명|프로젝트", x) and len(kv[x]) <= 60), None) or next((kv[x] for x in kv if x.startswith("적응증")), "")
+            if nm and len(now) <= 90:
+                out.append({"field": now, "text": nm.replace("社", "사")})
+            continue
         H = " ".join(_K(c) for r in v[:2] for c in r)
+        col = next((i for i, c in enumerate(v[0]) if re.match(r"품목|제품명|과제명|파이프라인|프로젝트명?$|물질명", _K(c))), None)
+        ind = next((i for i, c in enumerate(v[0]) if re.match(r"적응증", _K(c))), None)
         if not (on or re.search(r"연구과제|개발과제|연구내용|개발내용|연구결과|기대효과|적응증", H)) or re.search(r"연구개발비|정부보조|인건비|학력|박사|담당|업무|조직|부서|인원|계약상대|계약일|계약기간|투자", H):
             continue
         for r in v:
@@ -250,15 +264,21 @@ def develop(B) -> list:
             for x in c:
                 for t in re.split(r"\s*/\s+|(?:^|\s*)[ㆍ•▪○●■]\s*|\s+-\s+", x):
                     t = t.strip(" -·*")
-                    if 9 <= len(t) <= 150 and DEV.search(t) and not re.search(r"^(※|\d+인치|\W)|위한$|추진전략|관리$|^(연구|개발)(개발)?\s*(과제|실적|내용|결과|현황|기관|기간)|기대\s*효과$|습니다$|참조|다음과", t):
+                    if 9 <= len(t) <= 150 and DEV.search(t) and not re.search(r"^(※|\d+인치|\W)|위한$|추진전략|관리$|^(연구|개발)(개발)?\s*(과제|실적|내용|결과|현황|기관|기간)|기대\s*효과$|습니다\.?$|참조|다음과|비율|÷|연구개발비|개발비\s*\(|비용|본부|담당|서비스\)$", t):
                         f = c[0] if c[0] != x and len(c[0]) <= 26 else ""
                         g = c[1] if len(c) > 2 and c[1] != x and len(c[1]) <= 26 else ""
+                        if col is not None and len(r) == len(v[0]) and r[col].strip(" -") and r[col] != x and len(r[col]) <= 40:   # 품목 칸이 있으면 그 이름으로
+                            g = r[col].strip()
+                            if ind is not None and ind != col and r[ind].strip(" -") and r[ind] != x and len(r[ind]) <= 40:
+                                t = f"{r[ind].strip()} · {t}"
+                        if re.fullmatch(r"[\d.,%\s]+|연구조직|회계처리|진행\s*경과|향후\s*계획|비고", g or f):
+                            continue
                         out.append({"field": g or f, "text": t if len(t) <= 92 else t[:90].rstrip() + "…"})
         if len(out) >= 40:
             break
     seen, R = set(), []
     for x in out:
-        q = _K(x["text"])[:24]
+        q = _K((x["field"] if col_named(x) else "") + x["text"])[:40]
         if q not in seen:
             seen.add(q)
             R.append(x)

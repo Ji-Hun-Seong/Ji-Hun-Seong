@@ -7,6 +7,7 @@
 .amt{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.amt th{font-size:12.5px;font-weight:500;color:var(--sub);text-align:right;padding:6px 4px}.amt td{padding:10px 4px;border-top:1px solid var(--line);text-align:right}.amt th:first-child,.amt td:first-child{text-align:left}.amt tr.sum td{font-weight:800}.amt button{background:none;border:0;color:var(--txt);font:inherit;font-weight:600;padding:0;cursor:pointer;text-align:left}
 .amj{padding:12px 0;border-top:1px solid var(--line);font-size:14px}.amj>div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-variant-numeric:tabular-nums}.amj .c{padding-left:28px;color:var(--sub2)}
 .amv svg{display:block;width:100%;height:190px}.amv .lg{display:flex;gap:16px;font-size:13px;color:var(--sub2);margin-bottom:8px}.amv .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}.amv .tip{font-size:13px;color:var(--sub);min-height:20px;font-variant-numeric:tabular-nums;margin-top:6px}
+.aml{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:12px 0;border-top:1px solid var(--line)}.aml b{font-size:15px;line-height:1.45}.aml em{font-style:normal;font-weight:700;font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums}.aml p{grid-column:1/-1;margin:0;color:var(--sub);font-size:13.5px;line-height:1.55}
 .amb{display:flex;height:26px;gap:2px;margin:6px 0 10px}.amb i{border-radius:4px;min-width:3px}
 @media(min-width:900px){.am2{grid-template-columns:1fr 1fr;align-items:start}.am2 .w{grid-column:1/-1}.amk{grid-template-columns:repeat(4,1fr)}}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${CSS}</style>`);
@@ -37,8 +38,22 @@
     const ex = K.kret == null ? null : K.ret - K.kret, tr = (h, L) => L.length ? `<h3 style="font-size:14px;margin:14px 0 4px">${h}</h3><table class="amt">${L.map(c => `<tr><td><button data-code="${c.code}">${esc(c.name)}</button><div class="tiny mut">${esc(c.in)} ~ ${esc(c.out)}</div></td><td class="${col(c.ret)}">${sg(c.ret)}</td><td class="${col(c.pnl)}">${pm(c.pnl)}</td></tr>`).join("")}</table>` : "";
     return `<div class="card w"><h2>가상 자사주 매매 성적 <span class="tiny mut">${K.days}거래일</span></h2><div class="amk"><div><span>수익률</span><b class="${col(K.ret)}">${sg(K.ret)}</b></div><div><span>코스피보다</span><b class="${col(ex)}">${ex == null ? "-" : (ex > 0 ? "+" : "") + (ex * 100).toFixed(1) + "%p"}</b></div><div><span>가장 크게 깨진 폭</span><b>${sg(K.mdd)}</b></div><div><span>이긴 거래</span><b>${K.win} / ${K.n}</b></div></div><div class="amv" id="am-c" style="margin-top:22px"></div></div>
       <div class="card"><h2>고칠 점</h2>${K.say.length ? K.say.map(s => `<div class="ams ${s[0]}"><b>${esc(s[1])}</b><p>${esc(s[2])}</p></div>`).join("") : `<div class="empty">지금은 눈에 띄는 문제가 없습니다.</div>`}</div>
-      <div class="card"><h2>무엇으로 벌고 잃었나</h2>${tr("가장 많이 번 거래", K.best)}${tr("가장 많이 잃은 거래", K.worst)}</div>`;
+      <div class="card"><h2>무엇으로 벌고 잃었나</h2>${tr("가장 많이 번 거래", K.best)}${tr("가장 많이 잃은 거래", K.worst)}</div>${labs()}`;
   }
+  // 시험해 본 매매법: [상태, 이름, 결과, 까닭]
+  const LAB = [
+    ["use", "자사주를 사겠다고 공시한 회사", "연 +17.6%", "2015~2026년, 살 때와 팔 때 0.5%씩 불리하게 계산했습니다. 다음 날 아침에 사서 10거래일 뒤에 팝니다."],
+    ["use", "노는 돈의 절반을 나스닥100 ETF에", "연 +25.1%", "위 매매에 더한 결과이고 세금도 뺐습니다. 전부 넣으면 연 27%지만 가장 크게 깨진 폭이 35%까지 커집니다."],
+    ["watch", "우리 점수 위 20종목을 달마다 갈아타기", "연 +3.1%, +8.6%", "앞은 2017~2020년, 뒤는 2021~2026년입니다. 최근만 좋아서 아직 믿기 어렵습니다."],
+    ["watch", "미국 반도체 3배 ETF, 첫 30분에 2% 오르면 사기", "한 번에 +0.37%", "266번 가운데 가장 좋았던 10번을 빼면 손해입니다. 가상으로만 기록합니다."],
+    ["watch", "삼성전자·하이닉스가 크게 움직인 날 미국 반도체 3배 ETF", "한 번에 +1.25%", "가장 크게 깨진 폭이 63%라 위험합니다. 가상으로만 기록합니다."],
+    ["no", "자사주 공시를 우리 점수로 거르기", "나아지지 않음", "2021년 뒤 점수가 낮은 회사는 10일에 +3.2%, 높은 회사는 +2.5%로 차이가 없었습니다."],
+    ["no", "코스닥 자사주 공시까지 넓히기", "더 나빠짐", "신호는 통하지만 작은 종목이라 사고파는 비용이 이익을 먹었습니다."],
+    ["no", "싸고 잘 버는데 오르는 10종목을 달마다", "연 +8.8%, +2.7%", "앞은 2017~2020년, 뒤는 2021~2026년입니다. 최근에는 비용을 빼면 남는 것이 적습니다."],
+    ["no", "불붙은 분야의 앞장 3종목 따라 사기", "하루 −0.8%", "2012~2026년 427번의 평균입니다. 뉴스가 퍼진 다음 날 아침은 대체로 늦었습니다."],
+    ["no", "상한가 다음 날 따라 사기", "20일 −6%", "2013~2026년 3,400번 넘게 시험했습니다. 세 번에 두 번은 시장보다 못했습니다."],
+    ["no", "공급계약·임상·합병 공시 다음 날 사기", "지수보다 못함", "발표 순간에 이미 값이 올라 다음 날에는 늦습니다."]];
+  const labs = () => `<div class="card w"><h2>시험해 본 매매법</h2><p class="s2" style="margin:0 0 6px">과거 자료로 돌려 본 결과입니다. 앞으로도 같다는 뜻은 아닙니다.</p>${[["use", "가상 매매에 쓰는 중"], ["watch", "지켜보는 중"], ["no", "쓰지 않기로 함"]].map(([k, t]) => `<h3 style="font-size:14px;margin:18px 0 2px">${t}</h3>${LAB.filter(l => l[0] === k).map(l => `<div class="aml"><b>${l[1]}</b><em>${l[2]}</em><p>${l[3]}</p></div>`).join("")}`).join("")}</div>`;
   function chart() {
     const N = K.nav, el = $("am-c"); if (N.length < 3) return; const W = 800, H = 190, A = N.flatMap(x => [x[1], x[2]]).filter(v => v != null), lo = Math.min(...A), hi = Math.max(...A), y = v => 8 + (hi - v) / ((hi - lo) || 1) * (H - 16), x = i => i / (N.length - 1) * W;
     const p = k => N.map((r, i) => r[k] == null ? "" : x(i).toFixed(1) + "," + y(r[k]).toFixed(1)).filter(Boolean).join(" ");
