@@ -255,7 +255,7 @@ PUB_STATIC = {"", "index.html", "kchart.js", "icons.js", "manifest.json", "icon-
 PUB_DEEP = re.compile(r"^(?:(?:fundroad|masterroad)/deep/(?:index|topics/[\w-]+)\.json"   # 매일 쌓이는 심화 글
                       r"|(?:fundroad|masterroad)/dict/terms\.json|dict\.js|bondcalc\.js|calc\.js|sync\.js"        # 백과·채권 계산기
                       r"|jamunpass/(?:index\.html|[\w-]+\.js))$")                                # 자문패스
-PUB_API = {"/api/data", "/api/radar", "/api/scan", "/api/stock", "/api/stock-extra", "/api/picks", "/api/search",
+PUB_API = {"/api/data", "/api/radar", "/api/scan", "/api/stock", "/api/stock-quick", "/api/stock-extra", "/api/picks", "/api/search",
            "/api/chart", "/api/fin", "/api/screen", "/api/popular", "/api/doc", "/api/orderbook", "/api/mini", "/api/dividend",
            "/api/study"}
 PUB_BLOCKED = {"/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}

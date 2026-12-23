@@ -1229,6 +1229,33 @@ def stock_detail(q, us_hint=None):
     return {**out, "tags": tags}
 
 
+def stock_quick(q, us_hint=None):
+    """⚡ 종목을 누르면 가격·차트부터 — 최근 2년 일봉만 받아 먼저 보여 주고, 수급·재무·공시는 /api/stock 이 뒤이어 채움"""
+    import data_sources as ds
+    import stock_info as si
+    q = q.strip()
+    hits = ds.search(q, 1)
+    if not hits:
+        return {"error": f"'{q}' 종목을 찾지 못했습니다"}
+    it = hits[0]
+    if us_hint and not it.get("us"):
+        it = {"name": q.upper(), "code": q.upper(), "us": True}
+    us = bool(it.get("us"))
+
+    def build():
+        df = chart_ohlcv(it["code"], True)[0] if us else si.kr_ohlcv(it["code"])
+        c = df["close"]
+        return si.clean({"name": it["name"], "code": it["code"], "us": us, "asof": f"{df.index[-1]:%Y-%m-%d}",
+                         "close": c.iloc[-1], "chg": c.iloc[-1] / c.iloc[-2] - 1 if len(c) > 1 else None,
+                         "ohlc": si.ohlc(df, us)})
+    key = "quick:" + it["code"]
+    out = cached(key, chart_ttl(), build)
+    if out.get("error") and not out.get("stale"):
+        with _lock:
+            _cache.pop(key, None)
+    return out
+
+
 def stock_extra(q, us_hint=None):
     """종목 상세의 느린 부분(사업요약 번역·매출비중) — 화면이 먼저 뜬 뒤 따로 받아 채움. 6시간 캐시"""
     import data_sources as ds
@@ -1472,6 +1499,13 @@ class H(BaseHTTPRequestHandler):
             qs = parse_qs(urlparse(self.path).query)
             try:
                 out = mini_chart((qs.get("q") or [""])[0], (qs.get("us") or [""])[0] == "1")
+            except Exception as e:
+                out = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
+            return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")
+        if path == "/api/stock-quick":
+            qs = parse_qs(urlparse(self.path).query)
+            try:
+                out = stock_quick((qs.get("q") or [""])[0], (qs.get("us") or [""])[0] == "1")
             except Exception as e:
                 out = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")

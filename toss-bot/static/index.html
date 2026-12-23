@@ -1033,13 +1033,38 @@ async function openStock(q, opt = {}) {
   if (cur && cur !== "t-chart") SD.prev = cur.slice(2);
   SD.ctx = opt.ctx || null;
   goTab("chart"); csug.style.display = "none"; cq.blur();
-  $("c-out").innerHTML = `<div class="card"><div class="empty">종목 정보 모으는 중… <span class="tiny">(시세·수급·재무·공시를 동시에, 보통 1~5초)</span></div></div>`;
+  $("c-out").innerHTML = `<div class="card"><div class="empty">차트 불러오는 중…</div></div>`;
+  SD.last = null;
+  const req = SD.req = (SD.req || 0) + 1;                // 그새 다른 종목을 누르면 늦게 온 답은 버림
+  const qs = "?q=" + encodeURIComponent(q) + (opt.us ? "&us=1" : "");
+  let done = false, quick = false;
+  fetch("api/stock-quick" + qs).then(r => r.json()).then(x => {   // ⚡ 가격·차트 먼저
+    if (req !== SD.req || done || !x.ohlc) return;
+    quick = true; sdQuick(x);
+  }).catch(e => console.warn("quick", e));
+  const fail = msg => { const el = quick && $("sd-wait");         // 차트가 이미 떴으면 지우지 않고 안내만
+    if (el) el.textContent = msg; else $("c-out").innerHTML = `<div class="card">${backBtn()}<div class="empty">${esc(msg)}</div></div>`; };
   try {
-    const a = await (await fetch("api/stock?q=" + encodeURIComponent(q) + (opt.us ? "&us=1" : ""))).json();
-    if (a.error) { $("c-out").innerHTML = `<div class="card">${backBtn()}<div class="empty">${esc(a.error)}</div></div>`; return; }
+    const a = await (await fetch("api/stock" + qs)).json();
+    if (req !== SD.req) return;
+    done = true;
+    if (a.error) { fail(a.error); return; }
     cq.value = a.name; cSaveRecent(a.name, a.us ? a.code : a.name, a.us);
     SD.last = a; SD.tab = "info"; sdRender(a); sdExtra(a, q, opt);        // 새 종목은 항상 정보 탭부터
-  } catch (e) { $("c-out").innerHTML = `<div class="card">${backBtn()}<div class="empty">불러오기 실패: ${esc(e.message)}</div></div>`; }
+  } catch (e) { if (req === SD.req) { done = true; fail("불러오기 실패: " + e.message); } }
+}
+// 먼저 보여 주는 화면: 이름·가격 + 미니 차트
+function sdQuick(x) {
+  $("c-out").innerHTML = `${backBtn()}
+  <div class="sdhead"><div class="nm">${esc(x.name)}<small>${esc(x.code)}</small></div>
+    <div class="px ${cls(x.chg)}">${x.us ? "$" + fmtN(x.close, 2) : won(x.close)}<span>${pct(x.chg, 2)}</span></div>
+    <div class="tiny mut">${esc(x.asof)}</div></div>
+  <div class="card"><div class="mc-wrap"><canvas id="sd-mc"></canvas></div>
+    <div class="pills" id="sd-mcp">${MCR.map(([k, l]) => `<button data-r="${k}" class="${SD.mcr === k ? "act" : ""}">${l}</button>`).join("")}</div></div>
+  <div class="card"><div class="empty" id="sd-wait">수급·재무·공시 불러오는 중…</div></div>`;
+  document.querySelectorAll("#sd-mcp button").forEach(b => b.onclick = () => { SD.mcr = b.dataset.r;
+    document.querySelectorAll("#sd-mcp button").forEach(z => z.classList.toggle("act", z === b)); miniChart(x); });
+  miniChart(x);
 }
 const TABN = {div: "배당", pick: "발굴", home: "홈", scan: "감시", kr: "한국", us: "미국", acct: "계좌", det: "공시"};
 const backBtn = () => SD.prev && SD.prev !== "chart" ? `<button class="back" onclick="goTab('${SD.prev}')">‹ ${TABN[SD.prev] || "뒤로"}</button>` : `<button class="back" onclick="cHome()">‹ 종목 홈</button>`;
@@ -1047,7 +1072,7 @@ const backBtn = () => SD.prev && SD.prev !== "chart" ? `<button class="back" onc
 let popM = "kr";
 try { if (localStorage.getItem("pop-m") === "us") popM = "us"; } catch (e) {}
 function cHome() {
-  SD.prev = null; cq.value = "";
+  SD.prev = null; SD.req = (SD.req || 0) + 1; cq.value = "";
   $("c-out").innerHTML = `<div class="card" id="c-home"><div class="row"><h2 style="margin:0">🔥 토스증권 <span id="pop-t">인기</span> TOP 10</h2><span class="tiny mut" id="pop-at"></span></div>
     <div class="seg" id="pop-seg" style="margin:10px 0 4px"><button data-m="kr" class="${popM === "kr" ? "act" : ""}">국내</button><button data-m="us" class="${popM === "us" ? "act" : ""}">해외</button></div>
     <div id="pop-list"><div class="empty">불러오는 중…</div></div></div>`;
