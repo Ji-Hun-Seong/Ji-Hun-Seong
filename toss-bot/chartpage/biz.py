@@ -347,6 +347,65 @@ def _load(f):
         return None
 
 
+_GEN = re.compile(r"^(?:[A-Z가-힣]사|\d+개\s*(?:사|거래처|업체).*|(?:국가별|해외|국내|각)?\s*(?:공공기관|연구기관|전력청|EPC\s*업체|산업시설.*|관련\s*기업.*|병원|약국|도매상?|대리점|소비자|개인|법인|일반인?|최종\s*고객|완성차\s*업체|건설사|조선소|정부기관|지자체|발주처|거래선|수출국.*|미정|미국|유럽|중국|일본|북미|남미|아시아|중동|동남아|인도|베트남|한국|국내|해외|기타|한국\s*등|전\s*세계|.{0,20}지역))$")
+_DATE = re.compile(r"^[‘'’]?\d{2,4}\s*[./년~-].*|^.{0,12}(?:진행중|현재|종료)$|^\d{4}$")
+_ORG = re.compile(r"(연구소|연구원|연구단|센터|Center|CENTER|부문|본부|팀|TF|그룹|사업부|개발과|R&D)$|\(주\)|㈜|주식회사|^(연구과제|연구결과|연구내용|기대효과|대내외|자체|공동)")
+_corp: list = []
+_SHOP = ["쿠팡", "이마트", "롯데마트", "홈플러스", "비지에프리테일", "BGF리테일", "지에스리테일", "GS리테일", "코리아세븐", "이마트24", "오아시스", "컬리", "네이버", "카카오", "삼성웰스토리", "동원홈푸드", "아워홈", "푸디스트", "CJ프레시웨이", "현대그린푸드", "신세계푸드", "올리브영", "다이소", "코스트코", "서울에프앤비"]
+
+
+def _split(s: str) -> list:
+    """줄바꿈이 사라져 '쿠팡이마트롯데마트'처럼 붙은 이름을 아는 회사 이름으로 나눔. 거의 다 맞을 때만"""
+    if re.search(r"[A-Za-z ]", s) or len(s) < 5:
+        return [s]
+    if not _corp:
+        try:
+            import data_sources as ds
+            _corp.extend(sorted({x["name"] for x in ds.load_corps() if len(x["name"]) >= 3} | set(_SHOP), key=len, reverse=True))
+        except Exception:
+            _corp.extend(sorted(_SHOP, key=len, reverse=True))
+    out, i, hit = [], 0, 0
+    while i < len(s):
+        w = next((c for c in _corp if s.startswith(c, i)), None)
+        if w:
+            out.append(w); i += len(w); hit += len(w)
+        else:
+            i += 1
+    return out if len(out) >= 2 and hit >= len(s) * (.85 if len(s) > 8 else 1) else [s]
+
+
+def tidy(d: dict, name: str = "") -> dict:
+    """읽은 것 다듬기: 뜻 없는 이름·기간·부서 이름·표 제목을 걸러 냄 (여러 번 해도 결과가 같음)"""
+    d = dict(d)
+    cu = d.get("cust")
+    if cu:
+        cu, N = dict(cu), []
+        me = _K(re.sub(r"\(주\)|㈜|주식회사", "", name))
+        for raw in cu.get("names") or []:
+            for part in re.split(r"\s*,(?!\s*(?:[Ii][Nn][Cc]|[Ll][Tt][Dd]|[Cc][Oo]\b|LLC|[Cc]orp|S\.A))\s*", raw):
+                part = re.sub(r"\s*등(?:으로)?$", "", part).strip(" ·,")
+                for w in _split(part):
+                    k = _K(re.sub(r"\(주\)|㈜|주식회사", "", w))
+                    if len(k) < 2 or len(w) > 34 or _GEN.match(w.strip()) or re.search(r"완제기|\s\S*기업$|^에어컨$|^공조기$|기업으로|업체\s*등|지역$", w) or me and k == me or any(_K(x) == k for x in N):
+                        continue
+                    N.append(w.strip())
+        cu["names"] = N[:8]
+        od = [o for o in cu.get("orders") or [] if not re.fullmatch(r"발주처|품목|계약상대방?|거래처|구분|고객사?|발주자", _K(o.get("who") or "")) and _K(o.get("what") or "") not in ("품목", "공사명", "계약명", "내용")]
+        cu["n_orders"] = max(len(od), (cu.get("n_orders") or 0) - (len(cu.get("orders") or []) - len(od))); cu["orders"] = od
+        d["cust"] = cu
+    dv = []
+    for x in d.get("dev") or []:
+        f, t = (x.get("field") or "").strip(), re.sub(r"^\d+[.)]\s*(?=\D)", "", (x.get("text") or "").strip())
+        if re.search(r"(실적|현황|연구단|TF|연구소|센터|부문|추진전략|팀|활동)$", t) or len(_K(t)) < 6:
+            continue
+        if _DATE.match(f) and "임상" not in f or _ORG.search(f) or _K(f) and _K(f) in _K(t):
+            f = ""
+        if any(_K(t)[:22] == _K(y["text"])[:22] and f == y["field"] for y in dv):
+            continue
+        dv.append({"field": f, "text": t})
+    d["dev"] = dv
+    return d
+
 def kr_facts(code: str, corp: str, total=None) -> dict:
     """원문에서 뽑은 것. 하루 한 번만 새 보고서가 있는지 보고, 새 보고서일 때만 다시 읽음"""
     f = os.path.join(DIR, code + ".json")

@@ -1481,7 +1481,7 @@ def company(code, us, ind=""):
         return {"error": "종목 코드가 필요해요"}
     fin = _try(lambda: cached("fin:" + code, 12 * 3600, lambda: fin_long(code)), {}) or {}
     m = biz.kr_money(fin, None, ind) if not fin.get("error") else {}
-    f = _try(lambda: biz.kr_facts(code, it["corp_code"], m.get("rev")), {}) or {}
+    f = biz.tidy(_try(lambda: biz.kr_facts(code, it["corp_code"], m.get("rev")), {}) or {}, it["name"])
     return {"money": m, "facts": {k: v for k, v in f.items() if k not in ("t", "v")}, "note": biz.note(code)}
 
 
