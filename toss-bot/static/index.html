@@ -2338,6 +2338,9 @@ function tbarSync() {
   const on = !window.VIEWER && !OB.off && !!OB.code && document.querySelector("#t-chart.act");
   $("tbar").style.display = on ? "flex" : "none"; document.body.classList.toggle("tb-on", !!on);
 }
+// 배움·운용사 탭은 goTab 을 안 거치므로, 아래 메뉴가 바뀌면 항상 다시 확인 (다른 화면에 매도·매수가 남지 않게)
+new MutationObserver(() => { tbarSync(); if (!document.querySelector("#t-chart.act")) obStop(); })
+  .observe(document.querySelector("nav"), {attributes: true, subtree: true, attributeFilter: ["class"]});
 function obStart(a) {
   OB.code = a.code; OB.a = a; OB.d = null; OB.off = false; OB.info = null; OB.errs = 0; OB.pv = {}; TV.info = null;
   obStop(); obOpen(); tbarSync(); obMineLoad();
@@ -2865,7 +2868,7 @@ document.addEventListener("click", e => {
 })();
 </script>
 <script src="owner.js?v=20261224a"></script>
-<script defer src="ask.js?v=20261224a"></script>
+<script defer src="ask.js?v=20261224b"></script>
 <script src="ui.js?v=20261224zz"></script>
 <script src="play.js?v=20261224zy"></script>
 <script src="co.js?v=20261224zu"></script>

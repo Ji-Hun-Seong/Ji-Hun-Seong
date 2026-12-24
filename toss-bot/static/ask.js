@@ -1,6 +1,8 @@
-// 🤖 금융 질문 AI 창 (주인만 — 서버가 보기 전용에게는 이 파일을 안 줌). 배움 화면 오른쪽 아래 버튼
+// 🤖 금융 질문 AI 창 (주인만 — 서버가 보기 전용에게는 이 파일을 안 줌). 배움 화면 아래 메뉴 바로 위 한 줄
 (() => {
-  const css = `#ai-btn{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:60;display:none;border:0;border-radius:999px;background:#2f6bff;color:#fff;font-weight:700;font-size:15px;padding:13px 18px;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+  const css = `#ai-btn{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;display:none;align-items:center;justify-content:space-between;width:calc(100% - 28px);max-width:692px;margin:0 auto 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--sub);font:600 15px inherit;font-family:inherit;text-align:left;padding:13px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+#ai-btn b{color:#2f6bff;font-size:14px}body.ai-on{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+@media(min-width:1024px){#ai-btn{left:236px;bottom:8px;max-width:520px}}
 #ai-box{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:var(--bg);color:var(--txt);height:100dvh}#ai-box.on{display:flex}
 #ai-box .h{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);font-weight:700}#ai-box .h button{border:0;background:var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-weight:700}
 #ai-log{flex:1;overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}#ai-log .m{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--card);font-size:15px;line-height:1.65;overflow-wrap:anywhere}#ai-log .m.u{margin-left:48px;background:#2f6bff;color:#fff;white-space:pre-wrap}
@@ -8,7 +10,7 @@
 #ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}#ai-chips button{border:1px solid var(--line);background:none;color:var(--txt);border-radius:999px;padding:7px 12px;font-size:13px}
 #ai-f{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#ai-q{flex:1;resize:none;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--txt);font:16px/1.4 inherit;font-family:inherit;padding:10px 12px}#ai-go{border:0;border-radius:14px;background:#2f6bff;color:#fff;font-weight:700;padding:0 16px}#ai-go:disabled{opacity:.45}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
-  document.body.insertAdjacentHTML("beforeend", `<button id="ai-btn" type="button">🤖 질문</button>
+  document.body.insertAdjacentHTML("beforeend", `<button id="ai-btn" type="button"><span>🤖 모르는 것 물어보기</span><b>AI 질문 ›</b></button>
     <div id="ai-box" role="dialog" aria-label="금융 질문 AI"><div class="h"><span>🤖 금융 질문</span><span><button type="button" id="ai-new">새 대화</button> <button type="button" id="ai-x">닫기</button></span></div>
     <div id="ai-log"></div><div id="ai-chips"></div><form id="ai-f"><textarea id="ai-q" rows="1" maxlength="1000" placeholder="모르는 것을 물어보세요"></textarea><button id="ai-go">보내기</button></form></div>`);
   const $ = id => document.getElementById(id), e = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -47,5 +49,8 @@
   $("ai-x").onclick = () => $("ai-box").classList.remove("on");
   $("ai-new").onclick = () => { if (!busy) reset(); };
   $("ai-f").onsubmit = ev => { ev.preventDefault(); send($("ai-q").value); };
-  setInterval(() => { $("ai-btn").style.display = window.VIEWER === false && document.querySelector("#t-learn.act") ? "block" : "none"; }, 500);
+  const sync = () => { const on = window.VIEWER === false && !!document.querySelector("#t-learn.act");
+    $("ai-btn").style.display = on ? "flex" : "none"; document.body.classList.toggle("ai-on", on); };
+  new MutationObserver(sync).observe(document.querySelector("nav"), {attributes: true, subtree: true, attributeFilter: ["class"]});
+  setInterval(sync, 500);
 })();
