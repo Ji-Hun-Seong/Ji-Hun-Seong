@@ -44,8 +44,10 @@ def role_of(ip: str) -> str:
 
 def role_info(ip: str) -> tuple[str, str]:
     """(역할, 이유) — 같은 Tailscale 계정 기기면 owner, 다른 계정(공유받은 사람)이면 viewer"""
-    if not ip.startswith("100."):                 # 서버 자신(localhost) 등 → 주인
+    if ip.startswith("127.") or ip in ("::1", "::ffff:127.0.0.1"):   # 서버 자신 → 주인
         return "owner", "로컬 접속"
+    if not ip.startswith("100."):                 # Tailscale 밖에서 직접 들어온 주소 → 보기 전용 (2026-12-24)
+        return "viewer", "Tailscale 밖 접속"
     hit = _roles.get(ip)
     if hit and time.time() - hit[0] < 600:
         return hit[1], hit[2]
@@ -1604,6 +1606,14 @@ class H(BaseHTTPRequestHandler):
         """🌐 공개 주소(Funnel → mcp_server.py 의 /app)로 들어온 요청은 서버 안(localhost)에서 와도 무조건 보기 전용"""
         if self.headers.get("X-Toss-Public") == "1":
             return "viewer", "🌐 공개 주소"
+        if self.headers.get("Tailscale-Funnel-Request"):     # 인터넷(Funnel)에서 온 요청
+            return "viewer", "🌐 공개 주소"
+        fwd = self.headers.get("X-Forwarded-For")
+        if fwd or self.headers.get("X-Forwarded-Host"):      # 중간 전달(serve 등)을 거치면 localhost 로 보이므로 원래 주소로 판단
+            ip = (fwd or "").split(",")[-1].strip()
+            if not ip.startswith("100."):
+                return "viewer", "전달된 외부 접속"
+            return role_info(ip)
         return role_info(self.client_address[0])
 
     def _auth(self):
