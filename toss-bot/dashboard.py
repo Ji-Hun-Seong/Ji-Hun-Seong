@@ -101,8 +101,8 @@ def host_ok(h) -> bool:
     return n == "localhost" or bool(re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", n)) or "." not in n or n.endswith(".ts.net") or n in extra
 
 
-OWNER_API = {"/api/desk", "/api/lab", "/api/chart"}       # 자동매매 성적 · 시험 중인 매매법 · 전략 판정 (2026-12-24 주인만)
-OWNER_STATIC = {"owner.js", "am.js", "acct.js"}            # 매매 규칙 · 시험 결과 · 실전 전환 안내가 적힌 파일
+OWNER_API = {"/api/desk", "/api/lab", "/api/chart", "/api/ask"}       # 자동매매 성적 · 시험 중인 매매법 · 전략 판정 (2026-12-24 주인만)
+OWNER_STATIC = {"owner.js", "am.js", "acct.js", "ask.js"}            # 매매 규칙 · 시험 결과 · 실전 전환 안내가 적힌 파일
 
 
 def for_viewer(d: dict) -> dict:
@@ -1921,6 +1921,9 @@ class H(BaseHTTPRequestHandler):
             return self._send(403, json.dumps({"error": "보기 전용"}, ensure_ascii=False), "application/json; charset=utf-8")
         if path in ("/api/health", "/api/notable", "/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders") and not (path == "/api/screen" and "m=" in self.path):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
+        if path == "/api/ask":                    # 🤖 AI 질문창 상태 (주인만 — 위에서 보기 전용 차단)
+            import ai_ask
+            return self._send(200, json.dumps(ai_ask.status()), "application/json; charset=utf-8")
         if path == "/api/radar":
             try:
                 out = bg_cached("radar", 120, news_radar)
@@ -2151,6 +2154,22 @@ class H(BaseHTTPRequestHandler):
             return J(200, study_put(body if isinstance(body, dict) else {}))
         if self._role()[0] == "viewer":   # 보기 전용은 아무것도 바꿀 수 없음
             return self._send(403, json.dumps({"error": "보기 전용"}, ensure_ascii=False), "application/json; charset=utf-8")
+        if self.path == "/api/ask":               # 🤖 금융 질문 AI — 주인만(위에서 보기 전용 차단). 계좌 자료는 안 넘김
+            J = lambda c, o: self._send(c, json.dumps(o, ensure_ascii=False), "application/json; charset=utf-8")
+            org, host = self.headers.get("Origin"), self.headers.get("Host") or ""
+            if (self.headers.get("X-Toss-Dash") != "1" or "application/json" not in (self.headers.get("Content-Type") or "")
+                    or (org and urlparse(org).netloc != host)):
+                return J(403, {"ok": False, "error": "대시보드 화면에서만 물어볼 수 있어요"})
+            n = self._body_len(60_000)
+            if n is None:
+                return J(413, {"ok": False, "error": "너무 길어요"})
+            import ai_ask
+            try:
+                body = json.loads(self.rfile.read(n) or b"{}")
+                return J(200, ai_ask.ask(body.get("q"), body.get("history"), body.get("topic")))
+            except Exception as e:
+                print("AI 질문 실패:", type(e).__name__, str(e)[:120], flush=True)
+                return J(200, {"ok": False, "error": "답을 만들지 못했어요. 다시 시도해 주세요"})
         if self.path in ("/api/order", "/api/order/cancel", "/api/order/modify", "/api/reserve/cancel"):   # 💸 실제 주문 — 주인만(위에서 보기 전용 차단)
             J = lambda c, o: self._send(c, json.dumps(o, ensure_ascii=False, default=str), "application/json; charset=utf-8")
             org, host = self.headers.get("Origin"), self.headers.get("Host") or ""

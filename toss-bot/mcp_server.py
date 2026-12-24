@@ -258,7 +258,7 @@ PUB_DEEP = re.compile(r"^(?:(?:fundroad|masterroad)/deep/(?:index|topics/[\w-]+)
 PUB_API = {"/api/data", "/api/radar", "/api/scan", "/api/stock", "/api/stock-quick", "/api/stock-extra", "/api/picks", "/api/search",
            "/api/fin", "/api/screen", "/api/popular", "/api/doc", "/api/orderbook", "/api/mini", "/api/dividend", "/api/dividend/upcoming", "/api/hot", "/api/play", "/api/biz", "/api/terms", "/api/find", "/api/sector", "/api/quotes", "/api/breadth", "/api/usmap", "/api/notable", "/api/flow", "/api/screen", "/api/rating", 
            "/api/study", "/api/board", "/api/board-px", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/live"}
-PUB_BLOCKED = {"/api/desk", "/api/lab", "/api/chart", "/api/orders", "/api/ledger", "/api/rank", "/api/report", "/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}
+PUB_BLOCKED = {"/api/ask", "/api/desk", "/api/lab", "/api/chart", "/api/orders", "/api/ledger", "/api/rank", "/api/report", "/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}
 _pub_sem = threading.BoundedSemaphore(int(os.environ.get("PUB_MAX_CONC", "12")))   # 한꺼번에 몰려도 서버가 버티게
 _ob_cache = {}                                    # 호가: 같은 종목은 3초 동안 같은 답 (토스 API 아끼기)
 
