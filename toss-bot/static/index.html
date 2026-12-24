@@ -542,6 +542,8 @@ function render(d) {
   D = d; try { dvHome(); } catch (e) { console.log(e); }
   $("mode").textContent = d.mode === "live" ? "💰 실전" : "🧪 가상";
   $("mode").className = "badge " + d.mode;
+  $("mode").style.cursor = d.can_virtual && !d.viewer ? "pointer" : "";
+  $("mode").title = d.can_virtual ? "누르면 실전 ⇄ 가상" : "";
   $("stopBanner").style.display = d.stopped ? "block" : "none";
   $("stopBtn").textContent = d.stopped ? "▶️ 정지 해제하고 다시 매매" : "⛔ 긴급 정지 켜기";
   $("stopBtn").className = "stopbtn" + (d.stopped ? " on" : "");
@@ -578,7 +580,7 @@ function render(d) {
     const p = k.positions.find(x => x.code === b.dataset.sell);
     if (!confirm(`${p.name} ${p.qty}주를 지금 팔까요? 현재가 ${won(p.last)} 근처의 지금 값에 지정가로 팔고, 10초 안에 안 팔린 수량은 취소해요.${d.mode === "live" ? " 실제 주문이에요." : " (가상)"}`)) return;
     b.disabled = true;
-    const r = await (await fetch("api/sell", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: p.code})})).json();
+    const r = await (await fetch("api/sell", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: p.code, book: d.virtual ? "paper" : "main"})})).json();
     alert(r.ok ? r.msg : r.error || "팔지 못했어요");
     load();
   });
@@ -586,7 +588,7 @@ function render(d) {
   document.querySelectorAll("#k-pos [data-ext], #h-todo [data-ext]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     if (!confirm("이 종목을 5거래일 더 들고 갈까요? 한 번만 할 수 있고, 손절 규칙은 그대로예요.")) return;
-    const r = await (await fetch("api/extend", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: b.dataset.ext})})).json();
+    const r = await (await fetch("api/extend", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: b.dataset.ext, book: d.virtual ? "paper" : "main"})})).json();
     if (!r.ok) alert(r.error || "연장하지 못했어요");
     load();
   });
@@ -748,12 +750,23 @@ function detRow(x) {
 
 // 앱으로 돌아오거나 화면 크기가 바뀌면 위치를 한 번 다시 계산 (아이폰에서 아래 메뉴가 떠 있는 채로 굳는 것 방지)
 ["resize", "orientationchange", "pageshow"].forEach(ev => window.addEventListener(ev, () => requestAnimationFrame(() => window.scrollTo(window.scrollX, window.scrollY))));
+let BOOK = "main";                                        // 우측 상단 버튼: 실전 ⇄ 가상 (가상은 따로 계속 매매 중)
+try { if (localStorage.getItem("book") === "paper") BOOK = "paper"; } catch (e) {}
+$("mode").onclick = () => {
+  if (!D || D.viewer || !D.can_virtual) return;
+  BOOK = D.virtual ? "main" : "paper";
+  try { localStorage.setItem("book", BOOK); } catch (e) {}
+  $("mode").textContent = "…";
+  load();
+};
 async function load() {
   if (document.hidden) return;                            // ⚡ 앱이 뒤로 가 있으면 30초 조회 쉼 (돌아오면 바로 다시)
   try {
-    const r = await fetch("api/data", {cache: "no-store"});
+    const want = BOOK;
+    const r = await fetch(want === "paper" ? "api/data?book=paper" : "api/data", {cache: "no-store"});
     if (!r.ok) throw new Error("HTTP " + r.status);
-    render(await r.json());
+    const d = await r.json();
+    if (want === BOOK) render(d);                          // 그사이 버튼을 눌렀으면 지난 응답은 버림
   } catch (e) {
     $("errBanner").style.display = "block"; $("errBanner").textContent = "서버 연결 실패: " + e.message;
   }
@@ -2868,7 +2881,7 @@ document.addEventListener("click", e => {
 })();
 </script>
 <script src="owner.js?v=20261224a"></script>
-<script defer src="ask.js?v=20261224b"></script>
+<script defer src="ask.js?v=20261224c"></script>
 <script src="ui.js?v=20261224zz"></script>
 <script src="play.js?v=20261224zy"></script>
 <script src="co.js?v=20261224zu"></script>

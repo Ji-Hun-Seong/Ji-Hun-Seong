@@ -23,7 +23,7 @@
 
 안전장치: 봇 장부 종목·수량만 매도 / 운용 한도 / 투자경고·과열 종목 제외 / clientOrderId 멱등키 / 장부 파일 잠금 / STOP 파일
 """
-import contextlib, datetime as dt, fcntl, json, math, os, re, sys, time, traceback, unicodedata
+import contextlib, datetime as dt, fcntl, glob, json, math, os, re, sys, threading, time, traceback, unicodedata
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +44,37 @@ PAPER_SLIP = 0.003                                     # 가상 체결 시 불�
 KR_FEE_BUY, KR_FEE_SELL = 0.00015, 0.00015 + 0.0018   # 수수료 + 매도 거래세(근사)
 PARK_CODE, PARK_NAME = "133690", "TIGER 미국나스닥100"      # 노는 현금을 넣어 둘 ETF (2026-12-24 실전에도 적용)
 PARK_SLIP, PARK_TAX = 0.0005, 0.154                       # ETF 는 호가가 촘촘해 0.05% 불리하게 · 이익의 15.4% 세금
+
+
+# ── 🧪 가상 장부: 실전으로 바꾼 뒤에도 가상 매매는 따로 계속 (2026-12-24 요청) ──────────────
+#   BOT_BOOK=paper 로 실행(crontab)하거나 use_book("paper") 안에서는 state/virtual.* 만 읽고 씀.
+#   실제 주문·취소는 막고, 텔레그램은 보내지 않음. 긴급 정지(STOP)는 실전에만 적용.
+_BOOK = threading.local()
+
+
+def virtual():
+    v = getattr(_BOOK, "v", None)
+    return os.environ.get("BOT_BOOK") == "paper" if v is None else v
+
+
+@contextlib.contextmanager
+def use_book(name):
+    """name: 'paper' = 가상 장부, 'main' = 원래 장부 (이 스레드에서만)"""
+    old = getattr(_BOOK, "v", None)
+    _BOOK.v = name == "paper"
+    try:
+        yield
+    finally:
+        _BOOK.v = old
+
+
+def state_path():
+    return os.path.join(STATE_DIR, "virtual.json") if virtual() else STATE
+
+
+def own(path):
+    """기록 파일 — 가상 장부는 실전 기록(체결 오차·감지·로그)에 섞이지 않게 따로"""
+    return os.path.join(STATE_DIR, "virtual-" + os.path.basename(path)) if virtual() else path
 
 
 def load_env():
@@ -95,12 +126,14 @@ def hide(t):
 def log(*a):
     msg = hide(now().strftime("%m-%d %H:%M:%S ") + " ".join(str(x) for x in a))
     print(msg, flush=True)
-    with open(LOG, "a") as f:
+    with open(own(LOG), "a") as f:
         f.write(msg + "\n")
 
 
 def tg(text, force=False):
     # 토스 자동매매 알림은 TELEGRAM_OFF 와 상관없이 보냄 (2026-11-27 요청)
+    if virtual():
+        log("[가상 알림]", text[:300]); return
     tok, chat = os.environ.get("TG_TOKEN"), os.environ.get("TG_CHAT_ID")
     if not tok or not chat:
         log("[텔레그램 미설정]", text[:300]); return
@@ -125,17 +158,40 @@ def _blank():
             "seen": {}}
 
 
+def _seed():
+    """가상 장부 첫 시작: 실전 전환 때 보관해 둔 가상 장부에서 이어 감 (없으면 빈 장부)"""
+    old = sorted(glob.glob(os.path.join(STATE_DIR, "ledger-paper-*.json")))
+    s = json.load(open(old[-1])) if old else _blank()
+    main = json.load(open(STATE)) if os.path.exists(STATE) else _blank()
+    s.setdefault("kr", _blank()["kr"]); s.setdefault("us", main["us"])
+    s["kr"]["pending"] = []                                   # 지난 예약은 버림 (늦게 사 버리지 않게)
+    for x in s["kr"]["sell_next"]:
+        [x.pop(z, None) for z in ("placed", "order_id", "lost")]
+    for d, v in main.get("seen", {}).items():                 # 실전이 이미 처리한 공시를 지금 값에 뒤늦게 사지 않음
+        s.setdefault("seen", {})[d] = sorted(set(s["seen"].get(d, [])) | set(v))
+    return s
+
+
+def _read():
+    p = state_path()
+    s = json.load(open(p)) if os.path.exists(p) else _seed() if virtual() else _blank()
+    if virtual():
+        s["mode"] = "paper"
+    return s
+
+
 @contextlib.contextmanager
 def ledger():
-    with open(STATE + ".lock", "w") as lk:
+    path = state_path()
+    with open(path + ".lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
-        s = json.load(open(STATE)) if os.path.exists(STATE) else _blank()
+        s = _read()
         if "kr" not in s:                       # 예전(돌파 전략) 장부 → 새 형식으로
             old = s; s = _blank(); s["mode"] = old.get("mode", "paper")
         yield s
-        tmp = STATE + ".tmp"
+        tmp = path + ".tmp"
         json.dump(s, open(tmp, "w"), ensure_ascii=False, indent=1)
-        os.replace(tmp, STATE)
+        os.replace(tmp, path)
 
 
 def kr_cap(s):
@@ -378,6 +434,8 @@ def confirmed(text):
 
 def set_mode(m, cash=None):
     """모드 전환. 가상 ↔ 실전 장부를 절대 섞지 않음: 쓰던 장부는 따로 보관하고 빈 장부로 시작"""
+    if virtual():
+        return "가상 장부에서는 모드를 바꿀 수 없음"
     if m not in ("live", "paper"):
         return "모드는 live 또는 paper"
     with ledger() as s:
@@ -402,11 +460,11 @@ def set_mode(m, cash=None):
 
 
 def peek():
-    return json.load(open(STATE)) if os.path.exists(STATE) else _blank()
+    return _read()
 
 
 def stopped():
-    return os.path.exists(os.path.join(HERE, "STOP"))
+    return not virtual() and os.path.exists(os.path.join(HERE, "STOP"))
 
 
 def api():
@@ -417,6 +475,10 @@ def api():
         if not accs:
             raise RuntimeError("종합매매 계좌가 없습니다")
         a.account = accs[0]["accountSeq"]
+    if virtual():                                             # 가상 장부에서는 어떤 경우에도 실제 주문이 안 나감
+        def blocked(*args, **kw):
+            raise RuntimeError("가상 장부에서는 주문할 수 없음")
+        a.order = a.cancel = blocked
     return a
 
 
@@ -504,7 +566,7 @@ def buyback_filings(rows):
 def exec_log(**kw):
     """체결 기록 한 줄 추가 (실패해도 매매에는 영향 없음)"""
     with contextlib.suppress(Exception):
-        with open(EXEC, "a") as fh:
+        with open(own(EXEC), "a") as fh:
             fh.write(json.dumps({"t": now().isoformat(timespec="seconds"), **kw}, ensure_ascii=False) + "\n")
 
 
@@ -678,7 +740,7 @@ def kr_fill(s, rec, px, qty, day, how):
 def exec_followup(a, today):
     """체결가를 '신호 다음 거래일 시가'(백테스트가 가정한 진입가)와 비교해 슬리피지를 기록하고, 최근 슬리피지 목록을 돌려준다."""
     try:
-        rows = [json.loads(x) for x in open(EXEC)] if os.path.exists(EXEC) else []
+        rows = [json.loads(x) for x in open(own(EXEC))] if os.path.exists(own(EXEC)) else []
     except Exception:
         return []
     done = {(r["code"], r.get("fill_day")) for r in rows if r.get("event") == "follow"}
@@ -697,7 +759,7 @@ def exec_followup(a, today):
             exec_log(event="follow", code=r["code"], name=r["name"], fill_day=r["day"], px=r["px"], how=r["how"],
                      ref_open=nb[1], ref_close=nb[4], slip=round(r["px"] / nb[1] - 1, 4))
     try:
-        return [json.loads(x)["slip"] for x in open(EXEC) if '"event": "follow"' in x][-20:]
+        return [json.loads(x)["slip"] for x in open(own(EXEC)) if '"event": "follow"' in x][-20:]
     except Exception:
         return []
 
@@ -728,7 +790,7 @@ def watch(a):
                     seen.add(f["rcept_no"])
                     msgs.append(f"■ {f['name']} ({f['code']}) {f['kind']}\n  감지 {t:%H:%M:%S} · {m}\n"
                                 f"  https://dart.fss.or.kr/dsaf001/main.do?rcpNo={f['rcept_no']}")
-                    with open(DET, "a") as fh:
+                    with open(own(DET), "a") as fh:
                         fh.write(json.dumps({"t": t.isoformat(), **f, "result": m}, ensure_ascii=False) + "\n")
                 s["seen"] = {d: v for d, v in s["seen"].items() if d >= (now() - dt.timedelta(days=7)).strftime("%Y%m%d")}
                 s["seen"][day] = sorted(seen)
@@ -737,7 +799,7 @@ def watch(a):
             errs = 0
             process_late(a, sess)
             check_now_orders(a)
-            open(os.path.join(STATE_DIR, "watch.beat"), "w").close()   # 살아 있다는 표시 (내 계좌의 봇 점검이 봄)
+            open(own(os.path.join(STATE_DIR, "watch.beat")), "w").close()   # 살아 있다는 표시 (내 계좌의 봇 점검이 봄)
         except Exception as e:
             errs += 1
             log("감시 오류", type(e).__name__, str(e)[:200])
@@ -809,10 +871,10 @@ def check_now_orders(a):
 # ── 실전 ETF 주문 ───────────────────────────────────────────
 def save(s):
     """장부를 지금 바로 저장 (ledger() 안에서만) — 실제 주문 뒤에 다른 곳에서 오류가 나도 기록이 남게"""
-    tmp = STATE + ".tmp"
-    with open(tmp, "w") as f:
+    path = state_path()
+    with open(path + ".tmp", "w") as f:
         json.dump(s, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, STATE)
+    os.replace(path + ".tmp", path)
 
 
 def in_regular_now(sess):
@@ -1252,7 +1314,12 @@ def main():
                 print("계좌 확인 실패 → 전환하지 않음:", str(e)[:200]); return
         msg = set_mode(m, bp if m == "live" else None)
         tg(f"⚙️ 토스봇 {msg}"); print(msg); return
-    lock = open(os.path.join(STATE_DIR, f"{cmd}.lock"), "w")         # 같은 작업 중복 실행 방지
+    if virtual():                                  # 원래 장부가 가상이면 같은 일을 두 번 하지 않음
+        if not (os.path.exists(STATE) and json.load(open(STATE)).get("mode") == "live"):
+            return
+        if cmd == "watch":
+            time.sleep(15)                         # 실전 감시와 조회가 겹치지 않게 15초 뒤에
+    lock = open(own(os.path.join(STATE_DIR, f"{cmd}.lock")), "w")         # 같은 작업 중복 실행 방지
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:

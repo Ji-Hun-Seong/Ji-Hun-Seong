@@ -3,7 +3,7 @@
   const css = `#ai-btn{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;display:none;align-items:center;justify-content:space-between;width:calc(100% - 28px);max-width:692px;margin:0 auto 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--sub);font:600 15px inherit;font-family:inherit;text-align:left;padding:13px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
 #ai-btn b{color:#2f6bff;font-size:14px}body.ai-on{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 @media(min-width:1024px){#ai-btn{left:236px;bottom:8px;max-width:520px}}
-#ai-box{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:var(--bg);color:var(--txt);height:100dvh}#ai-box.on{display:flex}
+#ai-box{position:fixed;left:0;right:0;top:0;height:100%;z-index:120;display:none;flex-direction:column;background:var(--bg);color:var(--txt);box-shadow:0 0 0 100vmax var(--bg)}#ai-box.kb #ai-f{padding-bottom:10px}html.ai-lock,html.ai-lock body{overflow:hidden}#ai-box.on{display:flex}
 #ai-box .h{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);font-weight:700}#ai-box .h button{border:0;background:var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-weight:700}
 #ai-log{flex:1;overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}#ai-log .m{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--card);font-size:15px;line-height:1.65;overflow-wrap:anywhere}#ai-log .m.u{margin-left:48px;background:#2f6bff;color:#fff;white-space:pre-wrap}
 #ai-log .n{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:12px}#ai-log code{background:var(--bg);border-radius:6px;padding:1px 5px;font-size:13px}
@@ -39,14 +39,21 @@
     busy = false; $("ai-go").disabled = false; chips();
   }
   const reset = () => { H = []; $("ai-log").innerHTML = NOTE; chips(); setup(); };
+  // 아이폰은 키보드가 떠도 화면 높이가 그대로라, 실제로 보이는 영역에 창을 맞춤 (안 그러면 뒤 화면이 비침)
+  const vv = window.visualViewport;
+  const fit = () => { const box = $("ai-box"); if (!vv || !box.classList.contains("on")) return;
+    box.style.top = vv.offsetTop + "px"; box.style.height = vv.height + "px";
+    box.classList.toggle("kb", window.innerHeight - vv.height > 120); };
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  const open = on => { $("ai-box").classList.toggle("on", on); document.documentElement.classList.toggle("ai-lock", on); fit(); };
   $("ai-btn").onclick = () => {
     const h = document.querySelector("#t-learn.act .lpg h1"), t = h ? h.textContent.trim() : "";
     const changed = t !== topic; topic = t;
-    $("ai-box").classList.add("on");
+    open(true);
     if (!$("ai-log").innerHTML) reset(); else chips();
     if (changed && t) add("n", `지금 글: <b>${e(t)}</b> 에 대해 물어볼 수 있어요`);
   };
-  $("ai-x").onclick = () => $("ai-box").classList.remove("on");
+  $("ai-x").onclick = () => { $("ai-q").blur(); open(false); };
   $("ai-new").onclick = () => { if (!busy) reset(); };
   $("ai-f").onsubmit = ev => { ev.preventDefault(); send($("ai-q").value); };
   const sync = () => { const on = window.VIEWER === false && !!document.querySelector("#t-learn.act");

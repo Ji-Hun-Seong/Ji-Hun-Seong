@@ -5,6 +5,13 @@
 45 8 * * 1-5     cd $HOME/ji-hun-seong/toss-bot && .venv/bin/python bot.py kr_open    >> state/cron.log 2>&1
 10 9 * * 1-5     cd $HOME/ji-hun-seong/toss-bot && .venv/bin/python bot.py kr_confirm >> state/cron.log 2>&1
 40 15 * * 1-5    cd $HOME/ji-hun-seong/toss-bot && .venv/bin/python bot.py kr_close   >> state/cron.log 2>&1
+# 🧪 가상 장부 — 실전과 따로 계속 (BOT_BOOK=paper: 실제 주문·알림 없음). 원래 장부가 실전일 때만 돎. 실전 작업과 몇 분 어긋나게
+26 7 * * 1-5     cd $HOME/ji-hun-seong/toss-bot && BOT_BOOK=paper .venv/bin/python bot.py watch      >> state/virtual-cron.log 2>&1
+*/10 8-19 * * 1-5 cd $HOME/ji-hun-seong/toss-bot && BOT_BOOK=paper .venv/bin/python bot.py watch      >> state/virtual-cron.log 2>&1
+47 8 * * 1-5     cd $HOME/ji-hun-seong/toss-bot && BOT_BOOK=paper .venv/bin/python bot.py kr_open    >> state/virtual-cron.log 2>&1
+13 9 * * 1-5     cd $HOME/ji-hun-seong/toss-bot && BOT_BOOK=paper .venv/bin/python bot.py kr_confirm >> state/virtual-cron.log 2>&1
+44 15 * * 1-5    cd $HOME/ji-hun-seong/toss-bot && BOT_BOOK=paper .venv/bin/python bot.py kr_close   >> state/virtual-cron.log 2>&1
+14 0 * * 2,3     cd $HOME/ji-hun-seong/toss-bot && BOT_BOOK=paper .venv/bin/python bot.py us_rebalance >> state/virtual-cron.log 2>&1
 # 미국: 화·수 00:10 (미국 월·화 장중). 주 1회만 실행, 월요일 휴장이면 화요일에
 10 0 * * 2,3     cd $HOME/ji-hun-seong/toss-bot && .venv/bin/python bot.py us_rebalance >> state/cron.log 2>&1
 # 급등주 장중 스냅샷 — GitHub 예약 실행이 자꾸 빠져서 서버가 7·27·47분에 직접 깨움 (장 밖이면 수집 스크립트가 알아서 건너뜀)

@@ -265,7 +265,7 @@ def live_prices(syms):
 
 
 def detections(n=40):
-    p = os.path.join(bot.STATE_DIR, "detections.jsonl")
+    p = bot.own(bot.DET)
     if not os.path.exists(p):
         return []
     lines = open(p, encoding="utf-8").read().splitlines()[-n:]
@@ -278,7 +278,22 @@ def detections(n=40):
     return out
 
 
-def data():
+def data(book=None):
+    """book='paper' = 실전과 따로 굴러가는 가상 장부를 보여 줌 (계좌·장기/단기 비율·긴급 정지는 언제나 원래 것)"""
+    with bot.use_book("main"):
+        main = bot.peek()["mode"]
+    virt = book == "paper" and main == "live"
+    with bot.use_book("paper" if virt else "main"):
+        d = _data()
+    return {**d, "virtual": virt, "can_virtual": main == "live"}
+
+
+def _main(f):
+    with bot.use_book("main"):
+        return f()
+
+
+def _data():
     s = bot.peek()
     k, u = s["kr"], s["us"]
     pk = k.get("park")
@@ -303,7 +318,7 @@ def data():
     cl = k["closed"]
     return {
         "now": bot.now().isoformat(timespec="seconds"), "mode": s["mode"], "created": s["created"],
-        "stopped": bot.stopped(),
+        "stopped": _main(bot.stopped),
         "kr": {"capital": bot.kr_cap(s), "cash": k["cash"], "equity": kr_eq, "positions": pos, "park": pk,
                "pending": [{"code": p["code"], "name": p["name"], "qty": p["qty"], "how": p.get("how"), "for": p.get("for"),
                             "detected": p.get("detected")} for p in k["pending"]],
@@ -317,7 +332,7 @@ def data():
         "soxl": _try(soxl_paper.both, None),       # 🧪 SOXL 하루 매매 — 가상 전용
         "detections": detections(),
         "account": acct_cached(),
-        "mix": _try(lambda: mix(s["mode"], pos, kr_eq, us_eq, u["qty"], upx, bot.kr_cap(s)), {"error": "비율 계산 실패"}),
+        "mix": {"error": "가상 화면에서는 보여 주지 않아요"} if bot.virtual() else _try(lambda: mix(s["mode"], pos, kr_eq, us_eq, u["qty"], upx, bot.kr_cap(s)), {"error": "비율 계산 실패"}),
     }
 
 
@@ -2111,7 +2126,7 @@ class H(BaseHTTPRequestHandler):
             try:
                 role, why = self._role()
                 # 보기 전용에게는 빈 칸만 나가므로 계좌·시세 계산 자체를 건너뜀 (빠르고, 계좌 자료를 만들지도 않음)
-                d = for_viewer({"now": bot.now().isoformat(timespec="seconds")}) if role == "viewer" else {**data(), "viewer": False}
+                d = for_viewer({"now": bot.now().isoformat(timespec="seconds")}) if role == "viewer" else {**data((parse_qs(urlparse(self.path).query).get("book") or [""])[0]), "viewer": False}
                 d = {**d, "role_why": why}
                 return self._send(200, json.dumps(d, ensure_ascii=False, default=str), "application/json; charset=utf-8")
             except Exception as e:
@@ -2210,7 +2225,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(413, "too large", "text/plain")
             body = json.loads(self.rfile.read(n) or b"{}")
             try:
-                out = (bot.kr_sell if self.path == "/api/sell" else bot.kr_extend)(str(body.get("code") or ""))
+                with bot.use_book("paper" if body.get("book") == "paper" else "main"):   # 가상 화면의 버튼은 가상 장부에만
+                    out = (bot.kr_sell if self.path == "/api/sell" else bot.kr_extend)(str(body.get("code") or ""))
             except Exception as e:
                 out = {"ok": False, "error": f"실패 — {type(e).__name__}: {str(e)[:150]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False), "application/json; charset=utf-8")
