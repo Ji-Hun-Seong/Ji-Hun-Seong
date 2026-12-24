@@ -42,7 +42,7 @@ EXEC = os.path.join(STATE_DIR, "exec.jsonl")           # 체결 기록: 신호 �
 DART = "https://opendart.fss.or.kr/api"
 PAPER_SLIP = 0.003                                     # 가상 체결 시 불리하게 0.3% 가정
 KR_FEE_BUY, KR_FEE_SELL = 0.00015, 0.00015 + 0.0018   # 수수료 + 매도 거래세(근사)
-PARK_CODE, PARK_NAME = "133690", "TIGER 미국나스닥100"      # 노는 현금을 넣어 둘 ETF (가상 모드 전용, 2026-12-24)
+PARK_CODE, PARK_NAME = "133690", "TIGER 미국나스닥100"      # 노는 현금을 넣어 둘 ETF (2026-12-24 실전에도 적용)
 PARK_SLIP, PARK_TAX = 0.0005, 0.154                       # ETF 는 호가가 촘촘해 0.05% 불리하게 · 이익의 15.4% 세금
 
 
@@ -74,7 +74,7 @@ CFG = dict(
     kr_halt=float(os.environ.get("KR_HALT") or 0.08),               # 계좌가 고점 대비 이만큼 빠지면 신규 매수 중지 (0=끔)
     kr_halt_days=int(os.environ.get("KR_HALT_DAYS") or 14),         # 중지 기간(달력일, 약 10거래일)
     kr_after=(os.environ.get("KR_AFTER_MARKET") or "allow").strip().lower() != "block",   # block: 애프터마켓 즉시매수 대신 다음 날 시가 예약
-    # 노는 현금 중 ETF 에 넣을 비율 (가상 모드 전용. 백테스트 세금 전 연 17.6% → 26.9%, 최대하락 -26% → 비슷). 끄려면 KR_PARK=0
+    # 노는 현금 중 ETF 에 넣을 비율 (가상·실전 공통. 백테스트 세금 전 연 17.6% → 26.9%, 최대하락 -26% → 비슷). 끄려면 KR_PARK=0
     kr_park=min(1.0, max(0.0, float(os.environ.get("KR_PARK") or 0.5))),
     us_capital=float(os.environ.get("US_CAPITAL_USD") or 2000),
     us_symbol=os.environ.get("US_SYMBOL") or "TQQQ",
@@ -148,7 +148,7 @@ def kr_equity(k):
     return k["cash"] + sum(p["qty"] * (p.get("last") or p["entry"]) for p in k["positions"].values()) + park_value(k)
 
 
-# ── 노는 현금 → 나스닥100 ETF (가상 모드 전용: 실전에서는 어떤 함수도 주문을 내지 않음) ─────────
+# ── 노는 현금 → 나스닥100 ETF. 아래 park_trade~park_rebalance 는 가상(장부만), park_live~ 는 실전(실제 주문) ─────────
 def park_value(k):
     p = k.get("park") or {}
     return p.get("qty", 0) * (p.get("last") or p.get("avg") or 0)
@@ -218,7 +218,8 @@ def park_rebalance(a, s, today):
 def kr_sync(a, s):
     """실전: 봇 현금 = 계좌의 매수 가능 원화. 입금·출금(직접 산 주식 포함)이 있으면 원금도 같이 움직여 수익률이 틀어지지 않게"""
     k = s["kr"]
-    if s["mode"] != "live" or any(p.get("placed") for p in k["pending"]) or any(x.get("placed") for x in k["sell_next"]):
+    if s["mode"] != "live" or any(p.get("placed") for p in k["pending"]) or any(x.get("placed") for x in k["sell_next"]) \
+            or (k.get("park") or {}).get("order"):
         return 0.0                                        # 처리 중인 주문이 있으면 계좌 현금이 잠깐 달라 보임 → 나중에
     d = a.buying_power() - k["cash"]
     if abs(d) < 100:
@@ -377,6 +378,8 @@ def set_mode(m, cash=None):
         old = s["mode"]
         if old == m:
             return f"이미 {m} 모드"
+        if old == "live" and (park_qty(s["kr"]) or (s["kr"].get("park") or {}).get("order")):
+            return "실전 ETF 가 남아 있어 가상으로 못 바꿈 → .env 에 KR_PARK=0 을 넣으면 다음 09:10 에 팝니다"
         if old == "live" and (s["kr"]["positions"] or s["kr"]["pending"]):
             return "실전 보유·주문이 남아 있어 가상으로 못 바꿈 → 새 매수만 멈추려면 STOP 을 쓰세요"
         keep = os.path.join(STATE_DIR, f"ledger-{old}-{now():%Y%m%d-%H%M%S}.json")
@@ -386,6 +389,8 @@ def set_mode(m, cash=None):
         new["mode"], new["us"], new["seen"] = m, s["us"], s["seen"]      # 미국 가상 기록과 '이미 처리한 공시'는 이어 감
         c = float(cash or 0) if m == "live" else CFG["kr_capital"]
         new["kr"].update(capital=c, cash=c)
+        if m == "live":
+            new["live_since"] = now().date().isoformat()         # 매매 기록에서 실제 주문을 가상과 구분
         s.clear(); s.update(new)
     return f"모드: {old} → {m} · 원금 {won(c)} · 빈 장부로 시작 (이전 장부 보관: {os.path.basename(keep)})"
 
@@ -517,6 +522,12 @@ def entries_on(k, day):
     return n
 
 
+def live_cash(a, k):
+    """실전: 새 매수에 지금 쓸 수 있는 현금 (장부와 계좌 중 작은 쪽에서 예약분을 뺌)"""
+    return min(k["cash"] - kr_reserved(k),
+               a.buying_power() - kr_reserved({"pending": [p for p in k["pending"] if not p.get("placed")]}))
+
+
 def kr_buy_now(a, s, f, sess, t):
     """공시 1건 처리: 조건 확인 → 지금 매수(장중·애프터) 또는 내일 시가 예약"""
     code = f["code"]
@@ -563,6 +574,7 @@ def kr_buy_now(a, s, f, sess, t):
             + (f" · 재무 {qv['fin']}" if qv.get("fin") else "")
     last = float(a.prices([code])[0]["lastPrice"])
     cap = prev_close * (1 + CFG["kr_chase"])
+    park_notes = park_settle(a, s)
     kr_sync(a, s)
     base = (kr_equity(k) if s["mode"] == "live" else kr_cap(s)) / CFG["kr_slots"]      # 실전: 지금 가진 돈(현금+봇 보유 주식)의 1/4
     big = f.get("size_pct") is not None and f["size_pct"] >= CFG["kr_big_pct"]
@@ -573,7 +585,11 @@ def kr_buy_now(a, s, f, sess, t):
         ppx = float(a.prices([PARK_CODE])[0]["lastPrice"])
         free += k["park"]["qty"] * park_net(k, ppx)
     if s["mode"] == "live":
-        free = min(free, a.buying_power() - kr_reserved({"pending": [p for p in k["pending"] if not p.get("placed")]}))   # 계좌 현금 − 내일 시가 예약분
+        free = liquid = min(free, live_cash(a, k))
+        if park_qty(k) > 0:                                        # 실전: ETF 를 팔면 쓸 수 있는 돈까지
+            ppx = float(a.prices([PARK_CODE])[0]["lastPrice"])
+            k["park"]["last"] = ppx
+            free += park_qty(k) * park_cash_per_share(k, ppx)
     slot = min(want, free)
     if slot <= 0 or slot < base * 0.3:                                 # 백테스트와 동일: 남은 현금이 한 종목분의 30% 미만이면 안 삼
         return f"{f['name']} 남은 현금 부족({won(max(free, 0))}, 한 종목분 {won(base)}의 30% 미만)"
@@ -606,6 +622,16 @@ def kr_buy_now(a, s, f, sess, t):
             return f"{f['name']} 이미 +{last / prev_close - 1:.1%} 올라 추격 안 함(상한 +{CFG['kr_chase']:.0%})"
         limit = tick(min(cap, last * 1.005))                  # 현재가 +0.5% 지정가 (전일 종가+5% 상한)
         if s["mode"] == "live" and not stopped():
+            need = qty * limit * (1 + KR_FEE_BUY)
+            if ppx and need > liquid:                        # 현금이 모자란 만큼만 ETF 를 먼저 팔고, 체결을 확인한 뒤 삼
+                park_notes += park_order(a, s, "SELL", math.ceil((need - liquid) / park_cash_per_share(k, ppx)), f"{f['name']} 살 돈 마련")
+                have = max(0.0, live_cash(a, k))
+                if need > have:
+                    qty = math.floor(have / (limit * (1 + KR_FEE_BUY)))
+                    if qty < 1 or qty * limit < base * 0.3:
+                        return " / ".join(park_notes + [f"{f['name']} 현금을 마련하지 못해 안 삼"])
+                    rec["qty"] = sig["qty"] = qty
+            why += "".join(f"\n  {m}" for m in park_notes)
             try:
                 r = a.order(code, "BUY", qty, f"{today}-B-{code}", order_type="LIMIT", tif="DAY", price=limit)
                 k["pending"].append({**rec, "how": "now", "order_id": r["orderId"], "limit": limit,
@@ -726,9 +752,12 @@ def process_late(a, sess):
         late = [p for p in s["kr"]["pending"] if p.get("how") == "open" and p["for"] <= today and not p.get("placed")]
         for p in late:
             s["kr"]["pending"].remove(p)
-            m = kr_buy_now(a, s, {"code": p["code"], "name": p["name"], "rcept_no": p["rcept_no"], "kind": "자사주",
-                                  "quality": p.get("quality") or "이미 판별됨", "size_pct": p.get("size_pct")}, sess, t)
-            msgs.append(f"⏩ {p['name']} 시가 예약을 놓쳐 장중 매수로 전환: {m}")
+            try:
+                m = kr_buy_now(a, s, {"code": p["code"], "name": p["name"], "rcept_no": p["rcept_no"], "kind": "자사주",
+                                      "quality": p.get("quality") or "이미 판별됨", "size_pct": p.get("size_pct")}, sess, t)
+            except Exception as e:
+                s["kr"]["pending"].append(p); log("장중 전환 실패", p["code"], type(e).__name__, str(e)[:150]); continue
+            msgs.append(f"⏩ {p['name']} 시가 대신 장중 매수로 전환: {m}")
     if msgs:
         tg("\n".join(msgs))
 
@@ -738,7 +767,7 @@ def check_now_orders(a):
     if peek()["mode"] != "live":
         return
     with ledger() as s:
-        keep, done = [], []
+        keep, done = [], park_settle(a, s)
         for p in s["kr"]["pending"]:
             if p.get("how") != "now" or (now() - dt.datetime.fromisoformat(p["placed"])).total_seconds() < 180:
                 keep.append(p); continue
@@ -771,6 +800,127 @@ def check_now_orders(a):
         tg("\n".join(done))
 
 
+# ── 실전 ETF 주문 ───────────────────────────────────────────
+def save(s):
+    """장부를 지금 바로 저장 (ledger() 안에서만) — 실제 주문 뒤에 다른 곳에서 오류가 나도 기록이 남게"""
+    tmp = STATE + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(s, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, STATE)
+
+
+def in_regular_now(sess):
+    return bool(sess["open"] and sess["start"] <= now() <= sess["end"] - dt.timedelta(minutes=10))
+
+
+def park_qty(k):
+    return (k.get("park") or {}).get("qty", 0)
+
+
+def park_cash_per_share(k, px):
+    """실전: 한 주를 px 에 팔면 들어오는 돈 (수수료 · 이익에 대한 세금을 뺀 값)"""
+    return px * (1 - KR_FEE_BUY) - max(0.0, px - k["park"]["avg"]) * PARK_TAX
+
+
+def park_settle(a, s):
+    """접수한 ETF 주문의 결과를 확인해 장부에 반영. 아직 알 수 없으면 주문 기록을 남겨 둠 → 알림 문장 목록"""
+    k = s["kr"]; p = k.get("park") or {}; o = p.get("order")
+    if not o or s["mode"] != "live":
+        return []
+    try:
+        placed = dt.datetime.fromisoformat(o["placed"])
+        if not o.get("order_id"):                     # 응답을 못 받은 주문: 3분 뒤 주문 목록에서 찾음 (다시 보내지 않음)
+            if (now() - placed).total_seconds() < 180:
+                return []
+            found = a.find_order(PARK_CODE, o["side"], o["n"], placed)
+            if not found:
+                p.pop("order"); save(s)
+                return [f"⚠️ {PARK_NAME} 주문이 들어가지 않은 것으로 확인"]
+            o["order_id"] = found["orderId"]
+        d = a.get_order(o["order_id"])
+        if order_open(d):                             # 10초 넘게 안 팔리거나 안 사진 나머지는 취소
+            with contextlib.suppress(TossError):
+                a.cancel(o["order_id"])
+            time.sleep(1); d = a.get_order(o["order_id"])
+        if order_open(d):
+            return []
+        ex = d["execution"]; q = int(float(ex.get("filledQuantity") or 0))
+        msg = []
+        if q:
+            px = float(ex["averageFilledPrice"]); gain = ret = None
+            if o["side"] == "BUY":
+                one = px * (1 + KR_FEE_BUY)
+                p["avg"] = (p["avg"] * p["qty"] + one * q) / (p["qty"] + q)
+                p["qty"] += q; k["cash"] -= one * q
+            else:
+                q = min(q, p["qty"]); net = park_cash_per_share(k, px)
+                gain = round((net - p["avg"]) * q); ret = round(net / p["avg"] - 1, 4)
+                p["qty"] -= q; k["cash"] += net * q; p["pnl"] += (net - p["avg"]) * q
+            p["last"] = px
+            p["history"].append({"date": now().date().isoformat(), "side": o["side"], "qty": q, "px": round(px, 2),
+                                 "why": o["why"], "pnl": gain, "ret": ret})
+            msg = [f"{'🔺' if o['side'] == 'BUY' else '🔻'} {PARK_NAME} {q}주 @ {won(px)} ({o['why']})"]
+        p.pop("order"); save(s)
+        return msg
+    except Exception as e:
+        log("ETF 주문 확인 실패", type(e).__name__, str(e)[:150])
+        return []
+
+
+def park_order(a, s, side, n, why):
+    """실전: ETF n주를 현재가 지정가로 주문. 10초 안에 안 된 수량은 취소 → 알림 문장 목록"""
+    k = s["kr"]
+    if s["mode"] != "live" or n < 1 or (k.get("park") or {}).get("order"):
+        return []
+    px = float(a.prices([PARK_CODE])[0]["lastPrice"])
+    p = k.setdefault("park", {"code": PARK_CODE, "name": PARK_NAME, "qty": 0, "avg": 0.0, "last": px, "pnl": 0.0, "history": []})
+    p["last"] = px
+    if side == "SELL":
+        n = min(n, p["qty"], a.sellable(PARK_CODE))          # 봇이 산 수량까지만
+        if n < 1:
+            return [f"🚨 {PARK_NAME} 장부엔 {p['qty']}주인데 팔 수 있는 주식이 없음 → 직접 확인하세요"]
+    t = now()
+    o = p["order"] = {"side": side, "n": n, "why": why, "order_id": None, "placed": t.isoformat(timespec="seconds")}
+    save(s)
+    try:
+        o["order_id"] = a.order(PARK_CODE, side, n, f"{t:%Y%m%d}-P{side[0]}-{t:%H%M%S}", order_type="LIMIT", tif="DAY", price=int(px))["orderId"]
+        save(s)
+        for _ in range(5):
+            time.sleep(2)
+            if not order_open(a.get_order(o["order_id"])):
+                break
+    except Exception as e:
+        if not o["order_id"] and not order_lost(e):
+            p.pop("order"); save(s)
+            return [f"⚠️ {PARK_NAME} 주문 거절: {str(e)[:100]}"]
+        log("ETF 주문 결과 모름", type(e).__name__, str(e)[:150])
+        return [f"⚠️ {PARK_NAME} 주문 결과를 아직 모름 → 잠시 뒤 다시 확인"]
+    return park_settle(a, s)
+
+
+def park_live(a, s, sess):
+    """실전 09:10: 노는 현금(예약분 제외)과 ETF 를 합친 돈의 kr_park 만큼을 ETF 로. 전체의 5% 넘게 어긋날 때만"""
+    k = s["kr"]
+    L = park_settle(a, s)
+    if stopped() or (k.get("park") or {}).get("order") or not in_regular_now(sess) or not (CFG["kr_park"] or park_qty(k)):
+        return L
+    if any(x.get("placed") for x in k["pending"] + k["sell_next"]):   # 처리 중인 주문이 있으면 현금이 확정되지 않음
+        return L
+    if not CFG["kr_park"]:
+        return L + park_order(a, s, "SELL", park_qty(k), "ETF 넣어 두기 끔")
+    kr_sync(a, s)
+    px = float(a.prices([PARK_CODE])[0]["lastPrice"])
+    if k.get("park"):
+        k["park"]["last"] = px
+    hold = park_value(k)
+    free = max(0.0, min(k["cash"], a.buying_power()) - kr_reserved(k))
+    d = (free + hold) * CFG["kr_park"] - hold
+    if abs(d) <= 0.05 * kr_equity(k):
+        return L
+    n = math.floor(abs(d) / (px * (1 + KR_FEE_BUY)))
+    return L + park_order(a, s, "BUY" if d > 0 else "SELL", n, "노는 현금 넣어 두기" if d > 0 else "비중 맞추기")
+
+
 # ── 한국: 장 시작 동시호가 ─────────────────────────────────────
 def kr_open(a):
     sess = kr_session(a)
@@ -797,10 +947,20 @@ def kr_open(a):
                 x["order_id"] = r["orderId"]; x["qty"] = q
             x["placed"] = today
             L.append(f"🔻 매도 {p['name']} {p['qty']}주 ({x['why']})")
+        avail = None
+        if live and park_qty(k) > 0:
+            with contextlib.suppress(Exception):
+                avail = min(k["cash"], a.buying_power())
+            avail = k["cash"] if avail is None else avail
         for p in k["pending"]:
             if p.get("how") != "open" or p["for"] > today or p.get("placed"):
                 continue
             limit = tick(p["prev_close"] * (1 + CFG["kr_chase"]))
+            if avail is not None:
+                cost = p["qty"] * limit * (1 + KR_FEE_BUY)
+                if cost > avail:
+                    L.append(f"⏳ {p['name']} 현금이 모자라 장이 열린 뒤 ETF 를 팔고 삽니다"); continue
+                avail -= cost
             if live:
                 try:
                     r = a.order(p["code"], "BUY", p["qty"], f"{today}-B-{p['code']}", order_type="LIMIT", tif="OPG", price=limit)
@@ -878,7 +1038,7 @@ def kr_confirm(a):
                 L.append(f"⏭ {p['name']} 시가가 상한({won(p['limit'])}) 넘어 안 삼")
         k["pending"] = keep
         try:
-            L += park_rebalance(a, s, today)
+            L += park_live(a, s, sess) if live else park_rebalance(a, s, today)
         except Exception as e:
             log("ETF 넣어 두기 실패", type(e).__name__, str(e)[:150])
     if L:
@@ -892,6 +1052,7 @@ def kr_close(a):
     today = now().date().isoformat()
     with ledger() as s:
         k = s["kr"]; L = []
+        L += park_settle(a, s)
         with contextlib.suppress(Exception):
             kr_sync(a, s)
         for code, p in k["positions"].items():
@@ -947,6 +1108,11 @@ def kr_close(a):
             for code, p in peek()["kr"]["positions"].items():
                 if real.get(code, 0) < p["qty"]:
                     head += ["", f"🚨 {p['name']}: 봇 장부 {p['qty']}주, 실제 계좌 {real.get(code, 0):g}주 → 확인하세요"]
+            if (peek()["kr"].get("park") or {}).get("order"):
+                head += ["", f"🚨 {PARK_NAME} 주문 결과를 아직 확인하지 못함 → 토스 앱에서 확인하세요 (확인될 때까지 ETF 주문은 멈춤)"]
+            held = park_qty(peek()["kr"])
+            if real.get(PARK_CODE, 0) < held:
+                head += ["", f"🚨 {PARK_NAME}: 봇 장부 {held}주, 실제 계좌 {real.get(PARK_CODE, 0):g}주 → 확인하세요"]
         except Exception as e:
             head += ["", f"⚠️ 실제 계좌와 장부를 비교하지 못함({type(e).__name__})"]
     slips = exec_followup(a, today)

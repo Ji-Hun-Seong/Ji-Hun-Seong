@@ -588,7 +588,7 @@ function render(d) {
       <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}${p.ext ? ` · ${p.ext}일 연장함` : ""}</div>${!d.viewer && !p.ext && !(p.sell || "").startsWith("손절") ? `<button class="pill" data-ext="${esc(p.code)}">5일 연장</button>` : ""}${d.viewer ? "" : ` <button class="pill sell" data-sell="${esc(p.code)}">매도</button>`}</div>
       <div style="text-align:right"><div class="${cls(p.rate)} name">${pct(p.rate)}</div><div class="tiny mut">${won(p.last)}</div></div></div></div>`).join("")
     : `<div class="empty">${k.hidden ? "실제 계좌로 매매하는 중이라 공개 화면에서는 보여 주지 않습니다" : "보유 종목 없음"}</div>`;
-  if (k.park) $("k-pos").innerHTML += `<div class="item tap" data-stock="${esc(k.park.code)}"><div class="row"><div><span class="name">${esc(k.park.name)}</span><span class="pill">노는 현금 (가상)</span>
+  if (k.park) $("k-pos").innerHTML += `<div class="item tap" data-stock="${esc(k.park.code)}"><div class="row"><div><span class="name">${esc(k.park.name)}</span><span class="pill">노는 현금${d.mode === "live" ? "" : " (가상)"}</span>
       <div class="tiny mut">${k.park.qty}주 · 평균 ${won(k.park.avg)} · 이 기능이 지금까지 낸 손익 <b class="${cls(k.park.gain)}">${won(k.park.gain)}</b></div></div>
       <div style="text-align:right"><div class="${cls(k.park.rate)} name">${pct(k.park.rate)}</div><div class="tiny mut">${won(k.park.last)}</div></div></div></div>`;
   $("k-pos").querySelectorAll("[data-sell]").forEach(b => b.onclick = async e => {

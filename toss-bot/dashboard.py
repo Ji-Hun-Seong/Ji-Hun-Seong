@@ -84,7 +84,7 @@ def for_viewer(d: dict) -> dict:
     d = {**d, "account": {"hidden": True}, "mix": {"hidden": True}, "viewer": True}
     if d.get("mode") == "live":                   # 실전: 실제 보유·주문·금액은 남에게 안 보임 → 원금을 100만원으로 바꾼 수익률만
         k = d["kr"]; z = 1_000_000 / (k["capital"] or 1)
-        d["kr"] = {**k, "capital": 1_000_000, "cash": k["equity"] * z, "equity": k["equity"] * z, "positions": [], "pending": [], "closed": [],
+        d["kr"] = {**k, "capital": 1_000_000, "cash": k["equity"] * z, "equity": k["equity"] * z, "positions": [], "pending": [], "closed": [], "park": None,
                    "curve": [[t, round(v * z)] for t, v in k["curve"]], "stats": {**k["stats"], "pnl": 0}, "hidden": True}
         d["detections"] = [{**x, "result": "실전 운용 중 — 매매 내용은 비공개", "quality": ""} for x in d["detections"]]
     return d
@@ -253,7 +253,7 @@ def detections(n=40):
 def data():
     s = bot.peek()
     k, u = s["kr"], s["us"]
-    pk = k.get("park") if s["mode"] == "paper" else None
+    pk = k.get("park")
     syms = list(k["positions"]) + [bot.CFG["us_symbol"]] + ([pk["code"]] if pk and pk["qty"] else [])
     px = swr("px:" + ",".join(sorted(syms)), 20, lambda: live_prices(syms))
     if "error" in px:
@@ -323,9 +323,15 @@ def mix(mode, pos, kr_eq, us_eq, us_qty, us_px, kr_capital):
         return out
     bot_codes = {c for c in (pos and [p["code"] for p in pos] or [])}
     longs = []
+    bot_etf = (bot.peek()["kr"].get("park") or {}) if mode == "live" else {}
     for i in acct["items"]:
         v = (i.get("value") or 0) * (fx if i.get("currency") == "USD" else 1)
         code = re.sub(r"\D", "", str(i.get("symbol") or ""))[-6:]
+        if code == bot.PARK_CODE and bot_etf.get("qty"):      # 봇이 넣어 둔 ETF 만큼은 단기 쪽 (직접 산 수량은 장기에 남김)
+            have = i.get("qty") or 0
+            v *= max(0.0, have - bot_etf["qty"]) / have if have else 0
+            if v <= 0:
+                continue
         if mode == "live" and (code in bot_codes or i.get("symbol") == bot.CFG["us_symbol"]):
             continue                              # 실전 모드: 봇이 산 종목은 단기 쪽에 이미 들어 있음
         longs.append({"name": i.get("name"), "code": code if i.get("currency") != "USD" else i.get("symbol"),

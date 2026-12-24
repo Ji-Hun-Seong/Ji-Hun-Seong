@@ -30,7 +30,7 @@ def view(kr: dict, idx: list) -> dict:
         T = sorted(C, key=lambda c: -c["pnl"]); s = sum(c["pnl"] for c in T); b = T[0]
         if s > 0 and b["pnl"] / s > .5: say.append(["warn", f"번 돈의 {b['pnl'] / s * 100:.0f}%가 {b['name']} 한 종목에서 나왔습니다", "이 거래를 빼도 남는지 꼭 같이 보세요. " + (f"빼면 {s - b['pnl']:+,.0f}원입니다.")])
     if wt and wt[0][0] > .3: say.append(["warn", f"{wt[0][1]} 비중이 {wt[0][0] * 100:.0f}%입니다", "한 종목이 30%를 넘으면 하루에 하한가 한 번으로 전체의 9% 넘게 잃습니다."])
-    if cash - parked > .4: say.append(["info", f"쉬는 돈이 {(cash - parked) * 100:.0f}%입니다", "신호가 없을 때 돈이 놉니다. 노는 돈의 절반을 나스닥100 ETF에 두는 규칙이 가상 모드에 들어가 있습니다."])
+    if cash - parked > .4: say.append(["info", f"쉬는 돈이 {(cash - parked) * 100:.0f}%입니다", "신호가 없을 때 돈이 놉니다. 노는 돈의 절반을 나스닥100 ETF에 두는 규칙이 들어가 있습니다."])
     if aw and al and len(los) >= 3: say.append(["good" if aw > -al else "warn", f"이길 때 {aw * 100:+.1f}%, 질 때 {al * 100:+.1f}%", f"지금 손익비로는 {-al / (aw - al) * 100:.0f}% 넘게 이기면 돈이 늘어납니다. 실제로는 {len(win) / len(C) * 100:.0f}% 이겼습니다."])
     J = []                                                   # 분개 (금액은 장부에 있는 값으로만)
     for c in C[:8]:
