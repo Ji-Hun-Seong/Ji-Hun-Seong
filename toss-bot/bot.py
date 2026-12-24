@@ -23,7 +23,7 @@
 
 안전장치: 봇 장부 종목·수량만 매도 / 운용 한도 / 투자경고·과열 종목 제외 / clientOrderId 멱등키 / 장부 파일 잠금 / STOP 파일
 """
-import contextlib, datetime as dt, fcntl, json, math, os, re, sys, time, traceback
+import contextlib, datetime as dt, fcntl, json, math, os, re, sys, time, traceback, unicodedata
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -368,6 +368,12 @@ def kr_sell(code):
     log("직접 매도", msg)
     tg(f"{'💰' if live else '🧪'} 직접 매도\n{msg}")
     return {"ok": True, "msg": msg}
+
+
+def confirmed(text):
+    """실전 전환 확인 입력. 폰 터미널은 한글이 자모로 풀려 오거나 따옴표가 섞일 수 있어 정리한 뒤 비교"""
+    t = "".join(c for c in unicodedata.normalize("NFC", text) if c.isalnum())
+    return t.lower() == "live" or t == "실전"
 
 
 def set_mode(m, cash=None):
@@ -1237,7 +1243,7 @@ def main():
         return status()
     if cmd == "mode":
         m = sys.argv[2]
-        if m == "live" and input("실제 돈으로 주문합니다. 계속하려면 '실전' 입력: ").strip() != "실전":
+        if m == "live" and not confirmed(input("실제 돈으로 주문합니다. 계속하려면 live 또는 실전 입력: ")):
             print("취소"); return
         if m == "live":
             try:
