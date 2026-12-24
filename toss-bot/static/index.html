@@ -586,12 +586,21 @@ function render(d) {
   $("k-pos-h").textContent = k.hidden ? "보유 종목" : `보유 종목 ${k.positions.length}`;
   $("k-pos").innerHTML = k.positions.length ? k.positions.map(p => `
     <div class="item tap" data-stock="${esc(p.code)}"><div class="row"><div><span class="name">${esc(p.name)}</span>${p.sell ? `<span class="pill sell">내일 매도</span>` : ""}
-      <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}${p.ext ? ` · ${p.ext}일 연장함` : ""}</div>${!d.viewer && !p.ext && !(p.sell || "").startsWith("손절") ? `<button class="pill" data-ext="${esc(p.code)}">5일 연장</button>` : ""}</div>
+      <div class="tiny mut">${p.qty}주 · 매수 ${won(p.entry)} · ${p.days}거래일째 · ${esc(p.how || "")}${p.ext ? ` · ${p.ext}일 연장함` : ""}</div>${!d.viewer && !p.ext && !(p.sell || "").startsWith("손절") ? `<button class="pill" data-ext="${esc(p.code)}">5일 연장</button>` : ""}${d.viewer ? "" : ` <button class="pill sell" data-sell="${esc(p.code)}">매도</button>`}</div>
       <div style="text-align:right"><div class="${cls(p.rate)} name">${pct(p.rate)}</div><div class="tiny mut">${won(p.last)}</div></div></div></div>`).join("")
     : `<div class="empty">${k.hidden ? "실제 계좌로 매매하는 중이라 공개 화면에서는 보여 주지 않습니다" : "보유 종목 없음"}</div>`;
   if (k.park) $("k-pos").innerHTML += `<div class="item tap" data-stock="${esc(k.park.code)}"><div class="row"><div><span class="name">${esc(k.park.name)}</span><span class="pill">노는 현금 (가상)</span>
       <div class="tiny mut">${k.park.qty}주 · 평균 ${won(k.park.avg)} · 이 기능이 지금까지 낸 손익 <b class="${cls(k.park.gain)}">${won(k.park.gain)}</b></div></div>
       <div style="text-align:right"><div class="${cls(k.park.rate)} name">${pct(k.park.rate)}</div><div class="tiny mut">${won(k.park.last)}</div></div></div></div>`;
+  $("k-pos").querySelectorAll("[data-sell]").forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    const p = k.positions.find(x => x.code === b.dataset.sell);
+    if (!confirm(`${p.name} ${p.qty}주를 지금 팔까요? 현재가 ${won(p.last)} 기준 -1.5%를 하한으로 지정가 매도해요.${d.mode === "live" ? " 실제 주문이에요." : " (가상)"}`)) return;
+    b.disabled = true;
+    const r = await (await fetch("api/sell", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: p.code})})).json();
+    alert(r.ok ? r.msg : r.error || "팔지 못했어요");
+    load();
+  });
   $("k-pos").querySelectorAll("[data-ext]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     if (!confirm("이 종목을 5거래일 더 들고 갈까요? 한 번만 할 수 있고, -10% 손절은 그대로예요.")) return;

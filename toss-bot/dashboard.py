@@ -2094,12 +2094,15 @@ class H(BaseHTTPRequestHandler):
                 return J(200, {"ok": False, "error": str(e)})
             except Exception as e:
                 return J(200, {"ok": False, "error": f"주문 실패 — {type(e).__name__}: {str(e)[:220]}"})
-        if self.path == "/api/extend":   # 보유 5일 연장 — 주인만(위에서 보기 전용 차단)
+        if self.path in ("/api/extend", "/api/sell"):   # 보유 5일 연장 · 직접 매도 — 주인만(위에서 보기 전용 차단)
             if self.headers.get("X-Toss-Dash") != "1":
                 return self._send(403, json.dumps({"ok": False, "error": "대시보드 화면에서만 할 수 있어요"}, ensure_ascii=False), "application/json; charset=utf-8")
             n = int(self.headers.get("Content-Length") or 0)
             body = json.loads(self.rfile.read(min(n, 4096)) or b"{}")
-            out = bot.kr_extend(str(body.get("code") or ""))
+            try:
+                out = (bot.kr_sell if self.path == "/api/sell" else bot.kr_extend)(str(body.get("code") or ""))
+            except Exception as e:
+                out = {"ok": False, "error": f"실패 — {type(e).__name__}: {str(e)[:150]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False), "application/json; charset=utf-8")
         if self.path == "/api/stop":
             n = int(self.headers.get("Content-Length") or 0)

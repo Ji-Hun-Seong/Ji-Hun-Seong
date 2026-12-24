@@ -257,7 +257,7 @@ def sell_check(a, x, p, today):
     if d and order_open(d):
         return None, 0, f"⏳ {p['name']} 매도가 아직 처리 중 → 토스 앱에서 확인하세요"
     q = int(float(d["execution"].get("filledQuantity") or 0)) if d else 0
-    if q or stopped():
+    if q or stopped() or x.get("manual"):
         return (d or {"execution": {}})["execution"], q, ""
     n = min(p["qty"], a.sellable(x["code"]))
     if n <= 0:
@@ -293,6 +293,77 @@ def kr_extend(code, days=5):
         p["ext"] = days
     log("보유 연장", code, f"+{days}거래일")
     return {"ok": True}
+
+
+def settle_sell(k, x, p, q, px, today):
+    """팔린 q주를 장부에 반영하고 알림 문장을 돌려준다"""
+    proceeds = px * q * (1 - KR_FEE_SELL)
+    part = p["cost"] * q / p["qty"]
+    k["cash"] += proceeds
+    k["closed"].append({"code": x["code"], "name": p["name"], "in": p["date"], "out": today,
+                        "ret": round(proceeds / part - 1, 4), "pnl": round(proceeds - part), "why": x["why"], "qty": q, "px": round(px, 2), "entry": p["entry"]})
+    msg = f"🔻 {p['name']} {q}주 @ {won(px)} → {proceeds / part - 1:+.1%} ({won(proceeds - part)})"
+    if q >= p["qty"]:
+        del k["positions"][x["code"]]
+        x["done"] = True
+    else:                                                # 일부만 팔림 → 남은 수량은 계속 관리
+        p["cost"] -= part; p["qty"] -= q; [x.pop(z, None) for z in ("placed", "order_id", "lost")]
+        if x.get("manual"):
+            x["done"] = True
+    return msg
+
+
+def kr_sell(code):
+    """앱의 '매도' 버튼: 장중에 현재가 -1.5% 를 하한으로 한 지정가 매도. 3초 뒤 안 팔린 수량은 취소"""
+    a = api(); sess = kr_session(a); t = now()
+    if not (sess["open"] and sess["start"] <= t <= sess["end"] - dt.timedelta(minutes=10)):
+        return {"ok": False, "error": "정규장 시간(장 마감 10분 전까지)에만 팔 수 있어요"}
+    today = t.date().isoformat()
+    with ledger() as s:
+        k = s["kr"]; p = k["positions"].get(code); live = s["mode"] == "live"
+        if not p:
+            return {"ok": False, "error": "보유 중인 종목이 아니에요"}
+        old = next((x for x in k["sell_next"] if x["code"] == code), None)
+        if old and old.get("placed"):
+            return {"ok": False, "error": "이미 낸 매도 주문을 확인하는 중이에요. 토스 앱에서 확인하세요"}
+        last = float(a.prices([code])[0]["lastPrice"])
+        x = {"code": code, "why": "직접 매도", "manual": True}
+        if not live:
+            msg = settle_sell(k, x, p, p["qty"], last * (1 - PAPER_SLIP), today)
+        else:
+            n = min(p["qty"], a.sellable(code))
+            if n <= 0:
+                return {"ok": False, "error": "계좌에 팔 수 있는 주식이 없어요. 토스 앱에서 확인하세요"}
+            x.update(qty=n, placed=today)
+            try:
+                r = a.order(code, "SELL", n, f"{today}-M-{code}-{t:%H%M%S}", order_type="LIMIT", tif="DAY", price=tick(last * 0.985))
+                x["order_id"] = r["orderId"]
+                time.sleep(3)
+                d = a.get_order(x["order_id"])
+                if order_open(d):
+                    with contextlib.suppress(TossError):
+                        a.cancel(x["order_id"])
+                    time.sleep(1); d = a.get_order(x["order_id"])
+                if order_open(d):
+                    raise TimeoutError("취소 확인 안 됨")
+            except Exception as e:
+                if not x.get("order_id") and not order_lost(e):
+                    return {"ok": False, "error": f"주문 거절: {str(e)[:120]}"}
+                if not x.get("order_id"):
+                    x["lost"] = t.isoformat(timespec="seconds")
+                k["sell_next"] = [y for y in k["sell_next"] if y["code"] != code] + [x]   # 내일 09:10 에 다시 확인
+                log("직접 매도 확인 필요", code, e)
+                tg(f"⚠️ {p['name']} 직접 매도 결과를 확인하지 못함 → 토스 앱에서 확인하세요")
+                return {"ok": False, "error": "주문 결과를 확인하지 못했어요. 토스 앱에서 확인하세요"}
+            ex = d["execution"]; q = int(float(ex.get("filledQuantity") or 0))
+            if not q:
+                return {"ok": False, "error": "체결되지 않아 주문을 취소했어요"}
+            msg = settle_sell(k, x, p, q, float(ex["averageFilledPrice"]), today)
+        if code not in k["positions"]:
+            k["sell_next"] = [y for y in k["sell_next"] if y["code"] != code]
+    log("직접 매도", msg)
+    tg(f"{'💰' if live else '🧪'} 직접 매도\n{msg}")
+    return {"ok": True, "msg": msg}
 
 
 def set_mode(m, cash=None):
@@ -763,19 +834,11 @@ def kr_confirm(a):
             else:
                 bars = daily(a, x["code"], 1); q = p["qty"]
                 px = bars[-1][1] * (1 - PAPER_SLIP) if bars and bars[-1][0] == today else None
+            if x.get("manual") and not q:                        # 직접 매도가 안 팔린 건 → 자동으로 다시 팔지 않음
+                x["done"] = True; L.append(f"⚠️ {p['name']} 직접 매도 미체결 → 계속 보유"); continue
             if not q or not px:
                 L.append(f"⚠️ {p['name']} 매도 미체결 → 내일 다시"); [x.pop(z, None) for z in ("placed", "order_id", "lost")]; continue
-            proceeds = px * q * (1 - KR_FEE_SELL)
-            part = p["cost"] * q / p["qty"]
-            k["cash"] += proceeds
-            k["closed"].append({"code": x["code"], "name": p["name"], "in": p["date"], "out": today,
-                                "ret": round(proceeds / part - 1, 4), "pnl": round(proceeds - part), "why": x["why"], "qty": q, "px": round(px, 2), "entry": p["entry"]})
-            L.append(f"🔻 {p['name']} {q}주 @ {won(px)} → {proceeds / part - 1:+.1%} ({won(proceeds - part)})")
-            if q >= p["qty"]:
-                del k["positions"][x["code"]]
-                x["done"] = True
-            else:                                                # 일부만 팔림 → 남은 수량은 내일 다시
-                p["cost"] -= part; p["qty"] -= q; [x.pop(z, None) for z in ("placed", "order_id", "lost")]
+            L.append(settle_sell(k, x, p, q, px, today))
         k["sell_next"] = [x for x in k["sell_next"] if not x.get("done")]
         keep = []
         for p in k["pending"]:
