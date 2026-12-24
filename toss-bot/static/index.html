@@ -762,7 +762,8 @@ $("stopBtn").onclick = async () => {
   if (!D) return;
   const on = !D.stopped;
   if (!confirm(on ? "긴급 정지를 켤까요? 새 주문이 모두 멈춥니다." : "정지를 해제하고 다시 매매할까요?")) return;
-  await fetch("api/stop", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({on})});
+  const r = await fetch("api/stop", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({on})});
+  if (!r.ok) alert("긴급 정지를 바꾸지 못했어요. 화면을 새로고침한 뒤 다시 눌러 주세요.");
   load();
 };
 
@@ -1203,10 +1204,14 @@ function segCard(a) {
 // ⚡ 사업요약(번역)·매출비중(DART/SEC)은 느려서 화면을 먼저 띄우고 나중에 채움
 async function sdExtra(a, q, opt) {
   if (a.desc != null || a.extra_done) return;
-  let x; try { x = await (await fetch("api/stock-extra?q=" + encodeURIComponent(a.code || q) + ((opt && opt.us) || a.us ? "&us=1" : ""))).json(); } catch (e) { x = {}; }
-  a.desc = (x && x.desc) || {}; a.segments = (x && x.segments) || {}; a.extra_done = true;
+  const us = (opt && opt.us) || a.us;
+  const get = async part => { try { return await (await fetch("api/stock-extra?q=" + encodeURIComponent(a.code || q) + (us ? "&us=1" : "") + "&part=" + part)).json(); } catch (e) { return {}; } };
+  // 매출비중(SEC)은 해외 종목의 '이 회사, 한눈에'에서만 씀 → 국내는 느린 원문 파싱을 아예 안 부름
+  if (us) get("seg").then(x => { a.segments = (x && x.segments) || {}; if (SD.last === a && UI.co) UI.co(a); });
+  const x = await get("desc");
+  a.desc = (x && x.desc) || {}; a.extra_done = true;
   if (SD.last !== a) return;                             // 그새 다른 종목으로 넘어갔으면 무시
-  const s1 = $("sd-seg"), s2 = $("sd-desc");
+  const s2 = $("sd-desc");
   if (UI.co) UI.co(a);
   if (s2) { s2.innerHTML = descCard(a);
     const bz = s2.querySelector(".biz"); if (bz) bz.querySelectorAll(".txt,.more").forEach(e => e.onclick = () => { bz.classList.toggle("open"); const m = bz.querySelector(".more"); if (m) m.textContent = bz.classList.contains("open") ? "접기" : "더 보기"; }); }

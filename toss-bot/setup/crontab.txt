@@ -26,3 +26,5 @@
 */15 9-19 * * 1-5  cd $HOME/ji-hun-seong/toss-bot && timeout 300 nice -n 10 .venv/bin/python chartpage/why.py run >> state/why.log 2>&1
 # 📝 2주마다 토요일 새벽: 국내 종목 의견·공시·실적을 새로 받고 숫자 리포트 다시 쓰기
 10 3 * * 6  [ $(( $(date +\%s) / 604800 \% 2 )) -eq 1 ] && cd $HOME/analyst-research/auto && nice -n 15 $HOME/ji-hun-seong/toss-bot/.venv/bin/python refresh.py >> refresh.log 2>&1
+# 🔒 봇 밖 주문 감시 — 봇·대시보드가 내지 않은 주문이 계좌에 생기면 텔레그램 (조회만)
+*/5 * * * *  cd $HOME/ji-hun-seong/toss-bot && timeout 120 .venv/bin/python watch_orders.py >> state/order_watch.log 2>&1

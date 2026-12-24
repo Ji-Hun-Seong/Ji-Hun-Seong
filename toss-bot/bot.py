@@ -316,7 +316,7 @@ def settle_sell(k, x, p, q, px, today):
 
 def kr_sell(code):
     """앱의 '매도' 버튼: 장중에 현재가 지정가 매도. 10초 안에 안 팔린 수량은 취소"""
-    a = api(); sess = kr_session(a); t = now()
+    a = log_orders(api()); sess = kr_session(a); t = now()
     if not (sess["open"] and sess["start"] <= t <= sess["end"] - dt.timedelta(minutes=10)):
         return {"ok": False, "error": "정규장 시간(장 마감 10분 전까지)에만 팔 수 있어요"}
     today = t.date().isoformat()

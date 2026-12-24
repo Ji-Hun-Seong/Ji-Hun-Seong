@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import hmac
 import gzip
 import json
 import re
@@ -247,7 +248,7 @@ def pub_cached() -> dict:
 # · 대시보드에 'X-Toss-Public: 1' 을 붙여 넘겨서 항상 👀 보기 전용 → 계좌 탭·긴급 정지·주문 화면이 숨겨짐
 # · 아래 목록에 있는 '읽기' 주소만 넘기고, 주문·체결내역·예약·실시간 호가 스트림·POST 는 아예 안 넘김(404/403)
 # · 내 펀드는 소개 페이지 약속대로 기준가·수익률만 (보유 종목·매매내역 빼고, profile.json show_my_fund=false 면 통째로 숨김)
-PUB_STATIC = {"", "index.html", "ui.css", "ui.js", "play.js", "co.js", "learn.js", "sig.js", "scr.js", "cal.js", "home.js", "flow.js", "cmp.js", "brief.js", "watch.js", "map.js", "close.js", "acct.js", "shome.js", "mock.js", "filing.js", "notable.js", "am.js", "lemon-data1.js", "lemon-data2.js", "board.js", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
+PUB_STATIC = {"", "index.html", "ui.css", "ui.js", "play.js", "co.js", "learn.js", "sig.js", "scr.js", "cal.js", "home.js", "flow.js", "cmp.js", "brief.js", "watch.js", "map.js", "close.js", "shome.js", "mock.js", "filing.js", "notable.js", "tabs.js", "lemon-data1.js", "lemon-data2.js", "board.js", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
               "masterroad/index.html", "masterroad/data1.js", "masterroad/data2.js", "masterroad/data3.js",
               "fundrule/index.html", "fundrule/data.js", "fundrule/data2.js", "fundrule/data4.js",
               "fundroad/index.html", "fundroad/data.js", "fundroad/quiz.js", "deep.js"}
@@ -427,12 +428,30 @@ _gz: dict = {}                                    # 화면 파일 압축본 (내
 
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    timeout = 60                                      # 보내다 마는 연결이 스레드를 계속 붙잡지 않게
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Referrer-Policy", "same-origin")
+        super().end_headers()
+
+    def _body_len(self, limit):
+        """본문 길이. 음수·숫자 아님·너무 큼 → None (읽지 않은 본문이 남으므로 연결을 닫음)"""
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            n = -1
+        if 0 <= n <= limit:
+            return n
+        self.close_connection = True
+        return None
 
     def log_message(self, fmt, *a):
         sys.stderr.write("mcp %s %s\n" % (self.command, self.path.split("?")[0].replace(SECRET, "<secret>") if SECRET else self.path))
 
     def _ok_path(self):
-        return SECRET and self.path.split("?")[0].rstrip("/") == f"/{SECRET}/mcp"
+        return bool(SECRET) and hmac.compare_digest(self.path.split("?")[0].rstrip("/").encode(), f"/{SECRET}/mcp".encode())
 
     def _send_app(self, code, body, ctype, cache, static):
         """공개 앱 응답: 글자 파일은 압축(약 1/3), 화면 파일이 그대로면 304 로 끝"""
@@ -500,14 +519,17 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if self.path.split("?")[0] == "/app/api/study":
-            n = int(self.headers.get("Content-Length") or 0)
-            if n > 1_600_000:
+            n = self._body_len(1_600_000)
+            if n is None:
                 return self._send(413, json.dumps({"ok": False, "error": "기록이 너무 커요"}, ensure_ascii=False).encode())
             code, body = pub_study_post(self.rfile.read(n))
             return self._send(code, body, "application/json; charset=utf-8")
         if not self._ok_path():
+            self.close_connection = True              # 본문을 안 읽고 거절 → 연결을 닫아야 다음 요청과 섞이지 않음
             return self._send(404)
-        n = int(self.headers.get("Content-Length") or 0)
+        n = self._body_len(1_000_000)
+        if n is None:
+            return self._send(413)
         try:
             msg = json.loads(self.rfile.read(n).decode("utf-8"))
         except ValueError:

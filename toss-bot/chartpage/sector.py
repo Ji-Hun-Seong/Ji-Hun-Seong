@@ -77,7 +77,7 @@ def today(api, base=None):
     if not h and os.path.exists(KEEP) and time.time() - os.path.getmtime(KEEP) < 6 * 3600:   # 다시 켠 직후: 지난 답부터 보여 주고 뒤에서 새로 계산
         with open(KEEP, encoding="utf-8") as f:
             h = _mem.setdefault("t", (time.time() - 61, json.load(f)))
-    if h and time.time() - h[0] < 900:
+    if h and time.time() - h[0] < 6 * 3600:          # 지난 답을 바로 주고(받은 시각 함께) 새 값은 뒤에서
         if time.time() - h[0] > 60 and not _lock.locked():
             threading.Thread(target=_safe, args=(api,), daemon=True).start()
         return h[1]

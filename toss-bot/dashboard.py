@@ -10,7 +10,7 @@
             최근 자사주 공시 감지, 청산 내역, 나스닥 200일선·목표 레버리지, 실제 토스 계좌 잔고
 할 수 있는 것: 긴급 정지 켜기/끄기 (실전 전환은 안전을 위해 서버 명령으로만)
 """
-import base64, csv, datetime as dt, io, json, math, os, re, subprocess, sys, threading, time
+import base64, csv, datetime as dt, hmac, io, json, math, os, re, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -23,6 +23,17 @@ import bot  # .env 로드, 장부·API 함수 재사용
 STATIC = os.path.join(HERE, "static")
 _cache, _lock = {}, threading.Lock()
 _api = {"a": None}
+CACHE_MAX = int(os.environ.get("DASH_CACHE_MAX", "800"))
+
+
+def _trim():
+    """(_lock 안에서) 누구나 종목·검색어를 바꿔 가며 불러도 1GB 서버 메모리가 끝없이 늘지 않게, 오래된 것부터 버림"""
+    if len(_cache) > CACHE_MAX:
+        for k in sorted(_cache, key=lambda k: _cache[k][0])[:len(_cache) - CACHE_MAX + 100]:
+            _cache.pop(k, None)
+    if len(_flight) > CACHE_MAX:
+        for k in [k for k, v in _flight.items() if not v.locked()]:
+            _flight.pop(k, None)
 
 
 # ── 보기 전용(조회만) — Tailscale '기기 공유'로 들어온 다른 사람(예: 아빠)은 자동으로 보기 전용 ─────
@@ -79,6 +90,17 @@ def role_info(ip: str) -> tuple[str, str]:
     return role, why
 
 
+def host_ok(h) -> bool:
+    """주소창의 이름 확인 — 남의 사이트가 자기 도메인을 이 서버 IP로 바꿔치기해 내 브라우저로 주문하는 것(DNS rebinding) 차단.
+       IP 주소 · localhost · 점 없는 이름(toss-bot) · *.ts.net 만 주인으로 인정. 다른 이름을 쓰면 .env 의 DASH_HOSTS 에 추가"""
+    h = (h or "").strip().lower()
+    if not h or h.startswith("["):
+        return True
+    n = (h.rsplit(":", 1)[0] if h.count(":") == 1 else h).rstrip(".")
+    extra = {x.strip().lower() for x in os.environ.get("DASH_HOSTS", "").split(",") if x.strip()}
+    return n == "localhost" or bool(re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", n)) or "." not in n or n.endswith(".ts.net") or n in extra
+
+
 OWNER_API = {"/api/desk", "/api/lab", "/api/chart"}       # 자동매매 성적 · 시험 중인 매매법 · 전략 판정 (2026-12-24 주인만)
 OWNER_STATIC = {"owner.js", "am.js", "acct.js"}            # 매매 규칙 · 시험 결과 · 실전 전환 안내가 적힌 파일
 
@@ -106,6 +128,7 @@ def cached(key, ttl, fn):
             val = {**hit[1], "stale": True} if isinstance(hit[1], dict) else hit[1]
     with _lock:
         _cache[key] = (time.time(), val)
+        _trim()
     return val
 
 
@@ -146,6 +169,7 @@ def swr(key, ttl, fn, max_old=None):
                     print(f"swr {key} 실패: {type(e).__name__} {str(e)[:120]}", flush=True)
                 with _lock:
                     _cache[key] = (time.time(), val)
+                    _trim()
                     _bg.pop(key, None)
             threading.Thread(target=work, daemon=True).start()
     if hit:
@@ -172,6 +196,7 @@ def bg_cached(key, ttl, fn):
                         val = {**hit[1], "stale": True}
                 with _lock:
                     _cache[key] = (time.time(), val)
+                    _trim()
                     _bg.pop(key, None)
             threading.Thread(target=work, daemon=True).start()
             running = _bg[key]
@@ -613,6 +638,13 @@ def warm_up():
             _safe_pick(k)
         _warm_board()
         _warm_pick_cards()
+        t = bot.now()
+        if t.weekday() < 5 and 8 <= t.hour < 20:      # 장중에는 '지금 움직이는 분야'도 미리
+            try:
+                import sector
+                sector.today(api(), krx_base)
+            except Exception as e:
+                print(f"분야 신호 준비 실패: {type(e).__name__} {str(e)[:100]}", flush=True)
         try:
             data()
         except Exception:
@@ -1434,7 +1466,7 @@ def stock_quick(q, us_hint=None):
     return out
 
 
-def stock_extra(q, us_hint=None):
+def stock_extra(q, us_hint=None, part=None):
     """종목 상세의 느린 부분(사업요약 번역·매출비중) — 화면이 먼저 뜬 뒤 따로 받아 채움. 6시간 캐시"""
     import data_sources as ds
     import stock_info as si
@@ -1446,10 +1478,12 @@ def stock_extra(q, us_hint=None):
         it = {"name": ds.US_KO.get(q.upper(), q.upper()), "code": q.upper(), "us": True}
     base = _cache.get("stock:" + it["code"])
     prof = (base[1].get("profile") if base and isinstance(base[1], dict) else None) or {}
-    out = cached("extra:" + it["code"], 6 * 3600, lambda: si.extras(it, prof))
-    if not (out.get("desc") or out.get("segments")):      # 둘 다 비면 다음에 다시
+    part = part if part in ("desc", "seg") else None        # 화면은 사업요약(desc)만 먼저 받음 → 느린 원문 파싱을 안 기다림
+    key = "extra:" + it["code"] + (":" + part if part else "")
+    out = cached_once(key, 6 * 3600, lambda: si.extras(it, prof, part))
+    if out.get("error") or (part != "seg" and not (out.get("desc") or out.get("segments"))):   # 실패·빈 값은 다음에 다시
         with _lock:
-            _cache.pop("extra:" + it["code"], None)
+            _cache.pop(key, None)
     return out
 
 
@@ -1562,6 +1596,7 @@ def fin_long(q):
 # 코드는 해시로만 파일 이름이 되고 원문은 저장하지 않음. 주문·계좌와 무관한 공부 기록이라 공개 주소(보기 전용)에서도 허용.
 STUDY_APPS = {"masterroad", "fundroad", "jamunpass", "watch", "mock"}
 STUDY_MAX, STUDY_FILES = 1_500_000, 2000
+STUDY_TOTAL = 200_000_000                           # 공개 주소에서도 저장할 수 있어서 전체 합계도 제한
 _study_lock = threading.Lock()
 
 
@@ -1598,7 +1633,11 @@ def study_put(body):
         return {"ok": False, "error": "기록 형식이 맞지 않아요"}
     ts = int(ts) if isinstance(ts, (int, float)) and ts > 0 else int(time.time() * 1000)
     with _study_lock:
-        if not os.path.exists(fp) and len(os.listdir(os.path.dirname(fp))) >= STUDY_FILES:
+        d = os.path.dirname(fp)
+        names = os.listdir(d)
+        old = os.path.getsize(fp) if os.path.exists(fp) else 0
+        total = sum(os.path.getsize(os.path.join(d, n)) for n in names if os.path.isfile(os.path.join(d, n)))
+        if (not old and len(names) >= STUDY_FILES) or total - old + len(data.encode()) > STUDY_TOTAL:
             return {"ok": False, "error": "서버 저장 공간이 찼어요"}
         tmp = fp + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
@@ -1608,8 +1647,24 @@ def study_put(body):
 
 
 class H(BaseHTTPRequestHandler):
+    timeout = 60                                      # 보내다 마는 연결이 스레드를 계속 붙잡지 않게
+
     def log_message(self, *a):
         pass
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")      # 남의 페이지 안에 겹쳐 띄워 버튼을 누르게 하는 것 차단
+        self.send_header("Referrer-Policy", "same-origin")
+        super().end_headers()
+
+    def _body_len(self, limit):
+        """본문 길이. 음수(끝없이 읽게 됨)·숫자 아님·너무 큼 → None"""
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return None
+        return n if 0 <= n <= limit else None
 
     def _role(self):
         """🌐 공개 주소(Funnel → mcp_server.py 의 /app)로 들어온 요청은 서버 안(localhost)에서 와도 무조건 보기 전용"""
@@ -1617,8 +1672,13 @@ class H(BaseHTTPRequestHandler):
             return "viewer", "🌐 공개 주소"
         if self.headers.get("Tailscale-Funnel-Request"):     # 인터넷(Funnel)에서 온 요청
             return "viewer", "🌐 공개 주소"
+        if not host_ok(self.headers.get("Host")):
+            return "viewer", "알 수 없는 주소 이름으로 접속"
+        peer = self.client_address[0]
+        local = peer.startswith("127.") or peer in ("::1", "::ffff:127.0.0.1")
         fwd = self.headers.get("X-Forwarded-For")
-        if fwd or self.headers.get("X-Forwarded-Host"):      # 중간 전달(serve 등)을 거치면 localhost 로 보이므로 원래 주소로 판단
+        # 전달 헤더는 누구나 적어 보낼 수 있음 → 서버 안에서 온 연결(serve)일 때만 믿고, 밖에서 직접 오면 실제 접속 주소로만 판단
+        if local and (fwd or self.headers.get("X-Forwarded-Host")):      # 중간 전달(serve 등)을 거치면 localhost 로 보이므로 원래 주소로 판단
             ip = (fwd or "").split(",")[-1].strip()
             if not ip.startswith("100."):
                 return "viewer", "전달된 외부 접속"
@@ -1632,12 +1692,13 @@ class H(BaseHTTPRequestHandler):
         h = self.headers.get("Authorization", "")
         if h.startswith("Basic "):
             try:
-                if base64.b64decode(h[6:]).decode().split(":", 1)[1] == pw:
+                if hmac.compare_digest(base64.b64decode(h[6:]).decode().split(":", 1)[1].encode(), pw.encode()):
                     return True
             except Exception:
                 pass
         self.send_response(401)
         self.send_header("WWW-Authenticate", 'Basic realm="toss-bot"')
+        self.send_header("Content-Length", "0")
         self.end_headers()
         return False
 
@@ -1889,7 +1950,7 @@ class H(BaseHTTPRequestHandler):
         if path == "/api/stock-extra":
             qs = parse_qs(urlparse(self.path).query)
             try:
-                out = stock_extra((qs.get("q") or [""])[0], (qs.get("us") or [""])[0] == "1")
+                out = stock_extra((qs.get("q") or [""])[0], (qs.get("us") or [""])[0] == "1", (qs.get("part") or [""])[0])
             except Exception as e:
                 out = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")
@@ -1950,7 +2011,7 @@ class H(BaseHTTPRequestHandler):
                 out = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False, default=str), "application/json; charset=utf-8")
         if path == "/api/fin":                    # 장기·전체 재무제표 (DART)
-            q = (parse_qs(urlparse(self.path).query).get("q") or [""])[0]
+            q = (parse_qs(urlparse(self.path).query).get("q") or [""])[0][:40]
             try:
                 out = cached("fin:" + q, 12 * 3600, lambda: fin_long(q))
                 if out.get("error"):
@@ -2045,9 +2106,10 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, json.dumps(out, ensure_ascii=False), "application/json; charset=utf-8")
         if path == "/api/data":
             try:
-                d = data()
                 role, why = self._role()
-                d = {**(for_viewer(d) if role == "viewer" else {**d, "viewer": False}), "role_why": why}
+                # 보기 전용에게는 빈 칸만 나가므로 계좌·시세 계산 자체를 건너뜀 (빠르고, 계좌 자료를 만들지도 않음)
+                d = for_viewer({"now": bot.now().isoformat(timespec="seconds")}) if role == "viewer" else {**data(), "viewer": False}
+                d = {**d, "role_why": why}
                 return self._send(200, json.dumps(d, ensure_ascii=False, default=str), "application/json; charset=utf-8")
             except Exception as e:
                 return self._send(500, json.dumps({"error": str(e)}), "application/json")
@@ -2079,8 +2141,8 @@ class H(BaseHTTPRequestHandler):
             return
         if self.path.split("?")[0] == "/api/study":   # 📚 학습 기록 저장 — 공부 기록뿐이라 보기 전용(공개 주소)도 허용
             J = lambda c, o: self._send(c, json.dumps(o, ensure_ascii=False), "application/json; charset=utf-8")
-            n = int(self.headers.get("Content-Length") or 0)
-            if n > STUDY_MAX + 4096:
+            n = self._body_len(STUDY_MAX + 4096)
+            if n is None:
                 return J(413, {"ok": False, "error": "기록이 너무 커요"})
             try:
                 body = json.loads(self.rfile.read(n) or b"{}")
@@ -2095,8 +2157,8 @@ class H(BaseHTTPRequestHandler):
             if (self.headers.get("X-Toss-Dash") != "1" or "application/json" not in (self.headers.get("Content-Type") or "")
                     or (org and urlparse(org).netloc != host)):
                 return J(403, {"error": "대시보드 화면에서만 주문할 수 있어요"})
-            n = int(self.headers.get("Content-Length") or 0)
-            if n > 4096:
+            n = self._body_len(4096)
+            if n is None:
                 return J(413, {"error": "too large"})
             body = json.loads(self.rfile.read(n) or b"{}")
             import manual_trade as mt
@@ -2124,15 +2186,22 @@ class H(BaseHTTPRequestHandler):
         if self.path in ("/api/extend", "/api/sell"):   # 보유 5일 연장 · 직접 매도 — 주인만(위에서 보기 전용 차단)
             if self.headers.get("X-Toss-Dash") != "1":
                 return self._send(403, json.dumps({"ok": False, "error": "대시보드 화면에서만 할 수 있어요"}, ensure_ascii=False), "application/json; charset=utf-8")
-            n = int(self.headers.get("Content-Length") or 0)
-            body = json.loads(self.rfile.read(min(n, 4096)) or b"{}")
+            n = self._body_len(4096)
+            if n is None:
+                return self._send(413, "too large", "text/plain")
+            body = json.loads(self.rfile.read(n) or b"{}")
             try:
                 out = (bot.kr_sell if self.path == "/api/sell" else bot.kr_extend)(str(body.get("code") or ""))
             except Exception as e:
                 out = {"ok": False, "error": f"실패 — {type(e).__name__}: {str(e)[:150]}"}
             return self._send(200, json.dumps(out, ensure_ascii=False), "application/json; charset=utf-8")
         if self.path == "/api/stop":
-            n = int(self.headers.get("Content-Length") or 0)
+            org = self.headers.get("Origin")          # 다른 사이트가 내 브라우저로 정지를 켜고 끄지 못하게
+            if self.headers.get("X-Toss-Dash") != "1" and not (org and urlparse(org).netloc == (self.headers.get("Host") or "")):
+                return self._send(403, json.dumps({"error": "대시보드 화면에서만 할 수 있어요"}, ensure_ascii=False), "application/json; charset=utf-8")
+            n = self._body_len(4096)
+            if n is None:
+                return self._send(413, "too large", "text/plain")
             on = json.loads(self.rfile.read(n) or b"{}").get("on")
             stop = os.path.join(HERE, "STOP")
             if on:

@@ -962,17 +962,22 @@ def us_detail(sym: str, ohlcv=None) -> dict:
                   "errors": errs, "took": round(time.time() - t0, 2)})
 
 
-def extras(it: dict, prof: dict | None = None) -> dict:
-    """종목 상세의 느린 부분 — 사업요약(번역)·매출비중(DART 원문 / SEC XBRL). 둘을 동시에 받음 (화면은 먼저 뜨고 나중에 채움)"""
+def extras(it: dict, prof: dict | None = None, part: str | None = None) -> dict:
+    """종목 상세의 느린 부분 — 사업요약(번역)·매출비중(DART 원문 / SEC XBRL). part='desc'|'seg' 면 하나만, 없으면 둘을 동시에"""
     from concurrent.futures import ThreadPoolExecutor
     prof = prof or {}
+    if it.get("us"):
+        desc = lambda: _quiet(us_desc, it["code"], prof.get("summary") or "", prof.get("name_en") or prof.get("name") or "")
+        segs = lambda: _quiet(_segs_us, it["code"])
+    else:
+        desc = lambda: _quiet(kr_desc, it["code"])
+        segs = lambda: _quiet(_segs_kr, it.get("corp_code"))
+    if part == "desc":
+        return {"desc": desc(), "segments": None}
+    if part == "seg":
+        return {"desc": None, "segments": segs()}
     with ThreadPoolExecutor(2) as ex:
-        if it.get("us"):
-            f1 = ex.submit(lambda: _quiet(us_desc, it["code"], prof.get("summary") or "", prof.get("name_en") or prof.get("name") or ""))
-            f2 = ex.submit(lambda: _quiet(_segs_us, it["code"]))
-        else:
-            f1 = ex.submit(lambda: _quiet(kr_desc, it["code"]))
-            f2 = ex.submit(lambda: _quiet(_segs_kr, it.get("corp_code")))
+        f1, f2 = ex.submit(desc), ex.submit(segs)
         return {"desc": f1.result(), "segments": f2.result()}
 
 
