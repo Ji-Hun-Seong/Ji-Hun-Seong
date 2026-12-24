@@ -314,7 +314,7 @@ def settle_sell(k, x, p, q, px, today):
 
 
 def kr_sell(code):
-    """앱의 '매도' 버튼: 장중에 현재가 -1.5% 를 하한으로 한 지정가 매도. 3초 뒤 안 팔린 수량은 취소"""
+    """앱의 '매도' 버튼: 장중에 현재가 지정가 매도. 10초 안에 안 팔린 수량은 취소"""
     a = api(); sess = kr_session(a); t = now()
     if not (sess["open"] and sess["start"] <= t <= sess["end"] - dt.timedelta(minutes=10)):
         return {"ok": False, "error": "정규장 시간(장 마감 10분 전까지)에만 팔 수 있어요"}
@@ -336,10 +336,13 @@ def kr_sell(code):
                 return {"ok": False, "error": "계좌에 팔 수 있는 주식이 없어요. 토스 앱에서 확인하세요"}
             x.update(qty=n, placed=today)
             try:
-                r = a.order(code, "SELL", n, f"{today}-M-{code}-{t:%H%M%S}", order_type="LIMIT", tif="DAY", price=tick(last * 0.985))
+                r = a.order(code, "SELL", n, f"{today}-M-{code}-{t:%H%M%S}", order_type="LIMIT", tif="DAY", price=tick(last))
                 x["order_id"] = r["orderId"]
-                time.sleep(3)
-                d = a.get_order(x["order_id"])
+                for _ in range(5):                               # 2초마다 확인, 다 팔리면 바로 끝
+                    time.sleep(2)
+                    d = a.get_order(x["order_id"])
+                    if not order_open(d):
+                        break
                 if order_open(d):
                     with contextlib.suppress(TossError):
                         a.cancel(x["order_id"])
@@ -907,8 +910,7 @@ def kr_close(a):
             if why and not any(x["code"] == code for x in k["sell_next"]):
                 k["sell_next"].append({"code": code, "why": why})
             L.append(f"▪ {p['name']} {p['qty']}주 {p['last'] / p['entry'] - 1:+.1%} · {p['days']}일째 · RSI {r or 0:.0f}"
-                     + (f" → 내일 매도({why})" if why else "")
-                     + (" · 더 들고 가려면 내일 08:45 전에 앱에서 '5일 연장'" if why and not why.startswith("손절") and not p.get("ext") else ""))
+                     + (f" → 내일 매도({why})" if why else ""))
         if park_value(k) > 0:
             with contextlib.suppress(Exception):
                 k["park"]["last"] = daily(a, PARK_CODE, 1)[-1][4]
@@ -929,6 +931,11 @@ def kr_close(a):
         mode = s["mode"]
         days_run = (now().date() - dt.date.fromisoformat(s["created"])).days
         pend = [p for p in k["pending"] if p.get("how") == "open"]
+        ask = [f"▪ {p['name']} {p['qty']}주 {p['last'] / p['entry'] - 1:+.1%}" for code, p in k["positions"].items()
+               if not p.get("ext") and any(x["code"] == code and x["why"].endswith("보유 완료") and not x.get("placed") for x in k["sell_next"])]
+    if ask:
+        tg("❓ <b>다음 장 시작에 팔 예정인데, 더 들고 갈까요?</b>\n" + "\n".join(ask)
+           + "\n\n더 들고 가려면 매도일 08:45 전에 앱 홈에서 '5일 더'를 누르세요. 안 누르면 예정대로 팝니다.")
     head = [f"📈 <b>토스봇 한국 마감 보고</b> {today} [{'💰 실전' if mode == 'live' else '🧪 가상'}]",
             f"평가 {won(eq)} (원금 {won(cap0)}, {eq / cap0 - 1 if cap0 else 0:+.1%}) · 현금 {won(k['cash'])}",
             f"청산 {len(cl)}건" + (f", 승률 {sum(1 for x in cl if x['ret'] > 0) / len(cl):.0%}, 손익 {won(sum(x['pnl'] for x in cl))}" if cl else "")]

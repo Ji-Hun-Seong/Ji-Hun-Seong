@@ -569,11 +569,10 @@ function render(d) {
   $("h-us").textContent = usd(u.equity); $("h-usr").innerHTML = `<span class="${cls(ur)}">${pct(ur)}</span> <span class="mut">원금 ${usd(u.capital)}</span>`;
 
   const todo = [];
-  k.positions.filter(p => p.sell).forEach(p => todo.push(`🔻 내일 시가 매도 · <b data-stock="${esc(p.code)}">${esc(p.name)}</b> <span class="mut">${esc(p.sell)}</span>`));
+  k.positions.filter(p => p.sell).forEach(p => todo.push(`🔻 내일 시가 매도 · <b data-stock="${esc(p.code)}">${esc(p.name)}</b> <span class="mut">${esc(p.sell)}</span>${!d.viewer && !p.ext && p.sell.endsWith("보유 완료") ? `<br><span class="mut">더 들고 갈까요? 안 누르면 그대로 팔아요</span> <button class="pill" data-ext="${esc(p.code)}">5일 더</button>` : ""}`));
   k.pending.forEach(p => todo.push(`🔺 ${p.how === "open" ? (p.for + " 시가 매수") : "지정가 체결 대기"} · <b data-stock="${esc(p.code)}">${esc(p.name)}</b> ${p.qty}주`));
   const sg = u.signal || {};
   if (sg.lev != null) todo.push(`🇺🇸 이번 주 목표 ${u.symbol} 비중 <b>${(sg.weight * 100).toFixed(0)}%</b> <span class="mut">(레버리지 ${sg.lev.toFixed(2)}배)</span>`);
-  $("h-todo").innerHTML = todo.length ? todo.map(t => `<div class="item small">${t}</div>`).join("") : `<div class="empty">예정된 주문 없음</div>`;
 
   const det = d.detections.slice(0, 4);
   $("h-det").innerHTML = det.length ? det.map(detRow).join("") : `<div class="empty">아직 감지된 공시 없음 (평일 07:30~20:00 감시)</div>`;
@@ -595,13 +594,14 @@ function render(d) {
   $("k-pos").querySelectorAll("[data-sell]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     const p = k.positions.find(x => x.code === b.dataset.sell);
-    if (!confirm(`${p.name} ${p.qty}주를 지금 팔까요? 현재가 ${won(p.last)} 기준 -1.5%를 하한으로 지정가 매도해요.${d.mode === "live" ? " 실제 주문이에요." : " (가상)"}`)) return;
+    if (!confirm(`${p.name} ${p.qty}주를 지금 팔까요? 현재가 ${won(p.last)} 근처의 지금 값에 지정가로 팔고, 10초 안에 안 팔린 수량은 취소해요.${d.mode === "live" ? " 실제 주문이에요." : " (가상)"}`)) return;
     b.disabled = true;
     const r = await (await fetch("api/sell", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: p.code})})).json();
     alert(r.ok ? r.msg : r.error || "팔지 못했어요");
     load();
   });
-  $("k-pos").querySelectorAll("[data-ext]").forEach(b => b.onclick = async e => {
+  $("h-todo").innerHTML = todo.length ? todo.map(t => `<div class="item small">${t}</div>`).join("") : `<div class="empty">예정된 주문 없음</div>`;
+  document.querySelectorAll("#k-pos [data-ext], #h-todo [data-ext]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     if (!confirm("이 종목을 5거래일 더 들고 갈까요? 한 번만 할 수 있고, -10% 손절은 그대로예요.")) return;
     const r = await (await fetch("api/extend", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: b.dataset.ext})})).json();
