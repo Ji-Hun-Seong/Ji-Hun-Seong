@@ -506,6 +506,13 @@ class H(BaseHTTPRequestHandler):
             q = self.path.split("?", 1)[1] if "?" in self.path else ""
             code, body, ctype, cache = pub_proxy(path[len("/app/"):] if path.startswith("/app/") else "api/doc", q)
             return self._send_app(code, body, ctype, cache, not path.startswith(("/app/api/", "/api/")))
+        if path == "/pub/profile":                    # 소개 글만 먼저 (느린 채점을 기다리지 않음)
+            try:
+                with open(os.path.join(PUB_DIR, "profile.json"), encoding="utf-8") as f:
+                    prof = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+                return self._send(200, json.dumps(prof, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+            except Exception:
+                return self._send(404)
         if path == "/pub/data":
             try:
                 body = json.dumps(pub_cached(), ensure_ascii=False, default=str).encode("utf-8")
