@@ -226,9 +226,6 @@ def pub_data() -> dict:
                          "hist": _thin(f.get("hist") or []),
                          "holdings": [pick(h, ("name", "weight")) for h in (f.get("holdings") or [])[:10]]}
                         for f in d.get("funds", [])]
-        m = d.get("mine") or {}
-        if prof.get("show_my_fund", True) and m.get("hist"):   # 내 계좌: 기준가·수익률만 (금액·종목·주수·매매내역 없음)
-            out["mine"] = {**pick(m, ("inception", "ret", "bench_ret")), "hist": _thin(m["hist"])}
     except Exception as e:
         errs["funds"] = f"{type(e).__name__}: {str(e)[:120]}"
     out["updated"] = time.strftime("%Y-%m-%d %H:%M")
@@ -258,9 +255,9 @@ PUB_DEEP = re.compile(r"^(?:(?:fundroad|masterroad)/deep/(?:index|topics/[\w-]+)
                       r"|(?:fundroad|masterroad)/dict/terms\.json|dict\.js|bondcalc\.js|calc\.js|sync\.js"        # 백과·채권 계산기
                       r"|jamunpass/(?:index\.html|[\w-]+\.js))$")                                # 자문패스
 PUB_API = {"/api/data", "/api/radar", "/api/scan", "/api/stock", "/api/stock-quick", "/api/stock-extra", "/api/picks", "/api/search",
-           "/api/chart", "/api/fin", "/api/screen", "/api/popular", "/api/doc", "/api/orderbook", "/api/mini", "/api/dividend", "/api/dividend/upcoming", "/api/hot", "/api/play", "/api/biz", "/api/terms", "/api/find", "/api/sector", "/api/quotes", "/api/breadth", "/api/usmap", "/api/lab", "/api/notable", "/api/flow", "/api/screen", "/api/rating", "/api/desk",
+           "/api/fin", "/api/screen", "/api/popular", "/api/doc", "/api/orderbook", "/api/mini", "/api/dividend", "/api/dividend/upcoming", "/api/hot", "/api/play", "/api/biz", "/api/terms", "/api/find", "/api/sector", "/api/quotes", "/api/breadth", "/api/usmap", "/api/notable", "/api/flow", "/api/screen", "/api/rating", 
            "/api/study", "/api/board", "/api/board-px", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/live"}
-PUB_BLOCKED = {"/api/orders", "/api/ledger", "/api/rank", "/api/report", "/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}
+PUB_BLOCKED = {"/api/desk", "/api/lab", "/api/chart", "/api/orders", "/api/ledger", "/api/rank", "/api/report", "/api/trade", "/api/fills", "/api/reserve", "/api/ob-stream", "/api/order", "/api/stop"}
 _pub_sem = threading.BoundedSemaphore(int(os.environ.get("PUB_MAX_CONC", "12")))   # 한꺼번에 몰려도 서버가 버티게
 _ob_cache = {}                                    # 호가: 같은 종목은 3초 동안 같은 답 (토스 API 아끼기)
 

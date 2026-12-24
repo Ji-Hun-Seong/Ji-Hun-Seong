@@ -79,15 +79,18 @@ def role_info(ip: str) -> tuple[str, str]:
     return role, why
 
 
+OWNER_API = {"/api/desk", "/api/lab", "/api/chart"}       # 자동매매 성적 · 시험 중인 매매법 · 전략 판정 (2026-12-24 주인만)
+OWNER_STATIC = {"owner.js", "am.js", "acct.js"}            # 매매 규칙 · 시험 결과 · 실전 전환 안내가 적힌 파일
+
+
 def for_viewer(d: dict) -> dict:
-    """보기 전용: 실제 계좌 금액·장기/단기 금액 비율을 빼고 긴급 정지는 못 쓰게"""
-    d = {**d, "account": {"hidden": True}, "mix": {"hidden": True}, "viewer": True}
-    if d.get("mode") == "live":                   # 실전: 실제 보유·주문·금액은 남에게 안 보임 → 원금을 100만원으로 바꾼 수익률만
-        k = d["kr"]; z = 1_000_000 / (k["capital"] or 1)
-        d["kr"] = {**k, "capital": 1_000_000, "cash": k["equity"] * z, "equity": k["equity"] * z, "positions": [], "pending": [], "closed": [], "park": None,
-                   "curve": [[t, round(v * z)] for t, v in k["curve"]], "stats": {**k["stats"], "pnl": 0}, "hidden": True}
-        d["detections"] = [{**x, "result": "실전 운용 중 — 매매 내용은 비공개", "quality": ""} for x in d["detections"]]
-    return d
+    """보기 전용: 자동매매와 계좌에 관한 것은 하나도 내보내지 않음 (원래 자료를 거르지 않고, 빈 칸을 새로 만들어 줌)"""
+    empty = {"capital": 1, "cash": 0, "equity": 1, "curve": []}
+    return {"now": d.get("now"), "mode": "private", "created": "", "stopped": False, "viewer": True,
+            "kr": {**empty, "positions": [], "pending": [], "closed": [], "park": None, "slots": 0, "hidden": True,
+                   "stats": {"n": 0, "win": None, "pnl": 0, "avg": None}},
+            "us": {**empty, "qty": 0, "avg": None, "price": None, "symbol": "", "history": [], "signal": {}},
+            "soxl": None, "detections": [], "account": {"hidden": True}, "mix": {"hidden": True}}
 
 
 def cached(key, ttl, fn):
@@ -1783,7 +1786,10 @@ class H(BaseHTTPRequestHandler):
                 return J(cached("quotes:" + ",".join(cs), 15, lambda: {"px": board.prices(api(), cs, krx_base)}) if cs else {"px": {}})
             if path == "/api/notable":
                 import notable
-                return J(swr("notable", 300, notable.data))
+                out = swr("notable", 300, notable.data)
+                if self._role()[0] == "viewer":               # 자사주 매수 고르기는 주인만 (설명 글도 함께)
+                    out = {k: v for k, v in out.items() if k not in ("buy", "say")}
+                return J(out)
             if path == "/api/usmap":
                 import usmap
                 return J(usmap.data(lambda: json.loads(board_base("us", True)[0])["rows"]))
@@ -1801,8 +1807,6 @@ class H(BaseHTTPRequestHandler):
                 return J(rating.one(code) if code else rating.top())
             if path == "/api/desk":
                 import desk
-                if self._role()[0] == "viewer" and data().get("mode") == "live":   # 실전 매매는 남에게 안 보임
-                    return J({"hidden": True})
                 def _idx():
                     j = api().index_candles("KOSPI", 200); L = (j.get("candles") if isinstance(j, dict) else j) or []
                     return sorted((x["timestamp"][:10], float(x.get("closePrice") or x.get("close"))) for x in L)
@@ -1852,6 +1856,8 @@ class H(BaseHTTPRequestHandler):
         if not self._auth():
             return
         path = self.path.split("?")[0]
+        if path in OWNER_API and self._role()[0] == "viewer":
+            return self._send(403, json.dumps({"error": "보기 전용"}, ensure_ascii=False), "application/json; charset=utf-8")
         if path in ("/api/health", "/api/notable", "/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders") and not (path == "/api/screen" and "m=" in self.path):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/radar":
@@ -1895,7 +1901,7 @@ class H(BaseHTTPRequestHandler):
                     if k == "surge" and re.fullmatch(r"\d{4}-\d{2}-\d{2}", dd):
                         out = cached("picks:surge:" + dd, 900, lambda: picks_surge(dd))
                     elif k == "fund" and self._role()[0] == "viewer":   # 보기 전용: 내 펀드 금액·주수 숨김
-                        out = cached("picks:fund:viewer", 120, lambda: __import__("fund_sim").summary(viewer=True))
+                        out = cached("picks:fund:viewer", 120, lambda: {**__import__("fund_sim").summary(viewer=True), "mine": None})   # 내 계좌 펀드는 주인만
                     else:
                         out = picks(k)
                 else:
@@ -2051,10 +2057,15 @@ class H(BaseHTTPRequestHandler):
             return self._send(404, "not found", "text/plain")
         ctype = {".html": "text/html; charset=utf-8", ".json": "application/manifest+json", ".png": "image/png",
                  ".js": "text/javascript", ".css": "text/css; charset=utf-8"}.get(os.path.splitext(fp)[1], "application/octet-stream")
+        owner_file = os.path.relpath(fp, STATIC) in OWNER_STATIC
+        if owner_file and self._role()[0] == "viewer":
+            return self._send(404, "not found", "text/plain")
         # ⚡ 정적 파일: 바뀌지 않았으면 304(본문 없이) — 앱을 열 때마다 220KB를 다시 받지 않음
         st_ = os.stat(fp)
         etag = f'"{int(st_.st_mtime)}-{st_.st_size}"'
         cache = "no-cache" if fp.endswith(".html") else "public, max-age=604800"   # html 은 매번 확인, js·아이콘은 7일
+        if owner_file:
+            cache = "private, no-cache"
         if self.headers.get("If-None-Match") == etag:
             self.send_response(304)
             self.send_header("ETag", etag)

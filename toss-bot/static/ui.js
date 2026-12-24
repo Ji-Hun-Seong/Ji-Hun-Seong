@@ -36,17 +36,16 @@
   [by("h-todo"), by("h-det"), $("h-mix"), $("h-div"), $("h-iron"), $("h-study"), $("stopCard"), ...old].forEach(e => { if (e !== sumCard && e.parentNode !== rest) rest.append(e); });
   sumCard.style.display = "none";
   home.prepend(hm); home.append(rest);
-  hm.innerHTML = `<div class="card w" id="hm-i"><h2>세계 시장</h2>${wait}</div><div class="card" id="hm-a"></div><div class="card" id="hm-b"></div><div class="card w" id="hm-m">${wait}</div><div class="card w" id="hm-n">${wait}</div>`;
+  hm.innerHTML = `<div class="card w" id="hm-i"><h2>세계 시장</h2>${wait}</div><div class="card own" id="hm-a"></div><div class="card own" id="hm-b"></div><div class="card w" id="hm-m">${wait}</div><div class="card w" id="hm-n">${wait}</div>`;
   hm.addEventListener("click", e => { const g = e.target.closest("[data-go]"), c = e.target.closest("[data-c]"); if (g) document.querySelector(`nav button[data-t="${g.dataset.go}"]`).click(); else if (c) openStock(c.dataset.c); });
   function homeTop(d) {
     const a = d.account || {}, k = d.kr, r = k.equity / k.capital - 1, V = !!d.viewer;
-    $("hm-a").style.display = V ? "none" : "";
-    if (!V) {
+        if (!V) {
       const tot = a.value_krw == null ? null : a.value_krw + (a.cash_krw || 0);
       $("hm-a").innerHTML = `<button class="lk" data-go="acct">내 토스 계좌</button><div class="big">${tot == null ? "-" : won(tot)}</div>
         <div class="s2">${tot == null ? esc(a.error || "계좌를 불러오지 못했어요") : `주식 <b>${won(a.value_krw)}</b> · 현금 <b>${won(a.cash_krw)}</b>${a.value_usd ? ` · 해외 <b>${usd(a.value_usd)}</b>` : ""}${a.value_krw || a.value_usd > 1 ? `<br>오늘 <b class="${cls(a.day)}">${pct(a.day, 2)}</b> · 산 뒤 <b class="${cls(a.rate)}">${pct(a.rate, 2)}</b>` : ""}`}</div>`;
     }
-    $("hm-b").className = "card" + (V ? " w" : "");
+    $("hm-b").className = "card own";
     $("hm-b").innerHTML = `<button class="lk" data-go="mkt">자사주 자동매매 · ${d.mode === "live" ? "실제 계좌" : "가상 연습"}</button><div class="big ${cls(r)}">${pct(r)}</div>
       <div class="s2">평가 금액 <b>${won(k.equity)}</b> ${k.hidden ? "" : `· 보유 <b>${k.positions.length}종목</b>`}${k.pending.length ? ` · 주문 대기 <b>${k.pending.length}</b>` : ""}</div>
       <div class="spk">${spark(k.curve.map(x => x[1]), 400, 54, r >= 0 ? "var(--up)" : "var(--dn)").replace("<svg", '<svg style="width:100%;height:54px"')}</div>`;

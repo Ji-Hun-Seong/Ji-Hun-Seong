@@ -7,6 +7,11 @@ BAD = [(r"^조회공시요구\(현저한시황변동\)(?!에대한답변)", "주
 BUY = r"^주요사항보고서\(자기주식취득결정\)$"
 
 
+SAY = {"a": "많이 빠졌거나 1년 안에 또 사는 회사입니다. 과거에는 10거래일 동안 평균보다 2.1%(2014~2020년), 2.7%(2021~2026년) 더 올랐습니다.",
+       "b": "시가총액이 5조원을 넘거나, 처음 사면서 주가도 많이 빠지지 않은 회사는 평균과 비슷하거나 못했습니다.",
+       "foot": "살 양이 시가총액의 1%도 안 되면 효과가 없었으니 원문에서 금액을 확인하세요."}
+
+
 def data(days=8):
     n = dt.datetime.now(KST).date(); d0 = n - dt.timedelta(days=days); key = lambda d: int(d.strftime("%Y%m%d")) * 100000
     R = {r["c"]: r for r in rating.screen_data()["rows"]}; c = atlasdb.con(); buy, bad, seen = [], [], set()
@@ -21,12 +26,13 @@ def data(days=8):
                 seen.add((code, "b")); y = (dt.date(int(s[:4]), int(s[4:6]), int(s[6:8])) - dt.timedelta(days=365)); hi, cap = r.get("hi"), r.get("cap")
                 L = c.execute("SELECT title FROM doc WHERE code=? AND id>=? AND id<? AND kind='공시' AND title LIKE '%자기주식취득%결정%'", (code, key(y), int(s[:8]) * 100000)).fetchall()
                 again = any(not re.search("해지|처분", z[0]) for z in L)
-                x.update(cap=cap, hi=hi, again=again, g=0 if cap and cap >= 50000 else 1 if again or hi is not None and hi <= 70 else 0); buy.append(x)
+                w = [f"1년 최고가의 {round(hi)}%까지 내려옴" if hi is not None and hi <= 70 else "", "1년 안에 또 매입" if again else "", "시가총액 5조원 이상" if cap and cap >= 50000 else ""]
+                x.update(cap=cap, hi=hi, again=again, g=0 if cap and cap >= 50000 else 1 if again or hi is not None and hi <= 70 else 0, w=", ".join(t for t in w if t) or "처음 매입하고 주가도 높은 편"); buy.append(x)
             else:
                 k = next((nm for p, nm in BAD if re.match(p, t)), None)
                 if k and (code, k) not in seen: seen.add((code, k)); x["k"] = k; bad.append(x)
     finally: c.close()
-    return {"from": d0.isoformat(), "to": n.isoformat(), "buy": sorted(buy, key=lambda x: (-x["g"], x["d"]), reverse=False), "bad": bad}
+    return {"from": d0.isoformat(), "to": n.isoformat(), "buy": sorted(buy, key=lambda x: (-x["g"], x["d"]), reverse=False), "bad": bad, "say": SAY}
 
 
 if __name__ == "__main__":
