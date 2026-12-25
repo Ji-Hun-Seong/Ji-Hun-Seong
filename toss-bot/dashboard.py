@@ -497,7 +497,7 @@ def chart_data(it):
     last = d.iloc[-1]
     return {"name": it["name"], "code": it["code"], "us": us, "src": src, "asof": f"{d.index[-1]:%Y-%m-%d}",
             "close": float(last["close"]), "chg": day_chg(it["code"], us, d),
-            "pctb": float(last["pctb"]), "bw": float(last["bw"]), "mfi": float(last["mfi"]),
+            **dict(zip(("pctb", "bw", "mfi"), num(last[["pctb", "bw", "mfi"]]))),
             "buy": bool(r["buy"]), "checks": checks,
             "dates": [f"{t:%m-%d}" for t in d.index], "closeS": num(d["close"]), "upper": num(d["upper"]),
             "mid": num(d["mid"]), "lower": num(d["lower"]), "pctbS": num(d["pctb"]), "bwS": num(d["bw"]),

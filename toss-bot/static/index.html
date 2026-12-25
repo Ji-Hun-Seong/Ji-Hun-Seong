@@ -819,7 +819,7 @@ function cRender(a) {
     <h2>🤖 자동매매 전략 판정</h2><div class="tiny mut">세 조건 판정 · ${a.asof} 기준</div>
     <div class="verdict ${a.buy ? "buy" : ""}">${a.buy ? "✅ 매수 조건 모두 충족" : "매수 조건 미충족 — 대기"}</div>
     ${a.checks.map(c => `<div class="chk"><b>${c.ok ? "✅" : "❌"} ${c.label}</b><span class="mut">${esc(c.msg)}</span></div>`).join("")}
-    <div class="mets"><div><small>%b</small><b>${a.pctb.toFixed(2)}</b></div><div><small>밴드폭</small><b>${a.bw.toFixed(3)}</b></div><div><small>MFI</small><b>${a.mfi.toFixed(0)}</b></div></div>
+    <div class="mets"><div><small>%b</small><b>${a.pctb?.toFixed(2) ?? "-"}</b></div><div><small>밴드폭</small><b>${a.bw?.toFixed(3) ?? "-"}</b></div><div><small>MFI</small><b>${a.mfi?.toFixed(0) ?? "-"}</b></div></div>
   </div>
   <div class="card"><h2>볼린저 밴드 (20, 2)</h2><canvas id="c-px" class="c-big"></canvas>
     <div class="tiny mut" style="margin-top:8px">🟢▲ 세 조건 모두 충족 · 🔵● 볼린저만 충족 · 주황 세로선 자사주 공시</div></div>

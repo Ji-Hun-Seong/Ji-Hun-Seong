@@ -88,23 +88,31 @@ ROW = re.compile(r'\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\
 def kr_ohlcv(code: str, days: int = 760) -> pd.DataFrame:
     end = dt.date.today() + dt.timedelta(days=1)
     start = end - dt.timedelta(days=days)
+    short = None                                      # 갓 상장해서 30일이 안 되는 일봉 — 야후에도 없으면 이것이라도
     try:
         r = _get("https://api.finance.naver.com/siseJson.naver", {
             "symbol": code, "requestType": 1, "timeframe": "day",
             "startTime": f"{start:%Y%m%d}", "endTime": f"{end:%Y%m%d}"}, timeout=20)
         rows = ROW.findall(r.text)
-        if len(rows) >= 30:
+        if rows:
             df = pd.DataFrame(rows, columns=["date", "open", "high", "low", "close", "volume", "fr"])
             df["date"] = pd.to_datetime(df["date"])
             df = df.set_index("date").replace("", np.nan).astype(float)
             df = df[df["close"] > 0]
             df.loc[df["open"] <= 0, "open"] = df["close"]
             df.attrs["src"] = "네이버"
-            return df
+            if len(rows) >= 30:
+                return df
+            short = df if len(df) else None
     except Exception:
         pass
     import data_sources as ds                         # 야후 대체
-    df = ds.get_ohlcv(code, us=False, rng="max" if days > 1900 else "2y")
+    try:
+        df = ds.get_ohlcv(code, us=False, rng="max" if days > 1900 else "2y")
+    except Exception:
+        if short is not None:
+            return short
+        raise
     df.attrs["src"] = "야후"
     return df
 
@@ -342,16 +350,18 @@ def signals(tech: dict, prof: dict | None = None, fs: dict | None = None, fin: d
             filings: list | None = None, us: bool = False) -> list[dict]:
     S = []
     t = tech
-    # 추세
-    tone = "good" if t["aligned"] == "정배열" else "bad" if t["aligned"] == "역배열" else "neu"
-    above = [n for n in (20, 60, 120) if t.get(f"gap{n}") is not None and t[f"gap{n}"] > 0]
-    S.append(_sig("차트", "이평선 배열", t["aligned"], tone,
-                  f"종가가 {', '.join(f'{n}일' for n in above) + '선 위' if above else '20·60·120일선 모두 아래'}"))
+    # 추세 — 일봉이 모자라 만들 수 없는 이평선은 말하지 않음 (갓 상장한 종목)
+    have = [n for n in (20, 60, 120) if t.get(f"gap{n}") is not None]
+    if have:
+        tone = "good" if t["aligned"] == "정배열" else "bad" if t["aligned"] == "역배열" else "neu"
+        above = [n for n in have if t[f"gap{n}"] > 0]
+        S.append(_sig("차트", "이평선 배열", t["aligned"], tone,
+                      f"종가가 {', '.join(f'{n}일' for n in above)}선 위" if above else f"{'·'.join(map(str, have))}일선 모두 아래"))
     for x in t.get("cross", []):
         S.append(_sig("차트", f"{x['pair']} {'골든' if x['type'] == 'golden' else '데드'}크로스", x["date"],
                       "good" if x["type"] == "golden" else "bad", "최근 20거래일 안"))
     pb = t.get("pctb")
-    if pb is not None:
+    if pb is not None and pb == pb:
         tone = "bad" if pb > 1 else "good" if pb < 0 else "neu"
         txt = "상단 돌파(과열 주의)" if pb > 1 else "하단 이탈(과매도)" if pb < 0 else "상단 근처" if pb > 0.8 else "하단 근처" if pb < 0.2 else "밴드 중간"
         sq = t.get("bw_pctile")

@@ -193,7 +193,7 @@ def scan(ohlcv: pd.DataFrame, buybacks: list[dict], flows: pd.DataFrame | None =
         rows.append({"date": r["date"], "buy": r["buy"],
                      **{f"{k}_ok": v[0] for k, v in r["checks"].items()},
                      "bb_reason": r["checks"]["bollinger"][1]})
-    return pd.DataFrame(rows).set_index("date")
+    return pd.DataFrame(rows, columns=None if rows else ["date", "buy", "bollinger_ok"]).set_index("date")   # 갓 상장하면 판정할 날이 없음
 
 
 def flows_from_rows(rows: list[dict]) -> pd.DataFrame:
