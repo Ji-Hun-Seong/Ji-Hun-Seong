@@ -51,5 +51,5 @@
   }
   function mark() { const a = SD.last, h = document.querySelector(".sdhead .nm"); if (!a || !h || a.us || !/^[0-9A-Z]{6}$/.test(a.code || "") || h.querySelector(".mkb")) return; const b = document.createElement("button"); b.className = "mkb"; b.textContent = "모의투자"; b.onclick = () => open(SD.last); h.append(b); }
   new MutationObserver(mark).observe($("c-out"), {childList: true, subtree: true});
-  draw(); setTimeout(() => { pull(); S ? price() : kospi(); }, 1800); setInterval(() => { if (S && !document.hidden && !sure && $("t-home").classList.contains("act")) price(); }, 30000);
+  draw(); setTimeout(() => { pull(); S ? price() : kospi(); }, 1800); setInterval(() => { if (S && !document.hidden && !sure && $("t-play")?.classList.contains("act")) price(); }, 30000);
 })();

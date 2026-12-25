@@ -52,7 +52,7 @@
   }
   const rd = render; window.render = render = d => { rd(d); try { homeTop(d); acctNote(d); } catch (e) { console.warn(e); } };
   async function movers() {
-    if (!on("t-home")) return;
+    if (!on("t-scan")) return;
     let d; try { d = await get("api/movers"); } catch (e) { d = {}; }
     if (!d.up && $("hm-m").querySelector(".mv2")) return;
     const row = x => `<button class="mv" data-c="${esc(x.code)}"><b>${esc(x.name)}</b><i class="${cls(x.chg)}">${sg(x.chg)}</i><small>${esc(x.line)}</small></button>`;
@@ -215,7 +215,8 @@
 
   Object.assign(window.UI, {rank, stock, line});
   document.querySelector('nav button[data-t="scan"]').addEventListener("click", () => { news(); live(); });
-  document.querySelector('nav button[data-t="home"]').addEventListener("click", () => { movers(); live(); });
+  document.querySelector('nav button[data-t="home"]').addEventListener("click", () => live());
+  document.querySelector('nav button[data-t="scan"]').addEventListener("click", () => movers());
   document.querySelector('nav button[data-t="acct"]').addEventListener("click", () => logs());
   if (D) { homeTop(D); acctNote(D); }
   if (window.VIEWER === false && on("t-acct")) logs();
