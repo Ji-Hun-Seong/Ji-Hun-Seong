@@ -439,7 +439,11 @@ def _search(q: str, limit: int = 8) -> list[dict]:
     M = _mcap()
     big = lambda c: (-(M.get(c["code"]) or 0), len(c["name"]))
     contains.sort(key=big)
-    res = (exact + sorted(starts, key=big) + e_starts
+    # 이름 중간에 들어가도 훨씬 큰 회사(앞부분이 맞는 가장 큰 회사의 3배 넘음)는 맨 앞으로 ('하이' → SK하이닉스)
+    top = 3 * max((M.get(c["code"]) or 0 for c in starts), default=0)
+    jumbo = [c for c in contains if top and (M.get(c["code"]) or 0) > top][:3]
+    contains = [c for c in contains if c not in jumbo]
+    res = (exact + jumbo + sorted(starts, key=big) + e_starts
            + contains[:limit - min(3, len(e_contains))] + e_contains)[:limit]
     if only_inside and re.fullmatch(r"[A-Za-z\-]{1,5}", q):              # 미국 티커가 국내 ETF 이름 속에 있어도 티커를 먼저
         res = ([_g(q.upper())] + res)[:limit]

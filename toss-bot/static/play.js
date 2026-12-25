@@ -62,14 +62,34 @@
   }
   const Y0 = new Date().getFullYear(), T = {q: "삼성전자", y: Y0 - 5, m: 1, w: 100};
   function thenForm() {
-    $("pg-b").innerHTML = `<div class="tf"><label>종목<input id="tf-q" value="${esc(T.q)}" autocomplete="off"></label><label>산 해<select id="tf-y">${Array.from({length: 12}, (_, i) => Y0 - i).map(y => `<option ${y === T.y ? "selected" : ""}>${y}</option>`).join("")}</select></label><label>달<select id="tf-m">${Array.from({length: 12}, (_, i) => i + 1).map(m => `<option ${m === T.m ? "selected" : ""}>${m}</option>`).join("")}</select></label><label>금액(만원)<input id="tf-w" type="number" min="1" inputmode="numeric" value="${T.w}"></label><button class="go" data-a="calc">계산하기</button></div><div id="tf-o"></div>`;
+    $("pg-b").innerHTML = `<div class="tf"><div class="tf-s"><label>종목<input id="tf-q" value="${esc(T.q)}" autocomplete="off"></label><div class="sug" id="tf-sug"></div></div><label>산 해<select id="tf-y">${Array.from({length: 12}, (_, i) => Y0 - i).map(y => `<option ${y === T.y ? "selected" : ""}>${y}</option>`).join("")}</select></label><label>달<select id="tf-m">${Array.from({length: 12}, (_, i) => i + 1).map(m => `<option ${m === T.m ? "selected" : ""}>${m}</option>`).join("")}</select></label><label>금액(만원)<input id="tf-w" type="number" min="1" inputmode="numeric" value="${T.w}"></label><button class="go" data-a="calc">계산하기</button></div><div id="tf-o"></div>`;
   }
+  // 종목 칸에 치면 아래에 후보 목록
+  let tm, P = null;                                   // P = 목록에서 고른 종목
+  const find = async v => { const L = await get("api/search?q=" + encodeURIComponent(v)); return (Array.isArray(L) ? L : []).filter(x => !x.us && /^\d[0-9A-Z]{5}$/i.test(x.code)); };
+  const shut = () => { clearTimeout(tm); const s = $("tf-sug"); if (s) s.style.display = "none"; };
+  function list(L) {
+    const s = $("tf-sug"); if (!s) return;
+    s.innerHTML = L.length ? L.map(x => `<div data-c="${esc(x.code)}" data-n="${esc(x.name)}"><span>${esc(x.name)}</span><span class="mut">${esc(x.code)}</span></div>`).join("") : `<div class="mut">국내 종목만 돼요</div>`;
+    s.style.display = "block";
+  }
+  pg.addEventListener("input", e => {
+    if (e.target.id !== "tf-q") return;
+    const v = e.target.value.trim(); P = null; shut(); if (!v) return;
+    tm = setTimeout(async () => { try { const L = await find(v), i = $("tf-q"); if (i && i.value.trim() === v) list(L); } catch (x) {} }, 200);
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".tf-s, [data-a='calc']")) shut(); });
   async function calc() {
+    shut();
     T.q = $("tf-q").value.trim(); T.y = +$("tf-y").value; T.m = +$("tf-m").value; T.w = Math.max(1, +$("tf-w").value || 100);
     const O = $("tf-o"), bad = m => { if (O.isConnected) O.innerHTML = `<div class="empty">${m}</div>`; }; bad("계산하는 중…");
     try {
-      let c = /^\d[0-9A-Z]{5}$/i.test(T.q) ? T.q.toUpperCase() : null;
-      if (!c) { const L = await get("api/search?q=" + encodeURIComponent(T.q)); const x = (Array.isArray(L) ? L : []).find(x => !x.us); if (!x) return bad("국내 종목 이름을 확인해 주세요"); c = x.code; }
+      let c = P && P.name === T.q ? P.code : /^\d[0-9A-Z]{5}$/i.test(T.q) ? T.q.toUpperCase() : null;
+      if (!c) {
+        const L = await find(T.q), n = s => s.toLowerCase().replace(/ /g, ""), x = L.find(x => n(x.name) === n(T.q)) || (L.length === 1 ? L[0] : null);
+        if (!x) { if (!L.length) return bad("국내 종목 이름을 확인해 주세요"); list(L); return bad("목록에서 종목을 골라 주세요"); }
+        c = x.code;
+      }
       const d = await get(`api/play?k=then&q=${c}&d=${T.y}${String(T.m).padStart(2, "0")}`); if (d.error) return bad(esc(d.error.replace(/^\w+: /, "")));
       const man = T.w * 1e4, r = (d.x - 1) * 100, kr = d.k ? (d.k - 1) * 100 : null, lo = Math.min(...d.c), hi = Math.max(...d.c);
       if (!O.isConnected) return;
@@ -79,6 +99,8 @@
     } catch (e) { bad("지금은 계산하지 못했어요. 잠시 뒤 다시 눌러 주세요."); }
   }
   pg.addEventListener("click", e => {
+    const pick = e.target.closest("#tf-sug [data-c]");
+    if (pick) { P = {code: pick.dataset.c, name: pick.dataset.n}; $("tf-q").value = P.name; return calc(); }
     const t = e.target.closest("[data-g]"), a = e.target.closest("[data-a]");
     if (t) { g = t.dataset.g; frame(); } else if (e.target.closest("[data-again]")) next();
     else if (a && a.dataset.a === "new") next(); else if (a && a.dataset.a === "calc") calc();
