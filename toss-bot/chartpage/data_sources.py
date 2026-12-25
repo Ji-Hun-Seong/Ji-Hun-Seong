@@ -13,6 +13,7 @@ import io
 import json
 import os
 import re
+import threading
 import time
 import zipfile
 from datetime import datetime, timedelta
@@ -43,14 +44,26 @@ _MEM: dict = {}
 
 
 def load_corps() -> list[dict]:
-    """[{name, code, corp_code}] — 상장사만. 메모리 + 파일 24시간 캐시."""
+    """[{name, code, corp_code}] — 상장사만. 메모리 1시간 캐시, 지난 것은 먼저 돌려주고 뒤에서 새로 받음."""
     hit = _MEM.get("corps")
-    if hit and time.time() - hit[0] < 86400:
+    if hit:
+        if time.time() - hit[0] >= LISTED_TTL:
+            _MEM["corps"] = (time.time(), hit[1])          # 한 번만 새로 받게
+            threading.Thread(target=_build_corps, daemon=True).start()
         return hit[1]
+    return _build_corps()
+
+
+LISTED_TTL = 3600                                            # 상장 목록은 1시간마다 — 당일 상장 종목이 검색되게
+
+
+def _build_corps() -> list[dict]:
     corps = _load_corps_uncached()
     live = _listed_codes()
     if live:                                    # DART 목록엔 상장폐지된 회사(KB손해보험·국민은행 등)도 종목코드가 남아 있음 → 지금 거래되는 것만
         corps = [c for c in corps if c["code"] in live]
+        have = {c["code"] for c in corps}       # DART 목록에 아직 없는 갓 상장한 종목은 네이버 이름으로 채움
+        corps += [{"name": n, "code": c, "corp_code": None} for c, n in _new_names().items() if c in live and c not in have]
     _MEM["corps"] = (time.time(), corps)
     return corps
 
@@ -61,12 +74,13 @@ def _listed_codes() -> set[str]:
        둘 다 너무 작으면(1,500개 미만) 빈 집합 → 거르지 않음"""
     import csv, gzip
     f = CACHE / "listed.json"
-    if f.exists() and time.time() - f.stat().st_mtime < 86400:
+    if f.exists() and time.time() - f.stat().st_mtime < LISTED_TTL:
         try:
             return set(json.loads(f.read_text()))
         except Exception:
             pass
     codes: set[str] = set()
+    names: dict[str, str] = {}
     try:
         for mkt in ("KOSPI", "KOSDAQ"):
             for page in range(1, 80):
@@ -76,10 +90,13 @@ def _listed_codes() -> set[str]:
                 if not items:
                     break
                 codes |= {str(it.get("itemCode") or "").zfill(6) for it in items if it.get("itemCode")}
+                names.update({str(it["itemCode"]).zfill(6): it["stockName"] for it in items
+                              if it.get("itemCode") and it.get("stockName") and it.get("stockEndType") == "stock"})
     except Exception as e:
         print("상장 목록(네이버) 실패:", e)
     if len(codes) >= 1500:
         f.write_text(json.dumps(sorted(codes)))
+        (CACHE / "listed_names.json").write_text(json.dumps(names, ensure_ascii=False))
         return codes
     codes = set()
     d = Path(__file__).resolve().parents[2] / "surge-study" / "data" / "universe"
@@ -92,6 +109,14 @@ def _listed_codes() -> set[str]:
     if len(codes) >= 1500:
         return codes
     return set(json.loads(f.read_text())) if f.exists() else set()
+
+
+def _new_names() -> dict[str, str]:
+    f = CACHE / "listed_names.json"
+    try:
+        return json.loads(f.read_text())
+    except Exception:
+        return {}
 
 
 def _load_corps_uncached() -> list[dict]:

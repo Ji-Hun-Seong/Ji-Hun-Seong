@@ -112,7 +112,7 @@ def kr_ohlcv(code: str, days: int = 760) -> pd.DataFrame:
     except Exception:
         if short is not None:
             return short
-        raise
+        raise LookupError(f"{code} 아직 거래 기록이 없어요. 상장 첫날이면 거래가 시작된 뒤 다시 열어 주세요.")
     df.attrs["src"] = "야후"
     return df
 
