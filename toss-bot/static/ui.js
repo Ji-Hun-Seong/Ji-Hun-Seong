@@ -23,7 +23,7 @@
     let d; try { d = await get("api/ticker"); } catch (e) { return; }
     if (!d.items) return;
     const x = $("tick").scrollLeft;
-    $("tick").innerHTML = d.items.map(i => `<div><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><b class="${cls(i.r)}">${sg(i.r, 2)}</b>${spark(i.s, 38, 16, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("");
+    $("tick").innerHTML = d.items.map(i => `<div role="button" tabindex="0" style="cursor:pointer" data-ix="${esc(i.k)}" data-n="${esc(i.n)}" data-d="${i.d}"><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><b class="${cls(i.r)}">${sg(i.r, 2)}</b>${spark(i.s, 38, 16, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("");
     $("tick").scrollLeft = x;
     $("hm-i").innerHTML = `<h2>세계 시장</h2><div class="ix${window.IXA ? " all" : ""}">${d.items.map(i => `<div class="tap" role="button" tabindex="0" data-ix="${esc(i.k)}" data-n="${esc(i.n)}" data-d="${i.d}"><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><i class="${cls(i.r)}">${sg(i.r, 2)}</i>${spark(i.s, 46, 34, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("")}</div><button class="ixm">${window.IXA ? "접기" : "환율·유가·금·비트코인 더 보기"}</button>`;
     $("hm-i").querySelector(".ixm").onclick = e => { window.IXA = !window.IXA; $("hm-i").querySelector(".ix").classList.toggle("all", IXA); e.target.textContent = IXA ? "접기" : "환율·유가·금·비트코인 더 보기"; };
