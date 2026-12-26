@@ -248,7 +248,7 @@ def pub_cached() -> dict:
 # · 대시보드에 'X-Toss-Public: 1' 을 붙여 넘겨서 항상 👀 보기 전용 → 계좌 탭·긴급 정지·주문 화면이 숨겨짐
 # · 아래 목록에 있는 '읽기' 주소만 넘기고, 주문·체결내역·예약·실시간 호가 스트림·POST 는 아예 안 넘김(404/403)
 # · 내 펀드는 소개 페이지 약속대로 기준가·수익률만 (보유 종목·매매내역 빼고, profile.json show_my_fund=false 면 통째로 숨김)
-PUB_STATIC = {"", "index.html", "ui.css", "ui.js", "play.js", "co.js", "learn.js", "sig.js", "scr.js", "cal.js", "home.js", "flow.js", "cmp.js", "brief.js", "watch.js", "map.js", "close.js", "shome.js", "mock.js", "filing.js", "notable.js", "tabs.js", "lemon-data1.js", "lemon-data2.js", "lemon-data3.js", "lemon-data4.js", "dlg.js", "drill.js", "board.js", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
+PUB_STATIC = {"", "index.html", "ui.css", "ui.js", "play.js", "co.js", "learn.js", "sig.js", "scr.js", "cal.js", "home.js", "flow.js", "cmp.js", "brief.js", "watch.js", "map.js", "close.js", "shome.js", "mock.js", "filing.js", "notable.js", "tabs.js", "lemon-data1.js", "lemon-data2.js", "lemon-data3.js", "lemon-data4.js", "dlg.js", "drill.js", "qbank.js", "board.js", "kchart.js", "icons.js", "manifest.json", "icon-180.png", "icon-512.png", "chart.umd.min.js",
               "masterroad/index.html", "masterroad/data1.js", "masterroad/data2.js", "masterroad/data3.js",
               "fundrule/index.html", "fundrule/data.js", "fundrule/data2.js", "fundrule/data4.js",
               "fundroad/index.html", "fundroad/data.js", "fundroad/quiz.js", "deep.js"}

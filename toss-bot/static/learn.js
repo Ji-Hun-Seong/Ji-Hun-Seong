@@ -63,7 +63,7 @@
   }
   // ── 본과정: 마스터로드·펀드 백과의 심화 글을 분야별 과정으로 (눌러야 글 목록을 만듦) ──
   let DC = null;
-  const drill = () => (window.DRILL ? Promise.resolve() : js("drill.js?v=1")).then(() => { const b = $("l-drill"); if (b) DRILL.mount(b); }).catch(() => {});
+  const drill = () => (window.DRILL ? Promise.resolve() : js("qbank.js?v=1").then(() => js("drill.js?v=2"))).then(() => { const b = $("l-drill"); if (b) DRILL.mount(b); }).catch(() => {});
   async function deepCourse() {
     try {
       DC = DC || await Promise.all(["masterroad", "fundroad"].map(async a => { const r = await fetch(a + "/deep/index.json"); if (!r.ok) throw 0; return [a, (await r.json()).topics]; }));
