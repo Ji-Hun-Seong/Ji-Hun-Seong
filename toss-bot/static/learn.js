@@ -52,6 +52,9 @@
     sec.innerHTML = `<div class="card lh"><h1>붕어빵 가게 하나로<br>금융을 전부 배웁니다</h1><p>쉬운 글 ${L.length}쪽${T && T.length ? `에서 시작해 전문 백과 ${T.length}개와 심화 글 ${DN}편까지, 모두 ${n0(tot)}쪽입니다.` : "으로 시작합니다."}</p><label class="lq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="l-q" type="search" placeholder="영업이익, 유상증자, 매수청구권, 기준가" value="${esc(q)}" autocomplete="off" aria-label="백과사전에서 찾기"></label></div>
       <div id="l-res"></div><div id="l-rest">
       <div class="card"><h2>${RD.size ? "이어서 읽기" : "여기서 시작하세요"}</h2><button class="lp" data-p="${next.id}" style="padding:6px 0"><b style="font-size:18px">${esc(next.k)}</b><span style="font-size:15px">${esc(next.o)}</span></button></div>
+      <div class="card"><h2>주식 마스터 과정</h2><p class="s2" style="margin:0 0 12px">아래 ${L.length}쪽은 입문·실전 요약이에요. 훨씬 긴 본과정은 여기서 읽어요.</p>
+        <a class="lp" style="text-decoration:none" href="masterroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">마스터로드 ›</b><span>주식·매매를 처음부터 끝까지 — 용어 사전과 심화 글</span></a>
+        <a class="lp" style="text-decoration:none" href="fundroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">펀드 백과 ›</b><span>펀드·채권·회계까지 — 용어 사전과 심화 글</span></a></div>
       <div class="card"><h2>배우는 순서 <span class="tiny mut">${RD.size} / ${L.length}쪽</span></h2><div class="lch">${CH.map(c => { const P = L.filter(x => x.c === c[0]), d = P.filter(x => RD.has(x.id)).length; return `<button data-ch="${c[0]}">${ring(d / P.length)}<span><b>${esc(c[1])}</b><span>${esc(c[2])} · ${P.length}쪽</span></span></button>`; }).join("")}</div></div>
       <div class="card" id="l-sim"></div><div class="card lqz" id="l-qz"></div></div>`;
     $("l-q").oninput = e => { q = e.target.value; find(); }; sim(); quiz(); if (q) find();
