@@ -180,6 +180,25 @@ OWE = re.compile(r"차입금|차입부채|사채|유동성장기부채|기업어
 NOT_OWE = re.compile(r"소계|합계|총계|할인|할증|전환권|신주인수권대가|조정|상환|자산|보증|대여|채권|이자|파생|미지급|발행비|상각|평가|예수")
 
 
+FLB = re.compile(r"^(기타)?(유동|비유동|단기|장기)?(기타)?금융부채$")
+
+
+def _flb(items, reprt) -> set:
+    """빌린 돈을 '금융부채'로 묶어 적는 회사(한국전력·LG디스플레이·HD현대 계열…)의 그 줄 이름.
+       이자를 낸 기록과 견줘 빚이 맞을 때만. '기타금융부채'는 미지급금일 수도 있어 돈을 빌린 기록까지 확인"""
+    A = lambda it: abs(_amt(it, reprt) or 0)
+    cf = [(_nm(it.get("account_nm")), A(it)) for it in items if _sj(it) == "CF"]
+    paid = max([v for n, v in cf if re.search(r"^이자의?(지급|납부)", n)] or [0]) * {"11013": 4, "11012": 2, "11014": 4 / 3}.get(reprt, 1)
+    took = sum(v for n, v in cf if re.search(r"차입금|사채|[단장]기금융부채", n) and re.search(r"증가|차입$|차입\(|발행$", n) and "비지급" not in n)
+    L = [(_nm(it.get("account_nm")), A(it)) for it in items if _sj(it) == "BS" and FLB.search(_nm(it.get("account_nm")))]
+    tot = sum(v for _, v in L)
+    if not tot or paid < tot * .01:
+        return set()
+    if any("기타" in n for n, _ in L) and (paid < tot * .02 or took < tot * .1):
+        L = [(n, v) for n, v in L if "기타" not in n]
+    return {n for n, _ in L}
+
+
 def debts(items, reprt, field=None) -> list:
     """이자 내는 빚 [(이름, 억원)] — 회사마다 이름이 달라서(차입금·유동사채·단기금융기관차입금…) 이름에 차입·사채가 든 부채 줄을 모두 모음.
        묶음 줄(바로 뒤 줄들의 합)과 '총액' 줄(순액이 따로 있을 때)은 두 번 세지 않게 뺌"""
@@ -188,6 +207,14 @@ def debts(items, reprt, field=None) -> list:
         n, v = _nm(it.get("account_nm")), _n(it.get(field)) if field else _amt(it, reprt)
         if v and v > 0 and (it.get("account_id") in DEBT[0] or OWE.search(n)) and not NOT_OWE.search(n):
             L.append((n, v))
+    ok, had = _flb(items, reprt), {n for n, _ in L}
+    if L:                                                    # 한쪽만 차입금 계정이고 다른 쪽은 '장기금융부채'라고 적는 회사(OCI홀딩스)
+        ok = {n for n in ok if re.search(r"^[단장]기금융부채$", n)} - had
+    if ok:
+        L2 = [(n, v / 1e8) for n, v in ((_nm(x.get("account_nm")), _n(x.get(field)) if field else _amt(x, reprt)) for x in items if _sj(x) == "BS") if n in ok and v and v > 0]
+        if not L:
+            return L2
+        L += [(n, v * 1e8) for n, v in L2]
     drop = set()
     for i, (n, v) in enumerate(L):
         for step in (1, -1):                                 # 묶음 줄이 앞에 있거나 뒤에 있거나
@@ -203,7 +230,11 @@ def debts(items, reprt, field=None) -> list:
 
 def debt(items, reprt, field=None):
     L = debts(items, reprt, field)
-    return sum(v for _, v in L) if L else None
+    if L:
+        return sum(v for _, v in L)
+    zero = any(_sj(x) == "BS" and OWE.search(_nm(x.get("account_nm"))) and not NOT_OWE.search(_nm(x.get("account_nm")))
+               and (_n(x.get(field)) if field else _amt(x, reprt)) == 0 for x in items)
+    return 0.0 if zero else None                              # '단기차입금 0'이라고 적은 회사는 빌린 돈이 없는 것
 
 
 def _has_is(items):

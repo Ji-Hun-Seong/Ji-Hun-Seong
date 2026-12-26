@@ -131,13 +131,13 @@ def points(corp) -> dict:
             if C < 0: bad(66 if N[0] > 0 else 55, "영업에서 현금이 빠져나갔어요", (f"{T2} 순이익은 {won(N[0])}인데 " if N[0] > 0 else f"{T2} ") + f"영업에서 현금 {won(C)}이 나갔어요.")
             elif N[0] > 0 and C >= N[0] * 1.2 and C > eq * .02: good(44, "이익보다 현금이 더 들어왔어요", f"{T2} 순이익은 {won(N[0])}이고 영업에서 들어온 현금은 {won(C)}이에요.")
             elif N[0] > 0 and C < N[0] * .5: bad(46, "이익만큼 현금이 들어오지 않았어요", f"{T2} 순이익은 {won(N[0])}인데 영업에서 들어온 현금은 {won(C)}이에요.")
-        B = x["빚"]
+        B = x["빚"]; bw = "빌린 돈 등 금융부채" if x["빚줄"] and all("금융부채" in n for n, _ in x["빚줄"]) else "빌린 돈과 회사채"
         if ok(B) and B[1] > 0:
             d = B[0] - B[1]
-            if d / B[1] >= .15 and d > eq * .04: bad(50 + min(d / eq * 50, 15), "빌린 돈이 늘었어요", f"빌린 돈과 회사채가 {end} {won(B[1])}에서 {won(B[0])}이 됐어요.")
-            elif d / B[1] <= -.15 and -d > eq * .03: good(47, "빌린 돈을 줄였어요", f"빌린 돈과 회사채가 {end} {won(B[1])}에서 {won(B[0])}이 됐어요.")
+            if d / B[1] >= .15 and d > eq * .04: bad(50 + min(d / eq * 50, 15), "빌린 돈이 늘었어요", f"{bw}가 {end} {won(B[1])}에서 {won(B[0])}이 됐어요.")
+            elif d / B[1] <= -.15 and -d > eq * .03: good(47, "빌린 돈을 줄였어요", f"{bw}가 {end} {won(B[1])}에서 {won(B[0])}이 됐어요.")
         cash = (x["현금성자산"][0] or 0) + (x["예금"][0] or 0)
-        if B[0] is not None and B[0] >= 1 and x["현금성자산"][0] is not None and cash - B[0] > eq * .1: good(43, "빚보다 현금이 많아요", f"현금과 단기 예금이 {won(cash)}, 빌린 돈과 회사채가 {won(B[0])}이에요.")
+        if B[0] is not None and B[0] >= 1 and x["현금성자산"][0] is not None and cash - B[0] > eq * .1: good(43, "빚보다 현금이 많아요", f"현금과 단기 예금이 {won(cash)}, {bw}가 {won(B[0])}이에요.")
         L = x["부채총계"][0]
         if L is not None:
             if eq < 0: bad(98, "빚이 재산보다 많아요", f"자본이 마이너스 {won(eq)}이에요(완전자본잠식).")

@@ -56,7 +56,7 @@
   }
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
 
-  function balance(M, a) {
+  function balance(M, a, owe) {
     const b = M.bal || {}, c = M.cur, p = b.peer || {}, fin = p.dr > 400 || (a.us ? /financ|bank|insur/i.test((a.profile || {}).sector || "") : false);
     if (!num(b.cash) && !num(b.dr)) return "";
     const has = num(b.cash) && num(b.debt), net = has ? b.cash - b.debt : null, mx = has ? Math.max(b.cash, b.debt, 1) : 1;
@@ -69,6 +69,8 @@
       if (net != null) t.push(net >= 0 ? `가진 현금으로 이자 내는 빚을 다 갚아도 <b>${money(net, c)}</b>이 남아요.` : yr ? `현금을 다 써도 빚이 <b>${money(-net, c)}</b> 남아요. 지금처럼 벌면 영업이익 ${-net / yr < 1 ? "1년 치보다 적은 정도" : `약 ${(-net / yr).toFixed(1)}년 치`}예요.` : `현금을 다 써도 빚이 <b>${money(-net, c)}</b> 남고, 지금은 영업이익이 나지 않아요.`);
       if (num(b.dr)) t.push(`내 돈 100원에 남의 돈이 <b>${Math.round(b.dr)}원</b>(부채비율 ${Math.round(b.dr)}%)이에요. ${num(p.dr) ? `같은 업종 ${p.n}개 회사의 가운데 값 ${Math.round(p.dr)}%${b.dr < p.dr * .9 ? "보다 낮아요" : b.dr > p.dr * 1.1 ? "보다 높아요" : "와 비슷해요"}.` : ""} 제조업은 흔히 100% 아래면 안정, 200%를 넘으면 조심하라고 봐요.`);
     }
+    if (!fin && !a.us && num(b.cash) && !num(b.debt)) t.push("보고서 재무제표에 빌린 돈을 따로 적은 줄이 없어서 빚 금액은 비워 뒀어요.");
+    if (!fin && has && owe && owe.length && owe.every(x => /금융부채/.test(x[0]))) t.push("이 회사는 빌린 돈을 '금융부채'로 묶어 적어서, 다른 금융 빚이 조금 섞여 있을 수 있어요.");
     return `<h3>현금과 빚, 괜찮을까?${fin ? "" : `<span class="chip ${k}">${L}</span>`}</h3>
       ${has && !fin ? `<div class="bal"><div class="r"><span>현금</span><i style="width:${b.cash / mx * 100}%;background:var(--c3)"></i><b>${money(b.cash, c)}</b></div><div class="r"><span>빚</span><i style="width:${b.debt / mx * 100}%;background:var(--c2)"></i><b>${money(b.debt, c)}</b></div></div>` : ""}
       <p>${t.join(" ")}</p>`;
@@ -105,7 +107,7 @@
       ${M.rev && same && S.length ? `<div id="co-f"></div>` : ""}
       ${S.length ? `<div class="leg" style="margin-top:10px">${S.map((x, i) => `<div><i style="background:${C(i)}"></i><span>${esc(x.name)}${x.what ? `<small>${esc(x.what)}</small>` : ""}</span><b>${P1(x.pct)}${x.amt ? `<small>${money(x.amt, N.seg && a.us ? "USD" : "KRW")}</small>` : ""}</b></div>`).join("")}</div>${over ? `<div class="when" style="margin-top:6px">사업부끼리 사고판 금액이 들어 있어 합이 100%를 넘어요.</div>` : ""}` : blank((F.geo || []).length ? "보고서에 사업별 매출은 없고 나라별 매출만 있어요." : "사업별 매출을 공시에서 읽지 못해 비워 뒀어요.")}
       ${M.rev ? `<p>${M.op >= 0 ? `100원어치 팔면 <b>${(M.op / M.rev * 100).toFixed(1).replace(/\.0$/, "")}원</b>이 영업이익으로 남아요.${(M.bal || {}).peer && num(M.bal.peer.opm) && !(M.bal.peer.dr > 400) ? ` 같은 업종의 가운데 값은 ${M.bal.peer.opm}원이에요(2025년 기준).` : ""}` : `지금은 100원어치 팔면 <b>${Math.abs(M.op / M.rev * 100).toFixed(1)}원</b>을 손해 보고 있어요.`}${g != null ? ` ${esc(q.when)}에는 1년 전보다 매출 <b class="${cls(g)}">${g > 0 ? "+" : ""}${g.toFixed(0)}%</b>${num(q.op) && q.op0 > 0 && q.op > 0 ? `, 영업이익 <b class="${cls(q.op - q.op0)}">${q.op > q.op0 ? "+" : ""}${((q.op / q.op0 - 1) * 100).toFixed(0)}%</b>` : ""}예요.` : ""}</p>` : ""}
-      ${balance(M, a)}
+      ${balance(M, a, AU.owe)}
       ${N.why ? `<div class="two"><div><h3>주목할 점</h3>${list(N.why)}</div><div><h3>조심할 점</h3>${list(N.risk)}</div></div>` : AU.y ? `<div class="two"><div><h3>주목할 점</h3>${AU.why.length ? list(AU.why) : blank("숫자로는 뚜렷하게 좋아진 점이 없어요.")}</div><div><h3>조심할 점</h3>${AU.risk.length ? list(AU.risk) : blank("숫자로는 뚜렷하게 나빠진 점이 없어요.")}</div></div>` : ""}
       <div class="two"><div><h3>지금 개발하고 있는 것</h3>${dev.length ? list(dev) : blank("확인된 내용이 없어 비워 뒀어요.")}</div><div><h3>누구에게 파나</h3>${cust.length ? list(cust) : blank("보고서에 고객 이름이 없어 비워 뒀어요.")}</div></div>
       ${sh.length ? `<h3>시장에서 차지하는 자리</h3><div class="leg">${sh.map(x => `<div><i></i><span>${esc(x.name)}<small>${esc(x.pwhen)} ${x.prev}%</small></span><b>${x.now}%<small>${x.now > x.prev ? "▲" : x.now < x.prev ? "▼" : ""} ${esc(x.when)}</small></b></div>`).join("")}</div>` : ""}
