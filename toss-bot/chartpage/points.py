@@ -148,5 +148,9 @@ def points(corp) -> dict:
         if ok(I) and I[1] > 0 and x["자산총계"][0] and I[0] > x["자산총계"][0] * .05 and (I[0] / I[1] - 1) >= .2: bad(41, "쌓인 재고가 늘었어요", f"재고가 {end} {won(I[1])}에서 {won(I[0])}이 됐어요. 잘 팔려서 미리 만든 것인지, 안 팔려 쌓인 것인지 살펴보세요.")
     S = x["자사주"][0]
     if S and eq and eq > 0 and abs(S) > eq * .005: good(52, "자기 주식을 사들였어요", f"{T2} 자기 주식을 사는 데 {won(S)}을 썼어요.")
-    pick = lambda L: [[h, t] for _, h, t in sorted(L, key=lambda z: -z[0])[:3]]
+    def josa(t):                                              # '달러'는 받침이 없어서 조사가 다름
+        for o, n in (("달러이에요", "달러예요"), ("달러이었", "달러였"), ("달러으로", "달러로"), ("달러이", "달러가"), ("달러은", "달러는"), ("달러을", "달러를")):
+            t = t.replace(o, n) if o != "달러이" else re.sub(r"달러이(?=[ .])", n, t)
+        return t
+    pick = lambda L: [[h, josa(t)] for _, h, t in sorted(L, key=lambda z: -z[0])[:3]]
     return {"why": pick(W), "risk": pick(K), "y": y, "r": r, "fin": fin, "owe": x["빚줄"]}
