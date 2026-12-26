@@ -95,6 +95,26 @@ def breadth() -> dict:
     return d
 
 
+YH = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", ".IXIC": "^IXIC", ".INX": "^GSPC", ".DJI": "^DJI", "NQF": "NQ=F", ".SOX": "^SOX", ".VIX": "^VIX",
+      "USDKRW": "KRW=X", "TNX": "^TNX", "CL": "CL=F", "GC": "GC=F", "BTC": "BTC-KRW"}
+RANGES = {"1mo": "1d", "3mo": "1d", "1y": "1d", "5y": "1wk"}
+
+
+def index_chart(k: str, rng: str) -> dict:
+    """세계 시장 칸을 눌렀을 때의 기간 차트 (야후 종가)"""
+    import requests, datetime as dt
+    if k not in YH or rng not in RANGES:
+        return {"error": "없는 항목"}
+    r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{YH[k]}", params={"range": rng, "interval": RANGES[rng]},
+                     headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+    r.raise_for_status()
+    res = r.json()["chart"]["result"][0]
+    off = res.get("meta", {}).get("gmtoffset") or 0
+    pts = [[dt.datetime.fromtimestamp(t + off, dt.timezone.utc).strftime("%Y-%m-%d"), c]
+           for t, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0].get("close") or []) if c is not None]
+    return {"pts": pts} if len(pts) > 1 else {"error": "차트 자료가 없어요"}
+
+
 def ticker() -> dict:
     M = "https://api.stock.naver.com/marketindex/"
     P = "https://polling.finance.naver.com/api/realtime/"

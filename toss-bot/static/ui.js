@@ -25,9 +25,27 @@
     const x = $("tick").scrollLeft;
     $("tick").innerHTML = d.items.map(i => `<div><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><b class="${cls(i.r)}">${sg(i.r, 2)}</b>${spark(i.s, 38, 16, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("");
     $("tick").scrollLeft = x;
-    $("hm-i").innerHTML = `<h2>세계 시장</h2><div class="ix${window.IXA ? " all" : ""}">${d.items.map(i => `<div><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><i class="${cls(i.r)}">${sg(i.r, 2)}</i>${spark(i.s, 46, 34, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("")}</div><button class="ixm">${window.IXA ? "접기" : "환율·유가·금·비트코인 더 보기"}</button>`;
+    $("hm-i").innerHTML = `<h2>세계 시장</h2><div class="ix${window.IXA ? " all" : ""}">${d.items.map(i => `<div class="tap" role="button" tabindex="0" data-ix="${esc(i.k)}" data-n="${esc(i.n)}" data-d="${i.d}"><span>${esc(i.n)}</span><b>${Number(i.v).toLocaleString("ko-KR", {minimumFractionDigits: i.d, maximumFractionDigits: i.d})}</b><i class="${cls(i.r)}">${sg(i.r, 2)}</i>${spark(i.s, 46, 34, i.r > 0 ? "var(--up)" : i.r < 0 ? "var(--dn)" : "var(--sub)")}</div>`).join("")}</div><button class="ixm">${window.IXA ? "접기" : "환율·유가·금·비트코인 더 보기"}</button>`;
     $("hm-i").querySelector(".ixm").onclick = e => { window.IXA = !window.IXA; $("hm-i").querySelector(".ix").classList.toggle("all", IXA); e.target.textContent = IXA ? "접기" : "환율·유가·금·비트코인 더 보기"; };
   }
+
+  // ── 지수 차트: 세계 시장 칸을 누르면 ──
+  async function idxChart(k, name, dg, r = "3mo") {
+    let el = $("ixc");
+    if (!el) { document.body.insertAdjacentHTML("beforeend", `<div id="ixc" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center"></div>`); el = $("ixc"); el.onclick = e => { if (e.target === el || e.target.closest("[data-x]")) el.remove(); }; }
+    el.dataset.q = k + r;
+    const head = body => `<div class="card" style="width:100%;max-width:640px;margin:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))"><div class="row"><h2>${esc(name)}</h2><button data-x style="border:0;background:var(--line);color:var(--txt);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px">닫기</button></div>${body}<div class="seg">${btns([["1mo", "1개월"], ["3mo", "3개월"], ["1y", "1년"], ["5y", "5년"]], r)}</div></div>`;
+    const show = body => { el.innerHTML = head(body); pick(el.querySelector(".seg"), v => idxChart(k, name, dg, v)); };
+    show(wait);
+    let d; try { d = await get(`api/idxchart?k=${encodeURIComponent(k)}&r=${r}`); } catch (e) { d = {}; }
+    if (el.dataset.q !== k + r || !el.isConnected) return;
+    if (!d.pts) return show(`<div class="empty">${esc(d.error || "차트를 불러오지 못했어요")}</div>`);
+    const a = d.pts.map(p => p[1]), f = v => Number(v).toLocaleString("ko-KR", {minimumFractionDigits: dg, maximumFractionDigits: dg}), ch = (a[a.length - 1] / a[0] - 1) * 100;
+    show(`<div class="big">${f(a[a.length - 1])}</div><div class="${cls(ch)}">${sg(ch, 2)}</div>
+      ${spark(a, 400, 180, ch >= 0 ? "var(--up)" : "var(--dn)").replace("<svg", '<svg style="width:100%;height:180px;margin:12px 0"')}
+      <div class="row small mut"><span>${d.pts[0][0]}</span><span>${d.pts[d.pts.length - 1][0]}</span></div><div class="small mut">최고 ${f(Math.max(...a))} · 최저 ${f(Math.min(...a))} (종가 기준)</div>`);
+  }
+  document.addEventListener("click", e => { const x = e.target.closest("[data-ix]"); if (x) idxChart(x.dataset.ix, x.dataset.n, +x.dataset.d); });
 
   // ── 홈 ──
   const home = $("t-home"), rest = document.createElement("div"), hm = document.createElement("div");
