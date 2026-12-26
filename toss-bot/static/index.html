@@ -29,6 +29,9 @@
 :root[data-theme=light] .kc-tf button.act{box-shadow:0 1px 4px rgba(0,0,0,.12)}
 :root[data-theme=light] #sheet .bd{background:rgba(0,0,0,.35)}
 :root[data-theme=light] .kc-menu{box-shadow:0 8px 24px rgba(0,0,0,.15)}
+/* 안드로이드: 크롬이 일부 글자만 멋대로 키우는 것 막기 · 스크롤을 무겁게 하는 유리 효과 끄기(아이폰은 그대로) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(pointer:coarse){@supports not (-webkit-touch-callout:none){nav,nav::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--card)!important}}}
 header h1,.thbtn,header .badge{white-space:nowrap}@media(max-width:380px){header{flex-wrap:wrap;gap:8px 0}}.thbtn{background:var(--line);border:0;color:var(--sub);border-radius:99px;padding:4px 9px;font-size:13px;margin-right:6px;font-family:inherit}
 
 *{box-sizing:border-box;margin:0;padding:0}
