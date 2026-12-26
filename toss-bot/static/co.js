@@ -66,7 +66,7 @@
     const t = [];
     if (fin) t.push("은행·증권·보험은 고객이 맡긴 돈도 빚으로 잡혀요. 그래서 이 숫자를 제조업처럼 보면 안 돼요.");
     else {
-      if (net != null) t.push(net >= 0 ? `가진 현금으로 이자 내는 빚을 다 갚아도 <b>${money(net, c)}</b>이 남아요.` : yr ? `현금을 다 써도 빚이 <b>${money(-net, c)}</b> 남아요. 지금처럼 벌면 영업이익 ${-net / yr < 1 ? "1년 치보다 적은 돈" : `약 ${(-net / yr).toFixed(1)}년 치`}이에요.` : `현금을 다 써도 빚이 <b>${money(-net, c)}</b> 남고, 지금은 영업이익이 나지 않아요.`);
+      if (net != null) t.push(net >= 0 ? `가진 현금으로 이자 내는 빚을 다 갚아도 <b>${money(net, c)}</b>이 남아요.` : yr ? `현금을 다 써도 빚이 <b>${money(-net, c)}</b> 남아요. 지금처럼 벌면 영업이익 ${-net / yr < 1 ? "1년 치보다 적은 정도" : `약 ${(-net / yr).toFixed(1)}년 치`}예요.` : `현금을 다 써도 빚이 <b>${money(-net, c)}</b> 남고, 지금은 영업이익이 나지 않아요.`);
       if (num(b.dr)) t.push(`내 돈 100원에 남의 돈이 <b>${Math.round(b.dr)}원</b>(부채비율 ${Math.round(b.dr)}%)이에요. ${num(p.dr) ? `같은 업종 ${p.n}개 회사의 가운데 값 ${Math.round(p.dr)}%${b.dr < p.dr * .9 ? "보다 낮아요" : b.dr > p.dr * 1.1 ? "보다 높아요" : "와 비슷해요"}.` : ""} 제조업은 흔히 100% 아래면 안정, 200%를 넘으면 조심하라고 봐요.`);
     }
     return `<h3>현금과 빚, 괜찮을까?${fin ? "" : `<span class="chip ${k}">${L}</span>`}</h3>
@@ -97,7 +97,7 @@
     const q = (() => { if (!a.us) { const f = ((a.finance || {}).quarter) || {}, P = f.periods || [], R = f.rows || {}, A = P.map((p, i) => ({k: p.key, e: p.est, r: (R["매출액"] || [])[i], o: (R["영업이익"] || [])[i]})).filter(x => !x.e && num(x.r));
         const z = A[A.length - 1], b = z && A.find(x => x.k === (+z.k.slice(0, 4) - 1) + z.k.slice(4)); return z && b && b.r > 0 ? {when: `${z.k.slice(0, 4)}년 ${+z.k.slice(4) / 3}분기`, rev: z.r, op: z.o, rev0: b.r, op0: b.o} : null; } return M.q; })();
     const g = q && q.rev0 > 0 ? (q.rev / q.rev0 - 1) * 100 : null;
-    if (!S.length && !M.rev && !cust.length && !dev.length) { E.innerHTML = ""; return; }
+    if (!S.length && !M.rev && !cust.length && !dev.length && !AU.y && !N.why) { E.innerHTML = ""; return; }
     const one = N.one || (S.length ? S.length === 1 ? `${S[0].name.replace(/ ?(사업)?부문$/, "")} 한 가지 사업에 집중하는 회사예요.` : S.reduce((s, x) => s + x.pct, 0) > 103 ? `가장 큰 사업은 ${S[0].name} 쪽이에요.` : `${S[0].name}에서 매출의 ${P1(S[0].pct)}\u2060가 나와요.` : "");
     const blank = t => `<div class="none">${t}</div>`;
     const over = S.reduce((s, x) => s + x.pct, 0) > 103;
@@ -106,7 +106,7 @@
       ${S.length ? `<div class="leg" style="margin-top:10px">${S.map((x, i) => `<div><i style="background:${C(i)}"></i><span>${esc(x.name)}${x.what ? `<small>${esc(x.what)}</small>` : ""}</span><b>${P1(x.pct)}${x.amt ? `<small>${money(x.amt, N.seg && a.us ? "USD" : "KRW")}</small>` : ""}</b></div>`).join("")}</div>${over ? `<div class="when" style="margin-top:6px">사업부끼리 사고판 금액이 들어 있어 합이 100%를 넘어요.</div>` : ""}` : blank((F.geo || []).length ? "보고서에 사업별 매출은 없고 나라별 매출만 있어요." : "사업별 매출을 공시에서 읽지 못해 비워 뒀어요.")}
       ${M.rev ? `<p>${M.op >= 0 ? `100원어치 팔면 <b>${(M.op / M.rev * 100).toFixed(1).replace(/\.0$/, "")}원</b>이 영업이익으로 남아요.${(M.bal || {}).peer && num(M.bal.peer.opm) && !(M.bal.peer.dr > 400) ? ` 같은 업종의 가운데 값은 ${M.bal.peer.opm}원이에요(2025년 기준).` : ""}` : `지금은 100원어치 팔면 <b>${Math.abs(M.op / M.rev * 100).toFixed(1)}원</b>을 손해 보고 있어요.`}${g != null ? ` ${esc(q.when)}에는 1년 전보다 매출 <b class="${cls(g)}">${g > 0 ? "+" : ""}${g.toFixed(0)}%</b>${num(q.op) && q.op0 > 0 && q.op > 0 ? `, 영업이익 <b class="${cls(q.op - q.op0)}">${q.op > q.op0 ? "+" : ""}${((q.op / q.op0 - 1) * 100).toFixed(0)}%</b>` : ""}예요.` : ""}</p>` : ""}
       ${balance(M, a)}
-      ${N.why ? `<div class="two"><div><h3>주목할 점</h3>${list(N.why)}</div><div><h3>조심할 점</h3>${list(N.risk)}</div></div>` : (AU.why || []).length + (AU.risk || []).length ? `<div class="two"><div><h3>주목할 점</h3>${AU.why.length ? list(AU.why) : blank("숫자로는 뚜렷하게 좋아진 점이 없어요.")}</div><div><h3>조심할 점</h3>${AU.risk.length ? list(AU.risk) : blank("숫자로는 뚜렷하게 나빠진 점이 없어요.")}</div></div>` : ""}
+      ${N.why ? `<div class="two"><div><h3>주목할 점</h3>${list(N.why)}</div><div><h3>조심할 점</h3>${list(N.risk)}</div></div>` : AU.y ? `<div class="two"><div><h3>주목할 점</h3>${AU.why.length ? list(AU.why) : blank("숫자로는 뚜렷하게 좋아진 점이 없어요.")}</div><div><h3>조심할 점</h3>${AU.risk.length ? list(AU.risk) : blank("숫자로는 뚜렷하게 나빠진 점이 없어요.")}</div></div>` : ""}
       <div class="two"><div><h3>지금 개발하고 있는 것</h3>${dev.length ? list(dev) : blank("확인된 내용이 없어 비워 뒀어요.")}</div><div><h3>누구에게 파나</h3>${cust.length ? list(cust) : blank("보고서에 고객 이름이 없어 비워 뒀어요.")}</div></div>
       ${sh.length ? `<h3>시장에서 차지하는 자리</h3><div class="leg">${sh.map(x => `<div><i></i><span>${esc(x.name)}<small>${esc(x.pwhen)} ${x.prev}%</small></span><b>${x.now}%<small>${x.now > x.prev ? "▲" : x.now < x.prev ? "▼" : ""} ${esc(x.when)}</small></b></div>`).join("")}</div>` : ""}
       <div class="src">${F.rep ? `출처: ${link(dart, F.rep + " (DART)")}. ${N.why ? "" : "주목할 점과 조심할 점은 보고서 숫자를 1년 전과 견줘 계산했고, 나머지는 보고서 글을 자동으로 읽은 것이라 빠진 내용이 있을 수 있어요."}` : M.src ? `손익·현금·빚 출처: ${esc(M.src)}.` : ""}${N.asof ? ` 직접 확인해 쓴 날 ${esc(N.asof)}.` : ""} 사라는 뜻이 아니라 회사를 이해하기 위한 정보예요.</div></div>`;

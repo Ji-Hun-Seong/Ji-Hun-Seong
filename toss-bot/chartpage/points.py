@@ -9,7 +9,9 @@ import dart_fin as D
 OPS = (["dart_OperatingIncomeLoss"], D.KEY["영업이익"][1], "IS")
 ASSOC = (["ifrs-full_ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod"], ["관계기업손익에대한지분", "지분법손익", "지분법이익", "관계기업투자손익"], "IS")
 BUY = (["ifrs-full_PaymentsToAcquireOrRedeemEntitysShares"], ["자기주식의취득", "자기주식취득", "자기주식의취득으로인한현금의유출"], "CF")
-FIN = re.compile(r"예수부채|보험계약|책임준비금|투자자예수|고객예수|차입부채|발행사채.*콜|대출채권")
+FIN = re.compile(r"예수부채|보험계약부채|책임준비금|투자자예수|고객예수|예수금부채|투자계약부채")            # 고객이 맡긴 돈이 빚의 30%를 넘으면 금융회사로 봄
+CARD = re.compile(r"카드자산|카드채권|신용카드|할부금융자산")
+OWE = re.compile(r"차입금|차입부채|사채|단기차입|장기차입")
 
 
 def latest(corp):
@@ -30,10 +32,14 @@ def won(v):
     return f"{v:,.0f}억원" if v >= 1 else "1억원 미만"
 
 
+def times(a, b):
+    return f"{a / b:,.0f}" if a / b >= 10 else f"{a / b:.1f}"
+
+
 def grew(a, b):
     """1년 전 b → 올해 a. b > 0 일 때만"""
     p = (a / b - 1) * 100
-    return f"{a / b:.1f}배가 됐어요" if p >= 200 else f"{abs(p):.1f}% {'늘었어요' if p > 0 else '줄었어요'}"
+    return f"{times(a, b)}배가 됐어요" if p >= 200 else f"{abs(p):.1f}% {'늘었어요' if p > 0 else '줄었어요'}"
 
 
 def numbers(items, reprt):
@@ -51,7 +57,15 @@ def numbers(items, reprt):
     x["예금"] = (G((*D.SHORT_DEP, "BS")), None) if len(D.SHORT_DEP) == 2 else (G(D.SHORT_DEP), None)
     x["영업CF"] = (G(D.KEY["영업CF"]), G(D.KEY["영업CF"], "frmtrm_amount"))
     x["자사주"] = (G(BUY), None)
-    x["금융"] = x["매출액"][0] is None or any(D._sj(i) == "BS" and FIN.search(D._nm(i.get("account_nm"))) for i in items)
+    if x["매출액"][0] and x["영업이익"][0] and x["영업이익"][0] > x["매출액"][0]:      # 지주회사처럼 다른 수익 줄을 매출로 잘못 짚은 것 → 매출은 쓰지 않음
+        x["매출액"] = x["매출액Q"] = (None, None)
+    bs = [(D._nm(i.get("account_nm")), i.get("account_id"), D._amt(i, reprt)) for i in items if D._sj(i) == "BS"]
+    held = sum(v or 0 for n, _, v in bs if FIN.search(n)) / 1e8
+    x["금융"] = held > (x["부채총계"][0] or 0) * .3 or any(CARD.search(n) for n, _, _ in bs) or x["영업이익"][0] is None
+    miss = [(n, round((v or 0) / 1e8)) for n, a, v in bs if v and OWE.search(n) and a not in D.DEBT[0] and n not in D.DEBT[1] and "리스" not in n]
+    x["못읽은빚"] = [m for m in miss if m[1] >= 1]
+    if sum(m[1] for m in x["못읽은빚"]) > (x["빚"][0] or 0) * .1:                # 다른 이름으로 적은 빚이 더 있으면 빚 이야기는 하지 않음
+        x["빚"] = (None, None)
     return x
 
 
@@ -78,7 +92,7 @@ def points(corp) -> dict:
         elif O[1] < 0:
             good(100, "본업이 흑자로 돌아섰어요", f"{T2} 영업이익이 {won(O[0])}이에요. 1년 전에는 {won(O[1])} 손실이었어요.")
         elif og is not None and og >= 5:
-            good(60 + min(og, 100) * .3, "영업이익이 늘었어요", f"{T2} 영업이익은 {won(O[0])}으로 1년 전보다 {grew(*O)}.".replace("보다 " + f"{O[0] / O[1]:.1f}배", "의 " + f"{O[0] / O[1]:.1f}배") + rt)
+            good(60 + min(og, 100) * .3, "영업이익이 늘었어요", f"{T2} 영업이익은 {won(O[0])}으로 1년 전보다 {grew(*O)}.".replace("보다 " + times(*O) + "배", "의 " + times(*O) + "배") + rt)
         elif og is not None and og <= -5:
             bad(60 + min(-og, 100) * .3, "영업이익이 줄었어요", f"{T2} 영업이익은 {won(O[0])}으로 1년 전보다 {grew(*O)}." + rt)
     if not fin and ok(O) and ok(R) and R[0] > 0 and R[1] > 0 and O[0] > 0 and O[1] > 0:
@@ -91,11 +105,11 @@ def points(corp) -> dict:
         g = pct(Oq)
         if Oq[0] < 0 and O[0] is not None and O[0] >= 0: bad(80, f"{Q}에는 본업에서 손해를 봤어요", f"{Q} 영업손실이 {won(Oq[0])}이에요." + (f" 1년 전에는 {won(Oq[1])} 이익이었어요." if Oq[1] > 0 else ""))
         elif g is not None and Oq[0] > 0 and g <= -10 and (og is None or og > -5): bad(58, f"{Q}에는 영업이익이 줄었어요", f"{Q} 영업이익은 {won(Oq[0])}으로 1년 전보다 {grew(*Oq)}.")
-        elif g is not None and Oq[0] > 0 and g >= 10 and og is not None and og < 5: good(58, f"{Q}에는 나아졌어요", f"{Q} 영업이익은 {won(Oq[0])}으로 1년 전보다 " + (f"{Oq[0] / Oq[1]:.1f}배예요." if g >= 200 else grew(*Oq) + "."))
+        elif g is not None and Oq[0] > 0 and g >= 10 and og is not None and og < 5: good(58, f"{Q}에는 나아졌어요", f"{Q} 영업이익은 {won(Oq[0])}으로 1년 전보다 " + (f"{times(*Oq)}배예요." if g >= 200 else grew(*Oq) + "."))
         elif Oq[0] > 0 and Oq[1] < 0 and O[0] is not None and O[0] < 0: good(70, f"{Q}에는 본업이 흑자였어요", f"{Q} 영업이익이 {won(Oq[0])}이에요. 1년 전에는 {won(Oq[1])} 손실이었어요.")
     # ── 매출 ──
     if rg is not None:
-        if rg >= 10 and not (og is not None and og >= 5): good(48 + min(rg, 50) * .2, "매출이 늘었어요", f"{T2} 매출은 {won(R[0])}으로 1년 전보다 " + (f"{R[0] / R[1]:.1f}배예요." if rg >= 200 else grew(*R) + "."))
+        if rg >= 10 and not (og is not None and og >= 5): good(48 + min(rg, 50) * .2, "매출이 늘었어요", f"{T2} 매출은 {won(R[0])}으로 1년 전보다 " + (f"{times(*R)}배예요." if rg >= 200 else grew(*R) + "."))
         elif rg <= -5 and not (og is not None and og <= -5): bad(48 + min(-rg, 50) * .2, "매출이 줄었어요", f"{T2} 매출은 {won(R[0])}으로 1년 전보다 {grew(*R)}.")
     # ── 순이익 ──
     if ok(N):
@@ -121,7 +135,7 @@ def points(corp) -> dict:
             if d / B[1] >= .15 and d > eq * .04: bad(50 + min(d / eq * 50, 15), "빌린 돈이 늘었어요", f"빌린 돈과 회사채가 {end} {won(B[1])}에서 {won(B[0])}이 됐어요.")
             elif d / B[1] <= -.15 and -d > eq * .03: good(47, "빌린 돈을 줄였어요", f"빌린 돈과 회사채가 {end} {won(B[1])}에서 {won(B[0])}이 됐어요.")
         cash = (x["현금성자산"][0] or 0) + (x["예금"][0] or 0)
-        if B[0] is not None and x["현금성자산"][0] is not None and cash - B[0] > eq * .1: good(43, "빚보다 현금이 많아요", f"현금과 단기 예금이 {won(cash)}, 빌린 돈과 회사채가 {won(B[0])}이에요.")
+        if B[0] is not None and B[0] >= 1 and x["현금성자산"][0] is not None and cash - B[0] > eq * .1: good(43, "빚보다 현금이 많아요", f"현금과 단기 예금이 {won(cash)}, 빌린 돈과 회사채가 {won(B[0])}이에요.")
         L = x["부채총계"][0]
         if L is not None:
             if eq < 0: bad(98, "빚이 재산보다 많아요", f"자본이 마이너스 {won(eq)}이에요(완전자본잠식).")
@@ -133,4 +147,4 @@ def points(corp) -> dict:
     S = x["자사주"][0]
     if S and eq and eq > 0 and abs(S) > eq * .005: good(52, "자기 주식을 사들였어요", f"{T2} 자기 주식을 사는 데 {won(S)}을 썼어요.")
     pick = lambda L: [[h, t] for _, h, t in sorted(L, key=lambda z: -z[0])[:3]]
-    return {"why": pick(W), "risk": pick(K), "y": y, "r": r, "fin": fin}
+    return {"why": pick(W), "risk": pick(K), "y": y, "r": r, "fin": fin, "miss": x["못읽은빚"][:6]}

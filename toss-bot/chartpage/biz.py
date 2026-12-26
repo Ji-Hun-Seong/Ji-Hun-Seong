@@ -431,6 +431,41 @@ def tidy(d: dict, name: str = "") -> dict:
     d["dev"] = dv
     return d
 
+NOTCO = re.compile(r"경우|거래처|거래선|통한|바탕|포함한|부문|구축|중간매입|소비자|분양계약|도급|계열사$|관계사$|종속회사|업체|제조업|제조사|\s산업$|의약품도매|종합병원|병의원|^의원$|적십자|유통사|벤더$|대리점|^백화점$|^면세점$|없음|익명|"
+                   r"^주택용|^업무용|^공공용|^냉수|열병합|신재생|구역전기|인버터|^타이어$|^신발$|시장이$|건설사|레미콘사|^관수$|유지 ?보수|거의 모든|장비|기기$|부품|소속선사|수용가|보험회사|신축 아파트|최대 유통점|두고$|^\(?주\d?\)?$|^(?:INC|Inc|LLC|LTD|Ltd|CO)\.?$|^U$")
+SEGOK = {"103140", "111770", "267250", "241560", "012330", "010130", "011200", "006280"}      # 금액 단위를 못 읽어 합을 못 맞춰 보지만, 보고서 비중 표를 눈으로 확인한 회사
+
+
+def sure(f: dict, code: str, name: str, rev) -> dict:
+    """확인되지 않는 것은 비움 — 사업별 매출은 합이 전체 매출과 맞을 때만, 매출처는 회사 이름일 때만"""
+    f = dict(f); sg = f.get("seg") or []
+    if sg:
+        amt = sum(x.get("amt") or 0 for x in sg)
+        if rev: good = code in SEGOK or bool(amt) and .9 <= amt / rev <= 1.36
+        else: good = bool(re.search(r"화재|해상|생명|손해|보험", name)) and "지주" not in name
+        if not good or any(re.search(r"인식$|신탁$|투자주식|당기손익", _K(x["name"])) for x in sg): f["seg"] = []
+    cu = f.get("cust")
+    if cu:
+        cu, N = dict(cu), []
+        for n in cu.get("names") or []:
+            n = re.sub(r"^(?:그리고|및)\s+|\s+\d+$|\(\d[\d.]*%?\)?.*$|\s*\d+%.*$", "", n).strip(" ·,")
+            n = re.sub(r"(?<=[가-힣]{3})이$", "", n) if n.endswith("화학이") else n
+            if len(n) > 1 and not NOTCO.search(n) and n not in N:
+                N.append(n)
+        cu["names"] = N; cu["orders"] = [o for o in cu.get("orders") or [] if not NOTCO.search(o["who"])]
+        f["cust"] = cu
+    D, sub = [], {_K(x.get("field")) for x in f.get("dev") or [] if x.get("field")}
+    for x in f.get("dev") or []:
+        a, t = x.get("field") or "", x.get("text") or ""
+        if re.search(r"인력현황|완료 ?여부|기술명$|개발 ?완료 ?및|추가 개발$|지속적 개발|양산 적용 중|사옥|G-TOWN|임원 및 직원|기술지원$", t) or _K(t) in sub:
+            continue
+        if re.search(r"분기$|^제\d+기|^구분$|연구과제$|기술명$|^주\)|^\d[.)]|연구분야|기관$|^정부과제$|^신기술/|^상품화$|^신제품 개발$|^제품개발$|^기기개발$|" + re.escape(name) + "$", a):
+            a = ""
+        D.append({"field": a, "text": re.sub(r"^\d\)\s*", "", t)})
+    f["dev"] = D[:5]
+    return f
+
+
 def kr_facts(code: str, corp: str, total=None) -> dict:
     """원문에서 뽑은 것. 하루 한 번만 새 보고서가 있는지 보고, 새 보고서일 때만 다시 읽음"""
     f = os.path.join(DIR, code + ".json")
@@ -473,7 +508,8 @@ def kr_money(fin: dict, q: dict, ind="") -> dict:
     g = lambda k: ((K.get(k) or [None])[0])
     if not L or not g("매출액"):
         return {}
-    out = {"when": L[0], "cur": "KRW", "rev": g("매출액"), "gross": g("매출총이익"), "op": g("영업이익"), "net": g("당기순이익"), "src": "DART " + (fin.get("fs_note") or "")}
+    odd = (g("영업이익") or 0) > g("매출액")                                     # 영업이익이 매출보다 크면(지주회사) 매출 줄을 잘못 짚은 것 → 비움
+    out = {"when": L[0], "cur": "KRW", "rev": None if odd else g("매출액"), "gross": None if odd else g("매출총이익"), "op": g("영업이익"), "net": g("당기순이익"), "src": "DART " + (fin.get("fs_note") or "")}
     nc, bd = g("순현금"), g("차입금")
     out["bal"] = {"cash": nc + (bd or 0) if nc is not None else g("현금성자산"), "debt": bd, "dr": g("부채비율"), "cr": g("유동비율"), "fcf": g("FCF"), "peer": _peers(ind)}
     P, R = (q or {}).get("periods") or [], (q or {}).get("rows") or {}
