@@ -55,15 +55,13 @@
       <div class="card"><h2>주식 마스터 과정</h2><p class="s2" style="margin:0 0 12px">아래 ${L.length}쪽은 입문·실전 요약이에요. 긴 글은 바로 밑 본과정에 있고, 용어 사전은 여기예요.</p>
         <a class="lp" style="text-decoration:none" href="masterroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">마스터로드 ›</b><span>주식·매매를 처음부터 끝까지 — 용어 사전과 심화 글</span></a>
         <a class="lp" style="text-decoration:none" href="fundroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">펀드 백과 ›</b><span>펀드·채권·회계까지 — 용어 사전과 심화 글</span></a></div>
-      <div class="card lqz" id="l-drill"></div>
       <div class="card" id="l-deep"></div>
       <div class="card"><h2>배우는 순서 <span class="tiny mut">${RD.size} / ${L.length}쪽</span></h2><div class="lch">${CH.map(c => { const P = L.filter(x => x.c === c[0]), d = P.filter(x => RD.has(x.id)).length; return `<button data-ch="${c[0]}">${ring(d / P.length)}<span><b>${esc(c[1])}</b><span>${esc(c[2])} · ${P.length}쪽</span></span></button>`; }).join("")}</div></div>
-      <div class="card" id="l-sim"></div><div class="card lqz" id="l-qz"></div></div>`;
-    $("l-q").oninput = e => { q = e.target.value; find(); }; deepCourse(); drill(); sim(); quiz(); if (q) find();
+      <div class="card" id="l-sim"></div></div>`;
+    $("l-q").oninput = e => { q = e.target.value; find(); }; deepCourse(); sim(); if (q) find();
   }
   // ── 본과정: 마스터로드·펀드 백과의 심화 글을 분야별 과정으로 (눌러야 글 목록을 만듦) ──
   let DC = null;
-  const drill = () => (window.DRILL ? Promise.resolve() : js("qbank.js?v=1").then(() => js("drill.js?v=2"))).then(() => { const b = $("l-drill"); if (b) DRILL.mount(b); }).catch(() => {});
   async function deepCourse() {
     try {
       DC = DC || await Promise.all(["masterroad", "fundroad"].map(async a => { const r = await fetch(a + "/deep/index.json"); if (!r.ok) throw 0; return [a, (await r.json()).topics]; }));
@@ -125,15 +123,6 @@
       $("ls-3").innerHTML = t("손익계산서", [["매출", man(rev)], ["매출원가", "−" + man(cg)], ["판관비", "−" + man(S.f + dep)], ["영업이익", man(op)], ["이자·세금", "−" + man(it + tx)], ["순이익", man(net)]], "is") + t("재무상태표", [["현금", man(cash)], ["매출채권·재고", man(rec + inv)], ["설비", man(40)], ["빚", man(S.d)], ["자본", man(eq)], ["자산 = 빚 + 자본", man(ast)]], "bs") + t("현금흐름표", [["영업으로", man(ocf)], ["설비 투자", "−50만"], ["출자 + 차입", "+" + man(100 + S.d)], ["ROE", roe == null ? "계산 안 됨" : roe.toFixed(0) + "%"], ["PBR", eq > 0 ? (S.v / eq).toFixed(1) + "배" : "계산 안 됨"], ["남은 현금", man(cash)]], "cf");
     };
     $("l-sim").oninput = e => { if (e.target.dataset.k) { S[e.target.dataset.k] = +e.target.value; run(); } }; run();
-  }
-  // ── 퀴즈 ──
-  let qs = [0, 0];
-  function quiz() {
-    const x = L[Math.floor(Math.random() * L.length)], O = [x, ...L.filter(y => y !== x && y.c === x.c).sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
-    let s = x.o; x.k.split(/[·과와(),\s]+/).filter(w => w.length > 1).forEach(w => { s = s.split(w).join("◯◯"); });
-    $("l-qz").innerHTML = `<h2>무엇일까요? <span class="tiny mut">${qs[1] ? `${qs[1]}문제 중 ${qs[0]}개 맞힘` : ""}</span></h2><p style="font-size:16px;line-height:1.7;margin:0 0 6px">${esc(s)}</p>${O.map(o => `<button data-o="${o.id}">${esc(o.k)}</button>`).join("")}<div id="l-qa"></div>`;
-    $("l-qz").onclick = e => { const b = e.target.closest("[data-o]"); if (!b || $("l-qa").innerHTML) return; qs[1]++; const ok = b.dataset.o === x.id; if (ok) qs[0]++;
-      $("l-qz").querySelectorAll("[data-o]").forEach(y => y.classList.add(y.dataset.o === x.id ? "ok" : "no")); $("l-qa").innerHTML = `<p style="font-size:15px;line-height:1.7;margin:14px 0"><b>${ok ? "맞았습니다." : `답은 ‘${esc(x.k)}’입니다.`}</b> ${esc(x.l)}</p><div class="lk2"><button data-p="${x.id}">이 글 읽기</button><button id="l-qn">다음 문제</button></div>`; $("l-qn").onclick = ev => { ev.stopPropagation(); quiz(); }; };
   }
   sec.addEventListener("click", e => { const p = e.target.closest("[data-p]"), c = e.target.closest("[data-ch]"); if (p) { page(p.dataset.p); history.pushState({lemon: p.dataset.p}, ""); } else if (c) { chap(c.dataset.ch); history.pushState({lemon: "ch:" + c.dataset.ch}, ""); } else if (e.target.closest("[data-home]")) { main(); scrollTo(0, 0); } });
   addEventListener("popstate", e => { if (!sec.classList.contains("act") || !L.length) return; const s = e.state && e.state.lemon; if (!s) { main(); scrollTo(0, 0); } else if (s.startsWith("ch:")) chap(s.slice(3)); else page(s); });
