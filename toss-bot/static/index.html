@@ -11,8 +11,9 @@
 <link rel="manifest" href="manifest.json?v=4">
 <link rel="apple-touch-icon" href="icon-180.png?v=4">
 <title>Invest Atlas</title>
+<script src="dlg.js?v=1"></script>
 <script src="kchart.js?v=20261105c"></script>
-<script src="board.js?v=20261224zu"></script>
+<script src="board.js?v=20261226c"></script>
 <script src="icons.js?v=20261112b" defer></script>
 <script defer src="chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
 <style>
@@ -330,7 +331,7 @@ body.guest nav button[data-t="mkt"],body.guest nav button[data-t="am"],body.gues
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=20261225a">
+<link rel="stylesheet" href="ui.css?v=20261226c">
 </head>
 <body class="guest">
 <header><h1>Invest Atlas</h1><span><button class="thbtn" id="mktBtn" title="한국·미국 바꾸기" style="display:none">🇰🇷 한국</button><button class="thbtn" id="thBtn" title="화면 테마">🌓 자동</button><span id="mode" class="badge">…</span></span></header>
@@ -578,18 +579,18 @@ function render(d) {
   $("k-pos").querySelectorAll("[data-sell]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     const p = k.positions.find(x => x.code === b.dataset.sell);
-    if (!confirm(`${p.name} ${p.qty}주를 지금 팔까요? 현재가 ${won(p.last)} 근처의 지금 값에 지정가로 팔고, 10초 안에 안 팔린 수량은 취소해요.${d.mode === "live" ? " 실제 주문이에요." : " (가상)"}`)) return;
+    if (!await ask(`${p.name} ${p.qty}주를 지금 팔까요? 현재가 ${won(p.last)} 근처의 지금 값에 지정가로 팔고, 10초 안에 안 팔린 수량은 취소해요.${d.mode === "live" ? " 실제 주문이에요." : " (가상)"}`, {ok: "팔기"})) return;
     b.disabled = true;
     const r = await (await fetch("api/sell", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: p.code, book: d.virtual ? "paper" : "main"})})).json();
-    alert(r.ok ? r.msg : r.error || "팔지 못했어요");
+    await say(r.ok ? r.msg : r.error || "팔지 못했어요");
     load();
   });
   $("h-todo").innerHTML = todo.length ? todo.map(t => `<div class="item small">${t}</div>`).join("") : `<div class="empty">예정된 주문 없음</div>`;
   document.querySelectorAll("#k-pos [data-ext], #h-todo [data-ext]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
-    if (!confirm("이 종목을 5거래일 더 들고 갈까요? 한 번만 할 수 있고, 손절 규칙은 그대로예요.")) return;
+    if (!await ask("이 종목을 5거래일 더 들고 갈까요? 한 번만 할 수 있고, 손절 규칙은 그대로예요.", {ok: "5일 연장"})) return;
     const r = await (await fetch("api/extend", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({code: b.dataset.ext, book: d.virtual ? "paper" : "main"})})).json();
-    if (!r.ok) alert(r.error || "연장하지 못했어요");
+    if (!r.ok) await say(r.error || "연장하지 못했어요");
     load();
   });
   $("k-pend").innerHTML = k.pending.length ? k.pending.map(p => `<div class="item small tap" data-stock="${esc(p.code)}"><b>${esc(p.name)}</b> ${p.qty}주
@@ -774,9 +775,9 @@ async function load() {
 $("stopBtn").onclick = async () => {
   if (!D) return;
   const on = !D.stopped;
-  if (!confirm(on ? "긴급 정지를 켤까요? 새 주문이 모두 멈춥니다." : "정지를 해제하고 다시 매매할까요?")) return;
+  if (!await ask(on ? "긴급 정지를 켤까요? 새 주문이 모두 멈춥니다." : "정지를 해제하고 다시 매매할까요?", {ok: on ? "정지 켜기" : "매매 재개", tone: on ? "red" : ""})) return;
   const r = await fetch("api/stop", {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify({on})});
-  if (!r.ok) alert("긴급 정지를 바꾸지 못했어요. 화면을 새로고침한 뒤 다시 눌러 주세요.");
+  if (!r.ok) say("긴급 정지를 바꾸지 못했어요. 화면을 새로고침한 뒤 다시 눌러 주세요.");
   load();
 };
 
@@ -793,7 +794,7 @@ function cDrawRecent() {
     + (r.length ? `<button class="rclr">전체 삭제</button>` : "");
   $("c-recent").querySelectorAll(".rgo").forEach(b => b.onclick = () => { const x = cRecent()[b.dataset.i]; cGo(x.q, {us: x.us}); });
   $("c-recent").querySelectorAll(".rdel").forEach(b => b.onclick = () => cPut(cRecent().filter((_, i) => i !== +b.dataset.i)));
-  const clr = $("c-recent").querySelector(".rclr"); if (clr) clr.onclick = () => { if (confirm("최근 검색 기록을 모두 지울까요?")) cPut([]); };
+  const clr = $("c-recent").querySelector(".rclr"); if (clr) clr.onclick = async () => { if (await ask("최근 검색 기록을 모두 지울까요?", {ok: "모두 지우기", tone: "red"})) cPut([]); };
 }
 cq.addEventListener("input", () => {
   clearTimeout(cTimer); cItems = []; const v = cq.value.trim(), sq = ++cSeq;
@@ -1726,7 +1727,7 @@ function scrShell() {
   document.querySelectorAll("#scr-mkt button").forEach(b => b.onclick = () => { SCR.m = b.dataset.m; SCR.n = 50; scrSave(); document.querySelectorAll("#scr-mkt button").forEach(x => x.classList.toggle("act", x === b)); scrLoad(); });
   $("scr-r5").onchange = e => { SCR.r5 = e.target.checked; scrChanged(); };
   $("scr-add").onclick = () => { const k = (SCR_M.find(x => !SCR.c.some(c => c[0] === x[0])) || SCR_M[0])[0]; SCR.c.push([k, "lt", ""]); scrChanged(true); };
-  $("scr-keep").onclick = () => { const n = (prompt("이 조건의 이름", "내 필터") || "").trim(); if (!n) return; SCR.saved = SCR.saved.filter(x => x[0] !== n).concat([[n, JSON.parse(JSON.stringify(SCR.c))]]); scrSave(); scrPresets(); };
+  $("scr-keep").onclick = async () => { const n = (await askText("이 조건의 이름", "내 필터", {ok: "저장"}) || "").trim(); if (!n) return; SCR.saved = SCR.saved.filter(x => x[0] !== n).concat([[n, JSON.parse(JSON.stringify(SCR.c))]]); scrSave(); scrPresets(); };
   scrPresets(); scrConds();
 }
 function scrPresets() {
@@ -2594,7 +2595,7 @@ function tvRight() {
     el.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { const p = +$("tv-epx").value || 0, t = us ? 0.01 : obTick(p); $("tv-epx").value = us ? (p + t * +b.dataset.ed).toFixed(2) : Math.round(p / t) * t + t * +b.dataset.ed; });
     el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => { $("tv-eqty").value = Math.max(1, (+$("tv-eqty").value || 0) + +b.dataset.eq); });
     el.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => tvPost("api/order/modify", {order_id: b.dataset.mod, price: +$("tv-epx").value, qty: $("tv-eqty") ? +$("tv-eqty").value : null}, "정정"));
-    el.querySelectorAll("[data-cx]").forEach(b => b.onclick = () => { if (confirm("이 주문을 취소할까요?")) tvPost("api/order/cancel", {order_id: b.dataset.cx}, "취소"); });
+    el.querySelectorAll("[data-cx]").forEach(b => b.onclick = async () => { if (await ask("이 주문을 취소할까요?", {ok: "주문 취소", cancel: "닫기"})) tvPost("api/order/cancel", {order_id: b.dataset.cx}, "취소"); });
     return;
   }
   if (TV.tab === "BUY") TV.type = "LIMIT";                  // 시장가 매수는 쓰지 않음
@@ -2690,7 +2691,7 @@ function tvConfirm() {
 async function tvPost(url, body, what) {
   try { const r = await (await fetch(url, {method: "POST", headers: {"Content-Type": "application/json", "X-Toss-Dash": "1"}, body: JSON.stringify(body)})).json();
     if (!r.ok) throw new Error(r.error || "실패"); TV.edit = null; if ($("tv-er")) $("tv-er").innerHTML = `<span class="ok">✅ ${what} 접수</span>`;
-  } catch (e) { if ($("tv-er")) $("tv-er").innerHTML = `<span class="up">❌ ${what} 실패: ${esc(e.message)}</span>`; else alert(e.message); }
+  } catch (e) { if ($("tv-er")) $("tv-er").innerHTML = `<span class="up">❌ ${what} 실패: ${esc(e.message)}</span>`; else say(e.message); }
   setTimeout(tvInfo, 500);
 }
 // 체결내역
@@ -2728,7 +2729,7 @@ async function tvReserve() {
         <div class="small">${fmtN(x.qty, x.code && !/^\d+$/.test(x.code) ? 4 : 0)}주 · ${x.order_type === "MARKET" ? "시장가" : "지정가"}</div>
         ${x.legs.map(l => `<div class="tiny mut">${esc(l.type)} · 감시가 ${l.trigger ?? "-"}${l.price ? " → 주문가 " + l.price : ""}${l.rate != null ? " · 목표 수익률 " + l.rate + "%" : ""} (${esc(l.status || "")})</div>`).join("")}
         <div class="btnrow"><a data-rc="${esc(x.id)}">예약 취소</a></div></div>`).join("") || `<div class="empty small">진행 중인 예약 주문 없음</div>`;
-    $("tv-rl").querySelectorAll("[data-rc]").forEach(b => b.onclick = async () => { if (!confirm("이 예약 주문을 취소할까요?")) return;
+    $("tv-rl").querySelectorAll("[data-rc]").forEach(b => b.onclick = async () => { if (!await ask("이 예약 주문을 취소할까요?", {ok: "예약 취소", cancel: "닫기"})) return;
       await tvPost("api/reserve/cancel", {id: b.dataset.rc}, "예약 취소"); tvReserve(); });
   } catch (e) { $("tv-rl").innerHTML = `<div class="empty small">불러오기 실패: ${esc(e.message)}</div>`; }
 }
@@ -2889,12 +2890,12 @@ document.addEventListener("click", e => {
 <script src="sig.js?v=20261224zu"></script>
 <script src="am.js?v=20261224zz"></script>
 <script src="cmp.js?v=20261224zu"></script>
-<script src="scr.js?v=20261224zz"></script>
+<script src="scr.js?v=20261226c"></script>
 <script src="flow.js?v=20261224zx"></script>
 <script src="cal.js?v=20261224zu"></script>
 <script src="home.js?v=20261224zu"></script>
 <script src="brief.js?v=20261224zu"></script>
-<script src="watch.js?v=20261224zu"></script>
+<script src="watch.js?v=20261226c"></script>
 <script src="map.js?v=20261224zu"></script>
 <script src="close.js?v=20261224zu"></script>
 <script src="acct.js?v=20261224zz"></script>

@@ -60,11 +60,11 @@
     const nl = box.querySelector(".scl"), ab = nl.querySelector(".act"); nl.scrollLeft = sx; if (ab && nl.scrollWidth > nl.clientWidth && (ab.offsetLeft - nl.offsetLeft < nl.scrollLeft || ab.offsetLeft - nl.offsetLeft + ab.offsetWidth > nl.scrollLeft + nl.clientWidth)) nl.scrollLeft = ab.offsetLeft - nl.offsetLeft - 18;
   }
   async function load() { if (busy || D0 && !D0.error) return; busy = true; try { D0 = await get("api/screen"); } catch (e) { D0 = {error: 1}; } busy = false; draw(); }
-  box.onclick = e => {
+  box.onclick = async e => {
     const q = s => e.target.closest(s), p = q("[data-p]"), x = q("[data-x]"), o = q("[data-o]"), c = q("[data-code]");
     if (p) pick(p.dataset.p); else if (x) { F.splice(+x.dataset.x, 1); touched = true; draw(); } else if (o) { const k = o.dataset.o; if (k !== "n") { sort = sort === "-" + k ? k : "-" + k; draw(); } } else if (c) openStock(c.dataset.code);
     else if (q("[data-more]")) { more = 1; draw(); } else if (q("[data-back]")) pick(id); else if (q("[data-del]")) { delete mine[id]; keep(); pick("valuehi"); }
-    else if (q("[data-save]")) { const n = (prompt("조건 이름을 적어 주세요", "내 조건 " + (Object.keys(mine).length + 1)) || "").trim().slice(0, 24); if (n) { const k = "m" + Date.now(); mine[k] = [n, "내가 만든 조건입니다.", F.map(f => [...f]), sort, null, th, mk]; keep(); pick(k); } }
+    else if (q("[data-save]")) { const n = (await askText("조건 이름을 적어 주세요", "내 조건 " + (Object.keys(mine).length + 1), {ok: "저장"}) || "").trim().slice(0, 24); if (n) { const k = "m" + Date.now(); mine[k] = [n, "내가 만든 조건입니다.", F.map(f => [...f]), sort, null, th, mk]; keep(); pick(k); } }
   };
   box.onchange = e => { const t = e.target, d = t.dataset; if (d.i) { const v = parseFloat(t.value.replace(/[^\d.-]/g, "")); F[+d.i][+d.s] = isFinite(v) ? v : null; } else if ("mk" in d) mk = t.value; else if ("th" in d) th = t.value; else if ("add" in d && t.value) F.push([t.value, null, null]); touched = true; draw(); };
   document.addEventListener("pick-open", load); if ($("t-pick").classList.contains("act")) load(); pick("valuehi");

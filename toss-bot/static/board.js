@@ -137,7 +137,7 @@
     B.addEventListener("change", e => { const v = e.target.value;
       if (e.target.id === "bd-m") { S.m = v; S.ind = ""; S.s = "sc"; S.asc = false; save(); show(true); }
       if (e.target.id === "bd-z") { S.sz = v; all(); } if (e.target.id === "bd-i") { S.ind = v; all(); } });
-    B.addEventListener("click", e => {
+    B.addEventListener("click", async e => {
       const b = e.target.closest("button"), t = b && b.dataset;
       if (!e.target.closest("#bd-o") && !(t && t.c)) close();
       if (t) {
@@ -149,7 +149,7 @@
         if (t.c) return pop(+t.c, b);
         if (t.add) { const k = (SCR_M.find(x => !S.c.some(c => c[0] === x[0])) || SCR_M[0])[0]; S.c.push([k, ["per", "pbr", "psr", "dr", "payout"].includes(k) ? "le" : "ge", ""]); bar(); return pop(S.c.length - 1, B.querySelector(`[data-c="${S.c.length - 1}"]`)); }
         if (t.clear) { S.c = []; S.ind = ""; S.sz = "all"; return all(); }
-        if (t.keep) { const n = (prompt("이 조건의 이름", "내 필터") || "").trim(); if (!n) return; SCR.saved = SCR.saved.filter(x => x[0] !== n).concat([[n, JSON.parse(JSON.stringify(S.c))]]); scrSave(); return bar(); }
+        if (t.keep) { const n = (await askText("이 조건의 이름", "내 필터", {ok: "저장"}) || "").trim(); if (!n) return; SCR.saved = SCR.saved.filter(x => x[0] !== n).concat([[n, JSON.parse(JSON.stringify(S.c))]]); scrSave(); return bar(); }
         return;
       }
       open(e.target.closest("tbody tr"));

@@ -2152,7 +2152,7 @@ class H(BaseHTTPRequestHandler):
         # ⚡ 정적 파일: 바뀌지 않았으면 304(본문 없이) — 앱을 열 때마다 220KB를 다시 받지 않음
         st_ = os.stat(fp)
         etag = f'"{int(st_.st_mtime)}-{st_.st_size}"'
-        cache = "no-cache" if fp.endswith(".html") else "public, max-age=604800"   # html 은 매번 확인, js·아이콘은 7일
+        cache = "no-cache" if fp.endswith((".html", ".js", ".css")) else "public, max-age=604800"   # 화면 파일은 매번 확인(안 바뀌면 304) — 고친 게 바로 보이게, 아이콘은 7일
         if owner_file:
             cache = "private, no-cache"
         if self.headers.get("If-None-Match") == etag:

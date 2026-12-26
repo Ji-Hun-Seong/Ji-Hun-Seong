@@ -113,3 +113,17 @@ body:has(#t-chart.act) #hs{visibility:hidden}
 
 /* 종목을 연 뒤에는 최근 검색을 한 줄로 */
 @media (max-width:899px){#t-chart:has(.sdp) #c-recent{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}#t-chart:has(.sdp) #c-recent::-webkit-scrollbar{display:none}#t-chart:has(.sdp) #c-recent>*{flex:none}#t-chart:has(.sdp) #c-recent .rclr{display:none}}
+
+/* 확인 창 (dlg.js) */
+.dlg{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.55);animation:dlgf .15s ease-out}
+.dlgbox{outline:none;width:100%;max-width:420px;background:var(--card);color:var(--txt);border-radius:24px;padding:24px 20px 16px;animation:dlgu .2s ease-out}
+.dlgbox p{margin:0 4px 20px;font-size:17px;font-weight:600;line-height:1.55;word-break:keep-all;white-space:pre-line}
+.dlgbox input{width:100%;box-sizing:border-box;margin:0 0 16px;padding:14px;border:0;border-radius:12px;background:var(--line);color:var(--txt);font:inherit;font-size:16px}
+.dlgbtns{display:flex;gap:8px}
+.dlgbtns button{flex:1;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:700;background:var(--line);color:var(--txt);cursor:pointer}
+.dlgbtns button[data-yes]{background:var(--ink,#e8eef5);color:var(--ink-fg,#14171c)}
+.dlgbtns button[data-yes].red{background:#e5484d;color:#fff}
+@keyframes dlgf{from{opacity:0}}
+@keyframes dlgu{from{transform:translateY(24px);opacity:0}}
+@media(min-width:900px){.dlg{align-items:center}}
+@media(prefers-reduced-motion:reduce){.dlg,.dlgbox{animation:none}}
