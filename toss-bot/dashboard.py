@@ -1843,9 +1843,11 @@ class H(BaseHTTPRequestHandler):
         try:
             if path == "/api/ticker":
                 return J(swr("ticker", 15, live.ticker))
+            if path == "/api/gold":
+                return J(swr("gold", 1800, live.gold_insight))
             if path == "/api/idxchart":
                 k, r = q.get("k", ""), q.get("r", "3mo")
-                if k not in live.YH or r not in live.RANGES:
+                if k not in live.CHART_SYM or r not in live.RANGES:
                     return J({"error": "없는 항목"}, 404)
                 return J(swr(f"idxchart:{k}:{r}", 600, lambda: live.index_chart(k, r)))
             if path == "/api/hot":
@@ -1941,7 +1943,7 @@ class H(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in OWNER_API and self._role()[0] == "viewer":
             return self._send(403, json.dumps({"error": "보기 전용"}, ensure_ascii=False), "application/json; charset=utf-8")
-        if path in ("/api/health", "/api/notable", "/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/idxchart", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders") and not (path == "/api/screen" and "m=" in self.path):
+        if path in ("/api/health", "/api/notable", "/api/screen", "/api/usmap", "/api/breadth", "/api/lab", "/api/quotes", "/api/flow", "/api/sector", "/api/rating", "/api/desk", "/api/terms", "/api/find", "/api/biz", "/api/hot", "/api/play", "/api/ticker", "/api/idxchart", "/api/gold", "/api/movers", "/api/whys", "/api/why", "/api/report", "/api/rank", "/api/live", "/api/ledger", "/api/orders") and not (path == "/api/screen" and "m=" in self.path):
             return self._new(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
         if path == "/api/ask":                    # 🤖 AI 질문창 상태 (주인만 — 위에서 보기 전용 차단)
             import ai_ask

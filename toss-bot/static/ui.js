@@ -29,13 +29,38 @@
     $("hm-i").querySelector(".ixm").onclick = e => { window.IXA = !window.IXA; $("hm-i").querySelector(".ix").classList.toggle("all", IXA); e.target.textContent = IXA ? "접기" : "환율·유가·금·비트코인 더 보기"; };
   }
 
+  // ── 금 설명 (국제 금 칸) ──
+  async function goldInfo(el, q) {
+    let d; try { d = await get("api/gold"); } catch (e) { d = {}; }
+    const box = el.querySelector("#gold");
+    if (!box || el.dataset.q !== q) return;
+    if (!d.usd) { box.innerHTML = `<div class="empty">${esc(d.error || "금 정보를 불러오지 못했어요")}</div>`; return; }
+    const p = v => v == null ? "-" : `<b class="${cls(v)}">${sg(v)}</b>`, line = (a, b) => `<div class="row" style="padding:6px 0"><span>${a}</span><span>${b}</span></div>`;
+    const why = x => x.effect > 0 ? "금에 우호적" : x.effect < 0 ? "금에 부담" : "거의 그대로";
+    const link = c => c == null ? "" : Math.abs(c) < 0.2 ? "최근 1년은 같이 움직인 정도가 약함" : c < 0 ? "최근 1년 금과 반대로 움직이는 경향" : "최근 1년은 평소와 달리 금과 같은 방향";
+    box.innerHTML = `<h3>지금 위치 <span class="small mut">${d.date} 국제 선물</span></h3>
+      ${d.krw_g ? line("원화 환산 1g (국제)", `<b>${won(Math.round(d.krw_g))}</b>`) : ""}
+      ${d.krx_g ? line("국내 KRX 금 1g", `<b>${won(Math.round(d.krx_g))}</b>`) + line("국내 웃돈(국제 대비)", p(d.premium)) : ""}
+      ${d.ret.map(([k, v]) => line(k + " 수익률(달러)", p(v))).join("")}
+      ${line("5년 최고가에서", p(d.from_high))}${line("200일 평균에서", p(d.vs200))}
+      ${d.usd_1y != null && d.fx_1y != null ? `<div class="small mut">원화로는 금값(${sg(d.usd_1y)})과 환율(${sg(d.fx_1y)})이 함께 반영돼요 (1년).</div>` : ""}
+      <h3>왜 움직이나 <span class="small mut">최근 3개월</span></h3>
+      ${d.drivers.map(x => line(x.name, `<b>${x.chg > 0 ? "+" : ""}${x.chg.toFixed(2)}${x.unit}</b> · ${why(x)}`) + `<div class="small mut">${link(x.corr)}</div>`).join("") || `<div class="empty">자료를 받지 못했어요</div>`}
+      <div class="small mut">금은 이자가 없어서, 보통 실질금리나 달러가 오르면 불리해요. 중앙은행 매입·지정학 위험·투자 심리도 크게 작용해요.</div>
+      <h3>사는 방법별 세금 <span class="small mut">2026-12 확인</span></h3>
+      ${line("KRX 금시장(증권사)", "매매차익 비과세 · 실물 인출 때 부가세 10%")}${line("국내 상장 금 ETF", "차익에 15.4%")}${line("은행 금통장", "차익에 15.4%")}${line("해외 상장 금 ETF", "양도세 22% (연 250만원 공제)")}${line("골드바", "살 때 부가세 10%")}
+      <h3>2027년 전망 <span class="small mut">세계금협회 2026-12-10</span></h3>
+      ${line("경제가 예상대로", "지금 수준 ±5%")}${line("높은 금리·강한 달러", "-10~15%")}${line("경기 악화·금리 하락", "+10~20%")}
+      <div class="small mut">전망은 발표 시점의 가정이라 틀릴 수 있고, 매수·매도 권유가 아니에요. <a href="https://www.gold.org/research/gold-outlook-2027" target="_blank" rel="noopener">원문</a></div>`;
+  }
+
   // ── 지수 차트: 세계 시장 칸을 누르면 ──
   async function idxChart(k, name, dg, r = "3mo") {
     let el = $("ixc");
     if (!el) { document.body.insertAdjacentHTML("beforeend", `<div id="ixc" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center"></div>`); el = $("ixc"); el.onclick = e => { if (e.target === el || e.target.closest("[data-x]")) el.remove(); }; }
     el.dataset.q = k + r;
-    const head = body => `<div class="card" style="width:100%;max-width:640px;margin:0;padding-bottom:calc(24px + env(safe-area-inset-bottom))"><div class="row"><h2>${esc(name)}</h2><button data-x style="border:0;background:var(--line);color:var(--txt);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px">닫기</button></div>${body}<div class="seg">${btns([["1mo", "1개월"], ["3mo", "3개월"], ["1y", "1년"], ["5y", "5년"]], r)}</div></div>`;
-    const show = body => { el.innerHTML = head(body); pick(el.querySelector(".seg"), v => idxChart(k, name, dg, v)); };
+    const head = body => `<div class="card" style="width:100%;max-width:640px;margin:0;max-height:88vh;overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))"><div class="row"><h2>${esc(name)}</h2><button data-x style="border:0;background:var(--line);color:var(--txt);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px">닫기</button></div>${body}<div class="seg">${btns([["1mo", "1개월"], ["3mo", "3개월"], ["1y", "1년"], ["5y", "5년"]], r)}</div>${k === "GC" ? `<div id="gold">${wait}</div>` : ""}</div>`;
+    const show = body => { el.innerHTML = head(body); pick(el.querySelector(".seg"), v => idxChart(k, name, dg, v)); if (k === "GC") goldInfo(el, k + r); };
     show(wait);
     let d; try { d = await get(`api/idxchart?k=${encodeURIComponent(k)}&r=${r}`); } catch (e) { d = {}; }
     if (el.dataset.q !== k + r || !el.isConnected) return;

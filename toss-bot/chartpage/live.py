@@ -95,7 +95,7 @@ def breadth() -> dict:
     return d
 
 
-YH = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", ".IXIC": "^IXIC", ".INX": "^GSPC", ".DJI": "^DJI", "NQF": "NQ=F", ".SOX": "^SOX", ".VIX": "^VIX",
+CHART_SYM = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", ".IXIC": "^IXIC", ".INX": "^GSPC", ".DJI": "^DJI", "NQF": "NQ=F", ".SOX": "^SOX", ".VIX": "^VIX",
       "USDKRW": "KRW=X", "TNX": "^TNX", "CL": "CL=F", "GC": "GC=F", "BTC": "BTC-KRW"}
 RANGES = {"1mo": "1d", "3mo": "1d", "1y": "1d", "5y": "1wk"}
 
@@ -103,9 +103,9 @@ RANGES = {"1mo": "1d", "3mo": "1d", "1y": "1d", "5y": "1wk"}
 def index_chart(k: str, rng: str) -> dict:
     """세계 시장 칸을 눌렀을 때의 기간 차트 (야후 종가)"""
     import requests, datetime as dt
-    if k not in YH or rng not in RANGES:
+    if k not in CHART_SYM or rng not in RANGES:
         return {"error": "없는 항목"}
-    r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{YH[k]}", params={"range": rng, "interval": RANGES[rng]},
+    r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{CHART_SYM[k]}", params={"range": rng, "interval": RANGES[rng]},
                      headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
@@ -113,6 +113,93 @@ def index_chart(k: str, rng: str) -> dict:
     pts = [[dt.datetime.fromtimestamp(t + off, dt.timezone.utc).strftime("%Y-%m-%d"), c]
            for t, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0].get("close") or []) if c is not None]
     return {"pts": pts} if len(pts) > 1 else {"error": "차트 자료가 없어요"}
+
+
+OZ = 31.1034768   # 1트로이온스 = g
+
+
+def _series(sym: str) -> dict:
+    """야후 5년 일봉 종가 {날짜: 값}"""
+    import requests, datetime as dt
+    r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}", params={"range": "5y", "interval": "1d"},
+                     headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+    r.raise_for_status()
+    res = r.json()["chart"]["result"][0]
+    off = res.get("meta", {}).get("gmtoffset") or 0
+    return {dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date(): c
+            for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c is not None}
+
+
+def _real_yield() -> dict:
+    """미국 10년 실질금리(물가를 뺀 금리) — 세인트루이스 연준 FRED DFII10"""
+    import requests, datetime as dt
+    r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": "DFII10", "cosd": f"{dt.date.today() - dt.timedelta(days=800)}"}, timeout=12)
+    r.raise_for_status()
+    out = {}
+    for line in r.text.splitlines()[1:]:
+        d, _, v = line.partition(",")
+        try:
+            out[dt.date.fromisoformat(d)] = float(v)
+        except ValueError:
+            pass
+    return out
+
+
+def _ago(s: dict, days: int):
+    """마지막 날짜에서 days 일 전(또는 그 직전 거래일) 값. 자료가 모자라면 None"""
+    import datetime as dt
+    t = max(s) - dt.timedelta(days=days)
+    old = [d for d in s if d <= t]
+    return s[max(old)] if old and (t - max(old)).days <= 10 else None
+
+
+def _corr(a: dict, b: dict, diff=False):
+    """최근 1년 주간 변화의 상관. diff=True 면 b 는 %가 아니라 차이(금리)"""
+    import datetime as dt
+    wa, wb = {}, {}
+    for d in sorted(set(a) & set(b)):
+        if d >= max(a) - dt.timedelta(days=370):
+            k = d.isocalendar()[:2]; wa[k], wb[k] = a[d], b[d]
+    ks = sorted(wa)
+    x = [wa[k] / wa[j] - 1 for j, k in zip(ks, ks[1:])]
+    y = [wb[k] - wb[j] if diff else wb[k] / wb[j] - 1 for j, k in zip(ks, ks[1:])]
+    if len(x) < 20:
+        return None
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    sx, sy = sum((v - mx) ** 2 for v in x), sum((v - my) ** 2 for v in y)
+    return sum((p - mx) * (q - my) for p, q in zip(x, y)) / (sx * sy) ** 0.5 if sx and sy else None
+
+
+def gold_insight() -> dict:
+    """금 칸의 설명 카드. 못 받은 자료는 빼고 보여 줌 (없는 값을 지어내지 않음)"""
+    def get(f, *a):
+        try:
+            return f(*a) or None
+        except Exception:
+            return None
+    gold = get(_series, "GC=F")
+    if not gold or len(gold) < 200:
+        return {"error": "금 시세를 받지 못했어요"}
+    fx, dxy, ry = get(_series, "KRW=X"), get(_series, "DX-Y.NYB"), get(_real_yield)
+    days = sorted(gold); last = gold[days[-1]]
+    pct = lambda s, n: (s[max(s)] / v - 1) * 100 if (v := _ago(s, n)) else None
+    out = {"date": str(days[-1]), "usd": last,
+           "ret": [["1개월", pct(gold, 30)], ["3개월", pct(gold, 91)], ["1년", pct(gold, 365)], ["5년", pct(gold, 1815)]],
+           "from_high": (last / max(gold.values()) - 1) * 100, "vs200": (last / (sum(gold[d] for d in days[-200:]) / 200) - 1) * 100}
+    if fx:
+        won = fx[max(fx)]
+        out.update(fx=won, krw_g=last * won / OZ, usd_1y=pct(gold, 365), fx_1y=pct(fx, 365))
+        x = get(_one, "https://api.stock.naver.com/marketindex/metals/M04020000")     # KRX 금 현물 (원/g)
+        if x and x[0] and 0.7 < x[0] / out["krw_g"] < 1.5:
+            out.update(krx_g=x[0], premium=(x[0] / out["krw_g"] - 1) * 100)
+    drv = []
+    for name, s, isr in (("미국 실질금리(10년)", ry, True), ("달러 가치(달러인덱스)", dxy, False)):
+        if s and (old := _ago(s, 91)):
+            ch = s[max(s)] - old if isr else (s[max(s)] / old - 1) * 100
+            drv.append({"name": name, "now": s[max(s)], "chg": ch, "unit": "%p" if isr else "%", "corr": _corr(gold, s, isr),
+                        "effect": 0 if abs(ch) < (0.05 if isr else 0.5) else (-1 if ch > 0 else 1)})
+    out["drivers"] = drv
+    return out
 
 
 def ticker() -> dict:
