@@ -12,6 +12,23 @@ SAY = {"a": "많이 빠졌거나 1년 안에 또 사는 회사입니다. 과거�
        "foot": "살 양이 시가총액의 1%도 안 되면 효과가 없었으니 원문에서 금액을 확인하세요."}
 
 
+BB = [(r"^주요사항보고서\(자기주식취득결정\)$", "직접 취득"), (r"^주요사항보고서\(자기주식취득신탁계약체결결정\)$", "신탁 계약")]
+
+
+def buybacks(days=30):
+    """자사주 취득 공시를 날짜순으로만 (조회용에도 나감 — 우리 기준·평가·순서는 절대 넣지 않음)"""
+    n = dt.datetime.now(KST).date(); d0 = int((n - dt.timedelta(days=days)).strftime("%Y%m%d")) * 100000; c = atlasdb.con(); out = []
+    try:
+        N = {k: (nm, m) for k, nm, m in c.execute("SELECT code,name,market FROM stock")}
+        for i, code, title, url in c.execute("SELECT id,code,title,url FROM doc WHERE id>=? AND kind='공시' AND title LIKE '%자기주식취득%' ORDER BY id DESC", (d0,)):
+            t = re.sub(r"\s+", "", title or ""); s = str(i); k = next((nm for p, nm in BB if re.match(p, t)), None)
+            if k and code in N:
+                out.append({"c": code, "n": N[code][0], "m": {"KOSPI": "코스피", "KOSDAQ": "코스닥"}.get(N[code][1], ""), "k": k,
+                            "d": f"{s[:4]}-{s[4:6]}-{s[6:8]}", "u": url if (url or "").startswith("https://") else None})
+    finally: c.close()
+    return out
+
+
 def data(days=8):
     n = dt.datetime.now(KST).date(); d0 = n - dt.timedelta(days=days); key = lambda d: int(d.strftime("%Y%m%d")) * 100000
     R = {r["c"]: r for r in rating.screen_data()["rows"]}; c = atlasdb.con(); buy, bad, seen = [], [], set()
@@ -32,7 +49,7 @@ def data(days=8):
                 k = next((nm for p, nm in BAD if re.match(p, t)), None)
                 if k and (code, k) not in seen: seen.add((code, k)); x["k"] = k; bad.append(x)
     finally: c.close()
-    return {"from": d0.isoformat(), "to": n.isoformat(), "buy": sorted(buy, key=lambda x: (-x["g"], x["d"]), reverse=False), "bad": bad, "say": SAY}
+    return {"from": d0.isoformat(), "to": n.isoformat(), "buy": sorted(buy, key=lambda x: (-x["g"], x["d"]), reverse=False), "bad": bad, "say": SAY, "bb": buybacks()}
 
 
 if __name__ == "__main__":

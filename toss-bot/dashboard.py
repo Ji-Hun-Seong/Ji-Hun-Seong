@@ -1872,7 +1872,7 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/notable":
                 import notable
                 out = swr("notable", 300, notable.data)
-                if self._role()[0] == "viewer":               # 자사주 매수 고르기는 주인만 (설명 글도 함께)
+                if self._role()[0] == "viewer":               # 자사주 매수 고르기는 주인만 (설명 글도 함께). 공시 사실만 담은 bb 는 조회용에도 나감
                     out = {k: v for k, v in out.items() if k not in ("buy", "say")}
                 return J(out)
             if path == "/api/usmap":
