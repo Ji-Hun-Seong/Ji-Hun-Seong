@@ -32,6 +32,9 @@
 .dg-row{border-top:1px solid var(--line)}.dg-row summary{list-style:none;color:var(--txt);display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:13px 2px;cursor:pointer;font-size:14.5px;line-height:1.4}.dg-row summary::-webkit-details-marker{display:none}.dg-row b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.dg-row em{font-style:normal;color:var(--sub);font-size:13px;text-align:right;min-width:62px;font-variant-numeric:tabular-nums}.dg-row p{margin:0 0 14px;background:var(--bg);border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.7}.dg-row p button{border:0;background:none;color:var(--ac);font-weight:700;font-size:14px;padding:0;cursor:pointer}.dg-row summary>span::after{content:"?";display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--bg);color:var(--sub);font-size:11px;margin-left:6px;vertical-align:1px}
 .dg-say{display:grid;gap:9px;counter-reset:s}.dg-say div{background:var(--bg);border-radius:13px;padding:14px 16px;font-size:15px;line-height:1.7}.dg-say b.q{display:block;font-size:13.5px;color:var(--sub);margin-bottom:2px}
 @media(min-width:760px){.dg-e3{grid-template-columns:repeat(3,1fr)}.dg-fl div{font-size:15px}}
+.dg-sg2{border-top:1px solid var(--line)}.dg-sg2:first-child{border-top:0}.dg-hd{display:flex;gap:13px;align-items:center;width:100%;border:0;background:none;color:var(--txt);text-align:left;padding:14px 0;cursor:pointer}
+.dg-hd .dg-no{position:static;flex:none;width:34px;height:34px;font-size:14px}.dg-hd .t{flex:1;min-width:0}.dg-hd b{display:block;font-size:16px;font-weight:700}.dg-hd small{display:block;color:var(--sub);font-size:13px;margin:2px 0 8px}.dg-hd .dg-bar{display:block;height:4px}.dg-hd .dg-bar i{background:var(--c)}.dg-hd em{font-style:normal;color:var(--sub);font-size:12.5px;font-variant-numeric:tabular-nums}
+.dg-its{padding:0 0 10px 47px}.dg-it{display:flex;gap:11px;align-items:center;width:100%;border:0;background:none;color:var(--txt);text-align:left;padding:11px 0;font-size:14.5px;line-height:1.45;cursor:pointer}.dg-it i{flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--sub)}.dg-it.rd i{background:var(--c,#2a78d6);border-color:var(--c,#2a78d6)}.dg-it.rd{color:var(--sub2)}
 </style>`);
   const sec = () => document.getElementById("t-learn");
   let RD = new Set(); try { RD = new Set(JSON.parse(localStorage.getItem("dg-read") || "[]")); } catch (e) {}
@@ -61,20 +64,33 @@
     return `<div class="dg-pic">${h}${cap ? `<div class="cap">${esc(cap)}</div>` : ""}</div>`;
   }
   const ev = i => ["손익계산서", "재무상태표", "현금흐름표"].map((n, k) => `<div class="${EV[i][2][k] ? "on" : ""}"><b>${n}</b>${EV[i][1][k]}</div>`).join("");
+  let openSt = null, mq = "";
+  const nextPage = () => G.find(x => !RD.has(x.id));
+  const item = x => `<button class="dg-it${RD.has(x.id) ? " rd" : ""}" data-dg="${x.id}"><i></i><span>${esc(x.k)}</span></button>`;
+  function stages() {
+    return ST.map((s, i) => { const P = G.filter(x => x.s === i), d = P.filter(x => RD.has(x.id)).length, on = openSt === i;
+      return `<div class="dg-sg2${on ? " on" : ""}" style="--c:${s[2]}"><button class="dg-hd" data-st="${i}" aria-expanded="${on}"><span class="dg-no">${i + 1}</span><span class="t"><b>${s[0]}</b><small>${s[1]}</small><span class="dg-bar"><i style="width:${d / P.length * 100}%"></i></span></span><em>${d}/${P.length}</em></button>${on ? `<div class="dg-its">${P.map(item).join("")}</div>` : ""}</div>`; }).join("");
+  }
   function map() {
-    const n = G.filter(x => RD.has(x.id)).length, nx = G.find(x => !RD.has(x.id)) || G[0];
+    const n = G.filter(x => RD.has(x.id)).length, nx = nextPage() || G[0];
+    if (openSt === null) openSt = nx.s;
     sec().innerHTML = `<div class="dg"><button class="lbk" data-home>‹ 배움 처음으로</button>
-      <div class="card dg-hero"><h1>DART 보고서 읽는 지도</h1><p>붕어빵 가게 장부에서 출발해 실제 회사의 사업보고서를 혼자 읽는 데까지 갑니다. 여덟 구간, ${G.length}쪽이에요. 앞의 네 구간은 처음 보는 사람을 위한 길이고, 뒤로 갈수록 회계사가 실제로 보는 것들이에요.</p>
+      <div class="card dg-hero"><h1>DART 보고서 읽는 지도</h1><p>붕어빵 가게 장부에서 출발해 실제 회사의 사업보고서를 혼자 읽는 데까지, 여덟 구간 ${G.length}쪽이에요.</p>
         <div class="dg-bar"><i style="width:${n / G.length * 100}%"></i></div><div class="tiny mut" style="margin-top:7px">${n} / ${G.length}쪽 읽음</div>
-        <div class="dg-cta"><button data-dg="${nx.id}">${n ? "이어서" : "처음부터"}: ${esc(nx.k)}</button><button data-dg="live">진짜 재무제표 펼쳐 보기</button></div></div>
-      <div class="card dg-map">${ST.map((s, i) => `<div class="dg-st" style="--c:${s[2]}"><span class="dg-no">${i + 1}</span><h3>${s[0]}</h3><span>${s[1]}</span><div class="dg-ls">${G.filter(x => x.s === i).map(x => `<button data-dg="${x.id}" class="${RD.has(x.id) ? "rd" : ""}">${esc(x.k)}</button>`).join("")}</div></div>`).join("")}</div>
+        <div class="dg-cta"><button data-dg="${nx.id}">${n ? "이어서" : "처음부터"}: ${esc(nx.k)}</button></div></div>
+      <div class="card"><h2 style="margin-bottom:6px">회사 건강검진</h2><p class="s2" style="margin:0 0 12px">회사를 고르면 DART 재무제표를 가져와 그림으로 보여 주고, 살펴볼 곳을 짚어 줍니다.</p>${L.picker()}</div>
+      <div class="card"><h2 style="margin-bottom:10px">${G.length}쪽 지도</h2><div class="dg-f"><input id="dg-s" type="search" placeholder="찾기 (예: 재고, 현금흐름)" autocomplete="off" aria-label="지도에서 찾기" value="${esc(mq)}"></div><div id="dg-sr"></div><div id="dg-sts">${stages()}</div></div>
       <p class="tiny mut" style="padding:0 6px 14px;line-height:1.7">붕어빵 가게 숫자는 이해를 돕는 예시이고, 회사 이름이 나오는 숫자는 DART 연결 재무제표에서 가져왔어요. 목차는 2026년 3분기보고서로 확인했어요. 특정 종목을 사라는 뜻이 아니에요.</p></div>`;
+    L.bind(q => { L.want(q); go("live"); history.pushState({lemon: "dg:live"}, ""); });
+    const inp = document.getElementById("dg-s"), find = () => { mq = inp.value; const k = N(mq), R = k ? window.DartGuide.find(k) : [];
+      document.getElementById("dg-sts").style.display = k ? "none" : ""; document.getElementById("dg-sr").innerHTML = k ? `<div class="dg-its" style="padding-left:0">${R.map(item).join("") || `<div class="empty">찾는 글이 없어요</div>`}</div>` : ""; };
+    inp.oninput = find; if (mq) find();
   }
   function page(id) {
     const x = M[id]; if (!x) return map(); RD.add(id); save();
     const s = ST[x.s], p = G[x.i - 1], n = G[x.i + 1], li = (t, L, k) => L ? `<div class="dg-sec"><h2>${t}</h2><${k}>${L.map(v => `<li>${esc(v)}</li>`).join("")}</${k}></div>` : "";
-    sec().innerHTML = `<div class="dg dg-pg" style="--c:${s[2]}"><button class="lbk" data-dg="map">‹ 지도</button><article class="card"><span class="dg-tag">${x.s + 1}구간 · ${s[0]}</span><h1>${esc(x.k)}</h1><div class="dg-one">${esc(x.o)}</div>
-      <div class="dg-bx dg-ho"><b>붕어빵 가게에서는</b>${esc(x.l)}</div>${pic(x.pic)}
+    sec().innerHTML = `<div class="dg dg-pg" style="--c:${s[2]}"><button class="lbk" data-dg="map">‹ 지도</button><article class="card"><span class="dg-tag">${x.s + 1}구간 · ${s[0]} · ${x.i + 1}/${G.length}</span><h1>${esc(x.k)}</h1><div class="dg-one">${esc(x.o)}</div>
+      <div class="dg-bx dg-ho"><b>붕어빵 가게에서는</b>${esc(x.l)}</div>${pic(x.pic)}<div id="dg-mine"></div>
       ${x.d ? `<div style="margin-top:18px" class="dg-d">${x.d.map(v => `<p style="font-size:15.5px;line-height:1.75;margin:0 0 8px">${esc(v)}</p>`).join("")}</div>` : ""}
       ${x.w ? `<div class="dg-w"><b>DART 어디에 있나</b>${esc(x.w)}</div>` : ""}
       ${li("회계사는 이렇게 봐요", x.how, "ol")}${li("속기 쉬운 곳", x.warn, "ul")}
@@ -82,7 +98,8 @@
       ${x.pro ? `<div class="dg-bx dg-pro"><b>스페셜리스트로 한 걸음 더</b>${esc(x.pro)}</div>` : ""}
       ${x.src ? `<p class="tiny mut" style="margin:16px 0 0">출처: <a href="${x.src[1]}" target="_blank" rel="noopener" style="color:inherit">${esc(x.src[0])}</a></p>` : ""}</article>
       ${x.go ? `<div class="card"><h2>이어서 읽으면 좋은 글</h2><div class="dg-ls">${x.go.map(g => M[g] ? `<button data-dg="${g}">${esc(M[g].k)}</button>` : "").join("")}</div></div>` : ""}
-      <div class="dg-nx">${p ? `<button data-dg="${p.id}">‹ 이전</button>` : ""}<button class="p" data-dg="${n ? n.id : "live"}">${n ? esc(n.k) : "진짜 재무제표 펼쳐 보기"} ›</button></div></div>`;
+      <div class="dg-nx">${p ? `<button data-dg="${p.id}">‹ 이전</button>` : ""}<button class="p" data-dg="${n ? n.id : "live"}">${n ? esc(n.k) : "회사 건강검진 해 보기"} ›</button></div></div>`;
+    L.mine(document.getElementById("dg-mine"), x.id);
   }
   // ── 진짜 재무제표: 줄을 누르면 풀이 ── [이름 규칙, 풀이, 이어 읽을 글]
   const LEX = {IS: [
@@ -118,50 +135,38 @@
     [/(유형자산|무형자산|투자부동산).*(취득|증가)/, "공장, 기계, 특허를 사는 데 쓴 돈이에요. 영업에서 번 돈에서 이걸 빼면 FCF예요.", "cfi"], [/(유형자산|무형자산|투자부동산).*(처분|감소)/, "공장, 기계 등을 팔아 받은 돈이에요. 되풀이되지 않아요.", "adj"], [/감가상각|무형자산상각|사용권자산.*상각/, "이익에서 뺐지만 돈이 나간 것은 아니라 다시 더해 줘요.", "cfo"],
     [/매출채권/, "외상이 늘면 마이너스, 받으면 플러스예요.", "ar"], [/재고/, "재고가 늘면 마이너스, 줄면 플러스예요.", "inv"], [/자기주식/, "자사주를 사거나 판 돈이에요.", "corp"], [/유상증자|주식의발행/, "새 주식을 팔아 받은 돈이에요.", "corp"], [/차입금|사채|금융부채/, "돈을 빌리거나 갚은 것이에요. 빌린 것에서 갚은 것을 뺀 순증가를 보세요.", "cff"], [/리스/, "빌려 쓰는 가게, 기계 값으로 낸 돈이에요.", "cff"],
     [/금융상품|금융자산|예금|대여금|보증금/, "예금이나 투자 상품으로 옮긴 돈이에요. 진짜로 쓴 돈과 나눠 보세요.", "cfi"], [/환율/, "외국 돈으로 가진 현금이 환율 때문에 변한 만큼이에요.", "cf"], [/기초|기말|현금및현금성/, "시작할 때와 끝날 때의 현금이에요. 끝의 숫자는 재무상태표의 현금과 같아야 해요.", "cf"], [/순이익|순손실|순손익/, "출발점이에요. 여기서 조정해 영업현금까지 내려가요.", "cfo"]]};
-  let F = null, tab = "IS";
+  const L = window.DartLab; let tab = "IS";
   const won = (v, c) => { if (v == null) return "-"; const s = v < 0 ? "−" : ""; v = Math.abs(v); if (c && c !== "KRW") return s + v.toLocaleString("ko-KR", {maximumFractionDigits: 1}) + (c === "USD" ? "억 달러" : "억 " + c); v = Math.round(v); return s + (v >= 1e4 ? Math.floor(v / 1e4).toLocaleString("ko-KR") + "조" + (v % 1e4 ? " " + (v % 1e4).toLocaleString("ko-KR") + "억" : "") : v.toLocaleString("ko-KR") + "억"); };
   function live() {
-    sec().innerHTML = `<div class="dg dg-pg"><button class="lbk" data-dg="map">‹ 지도</button><div class="card"><h1>진짜 재무제표 펼쳐 보기</h1><p style="font-size:15px;line-height:1.7;color:var(--sub2);margin:0 0 14px">국내 회사 이름을 넣으면 DART에 올라온 1년 치 재무제표를 가져와요. 모르는 줄을 누르면 쉬운 말로 풀어 줍니다.</p>
-      <form class="dg-f" id="dg-f"><input id="dg-q" type="search" placeholder="회사 이름 (예: 풍산)" autocomplete="off" aria-label="회사 이름"><button>보기</button></form><div class="dg-pk">${["삼성전자", "풍산", "LG에너지솔루션", "현대건설", "한국전력"].map(n => `<button data-co="${n}">${n}</button>`).join("")}</div></div><div id="dg-o"></div></div>`;
-    document.getElementById("dg-f").onsubmit = e => { e.preventDefault(); const v = document.getElementById("dg-q").value.trim(); if (v) get(v); };
-    if (F) show();
+    sec().innerHTML = `<div class="dg dg-pg"><button class="lbk" data-dg="map">‹ 지도</button><div class="card"><h1>회사 건강검진</h1><p class="s2" style="margin:0 0 12px">국내 회사 이름을 넣으면 DART 재무제표를 가져와요.</p>${L.picker()}</div><div id="dg-o"></div></div>`;
+    L.bind(get);
+    const w = L.wanted(); if (w) get(w); else if (L.data()) show();
   }
-  let seq = 0;
   async function get(q) {
-    const my = ++seq, o = document.getElementById("dg-o"); document.getElementById("dg-q").value = q; o.innerHTML = `<div class="card"><div class="empty">DART에서 ${esc(q)} 재무제표를 가져오는 중이에요. 처음 여는 회사는 10초쯤 걸려요.</div></div>`;
-    let d; try { d = await (await fetch("api/fin?q=" + encodeURIComponent(q))).json(); } catch (e) { d = {error: "연결이 끊겼어요. 다시 눌러 주세요"}; }
-    if (my !== seq || !document.getElementById("dg-o")) return;
-    if (d.error || !d.statements) { F = null; o.innerHTML = `<div class="card"><div class="empty">${esc(d.error || "재무제표를 찾지 못했어요")}</div></div>`; return; }
-    F = d; tab = "IS"; show();
-  }
-  function say(y) {
-    const K = F.key, at = (k, i) => (K[k] || [])[i], v = k => at(k, y), w = k => at(k, y + 1), c = F.cur, out = [], n = x => x != null;
-    const fin = !n(v("매출액")) || v("부채비율") > 600;
-    if (n(v("영업이익")) && n(v("매출액")) && v("매출액") > 0) out.push(["100원 팔면 얼마 남나", `영업이익이 ${won(v("영업이익"), c)}원, 매출이 ${won(v("매출액"), c)}원이라 100원에 <b>${(v("영업이익") / v("매출액") * 100).toFixed(1)}원</b>이에요.${n(w("영업이익")) && w("매출액") > 0 ? ` 한 해 전에는 ${(w("영업이익") / w("매출액") * 100).toFixed(1)}원이었어요.` : ""}`, "op"]);
-    if (!fin && n(v("당기순이익")) && n(v("영업CF"))) { const a = v("당기순이익"), b = v("영업CF"); out.push(["번 만큼 돈이 들어왔나", `순이익 ${won(a, c)}원, 영업활동 현금 ${won(b, c)}원이에요. ${a > 0 ? b < 0 ? "이익은 났는데 돈은 나갔어요. 매출채권과 재고 줄을 확인할 차례예요." : b < a * .7 ? "이익보다 현금이 꽤 적어요. 어디에 묶였는지 찾아보세요." : "이익만큼, 또는 그보다 많은 현금이 들어왔어요." : b > 0 ? "손실이지만 현금은 들어왔어요. 돈이 안 나간 비용(감가상각, 손상)이 큰지 보세요." : "손실도 났고 현금도 나갔어요. 얼마나 버틸 수 있는지 현금과 견줘 보세요."}`, "gap"]); }
-    if (!fin && n(v("영업CF")) && n(v("CAPEX"))) { const f = v("영업CF") - v("CAPEX"); out.push(["투자하고도 남았나", `공장과 특허에 ${won(v("CAPEX"), c)}원을 쓰고 ${f >= 0 ? `<b>${won(f, c)}원</b>이 남았어요. 이 돈으로 배당을 주거나 빚을 갚아요.` : `<b>${won(-f, c)}원</b>이 모자랐어요. 가진 돈이나 빌린 돈으로 메운 거예요.`}`, "cfi"]); }
-    if (n(v("자본총계")) && v("자본총계") <= 0) out.push(["남의 돈이 얼마나 되나", "빚이 가진 것보다 많아요. 자본이 모두 사라진 상태(완전자본잠식)예요.", "equity"]);
-    else if (n(v("부채비율"))) out.push(["남의 돈이 얼마나 되나", fin ? "은행·증권·보험이거나 부채 비율이 특별한 회사예요. 이 숫자를 보통 회사처럼 보면 안 돼요." : `내 돈 100원에 남의 돈이 <b>${Math.round(v("부채비율"))}원</b>이에요. 이 안에 이자 없는 돈도 있으니 차입금 줄을 따로 더해 보세요.`, fin ? "ind-fin" : "liab"]);
-    if (n(v("당기순이익")) && n(v("지배순이익")) && v("당기순이익") > 0 && v("지배순이익") < v("당기순이익") * .8) out.push(["그 이익은 모두 내 것인가", `순이익 ${won(v("당기순이익"), c)}원 가운데 이 회사 주주 몫은 <b>${won(v("지배순이익"), c)}원</b>이에요. 나머지는 자회사의 다른 주주 몫이에요.`, "cfs"]);
-    return out;
+    const o = document.getElementById("dg-o"); if (!o) return;
+    o.innerHTML = `<div class="card"><div class="empty">DART에서 ${esc(q)} 재무제표를 가져오는 중이에요. 처음 여는 회사는 10초쯤 걸려요.</div></div>`;
+    const d = await L.load(q); if (!d || !document.getElementById("dg-o")) return;
+    if (d.error) { document.getElementById("dg-o").innerHTML = `<div class="card"><div class="empty">${esc(d.error)}</div></div>`; return; }
+    tab = "IS"; show();
   }
   function show() {
-    const o = document.getElementById("dg-o"); if (!o || !F) return;
+    const F = L.data(), o = document.getElementById("dg-o"); if (!o || !F) return;
     let y = F.labels.findIndex(l => /^\d{4}$/.test(l)); if (y < 0) y = 0;
-    const two = /^\d{4}$/.test(F.labels[y + 1] || ""), nm = {IS: "손익계산서", BS: "재무상태표", CF: "현금흐름표"}, S = say(y);
+    const two = /^\d{4}$/.test(F.labels[y + 1] || ""), nm = {IS: "손익계산서", BS: "재무상태표", CF: "현금흐름표"};
     const has = r => r.v[y] != null && !(r.v[y] === 0 && !(two && r.v[y + 1]));
     const rows = (F.statements[tab] || []).filter(has), row = r => { const k = String(r.name).replace(/\s/g, ""), h = LEX[tab].find(z => z[0].test(k)), a = r.v[y], b = two ? r.v[y + 1] : null, ps = /주당/.test(k), g = b != null && b > 0 && a != null && a >= 0 ? (a / b - 1) * 100 : null;
       return `<details class="dg-row"><summary><span>${esc(r.name)}</span><b>${ps ? Math.round(a).toLocaleString("ko-KR") + "원" : won(a, F.cur)}</b><em>${g == null ? b != null ? "" : "" : g > 999 ? "크게 늘어남" : (g > 0 ? "+" : "") + g.toFixed(0) + "%"}</em></summary><p>${h ? h[1] : "아직 풀이를 준비하지 못한 줄이에요. DART 주석에서 같은 이름을 찾아보세요."}${b != null ? `<br>${esc(F.labels[y + 1])}년에는 ${ps ? Math.round(b).toLocaleString("ko-KR") + "원" : won(b, F.cur) + "원"}이었어요.` : ""}${h && M[h[2]] ? `<br><button data-dg="${h[2]}">${esc(M[h[2]].k)} ›</button>` : ""}</p></details>`; };
     const A = rows.filter(r => r.main), B = rows.filter(r => !r.main);
-    o.innerHTML = `<div class="card"><h2 style="font-size:20px">${esc(F.name)} <span class="tiny mut">${esc(F.labels[y])}년 1년 치 · ${esc((F.fs || {})[F.labels[y]] === "OFS" ? "별도" : "연결")}</span></h2><div class="dg-say">${S.map(z => `<div><b class="q">${z[0]}</b>${z[1]} <button class="lbk" style="padding:0;color:var(--ac)" data-dg="${z[2]}">왜 보나 ›</button></div>`).join("")}</div></div>
-      <div class="card"><div class="dg-tabs">${Object.keys(nm).map(t => `<button data-tb="${t}" class="${t === tab ? "on" : ""}">${nm[t]}</button>`).join("")}</div><div class="tiny mut" style="margin:10px 2px">단위: ${F.cur && F.cur !== "KRW" ? "억 " + (F.cur === "USD" ? "달러" : F.cur) : "원"} · 오른쪽 %는 한 해 전과 견준 값. 사거나 갚은 돈은 보고서처럼 플러스로 적혀 있을 수 있어요.</div>${A.map(row).join("")}${B.length ? `<details style="margin-top:10px"><summary class="lp" style="cursor:pointer"><b>나머지 ${B.length}줄 더 보기</b></summary>${B.map(row).join("")}</details>` : ""}${rows.length ? "" : `<div class="empty">이 표는 DART 자료가 비어 있어요.</div>`}</div>
+    if (!o.querySelector("#dg-lab")) { o.innerHTML = `<div id="dg-lab"></div><div id="dg-st"></div>`; L.health(o.firstChild); }
+    o.lastChild.innerHTML = `<h2 style="margin:18px 4px 10px">재무제표 원문 ${esc(F.labels[y])}년 · 줄을 누르면 풀이</h2><div class="card"><div class="dg-tabs">${Object.keys(nm).map(t => `<button data-tb="${t}" class="${t === tab ? "on" : ""}">${nm[t]}</button>`).join("")}</div><div class="tiny mut" style="margin:10px 2px">단위: ${F.cur && F.cur !== "KRW" ? "억 " + (F.cur === "USD" ? "달러" : F.cur) : "원"} · 오른쪽 %는 한 해 전과 견준 값. 사거나 갚은 돈은 보고서처럼 플러스로 적혀 있을 수 있어요.</div>${A.map(row).join("")}${B.length ? `<details style="margin-top:10px"><summary class="lp" style="cursor:pointer"><b>나머지 ${B.length}줄 더 보기</b></summary>${B.map(row).join("")}</details>` : ""}${rows.length ? "" : `<div class="empty">이 표는 DART 자료가 비어 있어요.</div>`}</div>
       <p class="tiny mut" style="padding:0 6px 14px;line-height:1.7">출처: DART 전자공시 사업보고서. 풀이는 줄 이름을 보고 붙인 일반 설명이라, 회사마다 다른 사정은 주석에서 확인하세요.</p>`;
   }
   document.addEventListener("click", e => {
-    if (!e.target.closest("#t-learn")) return; const a = e.target.closest("[data-dg]"), v = e.target.closest("[data-ev]"), c = e.target.closest("[data-co]"), t = e.target.closest("[data-tb]");
+    if (!e.target.closest("#t-learn")) return; const a = e.target.closest("[data-dg]"), v = e.target.closest("[data-ev]"), t = e.target.closest("[data-tb]"), h = e.target.closest("[data-st]");
+    if (h) { openSt = openSt === +h.dataset.st ? -1 : +h.dataset.st; document.getElementById("dg-sts").innerHTML = stages(); return; }
     if (a) { go(a.dataset.dg); history.pushState({lemon: "dg:" + a.dataset.dg}, ""); }
     else if (v) { document.querySelectorAll("[data-ev]").forEach(b => b.classList.toggle("on", b === v)); document.getElementById("dg-e3").innerHTML = ev(+v.dataset.ev); }
-    else if (c) get(c.dataset.co); else if (t) { tab = t.dataset.tb; show(); }
+    else if (t) { tab = t.dataset.tb; show(); }
   });
   function go(id) { if (id === "map") map(); else if (id === "live") live(); else page(id); scrollTo(0, 0); }
   const N = s => String(s || "").toLowerCase().replace(/[\s·()\-_/.,&]/g, "");

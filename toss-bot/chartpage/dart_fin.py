@@ -112,6 +112,11 @@ KEY = {   # 지표: (계정ID 후보, 계정명 후보, 표)
     "영업이익": (["dart_OperatingIncomeLoss"], ["영업이익", "영업이익손실", "영업손익"], "IS"),
     "당기순이익": (["ifrs-full_ProfitLoss"], ["당기순이익", "당기순이익손실", "연결당기순이익", "당기순손익"], "IS"),
     "지배순이익": (["ifrs-full_ProfitLossAttributableToOwnersOfParent"], ["지배기업의소유주에게귀속되는당기순이익", "지배기업소유주지분", "지배기업소유주"], "IS"),
+    "매출원가": (["ifrs-full_CostOfSales"], ["매출원가"], "IS"),
+    "판관비": (["dart_TotalSellingGeneralAdministrativeExpenses"], ["판매비와관리비", "판매비와일반관리비"], "IS"),
+    "매출채권": (["ifrs-full_CurrentTradeReceivables", "dart_ShortTermTradeReceivable", "ifrs-full_TradeAndOtherCurrentReceivables"], ["매출채권", "매출채권및기타채권", "매출채권및기타유동채권"], "BS"),
+    "유형자산": (["ifrs-full_PropertyPlantAndEquipment"], ["유형자산"], "BS"),
+    "무형자산": (["ifrs-full_IntangibleAssetsAndGoodwill", "ifrs-full_IntangibleAssetsOtherThanGoodwill"], ["무형자산", "영업권이외의무형자산", "영업권및무형자산"], "BS"),
     "자산총계": (["ifrs-full_Assets"], ["자산총계"], "BS"),
     "재고자산": (["ifrs-full_Inventories"], ["재고자산"], "BS"),
     "비유동부채": (["ifrs-full_NoncurrentLiabilities"], ["비유동부채"], "BS"),
@@ -419,6 +424,7 @@ def build(corp: str, closes: dict | None = None) -> dict:
         "유동자산": K["유동자산"], "유동부채": K["유동부채"], "재고자산": K["재고자산"], "비유동부채": K["비유동부채"],
         "현금성자산": K["현금성자산"], "차입금": K["차입금"], "순현금": netcash,
         "영업CF": K["영업CF"], "투자CF": K["투자CF"], "재무CF": K["재무CF"], "CAPEX": capex, "FCF": fcf, "배당금지급": K["배당금지급"],
+        **{k: K[k] for k in ("매출원가", "판관비", "매출채권", "유형자산", "무형자산")},
         "EPS": [eps.get(l) for l in labels], "DPS": [dps.get(l) for l in labels], "배당성향": [payout.get(l) for l in labels],
     }
     # 주식 수 ≈ 지배순이익 / EPS → BPS, 그해 말 종가로 PER·PBR·배당수익률
