@@ -130,7 +130,8 @@ KEY = {   # 지표: (계정ID 후보, 계정명 후보, 표)
 }
 DEBT = (["ifrs-full_ShorttermBorrowings", "ifrs-full_CurrentPortionOfLongtermBorrowings", "dart_BondsIssued",
          "ifrs-full_BondsIssued", "dart_LongTermBorrowingsGross", "ifrs-full_LongtermBorrowings", "ifrs-full_CurrentPortionOfBondsIssued"],
-        ["단기차입금", "유동성장기부채", "유동성장기차입금", "유동성사채", "사채", "장기차입금"])
+        ["단기차입금", "유동성장기부채", "유동성장기차입금", "유동성사채", "사채", "장기차입금",
+         "단기차입금및유동성장기부채", "단기차입금및유동성장기차입금", "장기차입금및사채"])      # 두 가지를 한 줄로 적는 회사 (현대지에프홀딩스)
 SHORT_DEP = (["dart_ShortTermDepositsNotClassifiedAsCashEquivalents"], ["단기금융상품", "단기예금"])
 
 
