@@ -289,9 +289,12 @@ def build(corp: str, closes: dict | None = None) -> dict:
         quarters = {r: f.result() for r, f in qfut.items()}
         divs = {y: f.result() for y, f in dfut.items()}
     periods = []
-    q = next(((r, quarters[r]) for r in ("11014", "11012", "11013") if quarters[r]["list"]), None)
+    q, qy = next(((r, quarters[r]) for r in ("11014", "11012", "11013") if quarters[r]["list"]), None), today.year
+    if not q and not annual[today.year - 1]["list"]:          # 1~3월: 작년 사업보고서가 나오기 전에는 작년 3분기 것
+        z = fetch_fs(corp, today.year - 1, "11014")
+        q, qy = (("11014", z), today.year - 1) if z["list"] else (None, qy)
     if q:
-        periods.append((f"{str(today.year)[2:]}.{ {'11014': '3Q', '11012': '반기', '11013': '1Q'}[q[0]]}누적", q[1]["list"], q[0]))
+        periods.append((f"{str(qy)[2:]}.{ {'11014': '3Q', '11012': '반기', '11013': '1Q'}[q[0]]}누적", q[1]["list"], q[0]))
     fs_used = {}
     for y in years:
         a = annual[y]

@@ -1576,7 +1576,11 @@ def company(code, us, ind=""):
     fin = _try(lambda: cached("fin:" + code, 12 * 3600, lambda: fin_long(code)), {}) or {}
     m = biz.kr_money(fin, None, ind) if not fin.get("error") else {}
     f = biz.tidy(_try(lambda: biz.kr_facts(code, it["corp_code"], m.get("rev")), {}) or {}, it["name"])
-    return {"money": m, "facts": {k: v for k, v in f.items() if k not in ("t", "v")}, "note": biz.note(code)}
+    n = biz.note(code); pt = None
+    if not (n or {}).get("why"):                              # 직접 쓴 글이 없으면 재무제표 숫자로 계산한 것
+        import points
+        pt = _try(lambda: cached("points:" + code, 12 * 3600, lambda: points.points(it["corp_code"])), None)
+    return {"money": m, "facts": {k: v for k, v in f.items() if k not in ("t", "v")}, "note": n, "auto": pt}
 
 
 def fin_long(q):

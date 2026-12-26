@@ -76,7 +76,7 @@
   const link = (u, t) => /^https:\/\//.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
   function draw(a, d) {
     const E = $("sd-co"); if (!E) return;
-    const N = d.note || {}, F = d.facts || {}; let M = d.money || {};
+    const N = d.note || {}, F = d.facts || {}, AU = d.auto || {}; let M = d.money || {};
     if (a.us && !M.rev) {                                  // SEC 자료가 없으면 이미 받아 둔 분기 손익으로 (현금·빚은 비움)
       const f = ((a.finance || {}).quarter) || {}, P = f.periods || [], R = f.rows || {}, i = P.map((p, j) => !p.est && num((R["매출액"] || [])[j]) ? j : -1).reduce((x, y) => Math.max(x, y), -1);
       if (i >= 0 && (!a.ccy || a.ccy === "USD")) M = {when: `${P[i].key.slice(0, 4)}년 ${+P[i].key.slice(4)}월까지 석 달`, cur: "USD", rev: R["매출액"][i], op: (R["영업이익"] || [])[i], src: "야후 파이낸스", bal: {}}; }
@@ -106,10 +106,10 @@
       ${S.length ? `<div class="leg" style="margin-top:10px">${S.map((x, i) => `<div><i style="background:${C(i)}"></i><span>${esc(x.name)}${x.what ? `<small>${esc(x.what)}</small>` : ""}</span><b>${P1(x.pct)}${x.amt ? `<small>${money(x.amt, N.seg && a.us ? "USD" : "KRW")}</small>` : ""}</b></div>`).join("")}</div>${over ? `<div class="when" style="margin-top:6px">사업부끼리 사고판 금액이 들어 있어 합이 100%를 넘어요.</div>` : ""}` : blank((F.geo || []).length ? "보고서에 사업별 매출은 없고 나라별 매출만 있어요." : "사업별 매출을 공시에서 읽지 못해 비워 뒀어요.")}
       ${M.rev ? `<p>${M.op >= 0 ? `100원어치 팔면 <b>${(M.op / M.rev * 100).toFixed(1).replace(/\.0$/, "")}원</b>이 영업이익으로 남아요.${(M.bal || {}).peer && num(M.bal.peer.opm) && !(M.bal.peer.dr > 400) ? ` 같은 업종의 가운데 값은 ${M.bal.peer.opm}원이에요(2025년 기준).` : ""}` : `지금은 100원어치 팔면 <b>${Math.abs(M.op / M.rev * 100).toFixed(1)}원</b>을 손해 보고 있어요.`}${g != null ? ` ${esc(q.when)}에는 1년 전보다 매출 <b class="${cls(g)}">${g > 0 ? "+" : ""}${g.toFixed(0)}%</b>${num(q.op) && q.op0 > 0 && q.op > 0 ? `, 영업이익 <b class="${cls(q.op - q.op0)}">${q.op > q.op0 ? "+" : ""}${((q.op / q.op0 - 1) * 100).toFixed(0)}%</b>` : ""}예요.` : ""}</p>` : ""}
       ${balance(M, a)}
-      ${N.why ? `<div class="two"><div><h3>주목할 점</h3>${list(N.why)}</div><div><h3>조심할 점</h3>${list(N.risk)}</div></div>` : ""}
+      ${N.why ? `<div class="two"><div><h3>주목할 점</h3>${list(N.why)}</div><div><h3>조심할 점</h3>${list(N.risk)}</div></div>` : (AU.why || []).length + (AU.risk || []).length ? `<div class="two"><div><h3>주목할 점</h3>${AU.why.length ? list(AU.why) : blank("숫자로는 뚜렷하게 좋아진 점이 없어요.")}</div><div><h3>조심할 점</h3>${AU.risk.length ? list(AU.risk) : blank("숫자로는 뚜렷하게 나빠진 점이 없어요.")}</div></div>` : ""}
       <div class="two"><div><h3>지금 개발하고 있는 것</h3>${dev.length ? list(dev) : blank("확인된 내용이 없어 비워 뒀어요.")}</div><div><h3>누구에게 파나</h3>${cust.length ? list(cust) : blank("보고서에 고객 이름이 없어 비워 뒀어요.")}</div></div>
       ${sh.length ? `<h3>시장에서 차지하는 자리</h3><div class="leg">${sh.map(x => `<div><i></i><span>${esc(x.name)}<small>${esc(x.pwhen)} ${x.prev}%</small></span><b>${x.now}%<small>${x.now > x.prev ? "▲" : x.now < x.prev ? "▼" : ""} ${esc(x.when)}</small></b></div>`).join("")}</div>` : ""}
-      <div class="src">${F.rep ? `출처: ${link(dart, F.rep + " (DART)")}. ${N.why ? "" : "보고서 글을 자동으로 읽은 것이라 빠진 내용이 있을 수 있어요."}` : M.src ? `손익·현금·빚 출처: ${esc(M.src)}.` : ""}${N.asof ? ` 직접 확인해 쓴 날 ${esc(N.asof)}.` : ""} 사라는 뜻이 아니라 회사를 이해하기 위한 정보예요.</div></div>`;
+      <div class="src">${F.rep ? `출처: ${link(dart, F.rep + " (DART)")}. ${N.why ? "" : "주목할 점과 조심할 점은 보고서 숫자를 1년 전과 견줘 계산했고, 나머지는 보고서 글을 자동으로 읽은 것이라 빠진 내용이 있을 수 있어요."}` : M.src ? `손익·현금·빚 출처: ${esc(M.src)}.` : ""}${N.asof ? ` 직접 확인해 쓴 날 ${esc(N.asof)}.` : ""} 사라는 뜻이 아니라 회사를 이해하기 위한 정보예요.</div></div>`;
     const fl = () => { const f = $("co-f"); if (f && f.clientWidth > 40 && f.dataset.w !== String(f.clientWidth)) { f.dataset.w = f.clientWidth; f.innerHTML = flow(f.clientWidth, S, M, c);
       f.querySelectorAll("g").forEach(x => { x.onpointerenter = () => x.classList.add("h"); x.onpointerleave = () => x.classList.remove("h"); }); } };
     fl(); if ($("co-f") && window.ResizeObserver) new ResizeObserver(fl).observe($("co-f"));
