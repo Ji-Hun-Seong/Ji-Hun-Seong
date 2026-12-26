@@ -176,6 +176,36 @@ def _sum(items, ids, names, sj, reprt, field=None):
     return tot / 1e8 if hit else None
 
 
+OWE = re.compile(r"차입금|차입부채|사채|유동성장기부채|기업어음|전자단기사채")
+NOT_OWE = re.compile(r"소계|합계|총계|할인|할증|전환권|신주인수권대가|조정|상환|자산|보증|대여|채권|이자|파생|미지급|발행비|상각|평가|예수")
+
+
+def debts(items, reprt, field=None) -> list:
+    """이자 내는 빚 [(이름, 억원)] — 회사마다 이름이 달라서(차입금·유동사채·단기금융기관차입금…) 이름에 차입·사채가 든 부채 줄을 모두 모음.
+       묶음 줄(바로 뒤 줄들의 합)과 '총액' 줄(순액이 따로 있을 때)은 두 번 세지 않게 뺌"""
+    L = []
+    for it in sorted((x for x in items if _sj(x) == "BS"), key=lambda x: int(x.get("ord") or 0)):
+        n, v = _nm(it.get("account_nm")), _n(it.get(field)) if field else _amt(it, reprt)
+        if v and v > 0 and (it.get("account_id") in DEBT[0] or OWE.search(n)) and not NOT_OWE.search(n):
+            L.append((n, v))
+    drop = set()
+    for i, (n, v) in enumerate(L):
+        for step in (1, -1):                                 # 묶음 줄이 앞에 있거나 뒤에 있거나
+            t, j = 0, i + step
+            while 0 <= j < len(L) and t < v * 1.0001:
+                t += L[j][1]
+                if abs(j - i) >= 2 and abs(t - v) <= max(2, v * 1e-6):
+                    drop.add(i)
+                j += step
+    base = {re.sub(r"총액$", "", n) for n, _ in L if not n.endswith("총액")}
+    return [(n, v / 1e8) for i, (n, v) in enumerate(L) if i not in drop and not (n.endswith("총액") and n[:-2] in base)]
+
+
+def debt(items, reprt, field=None):
+    L = debts(items, reprt, field)
+    return sum(v for _, v in L) if L else None
+
+
 def _has_is(items):
     return any(it.get("sj_div") == "IS" for it in items)
 
@@ -317,7 +347,7 @@ def build(corp: str, closes: dict | None = None) -> dict:
         its = _clean_is(items)
         for k, (ids, names, sj) in KEY.items():
             key[k].append(_pick(its, ids, names, sj, reprt, field))
-        key["차입금"].append(_sum(its, *DEBT, "BS", reprt, field))
+        key["차입금"].append(debt(its, reprt, field))
         key["단기금융상품"].append(_pick(its, *SHORT_DEP, "BS", reprt, field))
 
     # 배당(사업보고서 배당 사항: 당기·전기·전전기)
@@ -378,7 +408,8 @@ def build(corp: str, closes: dict | None = None) -> dict:
         m["배당수익률"] = [yld_rep.get(l) for l in labels]
     m = {k: [None if v is None else (round(v, 1) if isinstance(v, float) else v) for v in vals] for k, vals in m.items()}
     st = statements(periods)
-    return {"src": "DART 전자공시", "labels": labels, "n_statement": len(periods), "fs": fs_used,
+    cur = next((x.get("currency") for x in periods[0][1] if x.get("currency")), "KRW")
+    return {"src": "DART 전자공시", "cur": cur, "labels": labels, "n_statement": len(periods), "fs": fs_used,
             "fs_note": "연결" if all(v == "CFS" for v in fs_used.values()) else "별도" if all(v == "OFS" for v in fs_used.values()) else "연결/별도 혼합",
             "key": {k: v for k, v in m.items() if any(x is not None for x in v)}, "statements": st, "unit": "억원(주당 값은 원)"}
 

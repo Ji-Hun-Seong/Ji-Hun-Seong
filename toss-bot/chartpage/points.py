@@ -3,7 +3,7 @@
   · 한쪽 숫자가 없으면 그 문장은 만들지 않음 (추측하지 않음). 까닭도 짐작해 쓰지 않음
 """
 from __future__ import annotations
-import datetime as dt, re
+import datetime as dt, re, threading
 import dart_fin as D
 
 OPS = (["dart_OperatingIncomeLoss"], D.KEY["영업이익"][1], "IS")
@@ -11,7 +11,6 @@ ASSOC = (["ifrs-full_ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUs
 BUY = (["ifrs-full_PaymentsToAcquireOrRedeemEntitysShares"], ["자기주식의취득", "자기주식취득", "자기주식의취득으로인한현금의유출"], "CF")
 FIN = re.compile(r"예수부채|보험계약부채|책임준비금|투자자예수|고객예수|예수금부채|투자계약부채")            # 고객이 맡긴 돈이 빚의 30%를 넘으면 금융회사로 봄
 CARD = re.compile(r"카드자산|카드채권|신용카드|할부금융자산")
-OWE = re.compile(r"차입금|차입부채|사채|단기차입|장기차입")
 
 
 def latest(corp):
@@ -24,8 +23,13 @@ def latest(corp):
     return [], None, None
 
 
+_c = threading.local()                                     # 달러로 공시하는 회사(두산밥캣 등)는 억 달러로 적음
+
+
 def won(v):
     v = abs(v)
+    if getattr(_c, "cur", "KRW") != "KRW":
+        return f"{v:,.1f}억 {'달러' if _c.cur == 'USD' else _c.cur}"
     if v >= 10000:
         a, b = divmod(round(v), 10000)
         return f"{a:,}조원" if not b or v >= 1e6 else f"{a:,}조 {b:,}억원"
@@ -53,19 +57,16 @@ def numbers(items, reprt):
     x["관계"] = (G(ASSOC), G(ASSOC, prev))
     for k in ("현금성자산", "부채총계", "자본총계", "유동자산", "유동부채", "재고자산", "자산총계"):
         x[k] = (G(D.KEY[k]), G(D.KEY[k], "frmtrm_amount"))
-    x["빚"] = (D._sum(items, *D.DEBT, "BS", reprt), D._sum(items, *D.DEBT, "BS", reprt, "frmtrm_amount"))
+    x["빚"] = (D.debt(items, reprt), D.debt(items, reprt, "frmtrm_amount")); x["빚줄"] = [(n, round(v, 1)) for n, v in D.debts(items, reprt)]
     x["예금"] = (G((*D.SHORT_DEP, "BS")), None) if len(D.SHORT_DEP) == 2 else (G(D.SHORT_DEP), None)
     x["영업CF"] = (G(D.KEY["영업CF"]), G(D.KEY["영업CF"], "frmtrm_amount"))
     x["자사주"] = (G(BUY), None)
+    none = x["매출액"][0] is None                              # 증권·카드·은행은 매출액 줄이 없음
     if x["매출액"][0] and x["영업이익"][0] and x["영업이익"][0] > x["매출액"][0]:      # 지주회사처럼 다른 수익 줄을 매출로 잘못 짚은 것 → 매출은 쓰지 않음
         x["매출액"] = x["매출액Q"] = (None, None)
     bs = [(D._nm(i.get("account_nm")), i.get("account_id"), D._amt(i, reprt)) for i in items if D._sj(i) == "BS"]
     held = sum(v or 0 for n, _, v in bs if FIN.search(n)) / 1e8
-    x["금융"] = held > (x["부채총계"][0] or 0) * .3 or any(CARD.search(n) for n, _, _ in bs) or x["영업이익"][0] is None
-    miss = [(n, round((v or 0) / 1e8)) for n, a, v in bs if v and OWE.search(n) and a not in D.DEBT[0] and n not in D.DEBT[1] and "리스" not in n]
-    x["못읽은빚"] = [m for m in miss if m[1] >= 1]
-    if sum(m[1] for m in x["못읽은빚"]) > (x["빚"][0] or 0) * .1:                # 다른 이름으로 적은 빚이 더 있으면 빚 이야기는 하지 않음
-        x["빚"] = (None, None)
+    x["금융"] = held > (x["부채총계"][0] or 0) * .3 or any(CARD.search(n) for n, _, _ in bs) or none or x["영업이익"][0] is None
     return x
 
 
@@ -73,6 +74,7 @@ def points(corp) -> dict:
     items, r, y = latest(corp)
     if not items:
         return {}
+    _c.cur = next((i.get("currency") for i in items if i.get("currency")), "KRW")
     x = numbers(items, r); ann = r == "11011"
     T = {"11014": "3분기까지", "11012": "상반기에", "11013": "1분기에", "11011": f"{y}년에"}[r]; T = T if ann or y == dt.date.today().year else f"{y}년 {T}"
     T2 = T[:-1] if T.endswith("에") else T                                  # '상반기 매출은' / '3분기까지 매출은'
@@ -147,4 +149,4 @@ def points(corp) -> dict:
     S = x["자사주"][0]
     if S and eq and eq > 0 and abs(S) > eq * .005: good(52, "자기 주식을 사들였어요", f"{T2} 자기 주식을 사는 데 {won(S)}을 썼어요.")
     pick = lambda L: [[h, t] for _, h, t in sorted(L, key=lambda z: -z[0])[:3]]
-    return {"why": pick(W), "risk": pick(K), "y": y, "r": r, "fin": fin, "miss": x["못읽은빚"][:6]}
+    return {"why": pick(W), "risk": pick(K), "y": y, "r": r, "fin": fin, "owe": x["빚줄"]}

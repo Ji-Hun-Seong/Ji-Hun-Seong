@@ -431,7 +431,7 @@ def tidy(d: dict, name: str = "") -> dict:
     d["dev"] = dv
     return d
 
-NOTCO = re.compile(r"경우|거래처|거래선|통한|바탕|포함한|부문|구축|중간매입|소비자|분양계약|도급|계열사$|관계사$|종속회사|업체|제조업|제조사|\s산업$|의약품도매|종합병원|병의원|^의원$|적십자|유통사|벤더$|대리점|^백화점$|^면세점$|없음|익명|"
+NOTCO = re.compile(r"도매처|소재의|^한전\)$|^전기전자$|경우|거래처|거래선|통한|바탕|포함한|부문|구축|중간매입|소비자|분양계약|도급|계열사$|관계사$|종속회사|업체|제조업|제조사|\s산업$|의약품도매|종합병원|병의원|^의원$|적십자|유통사|벤더$|대리점|^백화점$|^면세점$|없음|익명|"
                    r"^주택용|^업무용|^공공용|^냉수|열병합|신재생|구역전기|인버터|^타이어$|^신발$|시장이$|건설사|레미콘사|^관수$|유지 ?보수|거의 모든|장비|기기$|부품|소속선사|수용가|보험회사|신축 아파트|최대 유통점|두고$|^\(?주\d?\)?$|^(?:INC|Inc|LLC|LTD|Ltd|CO)\.?$|^U$")
 SEGOK = {"103140", "111770", "267250", "241560", "012330", "010130", "011200", "006280"}      # 금액 단위를 못 읽어 합을 못 맞춰 보지만, 보고서 비중 표를 눈으로 확인한 회사
 
@@ -512,6 +512,11 @@ def kr_money(fin: dict, q: dict, ind="") -> dict:
     out = {"when": L[0], "cur": "KRW", "rev": None if odd else g("매출액"), "gross": None if odd else g("매출총이익"), "op": g("영업이익"), "net": g("당기순이익"), "src": "DART " + (fin.get("fs_note") or "")}
     nc, bd = g("순현금"), g("차입금")
     out["bal"] = {"cash": nc + (bd or 0) if nc is not None else g("현금성자산"), "debt": bd, "dr": g("부채비율"), "cr": g("유동비율"), "fcf": g("FCF"), "peer": _peers(ind)}
+    if fin.get("cur") == "USD":                                # 달러로 공시하는 회사: 억 달러 → 백만 달러 (화면의 달러 단위)
+        out["cur"] = "USD"
+        for o, ks in ((out, ("rev", "gross", "op", "net")), (out["bal"], ("cash", "debt", "fcf"))):
+            for k in ks:
+                o[k] = None if o[k] is None else round(o[k] * 100, 1)
     P, R = (q or {}).get("periods") or [], (q or {}).get("rows") or {}
     A = [(p["key"], v, o) for p, v, o in zip(P, R.get("매출액") or [], R.get("영업이익") or []) if not p.get("est") and v]
     if A:
