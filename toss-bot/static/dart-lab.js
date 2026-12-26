@@ -2,7 +2,8 @@
 (function () {
   document.head.insertAdjacentHTML("beforeend", `<style>
 .dl-pk{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.dl-pk button{border:0;border-radius:99px;padding:9px 13px;font-size:13.5px;font-weight:600;background:var(--bg);color:var(--txt);cursor:pointer}
-.dl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.dl-h h2{margin:0}
+.dl-sg{display:grid;margin-top:8px;scroll-margin-top:90px}.dl-sg:empty{display:none}.dl-sg button{display:flex;justify-content:space-between;gap:10px;border:0;border-top:1px solid var(--line);background:none;color:var(--txt);text-align:left;padding:13px 4px;font-size:15px;font-weight:600;cursor:pointer}.dl-sg button:first-child{border:0}.dl-sg small{color:var(--sub);font-weight:500}
+.dg-f{scroll-margin-top:90px}.dl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.dl-h h2{margin:0}
 .dl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}.dl-sum div{background:var(--bg);border-radius:13px;padding:12px 4px;text-align:center;font-size:12.5px;color:var(--sub)}.dl-sum b{display:block;font-size:22px;color:var(--c)}
 .dl-ck{border-top:1px solid var(--line);padding:13px 0}.dl-ck:first-of-type{border-top:0}.dl-ck .q{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:15px}.dl-ck .q em{flex:none;font-style:normal;font-size:12px;border-radius:7px;padding:3px 9px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}.dl-ck p{margin:5px 0 0;font-size:14px;line-height:1.65;color:var(--sub2)}.dl-ck button,.dl-more{border:0;background:none;color:var(--ac);font-weight:700;font-size:13.5px;padding:6px 0 0;cursor:pointer}
 .dl-g{--c:#12a06a}.dl-y{--c:#d99500}.dl-r{--c:#e5484d}
@@ -153,5 +154,29 @@
     box.innerHTML = `<div class="dl-mine"><h2>실제 회사 숫자로 보기</h2>${picker()}</div>`;
     bind(async q => { box.innerHTML = `<div class="dl-mine"><div class="empty">DART에서 가져오는 중…</div></div>`; const d = await load(q); if (!d || !box.isConnected) return; if (d.error) { box.innerHTML = `<div class="dl-mine"><div class="empty">${esc(d.error)}</div></div>`; return; } draw(); }, box);
   }
+  // ── 치는 동안 아래에 회사 이름 보여 주기 (국내 상장사만) ──
+  let tm = 0;
+  function suggest(input) {
+    const f = input.closest("form"); let box = f.nextElementSibling;
+    if (!box || !box.classList.contains("dl-sg")) { box = document.createElement("div"); box.className = "dl-sg"; f.after(box); }
+    const chips = box.nextElementSibling && box.nextElementSibling.classList.contains("dl-pk") ? box.nextElementSibling : null;
+    const q = input.value.trim(); clearTimeout(tm);
+    const put = html => { box.innerHTML = html; if (chips) chips.style.display = html ? "none" : ""; };
+    if (!q) return put("");
+    tm = setTimeout(async () => {
+      let r = []; try { r = await (await fetch("api/search?q=" + encodeURIComponent(q))).json(); } catch (e) { return; }
+      if (input.value.trim() !== q || !Array.isArray(r)) return;
+      const L = r.filter(x => !x.us && x.corp_code).slice(0, 6);
+      put(L.map(x => `<button type="button" data-sg="${esc(x.name)}"><span>${esc(x.name)}</span><small>${esc(x.code)}</small></button>`).join("") || `<button type="button" disabled><small>맞는 국내 회사가 없어요</small></button>`);
+      if (L.length) f.scrollIntoView({block: "start", behavior: "smooth"});
+    }, 180);
+  }
+  document.addEventListener("input", e => { if (e.target.matches("#t-learn .dg-f input[type=search]:not(#dg-s)")) suggest(e.target); });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("#t-learn [data-sg]"); if (!b) return;
+    const box = b.parentElement, f = box.previousElementSibling, i = f.querySelector("input");
+    clearTimeout(tm); i.value = b.dataset.sg; i.blur(); box.innerHTML = ""; if (box.nextElementSibling && box.nextElementSibling.classList.contains("dl-pk")) box.nextElementSibling.style.display = "";
+    f.requestSubmit();
+  });
   window.DartLab = {load, health, mine, picker, bind, data: () => D, want: q => { want = q; }, wanted: () => want, checks: d => checks(d)};
 })();
