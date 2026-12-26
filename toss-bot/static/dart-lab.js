@@ -13,9 +13,9 @@
 .dl-tb{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.dl-tb th,.dl-tb td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right}.dl-tb th:first-child,.dl-tb td:first-child{text-align:left;color:var(--sub)}.dl-tb th{font-size:13px}
 .dl-mine{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.dl-mine h2{font-size:15.5px!important;margin:0 0 8px!important}
 </style>`);
-  const KEEP = "dg-co", PICK = ["삼성전자", "SK하이닉스", "풍산", "현대건설", "한국전력"];
-  let D = null, want = "", seq = 0, other = null, last = "";
-  try { last = localStorage.getItem(KEEP) || ""; } catch (e) {}
+  const PICK = ["삼성전자", "SK하이닉스", "풍산", "현대건설", "한국전력"];
+  let D = null, want = "", seq = 0, other = null, seen = [];
+  try { seen = JSON.parse(localStorage.getItem("dg-seen") || "[]").filter(x => typeof x === "string"); } catch (e) {}
   const n = v => v != null && isFinite(v);
   const won = v => { if (!n(v)) return "-"; if (D && D.cur && D.cur !== "KRW") return v.toLocaleString("ko-KR", {maximumFractionDigits: 1}) + "억 " + (D.cur === "USD" ? "달러" : D.cur); const s = v < 0 ? "−" : ""; const a = Math.round(Math.abs(v)); return s + (a >= 1e4 ? Math.floor(a / 1e4).toLocaleString("ko-KR") + "조" + (a % 1e4 ? " " + (a % 1e4).toLocaleString("ko-KR") + "억" : "") : a.toLocaleString("ko-KR") + "억"); };
   const pct = v => n(v) ? v.toFixed(1) + "%" : "-";
@@ -23,7 +23,7 @@
   async function fetchCo(q) { try { const d = await (await fetch("api/fin?q=" + encodeURIComponent(q))).json(); return d.error || !d.statements ? {error: d.error || "재무제표를 찾지 못했어요"} : d; } catch (e) { return {error: "연결이 끊겼어요. 다시 눌러 주세요"}; } }
   async function load(q) {
     const my = ++seq; want = ""; const d = await fetchCo(q); if (my !== seq) return null;
-    if (!d.error) { D = d; other = null; last = d.name || q; try { localStorage.setItem(KEEP, last); } catch (e) {} }
+    if (!d.error) { D = d; other = null; const nm = d.name || q; seen = [nm, ...seen.filter(x => x !== nm)].slice(0, 5); try { localStorage.setItem("dg-seen", JSON.stringify(seen)); } catch (e) {} }
     return d;
   }
   // 연간 숫자만, 오래된 해 → 최근 해 (최대 8년)
@@ -114,14 +114,28 @@
   }
   const NAME = {g: "괜찮음", y: "살펴보기", r: "주의"};
   const card = (t, body, go) => body ? `<div class="card"><h2>${t}</h2>${body}${go ? `<button class="dl-more" data-dg="${go}">읽는 법 ›</button>` : ""}</div>` : "";
+  function headline(C) {
+    const bad = C.filter(x => x.c === "r"), mid = C.filter(x => x.c === "y"), L = (bad.length ? bad : mid).slice(0, 2).map(x => `'${x.q}'`).join(", ");
+    return !C.length ? "판정할 숫자가 부족해요." : bad.length ? `먼저 열어 볼 곳은 ${L}예요.` : mid.length ? `주의는 없고, ${L} 항목을 살펴보면 돼요.` : "정해 둔 기준에 걸린 항목이 없어요.";
+  }
+  function ytd(d) {
+    const t = d.ytd; if (!t) return "";
+    const R = [["매출", "매출액"], ["영업이익", "영업이익"], ["순이익", "당기순이익"]].map(([nm, k]) => {
+      const [a, b] = t[k] || []; if (!n(a) || !n(b)) return "";
+      const ch = b > 0 && a >= 0 ? `${a >= b ? "+" : "−"}${Math.abs((a / b - 1) * 100).toFixed(1)}%` : b <= 0 && a > 0 ? "흑자로 바뀜" : b > 0 && a < 0 ? "적자로 바뀜" : "적자 이어짐";
+      return `<tr><td>${nm}</td><td>${won(a)}</td><td>${won(b)}</td><td><b>${ch}</b></td></tr>`;
+    }).join("");
+    return R ? card(`올해 들어 (${esc(t.label.replace(/^(\d\d)\./, "20$1년 ").replace("누적", " 누적"))})`, `<table class="dl-tb"><tr><th></th><th>올해</th><th>작년 같은 기간</th><th>변화</th></tr>${R}</table>`, "cum") : "";
+  }
   function health(box) {
     const d = D, C = checks(d), fin = isFin(d), {y} = years(d);
     box.innerHTML = `<div class="card"><div class="dl-h"><h2 style="font-size:20px">${esc(d.name)}</h2><span class="tiny mut">${y[0]}~${end(y)}년 · ${esc(d.fs_note || "")}</span></div>
       <div class="dl-sum">${["g", "y", "r"].map(c => `<div class="dl-${c}">${NAME[c]}<b>${C.filter(x => x.c === c).length}</b></div>`).join("")}</div>
+      <p class="s2" style="color:var(--txt);font-weight:600">${headline(C)}</p>
       ${fin ? `<p class="s2">금융회사이거나 매출 형태가 달라서 현금·재고·빚 검사는 뺐어요. <button class="dl-more" data-dg="ind-fin">금융회사 읽는 법 ›</button></p>` : ""}
       ${C.map(x => `<div class="dl-ck dl-${x.c}"><div class="q"><span>${x.q}</span><em>${NAME[x.c]}</em></div><p>${x.t}</p><button data-dg="${x.go}">왜 보나 ›</button></div>`).join("")}
       <p class="tiny mut" style="margin:10px 0 0;line-height:1.7">정해 둔 숫자 기준으로 자동 판정한 것이라 좋은 회사·나쁜 회사를 뜻하지 않아요. 사거나 팔라는 뜻도 아니에요.</p></div>
-      ${card("얼마나 벌었나", V.profit(d), "is")}${card("이익 계단", V.stair(d), "is")}${fin ? "" : card("이익과 현금", V.cash(d), "gap") + card("현금 세 갈래", V.flows(d), "sign") + card("투자하고 남은 돈", V.fcf(d), "cfi") + card("빚과 현금", V.debt(d), "debt") + card("가진 것과 빌린 것", V.own(d), "bs")}
+      ${ytd(d)}${card("얼마나 벌었나", V.profit(d), "is")}${card("이익 계단", V.stair(d), "is")}${fin ? "" : card("이익과 현금", V.cash(d), "gap") + card("현금 세 갈래", V.flows(d), "sign") + card("투자하고 남은 돈", V.fcf(d), "cfi") + card("빚과 현금", V.debt(d), "debt") + card("가진 것과 빌린 것", V.own(d), "bs")}
       <div class="card"><h2>다른 회사와 견주기</h2><form class="dg-f" id="dl-f2"><input id="dl-q2" type="search" placeholder="견줄 회사 이름" autocomplete="off" aria-label="견줄 회사"><button>견주기</button></form><div id="dl-cmp"></div></div>`;
     box.querySelector("#dl-f2").onsubmit = async e => {
       e.preventDefault(); const q = box.querySelector("#dl-q2").value.trim(), o = box.querySelector("#dl-cmp"); if (!q) return;
@@ -138,7 +152,7 @@
   }
   // ── 글 화면: 이 개념을 실제 회사로 ──
   const PG = {is: "stair", rev: "profit", cogs: "stair", sga: "stair", op: "profit", nonop: "stair", net: "stair", bs: "own", cash: "debt", ar: "ar", inv: "inv", ppe: "own", intan: "own", liab: "debt", debt: "debt", equity: "own", cf: "flows", cfo: "cash", cfi: "fcf", cff: "flows", sign: "flows", link: "cash", gap: "cash", days: ["ar", "inv"], dupont: "roe", cover: "debt", quality: "cash"};
-  const picker = () => `<form class="dg-f dl-form"><input type="search" placeholder="회사 이름 (예: 풍산)" autocomplete="off" aria-label="회사 이름"><button>보기</button></form><div class="dl-pk">${[...new Set([last, ...PICK].filter(Boolean))].slice(0, 6).map(c => `<button type="button" data-co="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
+  const picker = () => `<form class="dg-f dl-form"><input type="search" placeholder="회사 이름 (예: 풍산)" autocomplete="off" aria-label="회사 이름"><button>보기</button></form><div class="dl-pk">${[...new Set([...seen, ...PICK])].slice(0, 6).map(c => `<button type="button" data-co="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
   function bind(fn, root = document.getElementById("t-learn")) {
     const f = root.querySelector(".dl-form"); if (!f) return;
     f.onsubmit = e => { e.preventDefault(); const v = f.querySelector("input").value.trim(); if (v) fn(v); };

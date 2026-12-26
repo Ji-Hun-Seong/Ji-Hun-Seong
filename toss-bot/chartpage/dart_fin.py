@@ -444,9 +444,14 @@ def build(corp: str, closes: dict | None = None) -> dict:
     else:
         m["배당수익률"] = [yld_rep.get(l) for l in labels]
     m = {k: [None if v is None else (round(v, 1) if isinstance(v, float) else v) for v in vals] for k, vals in m.items()}
+    ytd = None                                               # 올해 분기 누적 ↔ 작년 같은 기간 (같은 보고서에 적힌 값)
+    if q:
+        its = _clean_is(q[1]["list"])
+        v = {k: [None if a is None else round(a, 1) for a in (_pick(its, *KEY[k], q[0]), _pick(its, *KEY[k], q[0], "frmtrm_add_amount"))] for k in ("매출액", "영업이익", "당기순이익")}
+        ytd = {"label": periods[0][0], **v}
     st = statements(periods)
     cur = next((x.get("currency") for x in periods[0][1] if x.get("currency")), "KRW")
-    return {"src": "DART 전자공시", "cur": cur, "labels": labels, "n_statement": len(periods), "fs": fs_used,
+    return {"src": "DART 전자공시", "ytd": ytd, "cur": cur, "labels": labels, "n_statement": len(periods), "fs": fs_used,
             "fs_note": "연결" if all(v == "CFS" for v in fs_used.values()) else "별도" if all(v == "OFS" for v in fs_used.values()) else "연결/별도 혼합",
             "key": {k: v for k, v in m.items() if any(x is not None for x in v)}, "statements": st, "unit": "억원(주당 값은 원)"}
 
