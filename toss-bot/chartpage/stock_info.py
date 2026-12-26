@@ -1000,7 +1000,7 @@ def detail(it: dict, us_ohlcv_fn=None) -> dict:
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     for q in sys.argv[1:] or ["005930"]:
-        us = not re.fullmatch(r"\d{6}", q)
+        us = not re.fullmatch(r"\d[0-9A-Z]{5}", q.upper())
         r = detail({"code": q.upper() if us else q, "us": us})
         print(json.dumps({k: r[k] for k in ("name", "asof", "src", "errors", "took")}, ensure_ascii=False))
         for s in r["signals"]:

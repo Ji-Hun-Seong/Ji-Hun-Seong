@@ -1038,7 +1038,7 @@ function dvAdd(code, name) {
   const q = $("dv-q"), sug = $("dv-sug"); let tm;
   q.addEventListener("input", () => { clearTimeout(tm); const v = q.value.trim(); if (!v) { sug.style.display = "none"; return; }
     tm = setTimeout(async () => { try { const r = await (await fetch("api/search?q=" + encodeURIComponent(v))).json();
-      const ks = (r || []).filter(x => !x.us && /^\d{6}$/.test(x.code));
+      const ks = (r || []).filter(x => !x.us && /^\d[0-9A-Z]{5}$/.test(x.code));
       sug.innerHTML = ks.length ? ks.map(x => `<div data-c="${x.code}" data-n="${esc(x.name)}"><span>${esc(x.name)}</span><span class="mut">${x.code}</span></div>`).join("") : `<div class="mut">국내 종목만 돼요</div>`;
       sug.style.display = "block"; } catch (e) {} }, 200); });
   sug.addEventListener("click", e => { const t = e.target.closest("[data-c]"); if (t) dvAdd(t.dataset.c, t.dataset.n); });

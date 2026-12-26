@@ -427,6 +427,11 @@ def search(q: str, limit: int = 8) -> list[dict]:
     return out[:limit]
 
 
+def is_kr_code(code: str) -> bool:
+    """국내 종목코드: 숫자로 시작하는 6자리 (005930, 0091L0, 00104K)"""
+    return bool(re.fullmatch(r"\d[0-9A-Z]{5}", code or ""))
+
+
 def _search(q: str, limit: int = 8) -> list[dict]:
     """한국(DART 목록 + ETF) → 한글 해외 별칭 → 숫자 코드 규칙(일본·홍콩·중국) → 야후 심볼/검색"""
     q = q.strip()
@@ -437,10 +442,13 @@ def _search(q: str, limit: int = 8) -> list[dict]:
     etf_hit = [e for e in etfs if e["code"].upper() == q.upper()]       # 069500, 0080G0(영문 섞인 새 코드)
     if etf_hit:
         return etf_hit
-    if re.fullmatch(r"\d{6}", q):
+    if is_kr_code(q.upper()):                           # 005930, 0091L0(영문 섞인 새 코드)
+        q = q.upper()
         hit = [c for c in corps if c["code"] == q]
         if hit:
             return hit
+        if not q.isdigit():                             # 영문이 섞인 6자리는 한국뿐 — 목록에 아직 없어도 국내로
+            return [{"name": q, "code": q, "corp_code": None, "us": False}]
         # 한국에 없는 6자리 = 중국 A주 (6·9 → 상하이, 0·2·3 → 선전, 4·8 → 베이징)
         suf = "SS" if q[0] in "69" else "BJ" if q[0] in "48" else "SZ"
         return [_g(f"{q}.{suf}")]

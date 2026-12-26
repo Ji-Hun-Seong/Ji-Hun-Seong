@@ -100,7 +100,7 @@ class Hub:
                     if codes != declared and time.time() - last_decl > 0.3:
                         decl = []
                         for mk in ("kr", "us"):
-                            cs = [c for c in codes if (c.isdigit() if mk == "kr" else not c.isdigit())]
+                            cs = [c for c in codes if (mt.is_us(c) != (mk == "kr"))]
                             if cs:
                                 decl += [{"type": f"orderbook:{mk}", "codes": cs}, {"type": f"trade:{mk}", "codes": cs}]
                         ws.send_text(json.dumps(decl))

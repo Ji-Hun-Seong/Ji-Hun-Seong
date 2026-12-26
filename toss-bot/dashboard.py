@@ -1759,10 +1759,10 @@ class H(BaseHTTPRequestHandler):
                 cs = bot.daily(mt.api(), code, 2)          # (날짜, 시, 고, 저, 종, 거래량) 과거 → 최신
                 if cs:
                     t_ = cs[-1]
-                    istoday = t_[0] == bot.now().strftime("%Y-%m-%d") or not code.isdigit()
+                    istoday = t_[0] == bot.now().strftime("%Y-%m-%d") or mt.is_us(code)
                     day0 = {"open": t_[1], "high": t_[2], "low": t_[3], "vol": t_[5], "prev": (cs[-2][4] if len(cs) > 1 else None) if istoday else t_[4],
                             "today": istoday}
-                    if istoday and code.isdigit():
+                    if istoday and not mt.is_us(code):
                         day0["prev"] = krx_base(code, t_[0]) or day0["prev"]
             except Exception:
                 pass

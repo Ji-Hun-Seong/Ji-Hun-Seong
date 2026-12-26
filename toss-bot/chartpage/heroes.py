@@ -695,7 +695,7 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import stock_info as si
     for q in sys.argv[1:] or ["005930"]:
-        r = score(si.detail({"code": q, "us": not q.isdigit()}))
+        r = score(si.detail({"code": q, "us": not re.fullmatch(r"\d[0-9A-Z]{5}", q)}))
         print(q, "가치", r["value"]["score"], "성장", r["growth"]["score"], r["grade"]["label"], r["lynch_cat"], r["note"] or "")
         for h in r["heroes"]:
             print(f"  {h['icon']} {h['name']} {h['score']}/20")

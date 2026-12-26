@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 import sys
@@ -48,7 +49,7 @@ def enabled() -> tuple[bool, str]:
 
 
 def is_us(code: str) -> bool:
-    return not code.isdigit()
+    return not re.fullmatch(r"\d[0-9A-Z]{5}", code)   # 0091L0 처럼 영문 섞인 국내 코드
 
 
 def tick_kr(p: float) -> int:
@@ -378,7 +379,7 @@ def speed(code="005930"):
         from ws_min import WS
         w = WS(ob_stream.WS_URL, {"Authorization": f"Bearer {a.token()}"}, timeout=8)
         w.settimeout(1.0)
-        w.send_text(_j.dumps([{"type": "trade:kr" if code.isdigit() else "trade:us", "codes": [code]}]))
+        w.send_text(_j.dumps([{"type": "trade:us" if is_us(code) else "trade:kr", "codes": [code]}]))
         lags, end = [], time.time() + 15
         while time.time() < end and len(lags) < 30:
             try:
