@@ -55,13 +55,15 @@
       <div class="card"><h2>주식 마스터 과정</h2><p class="s2" style="margin:0 0 12px">아래 ${L.length}쪽은 입문·실전 요약이에요. 긴 글은 바로 밑 본과정에 있고, 용어 사전은 여기예요.</p>
         <a class="lp" style="text-decoration:none" href="masterroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">마스터로드 ›</b><span>주식·매매를 처음부터 끝까지 — 용어 사전과 심화 글</span></a>
         <a class="lp" style="text-decoration:none" href="fundroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">펀드 백과 ›</b><span>펀드·채권·회계까지 — 용어 사전과 심화 글</span></a></div>
+      <div class="card lqz" id="l-drill"></div>
       <div class="card" id="l-deep"></div>
       <div class="card"><h2>배우는 순서 <span class="tiny mut">${RD.size} / ${L.length}쪽</span></h2><div class="lch">${CH.map(c => { const P = L.filter(x => x.c === c[0]), d = P.filter(x => RD.has(x.id)).length; return `<button data-ch="${c[0]}">${ring(d / P.length)}<span><b>${esc(c[1])}</b><span>${esc(c[2])} · ${P.length}쪽</span></span></button>`; }).join("")}</div></div>
       <div class="card" id="l-sim"></div><div class="card lqz" id="l-qz"></div></div>`;
-    $("l-q").oninput = e => { q = e.target.value; find(); }; deepCourse(); sim(); quiz(); if (q) find();
+    $("l-q").oninput = e => { q = e.target.value; find(); }; deepCourse(); drill(); sim(); quiz(); if (q) find();
   }
   // ── 본과정: 마스터로드·펀드 백과의 심화 글을 분야별 과정으로 (눌러야 글 목록을 만듦) ──
   let DC = null;
+  const drill = () => (window.DRILL ? Promise.resolve() : js("drill.js?v=1")).then(() => { const b = $("l-drill"); if (b) DRILL.mount(b); }).catch(() => {});
   async function deepCourse() {
     try {
       DC = DC || await Promise.all(["masterroad", "fundroad"].map(async a => { const r = await fetch(a + "/deep/index.json"); if (!r.ok) throw 0; return [a, (await r.json()).topics]; }));
