@@ -46,6 +46,6 @@ function DeepInit() {
     dqc: () => { const c = cur(), qs = dpQs(c.t), q = qs[c.i - dpSlides(c.t).length], ok = c.pick === q.a; S.dq[q.id] = q; record(q.id, ok); if (ok) { c.ok++; c.gain += 5; } c.shown = true; render(); },
     dqn: () => { const c = cur(), id = c.t.id; c.i++; c.pick = null; c.shown = false; if (c.i - dpSlides(c.t).length >= c.t.qs.length) { if (!S.deepDone[id]) { c.gain += 30; S.deepDone[id] = Date.now(); } delete S.deepPos[id]; addXP(c.gain); } render(); scrollTo(0, 0); }
   });
-  dpIndex();
+  dpIndex().then(() => { const h = location.hash.match(/^#d=([\w-]+)/); if (h && DP.idx.topics.some(x => x.id === h[1])) setTimeout(() => ACT.dopen(h[1])); });
 }
 function bind2(root) { root.querySelectorAll("[data-act]").forEach(b => b.onclick = e => { e.stopPropagation(); ACT[b.dataset.act](b.dataset.arg, b); }); }

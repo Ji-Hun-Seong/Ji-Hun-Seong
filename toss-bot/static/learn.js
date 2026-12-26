@@ -52,12 +52,27 @@
     sec.innerHTML = `<div class="card lh"><h1>붕어빵 가게 하나로<br>금융을 전부 배웁니다</h1><p>쉬운 글 ${L.length}쪽${T && T.length ? `에서 시작해 전문 백과 ${T.length}개와 심화 글 ${DN}편까지, 모두 ${n0(tot)}쪽입니다.` : "으로 시작합니다."}</p><label class="lq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="l-q" type="search" placeholder="영업이익, 유상증자, 매수청구권, 기준가" value="${esc(q)}" autocomplete="off" aria-label="백과사전에서 찾기"></label></div>
       <div id="l-res"></div><div id="l-rest">
       <div class="card"><h2>${RD.size ? "이어서 읽기" : "여기서 시작하세요"}</h2><button class="lp" data-p="${next.id}" style="padding:6px 0"><b style="font-size:18px">${esc(next.k)}</b><span style="font-size:15px">${esc(next.o)}</span></button></div>
-      <div class="card"><h2>주식 마스터 과정</h2><p class="s2" style="margin:0 0 12px">아래 ${L.length}쪽은 입문·실전 요약이에요. 훨씬 긴 본과정은 여기서 읽어요.</p>
+      <div class="card"><h2>주식 마스터 과정</h2><p class="s2" style="margin:0 0 12px">아래 ${L.length}쪽은 입문·실전 요약이에요. 긴 글은 바로 밑 본과정에 있고, 용어 사전은 여기예요.</p>
         <a class="lp" style="text-decoration:none" href="masterroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">마스터로드 ›</b><span>주식·매매를 처음부터 끝까지 — 용어 사전과 심화 글</span></a>
         <a class="lp" style="text-decoration:none" href="fundroad/index.html" target="_blank" rel="noopener"><b style="font-size:17px">펀드 백과 ›</b><span>펀드·채권·회계까지 — 용어 사전과 심화 글</span></a></div>
+      <div class="card" id="l-deep"></div>
       <div class="card"><h2>배우는 순서 <span class="tiny mut">${RD.size} / ${L.length}쪽</span></h2><div class="lch">${CH.map(c => { const P = L.filter(x => x.c === c[0]), d = P.filter(x => RD.has(x.id)).length; return `<button data-ch="${c[0]}">${ring(d / P.length)}<span><b>${esc(c[1])}</b><span>${esc(c[2])} · ${P.length}쪽</span></span></button>`; }).join("")}</div></div>
       <div class="card" id="l-sim"></div><div class="card lqz" id="l-qz"></div></div>`;
-    $("l-q").oninput = e => { q = e.target.value; find(); }; sim(); quiz(); if (q) find();
+    $("l-q").oninput = e => { q = e.target.value; find(); }; deepCourse(); sim(); quiz(); if (q) find();
+  }
+  // ── 본과정: 마스터로드·펀드 백과의 심화 글을 분야별 과정으로 (눌러야 글 목록을 만듦) ──
+  let DC = null;
+  async function deepCourse() {
+    try {
+      DC = DC || await Promise.all(["masterroad", "fundroad"].map(async a => { const r = await fetch(a + "/deep/index.json"); if (!r.ok) throw 0; return [a, (await r.json()).topics]; }));
+    } catch (e) { return; }
+    const box = $("l-deep"); if (!box) return;
+    const pages = L => L.reduce((s, t) => s + t.n_sections + 2, 0), all = DC.flatMap(x => x[1]);
+    box.innerHTML = `<h2>본과정 <span class="tiny mut">${all.length}편 · ${n0(pages(all))}쪽 · 문제 ${n0(all.reduce((s, t) => s + t.n_qs, 0))}개</span></h2>` + DC.map(([a, T]) =>
+      `<h3 style="font-size:14px;color:var(--sub);margin:14px 0 4px">${a === "masterroad" ? "주식·매매" : "펀드·채권·대체투자"}</h3>` + [...new Set(T.map(t => t.area))].map(area => { const P = T.filter(t => t.area === area);
+        return `<details data-a="${a}" data-area="${esc(area)}"><summary class="lp" style="cursor:pointer"><b>${esc(area)}</b><span>${P.length}편 · ${n0(pages(P))}쪽</span></summary><div></div></details>`; }).join("")).join("");
+    box.querySelectorAll("details").forEach(d => d.ontoggle = () => { const b = d.lastElementChild; if (!d.open || b.innerHTML) return;
+      b.innerHTML = DC.find(x => x[0] === d.dataset.a)[1].filter(t => t.area === d.dataset.area).map(t => `<a class="lp" style="text-decoration:none;padding-left:20px" href="${d.dataset.a}/index.html#d=${encodeURIComponent(t.id)}" target="_blank" rel="noopener"><b style="font-size:14px">${esc(t.t)}</b><span>${t.n_sections + 2}쪽 · 문제 ${t.n_qs}개</span></a>`).join(""); });
   }
   function chap(c) {
     const C = CH.find(x => x[0] === c), P = L.filter(x => x.c === c); at = "ch:" + c;
