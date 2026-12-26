@@ -54,6 +54,32 @@
       <div class="small mut">전망은 발표 시점의 가정이라 틀릴 수 있고, 매수·매도 권유가 아니에요. <a href="https://www.gold.org/research/gold-outlook-2027" target="_blank" rel="noopener">원문</a></div>`;
   }
 
+  // 눈금 있는 선 차트: 오른쪽 가격 눈금 · 아래 날짜 · 최고/최저 · 짚으면 그날 값
+  function axisChart(el, pts, f, r, color) {
+    const g = el.querySelector("[data-g]"), a = pts.map(p => p[1]), n = a.length, lo = Math.min(...a), hi = Math.max(...a);
+    const W = Math.max(280, Math.round(g.clientWidth)), H = 240, L = 4, R = 62, T = 20, B = 40, w = W - L - R, h = H - T - B;
+    const raw = ((hi - lo) || Math.abs(hi) || 1) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= raw);
+    const y0 = Math.floor(lo / step) * step, y1 = Math.max(Math.ceil(hi / step) * step, y0 + step);
+    const X = i => L + i / (n - 1) * w, Y = v => T + (y1 - v) / (y1 - y0) * h;
+    const num = v => v.toLocaleString("ko-KR", {maximumFractionDigits: step < 1 ? 2 : step < 10 ? 1 : 0});
+    const day = s => r === "5y" ? s.slice(2, 4) + "." + s.slice(5, 7) : +s.slice(5, 7) + "/" + +s.slice(8);
+    const tx = (x, y, t, anchor = "start", fill = "var(--sub)") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="11" fill="${fill}">${t}</text>`;
+    let s = "";
+    for (let i = 0; i <= Math.round((y1 - y0) / step); i++) { const v = y0 + i * step; s += `<line x1="${L}" x2="${L + w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>` + tx(L + w + 6, Y(v) + 4, num(v)); }
+    [0, 1, 2, 3].forEach(k => { const i = Math.round(k * (n - 1) / 3), x = X(i); s += `<line x1="${x}" x2="${x}" y1="${T}" y2="${T + h}" stroke="var(--line)" stroke-dasharray="2 4"/>` + tx(x, H - 18, day(pts[i][0]), k === 0 ? "start" : k === 3 ? "end" : "middle"); });
+    s += `<polyline points="${a.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    [[a.indexOf(hi), "최고", -8], [a.indexOf(lo), "최저", 16]].forEach(([i, name, dy]) => { const x = X(i); s += `<circle cx="${x}" cy="${Y(a[i])}" r="3" fill="var(--txt)"/>` + tx(x, Y(a[i]) + dy, `${name} ${f(a[i])}`, x < W * .3 ? "start" : x > W * .6 ? "end" : "middle", "var(--txt)"); });
+    s += `<g data-cur style="display:none"><line y1="${T}" y2="${T + h}" stroke="var(--sub)"/><circle r="4.5" fill="${color}" stroke="var(--card)" stroke-width="2"/></g>`;
+    g.innerHTML = `<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block">${s}</svg>`;
+    const svg = g.firstChild, cur = svg.querySelector("[data-cur]"), V = el.querySelector("[data-v]"), S = el.querySelector("[data-s]");
+    const at = i => { const v = a[i], c = (v / a[0] - 1) * 100; V.textContent = f(v); S.className = cls(c); S.textContent = `${sg(c, 2)} · ${pts[i][0]}`; };
+    const move = e => { const box = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - box.left) / box.width * W - L) / w * (n - 1))));
+      cur.style.display = ""; cur.firstChild.setAttribute("x1", X(i)); cur.firstChild.setAttribute("x2", X(i)); cur.lastChild.setAttribute("cx", X(i)); cur.lastChild.setAttribute("cy", Y(a[i])); at(i); };
+    g.onpointerdown = e => { g.setPointerCapture(e.pointerId); move(e); };
+    g.onpointermove = e => { if (e.pointerType === "mouse" || g.hasPointerCapture(e.pointerId)) move(e); };
+    at(n - 1); S.textContent = sg((a[n - 1] / a[0] - 1) * 100, 2) + " · 기간 등락";
+  }
+
   // ── 지수 차트: 세계 시장 칸을 누르면 ──
   async function idxChart(k, name, dg, r = "3mo") {
     let el = $("ixc");
@@ -66,9 +92,9 @@
     if (el.dataset.q !== k + r || !el.isConnected) return;
     if (!d.pts) return show(`<div class="empty">${esc(d.error || "차트를 불러오지 못했어요")}</div>`);
     const a = d.pts.map(p => p[1]), f = v => Number(v).toLocaleString("ko-KR", {minimumFractionDigits: dg, maximumFractionDigits: dg}), ch = (a[a.length - 1] / a[0] - 1) * 100;
-    show(`<div class="big">${f(a[a.length - 1])}</div><div class="${cls(ch)}">${sg(ch, 2)}</div>
-      ${spark(a, 400, 180, ch >= 0 ? "var(--up)" : "var(--dn)").replace("<svg", '<svg style="width:100%;height:180px;margin:12px 0"')}
-      <div class="row small mut"><span>${d.pts[0][0]}</span><span>${d.pts[d.pts.length - 1][0]}</span></div><div class="small mut">최고 ${f(Math.max(...a))} · 최저 ${f(Math.min(...a))} (종가 기준)</div>`);
+    show(`<div class="big" data-v>${f(a[a.length - 1])}</div><div data-s class="${cls(ch)}">${sg(ch, 2)}</div><div data-g style="margin:12px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none"></div>
+      <div class="small mut">종가 기준 · 차트를 짚으면 그날 값과 기간 시작 대비 등락이 보여요</div>`);
+    axisChart(el, d.pts, f, r, ch >= 0 ? "var(--up)" : "var(--dn)");
   }
   document.addEventListener("click", e => { const x = e.target.closest("[data-ix]"); if (x) idxChart(x.dataset.ix, x.dataset.n, +x.dataset.d); });
 
