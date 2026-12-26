@@ -283,6 +283,8 @@ def data(book=None):
     with bot.use_book("main"):
         main = bot.peek()["mode"]
     virt = book == "paper" and main == "live"
+    if main == "live":
+        _try(lambda: swr("cash-sync", 60, bot.kr_sync_view, max_old=600), None)    # 계좌 확인에 실패해도 화면은 뜨게
     with bot.use_book("paper" if virt else "main"):
         d = _data()
     return {**d, "virtual": virt, "can_virtual": main == "live"}
@@ -319,7 +321,7 @@ def _data():
     return {
         "now": bot.now().isoformat(timespec="seconds"), "mode": s["mode"], "created": s["created"],
         "stopped": _main(bot.stopped),
-        "kr": {"capital": bot.kr_cap(s), "cash": k["cash"], "equity": kr_eq, "positions": pos, "park": pk,
+        "kr": {"capital": bot.kr_cap(s), "synced": k.get("synced"), "cash": k["cash"], "equity": kr_eq, "positions": pos, "park": pk,
                "pending": [{"code": p["code"], "name": p["name"], "qty": p["qty"], "how": p.get("how"), "for": p.get("for"),
                             "detected": p.get("detected")} for p in k["pending"]],
                "curve": k["equity"][-250:], "closed": cl[-60:][::-1], "slots": bot.CFG["kr_slots"],

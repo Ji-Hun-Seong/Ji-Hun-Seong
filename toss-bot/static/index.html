@@ -564,7 +564,7 @@ function render(d) {
 
   // 한국
   $("k-eq").textContent = won(k.equity);
-  $("k-sub").innerHTML = `<span class="${cls(kr)}">${pct(kr)}</span> ${k.hidden ? "· 100만원으로 시작했다고 바꿔 본 값" : `· 현금 ${won(k.cash)}${k.park && k.park.qty ? ` · 나스닥100 ETF ${won(k.park.value)}` : ""} · ${k.positions.length}/${k.slots}종목`}`;
+  $("k-sub").innerHTML = `<span class="${cls(kr)}">${pct(kr)}</span> ${k.hidden ? "· 100만원으로 시작했다고 바꿔 본 값" : `· 현금 ${won(k.cash)}${k.park && k.park.qty ? ` · 나스닥100 ETF ${won(k.park.value)}` : ""} · ${k.positions.length}/${k.slots}종목${d.mode === "live" && !d.virtual && k.synced ? ` · 계좌 확인 ${k.synced.slice(5, 16).replace("T", " ")}` : ""}`}`;
   line("k-chart", k.curve.map(x => x[0].slice(5)), [{data: k.curve.map(x => x[1]), color: "#4f8cff"}]);
   $("k-pos-h").textContent = k.hidden ? "보유 종목" : `보유 종목 ${k.positions.length}`;
   $("k-pos").innerHTML = k.positions.length ? k.positions.map(p => `

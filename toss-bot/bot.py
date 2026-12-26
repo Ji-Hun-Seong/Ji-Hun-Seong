@@ -289,6 +289,21 @@ def kr_sync(a, s):
     return d
 
 
+def kr_sync_view():
+    """앱 화면을 열 때도 실전 장부 현금을 계좌에 맞춤 (휴장일·주말 입금 반영). 주문 처리 중이면 kr_sync 가 건너뜀"""
+    with use_book("main"):
+        if peek()["mode"] != "live":
+            return {}
+        a = api()
+        with ledger() as s:
+            k = s["kr"]
+            busy = any(p.get("placed") for p in k["pending"]) or any(x.get("placed") for x in k["sell_next"]) or (k.get("park") or {}).get("order")
+            if s["mode"] == "live" and not busy:
+                kr_sync(a, s)
+                k["synced"] = now().isoformat(timespec="seconds")
+    return {"ok": True}
+
+
 def kr_reserved(k):
     """아직 체결 안 된 매수 주문·예약에 묶인 돈 (상한가 기준) — 같은 현금으로 두 번 사지 않게"""
     return sum(p["qty"] * p["prev_close"] * (1 + CFG["kr_chase"]) * (1 + KR_FEE_BUY) for p in k["pending"])
